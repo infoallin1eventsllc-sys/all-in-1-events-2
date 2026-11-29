@@ -29,7 +29,7 @@ Match the job, not the brand name. Everything below is on this account.
 | A TikTok, Reel or Short Otis wants read, traced and kept | the `reverse-engineer-video` skill — the read scripts, the tool that reaches TikTok, one card per feature with a source, the video library, where each finding lands |
 | Charts and stat tiles, inside a dashboard or alone | The bundled `dataviz` skill |
 | Find or preview a typeface | **Adobe** — `font_search`, `font_recommend`, `font_preview` |
-| A client's existing logo, colors and fonts, from their domain | **Brandfetch** — free plan; connect from the claude.ai directory (recommended 28 Nov 2026, not yet connected) |
+| A client's existing logo, colors and fonts, from their domain | **Brandfetch** — free plan, connected 29 Nov 2026. `get_brand_data` when the result feeds a build, `get_brand` to show a brand card |
 | Real photography instead of an AI image | **Unsplash** — free; finish its connection in claude.ai Settings → Connectors |
 | Photo/video edit, background removal, vectorize | **Adobe for creativity** |
 | Client-facing marketing collateral, bulk variants | **Canva** — `generate-design`, `create-design-from-brand-template` |
@@ -456,6 +456,21 @@ what the tool does and what it would cost him, not with an install promise.
   OpenCode and others. Every skill in `.claude/skills/` and in
   `plugin/meridian-toolkit/` already conforms to it, so they are portable to
   those tools as-is. Nothing to install.
+
+## Dev stack outside Claude: Codex, Cursor, Voice Cursor, ChatGPT, Perplexity, n8n
+
+Checked 29 Nov 2026, when Otis asked whether these are part of how he builds
+software. Claude Code builds and ships everything here; none of these is
+needed for that.
+
+| Tool | What the check found | Verdict |
+|---|---|---|
+| **Codex** (OpenAI) | `AGENTS.md` was added 21 Oct 2026 so Codex code review would check the release rules, but no Codex review has ever appeared: PR #6 carries only Netlify comments | Optional second reviewer, not running. To turn it on: Codex settings on chatgpt.com, connect GitHub, enable code review for this repo, then comment `@codex review` on a PR |
+| **Cursor** | No trace in the repo (no `.cursor/`, no `.cursorrules`, no commits from it) | Not used, not needed: an editor with an AI agent, the same job as Claude Code. The skills here follow the Agent Skills standard and would load in it unchanged |
+| **Voice Cursor** | A voice-dictation app (voicecursor.ai), not a coding tool. It types what you say into any app, Claude included | Keep it if he dictates with it; there is nothing to connect. Claude Code (`/voice`) and the Claude app also take voice input |
+| **ChatGPT** | OpenAI appears only as an optional provider in the keyrouter (`system/ARCHITECTURE.md`) | Not part of the build stack. Needed only as the account behind Codex review |
+| **Perplexity** | The "Perplexity Computer" connector is installed but never finished connecting. It hands Claude dashboards to Perplexity Computer; it is not search. The search MCP (`api.perplexity.ai/mcp`, API key) is not connected | Research is already covered by Firecrawl and web search. Remove the connector unless he works in Perplexity Computer |
+| **n8n** | Not installed; a directory connector exists that runs workflows on his own n8n account | Not needed: the marketing system's automation is Supabase cron plus edge functions, and Composio covers one-off app actions. Add only if he already runs n8n workflows |
 
 ## Three facts that repeatedly cost time
 

@@ -9,10 +9,11 @@ HyperFrames, Clipkit, Descript, Three.js 3D Viewer, Trimble SketchUp, Wix,
 Lovable, B12.
 
 To finish connecting (sign-in never completed): **Unsplash** (free stock
-photography, use it), Whimsical, Webflow, Riverside.
-Sign-in expired: UX Pilot, 3DOptix, Railway.
-Not on the account and worth adding: **Brandfetch** (free plan): a
-client's real logo, colors and fonts from their domain, for client work.
+photography, use it; still incomplete 29 Nov), Whimsical, Webflow, Riverside,
+Perplexity Computer.
+Sign-in expired: UX Pilot, 3DOptix. Railway was reconnected by 29 Nov.
+**Brandfetch** (free plan): a client's real logo, colors and fonts from
+their domain. Recommended 28 Nov, connected 29 Nov 2026.
 Checked and skipped: Glif (paid for Claude use, duplicates Higgsfield),
 Subframe, Wonder, Framer, Orshot, Moda (each duplicates Figma, Magic
 Patterns or Canva).
