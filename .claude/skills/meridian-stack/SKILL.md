@@ -459,18 +459,20 @@ what the tool does and what it would cost him, not with an install promise.
 
 ## Dev stack outside Claude: Codex, Cursor, Voice Cursor, ChatGPT, Perplexity, n8n
 
-Checked 29 Nov 2026, when Otis asked whether these are part of how he builds
-software. Claude Code builds and ships everything here; none of these is
-needed for that.
+Checked 29 Nov 2026. Claude Code builds and ships everything here. Otis then
+decided he wants all six in his process anyway: a second opinion on code,
+debugging help, research. That is his call; do not re-argue it. What each
+one is and how it connects, from each vendor's own docs:
 
-| Tool | What the check found | Verdict |
+| Tool | Connector for Claude? | How it joins the stack |
 |---|---|---|
-| **Codex** (OpenAI) | `AGENTS.md` was added 21 Oct 2026 so Codex code review would check the release rules, but no Codex review has ever appeared: PR #6 carries only Netlify comments | Optional second reviewer, not running. To turn it on: Codex settings on chatgpt.com, connect GitHub, enable code review for this repo, then comment `@codex review` on a PR |
-| **Cursor** | No trace in the repo (no `.cursor/`, no `.cursorrules`, no commits from it) | Not used, not needed: an editor with an AI agent, the same job as Claude Code. The skills here follow the Agent Skills standard and would load in it unchanged |
-| **Voice Cursor** | A voice-dictation app (voicecursor.ai), not a coding tool. It types what you say into any app, Claude included | Keep it if he dictates with it; there is nothing to connect. Claude Code (`/voice`) and the Claude app also take voice input |
-| **ChatGPT** | OpenAI appears only as an optional provider in the keyrouter (`system/ARCHITECTURE.md`) | Not part of the build stack. Needed only as the account behind Codex review |
-| **Perplexity** | The "Perplexity Computer" connector is installed but never finished connecting. It hands Claude dashboards to Perplexity Computer; it is not search. The search MCP (`api.perplexity.ai/mcp`, API key) is not connected | Research is already covered by Firecrawl and web search. Remove the connector unless he works in Perplexity Computer |
-| **n8n** | Not installed; a directory connector exists that runs workflows on his own n8n account | Not needed: the marketing system's automation is Supabase cron plus edge functions, and Composio covers one-off app actions. Add only if he already runs n8n workflows |
+| **Perplexity API** | Yes, remote MCP `https://api.perplexity.ai/mcp` (docs.perplexity.ai). Not in the claude.ai directory | Custom connector: claude.ai → Customize → Connectors → Add custom connector, name `Perplexity`, that URL, "Sign in now", sign in with his Perplexity account and pick the API organization to bill. Tools: `perplexity_search`, `perplexity_ask`, `perplexity_research`, `perplexity_reason`, `perplexity_context`. Every call bills at API pricing; the docs mention no free credits |
+| **Perplexity Computer** | Yes, in the directory (`https://www.perplexity.ai/rest/computer/mcp`, no API key). Installed, never finished | Finish connecting in claude.ai. It hands Claude dashboards to Perplexity Computer to keep building there; it is not search |
+| **n8n** | Yes, official directory connector. Needs an n8n account first | n8n → Settings → Instance-level MCP → Enable MCP access → Connect → OAuth → client "Claude.ai" → one-click setup. Claude can then find, run, test, create and edit his workflows. Works on n8n Cloud and self-hosted |
+| **Codex** (OpenAI) | No. OpenAI removed "Codex as an MCP server"; Codex only uses other servers | Code review on GitHub pull requests: connect the repo in Codex, then chatgpt.com/settings/code-review → pick the repo → Automatic review on. Or comment `@codex review` on a PR. It follows the `## Code Review Rules` section of `AGENTS.md` (heading renamed to match on 29 Nov 2026). The setup page does not state which ChatGPT plan is required |
+| **ChatGPT** | No connector into Claude | It is the account behind Codex. For a second opinion on a bug, Codex review on the PR is the repeatable route; pasting code into ChatGPT also works. Never paste keys or client secrets into it |
+| **Cursor** | No. Cursor is an MCP client (it connects to servers), not a server. It has a Cloud Agents API (`api.cursor.com`, API key) but no connector | Install it on his computer and open this repo. It reads `AGENTS.md`, and the skills here follow the Agent Skills standard. He can point Cursor at the same MCP servers he uses here (Supabase, Figma, Perplexity) |
+| **Voice Cursor** | No. A dictation app (voicecursor.ai) | Install it on his computer; it types speech into any app, Claude and Cursor included. Claude Code (`/voice`) and the Claude app also take voice input |
 
 ## Three facts that repeatedly cost time
 

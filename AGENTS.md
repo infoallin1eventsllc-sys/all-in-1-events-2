@@ -23,7 +23,7 @@ later handed to paying clients. Treat it that way.
 Known issue, already recorded in `CLAUDE.md`: `index.html` references
 `css/styles.css`, `js/app.js` and `js/api.js`, which are not in this repo.
 
-## Review guidelines
+## Code Review Rules
 
 Report only problems that would hurt the owner, a client, or a site visitor
 if this pull request shipped. The project's standing rule is that a credential
