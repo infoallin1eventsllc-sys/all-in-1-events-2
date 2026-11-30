@@ -30,6 +30,11 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Every image or video generated in Higgsfield is shown to him and approved before it is used anywhere (a card, an email, the website, a sample).
 - Before any use of Higgsfield at all, tell him what and why first and wait. That includes the free parts (file storage for hosting a video, the sandbox, checking the balance).
 
+## Videos in client emails must be easy to watch (30 Nov 2026)
+"I just wanted to make it really easy for the client to watch them and make sure everything works properly and be professional. Because when the client opens it, if they can't open it or have a problem with it, I'm just wasting my time here." He prefers no browser at all if possible; if a browser is the only way, he accepts it.
+- Before any email with video goes out, check every video link plays (right type, partial-content support, iPhone-friendly) and the email is tested on his own address first.
+- Planned upgrade, his go needed before building: moving (animated) previews inside the email, and one branded watch page per business on his own domain, with the videos stored somewhere he owns (not public git).
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video and digital card rules.
