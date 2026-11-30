@@ -24,6 +24,12 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Every sample made for a business that has not bought yet (video ads, website mockups, and pictures or recordings of them) carries a visible SAMPLE / MERIDIAN INTERFACE watermark. The clean version exists only after they buy.
 - Sample order for a new prospect: look at their site, build the samples, send Otis a test copy first, send to the business only when he says so. A quote goes out only if they answer.
 
+## Higgsfield: ask first, every time (30 Nov 2026)
+"Do not use any Hicksfield credits without my approval. I need to approve all Hicksfield generated images. If you decide to use Hicksfield, let me know before you do anything." ("Hicksfield" is how his dictation writes Higgsfield.)
+- No Higgsfield credits are spent without his yes to that exact job and its cost.
+- Every image or video generated in Higgsfield is shown to him and approved before it is used anywhere (a card, an email, the website, a sample).
+- Before any use of Higgsfield at all, tell him what and why first and wait. That includes the free parts (file storage for hosting a video, the sandbox, checking the balance).
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video and digital card rules.
