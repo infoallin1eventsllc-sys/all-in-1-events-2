@@ -13,6 +13,12 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Visuals: "I don't want no redundant information, and I want to make it easy for the customer and client to use. I don't want anything to be confusing or they don't know what to do." (25 Nov 2026) The rules that came from this are in the website repo, `docs/LIVE-CARDS-DESIGN.md`, "Say it once".
 - Show visuals as a published page he can open (an Artifact), not as files in the chat.
 
+## A lead must have an email address (30 Nov 2026)
+"Make sure all the leads have an email address. If they don't have an email address, I can't do any business with them because I have to send them my product through the email. Only businesses with email addresses. And if they have no website, no business cards, no ads, that's fine. But they have to have an email address."
+- A business with no email address is not a lead. Leave it off every list, page and count shown to him.
+- A weak or missing website, card or ads does not rule a business out. Only a missing email does.
+- When building a lead list, find the email first; do not spend search credits or sample work on a business until it has one.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video and digital card rules.
