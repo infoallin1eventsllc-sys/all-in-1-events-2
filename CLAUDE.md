@@ -19,6 +19,11 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - A weak or missing website, card or ads does not rule a business out. Only a missing email does.
 - When building a lead list, find the email first; do not spend search credits or sample work on a business until it has one.
 
+## Samples for a prospect carry a watermark (30 Nov 2026)
+"All videos created in a website markups need to have watermarks."
+- Every sample made for a business that has not bought yet (video ads, website mockups, and pictures or recordings of them) carries a visible SAMPLE / MERIDIAN INTERFACE watermark. The clean version exists only after they buy.
+- Sample order for a new prospect: look at their site, build the samples, send Otis a test copy first, send to the business only when he says so. A quote goes out only if they answer.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video and digital card rules.
