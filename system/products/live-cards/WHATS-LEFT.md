@@ -1,5 +1,7 @@
 # Live Cards: what is left
 
+**On hold (Otis, 30 Nov 2026):** "When it comes to the virtual business cards, I just want to focus on the one for Meridian for right now and save the app for later for a different day." The Live Cards app (Studio, client cards, back end) is parked as it stands on website branch claude/live-cards-app (938dcef, not merged). Nothing below is worked on until he brings it back. Current focus is Meridian's own card only (meridianinterface.com/card/, website repo public/card/; see the meridian-digital-card skill).
+
 Written 25 Nov 2026; updated the same day after the headshot, extra buttons and link preview were added. Everything that needed neither Otis nor money is built and tested. The service is still off; nothing is applied, deployed or merged.
 Step-by-step instructions for each item are in `launch/RUNBOOK.md`.
 
