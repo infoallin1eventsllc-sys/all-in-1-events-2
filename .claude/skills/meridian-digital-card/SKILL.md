@@ -177,6 +177,31 @@ needs `margin:0` on its image or the card's centring splits the mark from the
 name; AI upscaling (EDSR) takes about ten minutes per laptop plate here, so the
 plates use a sharpened Lanczos resize instead (one, curved-facade, is EDSR).
 
+## Otis's own card since 30 Nov 2026: photo, labels and a video
+
+His live card (`meridianinterface.com/card/`) is no longer built by `build_card.py`. It is written by
+the website repo's `tools/card/build_card.py` (run it, it rewrites `public/card/index.html` and
+`public/card/video/video.js`). What it has, and why:
+
+- His photo in a round frame (`public/card/otis.jpg`), a one-line title in plain words, Call and
+  Email on one row, Book under them, the round buttons with a word under each (Save contact filled
+  blue), an orange "Get a card like this for your business" button (opens a ready-written email;
+  booking has no digital-card service yet), and a video with a speaker button (silent until tapped).
+- **It fits any screen and never scrolls.** One column on a phone or upright tablet: the words keep
+  their size, the video takes the room left and trims itself from the bottom. Two columns on a wide
+  screen: card on the left, whole video beside it. Check a change at 360x640, 390x664, 390x844,
+  430x932, 820x1180, 1180x820, 1024x768, 1280x800, 1920x1080 and 844x390.
+- The video on the card is `card-d.mp4` (his 32 s commercial, 4:5, anchored to the top so the
+  headlines stay when it is trimmed). `card-b.mp4` is the animated ad he kept for later:
+  `/card/?v=b` shows the card with it. Two more cuts are kept here in `assets/videos/`: `card-a`
+  (laptop reel, square) and `card-c` (12 s of sample client work made from the site's portfolio).
+- This card does not load `card.js`, so the portal's Card wallpaper picker no longer changes it.
+
+**When a video will not "fit", look inside the file first.** Two of his videos carried empty bars
+above and below the picture; every layout showed them as lines until the bars were cropped out
+(ffmpeg `crop`, with a different `y` per shot where the picture moves). A video goes under the
+words, never behind them: he said the words hid the effects.
+
 ## Rules learned the hard way
 
 - **Never ship third-party template art.** Otis sent two template screenshots
