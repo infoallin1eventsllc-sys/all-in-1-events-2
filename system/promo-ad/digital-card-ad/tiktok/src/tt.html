@@ -1,0 +1,149 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:H;src:url(hanken-grotesk-var-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:I;src:url(inter-var-latin.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden}
+body{background:#262b4d;font-family:H,sans-serif;color:#fff;position:relative}
+#rays{position:absolute;left:-330px;top:-120px;width:1200px;height:1200px;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.055) 0 9deg,rgba(255,255,255,0) 9deg 18deg)}
+#vig{position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 52%,rgba(38,43,77,0) 0%,rgba(20,23,48,.85) 100%)}
+.abs{position:absolute}
+#cap{position:absolute;left:30px;top:138px;width:480px;text-align:center;transform:rotate(-3deg)}
+#cap span{display:block;font:900 46px/1.06 H;letter-spacing:-.01em;text-shadow:0 4px 0 #11142b,0 0 18px rgba(0,0,0,.35);-webkit-text-stroke:1.5px #11142b;paint-order:stroke fill}
+#cap em{font-style:normal;color:#ffd23f}
+.stk{position:absolute;font:900 34px/1 H;padding:10px 16px 11px;border-radius:14px;color:#11142b;box-shadow:0 5px 0 #11142b;border:3px solid #11142b;white-space:nowrap}
+#burst,#burst2{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff}
+#paper{position:absolute;width:230px;height:135px;border-radius:8px;background:#f4efe4;box-shadow:0 10px 0 rgba(17,20,43,.55);border:3px solid #11142b;padding:20px 22px}
+#paper i{display:block;height:11px;border-radius:3px;background:#a39d90;margin-bottom:10px}
+#paper i.n{height:16px;width:64%;background:#4a4740}
+#can{position:absolute;left:205px;top:560px;width:130px;height:150px}
+#lid{position:absolute;left:197px;top:536px;width:146px;height:30px;transform-origin:10% 100%}
+#phone{position:absolute;left:127.5px;top:262px;border-radius:34px;background:#0a0c1a;padding:6px;border:3px solid #11142b;box-shadow:0 12px 0 rgba(17,20,43,.6),0 0 90px rgba(255,255,255,.12);transform-origin:50% 60%}
+#scrclip{width:273px;height:590.8px;border-radius:26px;overflow:hidden;position:relative}
+#screen{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(.7);transform-origin:0 0}
+#screen>img.base{position:absolute;left:0;top:0;width:390px;height:844px}
+#reel{position:absolute;left:0;top:624px;width:390px;height:220px;object-fit:cover}
+#snd{position:absolute;left:336px;top:790px;width:44px;height:44px;background:url(img/card.png) -336px -790px/390px 844px;border-radius:50%}
+.rip{position:absolute;border-radius:50%;background:rgba(255,210,63,.75)}
+.dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.92);border:3px solid #11142b;box-shadow:0 4px 0 #11142b}
+.hl{position:absolute;border-radius:28px;box-shadow:0 0 0 5px #ffd23f,0 0 30px rgba(255,210,63,.9)}
+#pop{position:absolute;left:38px;top:345px;width:464px;height:262px;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 10px 0 #11142b,0 0 0 3px #11142b}
+#pop img{width:100%;height:100%;object-fit:cover;display:block}
+#play{position:absolute;left:226px;top:586px;width:88px;height:88px;border-radius:50%;background:#ffd23f;border:4px solid #11142b;box-shadow:0 6px 0 #11142b;display:grid;place-items:center}
+#qr{position:absolute;left:252px;top:318px;width:200px;background:#fff;border-radius:20px;padding:14px 14px 12px;border:4px solid #11142b;box-shadow:0 9px 0 #11142b;text-align:center;color:#11142b}
+#qr img{display:block;width:100%}
+#qr b{display:block;font:800 15px/1.2 I;margin-top:8px}
+.cf{position:absolute;width:12px;height:18px;border-radius:3px}
+</style></head>
+<body>
+<div id="rays"></div><div id="vig"></div>
+<svg id="burst" viewBox="0 0 540 960"></svg>
+<div id="can"><svg viewBox="0 0 130 150" width="130" height="150"><path d="M12 8h106l-12 136H24z" fill="#8f96c9" stroke="#11142b" stroke-width="5" stroke-linejoin="round"/><path d="M42 30l6 96M65 30v96M88 30l-6 96" stroke="#11142b" stroke-width="5" stroke-linecap="round"/></svg></div>
+<div id="lid"><svg viewBox="0 0 146 30" width="146" height="30"><rect x="3" y="12" width="140" height="15" rx="6" fill="#a9afe0" stroke="#11142b" stroke-width="5"/><rect x="56" y="3" width="34" height="12" rx="5" fill="#a9afe0" stroke="#11142b" stroke-width="5"/></svg></div>
+<div id="paper"><i class="n"></i><i style="width:44%"></i><i></i><i style="width:72%"></i></div>
+<div id="phone"><div id="scrclip"><div id="screen">
+ <img class="base" src="img/card.png">
+ <img id="reel" src="img/reel/0001.jpg">
+ <div id="snd"></div>
+ <div class="hl" id="h_call" style="left:18px;top:319px;width:172px;height:50px"></div>
+ <div class="hl" id="h_text" style="left:27px;top:465px;width:44px;height:44px;border-radius:50%"></div>
+ <div class="hl" id="h_email" style="left:200px;top:319px;width:172px;height:50px"></div>
+ <div class="hl" id="h_book" style="left:18px;top:379px;width:354px;height:50px"></div>
+ <div class="rip" id="r_call"></div><div class="rip" id="r_text"></div><div class="rip" id="r_email"></div><div class="rip" id="r_book"></div>
+ <div class="dot" id="d_tap"></div>
+</div></div></div>
+<div class="stk" id="k_call" style="left:22px;top:420px;background:#3ecf8e">CALL!</div>
+<div class="stk" id="k_text" style="left:396px;top:428px;background:#f6a723">TEXT!</div>
+<div class="stk" id="k_email" style="left:14px;top:560px;background:#ff6f61">EMAIL!</div>
+<div class="stk" id="k_book" style="left:388px;top:330px;background:#fff">BOOK!</div>
+<svg id="burst2" viewBox="0 0 540 960"></svg>
+<div id="cf"></div>
+<div id="pop"><img id="popimg" src="img/reel/0001.jpg"></div>
+<div id="play"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#11142b"/></svg></div>
+<div id="qr"><img src="img/qr.svg"><b>Scan to open my card</b></div>
+<div class="stk" id="k_oops" style="left:330px;top:300px;background:#ff6f61;font-size:40px">OOPS!</div>
+<div class="stk" id="k_boom" style="left:232px;top:610px;background:#ffd23f;font-size:52px;padding:12px 20px 14px">BOOM!</div>
+<div id="cap"></div>
+<div id="flash"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c1=2.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}; // overshoot
+const win=(t,s,e,fi=.12,fo=.15)=>t<s?0:t<s+fi?(t-s)/fi:t<e?1:t<e+fo?1-(t-e)/fo:0;
+// star bursts (like the animated ad): spikes in coral, green, orange, white
+function spikes(cx,cy,n,r0,r1,seed){let o='';const cols=['#ff6f61','#3ecf8e','#f6a723','#ffffff'];
+ for(let i=0;i<n;i++){const a=(i/n)*Math.PI*2+seed, w=(Math.PI/n)*.72, L=r1*(.72+.28*Math.abs(Math.sin(i*2.7+seed*3)));
+  const p=(ang,r)=>`${(cx+Math.cos(ang)*r).toFixed(1)},${(cy+Math.sin(ang)*r).toFixed(1)}`;
+  o+=`<polygon points="${p(a-w,r0)} ${p(a,L)} ${p(a+w,r0)}" fill="${cols[i%4]}" stroke="#11142b" stroke-width="3" stroke-linejoin="round"/>`}return o}
+$('burst').innerHTML=`<g id="bg1">${spikes(270,560,18,150,520,.3)}</g>`;
+$('burst2').innerHTML=`<g id="bg2">${spikes(352,440,14,120,250,.9)}</g><g id="bg3">${spikes(270,476,16,236,330,.1)}</g>`;
+// confetti (fixed pseudo-random)
+const CF=[];let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+for(let i=0;i<46;i++){const e=document.createElement('div');e.className='cf';e.style.background=['#ff6f61','#3ecf8e','#f6a723','#ffd23f','#fff','#8f96c9'][i%6];$('cf').appendChild(e);CF.push({e,a:rnd()*Math.PI*2,v:260+rnd()*520,r:rnd()*720-360,d:rnd()*.15})}
+function confetti(t,t0,cx,cy){const dt=t-t0;for(const c of CF){const u=dt-c.d;if(u<=0||u>1.9){if(!(window._cfHold&&u>0))c.e.style.opacity=0;continue}
+  const x=cx+Math.cos(c.a)*c.v*u*.75, y=cy+Math.sin(c.a)*c.v*u*.75-180*u+520*u*u;
+  Object.assign(c.e.style,{left:x+'px',top:y+'px',opacity:1-cl((u-1.3)/.6),transform:`rotate(${c.r*u}deg)`})}}
+const CAPS=[ // [group start, end, [[t, html],...]]
+ [0.1,2.62,[[0.15,'Still handing out'],[1.0,'<em>PAPER</em> cards?']]],
+ [3.2,4.6,[[3.25,'Straight to'],[3.75,'the <em>trash.</em>']]],
+ [4.72,6.78,[[4.78,'Meet your new'],[5.5,'<em>DIGITAL CARD!</em>']]],
+ [6.88,9.88,[[6.92,'<em>ONE TAP</em>'],[7.35,'to reach you']]],
+ [9.98,11.92,[[10.02,'Your <em>video</em>'],[10.7,'plays on the card']]],
+ [12.02,14.3,[[12.07,'Share it with'],[12.6,'a <em>QR code</em>']]]];
+const TAPS={call:[104,344,7.75],text:[49,487,8.25],email:[286,344,8.75],book:[195,404,9.3]};
+let capKey='';
+window.render=async function(t){
+ $('rays').style.transform=`rotate(${t*14}deg)`;
+ // captions: each chunk pops in
+ const g=CAPS.find(c=>t>=c[0]&&t<c[1]+.15);const cap=$('cap');
+ if(g){const key=g[0]+'';if(key!==capKey){cap.innerHTML=g[2].map(c=>`<span>${c[1]}</span>`).join('');capKey=key}
+  const a=win(t,g[0],g[1],.01,.14);cap.style.opacity=a;[...cap.children].forEach((s,i)=>{const p=(t-g[2][i][0])/.22;s.style.opacity=p>0?1:0;s.style.transform=`scale(${p>0?back(p):0})`})}
+ else{cap.style.opacity=0;capKey=''}
+ // S1: paper card wobbles, then gets tossed in the trash
+ const s1=t<4.95;const pp=$('paper');
+ if(s1){const inn=back((t-.05)/.35);const toss=cl((t-3.25)/.9);const wob=Math.sin(t*5.5)*5*(1-toss);
+  const x=155+0*toss, y=350+ (toss>0? (-150*Math.sin(toss*Math.PI)+250*toss*toss):0);
+  const sc=inn*(1-toss*.62);pp.style.display=toss>=1?'none':'block';
+  Object.assign(pp.style,{left:x+'px',top:y+'px',transform:`rotate(${wob-6+toss*310}deg) scale(${sc})`,opacity:1});
+  const canIn=eo((t-2.75)/.4);$('can').style.opacity=canIn;$('can').style.transform=`translateY(${(1-canIn)*260}px) scale(${1+.07*win(t,4.13,4.2,.05,.25)},${1-.07*win(t,4.13,4.2,.05,.25)})`;
+  const lidOpen=win(t,3.2,4.2,.25,.12);$('lid').style.opacity=canIn;$('lid').style.transform=`translateY(${(1-canIn)*260}px) rotate(${-58*lidOpen}deg)`;
+  const out=cl((t-4.62)/.25);for(const id of['can','lid']){$(id).style.opacity=canIn*(1-out)}
+ }else{pp.style.display='none';$('can').style.opacity=0;$('lid').style.opacity=0}
+ const oo=$('k_oops');const op=(t-2.7)/.22;oo.style.opacity=win(t,2.7,3.25,.01,.12);oo.style.transform=`rotate(11deg) scale(${op>0?back(op):0})`;
+ // S2: burst + phone pops in
+ const b1=$('bg1');const bp=back((t-4.72)/.4);const bOut=cl((t-6.6)/.3);
+ b1.setAttribute('transform',`rotate(${t*22} 270 560) translate(270 560) scale(${t<4.72?0:bp*(1-bOut)}) translate(-270 -560)`);
+ $('flash').style.opacity=win(t,4.68,4.74,.04,.22)*.9+win(t,13.52,13.57,.03,.2)*.75;
+ const ph=$('phone');const pin=back((t-4.8)/.45);const s5=eio((t-12.0)/.5);const dim=win(t,10.0,11.85,.2,.2);
+ const tapBounce=Object.values(TAPS).reduce((a,v)=>a+win(t,v[2],v[2]+.05,.04,.16),0);
+ ph.style.opacity=t<4.8?0:1;ph.style.filter=`brightness(${1-dim*.55})`;
+ ph.style.transform=`translate(${-112*s5}px,${30*s5+Math.sin(t*2.2)*4}px) rotate(${Math.sin(t*1.7)*1.6-5*s5+(1-cl((t-4.8)/.5))*-14}deg) scale(${(t<4.8?0:pin)*(1-.2*s5)*(1-.025*tapBounce)})`;
+ // reel frames (the animated ad loops)
+ const at=((t-9.15)%10.13+10.13)%10.13;const fi=Math.max(1,Math.min(304,Math.floor(at*30)+1));const src='img/reel/'+String(fi).padStart(4,'0')+'.jpg';
+ const im=$('reel'),pi=$('popimg');if(!im.src.endsWith(src)){im.src=src;pi.src=src;await Promise.all([im.decode().catch(()=>{}),pi.decode().catch(()=>{})])}
+ // S3: taps + stickers
+ for(const k in TAPS){const [x,y,tt]=TAPS[k];const p=(t-tt)/.5;const r=$('r_'+k);
+  if(p>0&&p<1){const R=24+p*80;Object.assign(r.style,{left:(x-R)+'px',top:(y-R)+'px',width:2*R+'px',height:2*R+'px',opacity:(1-p)*.9})}else r.style.opacity=0;
+  $('h_'+k).style.opacity=win(t,tt-.03,tt+.4,.08,.2);
+  const s=$('k_'+k);const sp=(t-tt)/.24;const rot={call:-9,text:8,email:7,book:-8}[k];
+  s.style.opacity=win(t,tt,9.86,.01,.12);s.style.transform=`rotate(${rot+Math.sin(t*6+tt)*2}deg) scale(${sp>0?back(sp):0})`}
+ const cur=Object.entries(TAPS).find(([k,v])=>t>=v[2]-.3&&t<v[2]+.2);const dt=$('d_tap');
+ if(cur){const [x,y,tt]=cur[1];const prev=Object.values(TAPS).filter(v=>v[2]<tt).pop();const m=eio((t-(tt-.3))/.26);
+  dt.style.left=(prev?prev[0]+(x-prev[0])*m:x)+'px';dt.style.top=(prev?prev[1]+(y-prev[1])*m:y)+'px';dt.style.opacity=win(t,tt-.3,tt+.05,.08,.15);dt.style.transform=`scale(${t>tt-.04&&t<tt+.1?.8:1})`}else dt.style.opacity=0;
+ // S4: the video pops out of the card
+ const po=$('pop');const pIn=back((t-10.0)/.32),pOut=cl((t-11.85)/.18);
+ po.style.opacity=t<10.0?0:1-pOut;po.style.transform=`rotate(${-3+Math.sin(t*3)*1.2}deg) scale(${t<10?0:pIn*(1-pOut*.4)})`;
+ const b3=$('bg3');b3.setAttribute('transform',`rotate(${t*26} 270 476) translate(270 476) scale(${t<10.0?0:Math.min(1,pIn)*(1-pOut)}) translate(-270 -476)`);
+ const pl=$('play');const plp=(t-10.25)/.25;pl.style.opacity=win(t,10.25,11.8,.01,.12);pl.style.transform=`scale(${plp>0?back(plp)*(1+.06*Math.sin(t*9)):0})`;
+ // S5: QR + BOOM
+ const q=$('qr');const qp=(t-12.45)/.35;q.style.opacity=t<12.45?0:1;q.style.transform=`rotate(${5+Math.sin(t*2.4)*1.5}deg) scale(${qp>0?back(qp)*(1+.05*win(t,13.55,13.6,.04,.2)):0})`;
+ const b2=$('bg2');const b2p=back((t-13.55)/.3);b2.setAttribute('transform',`rotate(${t*30} 352 440) translate(352 440) scale(${t<13.55?0:b2p}) translate(-352 -440)`);
+ const bm=$('k_boom');const bmp=(t-13.55)/.25;bm.style.opacity=t<13.55?0:1;bm.style.transform=`rotate(${-8+Math.sin(t*7)*2.5}deg) scale(${bmp>0?back(bmp):0})`;
+ // confetti at the two big moments
+ if(t>=13.55)confetti(t,13.55,270,560);else confetti(t,4.75,270,520);
+};
+window.ready=Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]);
+</script></body></html>
