@@ -4019,3 +4019,4 @@ kept picking his personal Instagram; told him to use a private window or the app
 - Otis said his Instagram works again. INSTAGRAM_URL set to https://www.instagram.com/meridianinterface/ in tools/card/build_card.py and src/components/Footer.tsx; card rebuilt.
 - QA found a new npm advisory (ws, high) in big-boy-subs, fog-city and frame-shop lockfiles: fixed with `npm audit fix --package-lock-only`. Static 0 FAIL, browser 0 FAIL, card diagnostic all PASS.
 - He said "Yes, go live": website main 3d3e875 (rollback c9ea764). Preview page: https://claude.ai/artifact/22AEqoq1zsdWW6Ym1C27i2.
+- Otis liked both voices and said "save both": all 8 videos (Sarah and Eric, four shapes each), the build sources and the trimmed voice lines are in system/promo-ad/digital-card-ad/ (README there). Not posted anywhere; not on Higgsfield.

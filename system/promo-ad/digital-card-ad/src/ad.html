@@ -1,0 +1,172 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:H;src:url(hanken-grotesk-var-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:I;src:url(inter-var-latin.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(120% 70% at 50% 58%,#1d3466 0%,#0d1c3d 45%,#061229 100%);font-family:I,sans-serif;color:#fff;position:relative}
+body.end{background:transparent}
+.abs{position:absolute}
+#cap{position:absolute;font:800 var(--fs)/1.12 H,sans-serif;letter-spacing:-.015em;text-wrap:balance}
+#cap em{font-style:normal;color:#8cb4ff}
+#cap .sub{display:block;font:500 calc(var(--fs)*.52)/1.35 I,sans-serif;color:#c9d6ee;letter-spacing:0;margin-top:.55em}
+#phone{position:absolute;border-radius:calc(46px*var(--k));background:#05070d;padding:calc(9px*var(--k));
+ box-shadow:0 0 0 1.5px #2a3550,0 30px 80px rgba(0,0,0,.55),0 0 120px rgba(60,110,255,.25);transform-origin:50% 0}
+#scrclip{width:calc(390px*var(--k));height:calc(844px*var(--k));border-radius:calc(38px*var(--k));overflow:hidden;position:relative}
+#screen{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--k));transform-origin:0 0}
+#screen>img.base{position:absolute;left:0;top:0;width:390px;height:844px}
+#reel{position:absolute;left:0;top:431px;width:390px;height:413px;object-fit:cover;object-position:50% 0}
+#snd{position:absolute;left:336px;top:790px;width:44px;height:44px;background:url(img/card.png) -336px -790px/390px 844px;border-radius:50%}
+.ring{position:absolute;border-radius:50%;border:3px solid #8cb4ff;pointer-events:none}
+.rip{position:absolute;border-radius:50%;background:rgba(140,180,255,.55)}
+.dot{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.hl{position:absolute;border-radius:24px;box-shadow:0 0 0 3px #8cb4ff,0 0 26px rgba(140,180,255,.8)}
+#reelglow{position:absolute;left:0;top:431px;width:390px;height:413px;box-shadow:inset 0 0 0 4px #8cb4ff,inset 0 0 40px rgba(140,180,255,.6)}
+#sheet{position:absolute;left:0;top:250px;width:390px;height:600px;background:#f4f5f8;border-radius:26px 26px 0 0;color:#0f172a;text-align:center;box-shadow:0 -10px 40px rgba(0,0,0,.45)}
+#sheet .grab{width:42px;height:5px;border-radius:3px;background:#c7cbd3;margin:10px auto 0}
+#sheet .bar{display:flex;justify-content:space-between;padding:14px 20px 0;font:500 17px I;color:#2563eb}
+#sheet .bar b{color:#0f172a;font-weight:600}
+#sheet img{width:104px;height:104px;border-radius:50%;object-fit:cover;margin:16px auto 0;display:block;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+#sheet h3{font:700 27px/1.1 H;margin-top:12px}
+#sheet .t{font:400 16px/1.35 I;color:#55607a;margin-top:4px}
+#sheet .rows{margin:18px 16px 0;background:#fff;border-radius:14px;text-align:left}
+#sheet .row{padding:11px 16px;border-bottom:1px solid #e6e8ee}
+#sheet .row:last-child{border-bottom:0}
+#sheet .row small{display:block;font:500 13px I;color:#55607a}
+#sheet .row span{font:500 16px I;color:#2563eb}
+#saved{position:absolute;left:50%;top:44px;transform:translateX(-50%);white-space:nowrap;background:#16a34a;color:#fff;font:600 16px I;padding:9px 16px 9px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.card{position:absolute;width:170px;height:100px;border-radius:6px;background:#f2eee5;box-shadow:0 8px 22px rgba(0,0,0,.45);padding:14px 16px;color:#3b3b3b}
+.card i{display:block;height:9px;border-radius:2px;background:#9a958a;margin-bottom:7px}
+.card i.n{height:12px;width:62%;background:#4a4740}
+.card i.s{width:44%;background:#b6b0a3}
+#qr{position:absolute;background:#fff;border-radius:16px;padding:12px 12px 10px;box-shadow:0 18px 40px rgba(0,0,0,.45);text-align:center;color:#0f172a}
+#qr img{display:block;width:100%;height:auto}
+#qr span{display:block;font:700 13px/1.2 I;margin-top:7px}
+#bub{position:absolute;background:#2f7bf6;color:#fff;font:500 15px/1.32 I;padding:10px 14px;border-radius:20px 20px 6px 20px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+#bub b{font-weight:600;white-space:nowrap}
+/* ending text (separate transparent layer) */
+#endt{position:absolute;text-align:center;display:none}
+body.end #endt{display:block}
+#endt h2{font:800 calc(var(--e)*1px)/1.1 H;letter-spacing:-.01em}
+#endt p{font:500 calc(var(--e)*.44px)/1.4 I;color:#c3cde0;margin-top:calc(var(--e)*.3px)}
+#endt .pill{display:inline-block;margin-top:calc(var(--e)*.62px);background:#1d4ed8;color:#fff;font:700 calc(var(--e)*.44px)/1 I;padding:calc(var(--e)*.3px) calc(var(--e)*.56px);border-radius:999px}
+</style></head>
+<body>
+<div id="stage">
+ <div id="cards"></div>
+ <div id="phone"><div id="scrclip"><div id="screen">
+  <img class="base" src="img/card.png">
+  <img id="reel" src="img/reel/0001.jpg">
+  <div id="reelglow"></div>
+  <div id="snd"></div>
+  <div class="hl" id="h_call" style="left:18px;top:224px;width:174px;height:44px"></div>
+  <div class="hl" id="h_email" style="left:198px;top:224px;width:174px;height:44px"></div>
+  <div class="hl" id="h_book" style="left:18px;top:274px;width:354px;height:44px"></div>
+  <div class="hl" id="h_save" style="left:215px;top:321px;width:42px;height:42px;border-radius:50%"></div>
+  <div class="rip" id="r_call"></div><div class="rip" id="r_email"></div><div class="rip" id="r_book"></div><div class="rip" id="r_save"></div>
+  <div class="dot" id="d_tap"></div>
+  <div class="ring" id="s1"></div><div class="ring" id="s2"></div>
+  <div id="sheet"><div class="grab"></div>
+   <div class="bar"><span>Cancel</span><b>New Contact</b><span>Done</span></div>
+   <img src="img/otis.jpg">
+   <h3>Otis Williams</h3>
+   <div class="t">Founder · Meridian Interface</div>
+   <div class="rows">
+    <div class="row"><small>mobile</small><span>281-882-9198</span></div>
+    <div class="row"><small>email</small><span>otis@meridianinterface.com</span></div>
+    <div class="row"><small>card</small><span>meridianinterface.com/card</span></div>
+   </div>
+  </div>
+  <div id="saved"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saved to contacts</div>
+ </div></div></div>
+ <div id="qr"><img src="img/qr.svg"><span>Scan to open my card</span></div>
+ <div id="bub">Here's my card:<br><b>meridianinterface.com/card</b></div>
+ <div id="cap"></div>
+</div>
+<div id="endt"><h2>Digital Business Cards</h2><p>For entrepreneurs and business owners.<br>Call, email, book and save, all in one tap.</p><span class="pill">meridianinterface.com</span></div>
+<script>
+const q=new URLSearchParams(location.hash.slice(1));const F=q.get('fmt')||'9x16';const MODE=q.get('mode')||'scene';
+// layout per format (CSS px; screenshots at deviceScaleFactor 2)
+const L={
+ '9x16':{W:540,H:960,k:.78,px:270,py:282,cap:{l:40,t:142,w:460,fs:33,al:'center'},
+   s6:{dx:-92,dy:30,sc:.86},qr:{l:318,t:318,w:156},bub:{l:248,t:566,fs:14},endtop:482,e:40},
+ '4x5':{W:540,H:675,k:.555,px:270,py:150,cap:{l:30,t:38,w:480,fs:27,al:'center'},
+   s6:{dx:-100,dy:10,sc:.9},qr:{l:330,t:180,w:140},bub:{l:262,t:420,fs:13},endtop:356,e:38},
+ '1x1':{W:540,H:540,k:.545,px:408,py:34,cap:{l:34,t:0,w:232,fs:27,al:'left',vc:1},
+   s6:{dx:0,dy:0,sc:1},qr:{l:150,t:196,w:116},bub:{l:34,t:400,fs:14},endtop:262,e:34,s6cap:{t:56}},
+ '16x9':{W:960,H:540,k:.545,px:700,py:34,cap:{l:96,t:0,w:430,fs:40,al:'left',vc:1},
+   s6:{dx:0,dy:0,sc:1},qr:{l:385,t:300,w:124},bub:{l:96,t:330,fs:15},endtop:262,e:34,s6cap:{t:90}}}[F];
+document.documentElement.style.setProperty('--k',L.k);
+document.documentElement.style.setProperty('--fs',L.cap.fs+'px');
+document.documentElement.style.setProperty('--e',L.e);
+const $=id=>document.getElementById(id);
+if(MODE==='end'){document.body.className='end';$('stage').style.display='none';
+ const e=$('endt');const ox=F==='16x9'?210:0;e.style.left=(ox+40)+'px';e.style.width=(540-80)+'px';e.style.top=L.endtop+'px';}
+const PW=390*L.k+18*L.k, PH=844*L.k+18*L.k;
+const ph=$('phone');ph.style.left=(L.px-PW/2)+'px';ph.style.top=L.py+'px';
+const qr=$('qr');qr.style.left=L.qr.l+'px';qr.style.top=L.qr.t+'px';qr.style.width=L.qr.w+'px';
+const bub=$('bub');bub.style.left=L.bub.l+'px';bub.style.top=L.bub.t+'px';bub.style.fontSize=L.bub.fs+'px';
+const cap=$('cap');cap.style.left=L.cap.l+'px';cap.style.width=L.cap.w+'px';cap.style.textAlign=L.cap.al;
+// paper cards for the hook
+const CARDS=[[-150,-90,-14,.05],[40,-140,9,.2],[-60,30,-4,.35],[110,10,16,.5],[-170,120,8,.62],[60,150,-11,.78],[-20,-30,3,.95]];
+const cw=$('cards');CARDS.forEach((c,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML='<i class="n"></i><i class="s"></i><i></i><i style="width:70%"></i>';cw.appendChild(d)});
+const CAPS=[
+ [0.15,2.85,'Paper business cards <em>get lost.</em>'],
+ [3.15,5.85,'Meet your <em>digital business card.</em>'],
+ [6.0,8.85,'One tap to <em>call, email or book.</em>'],
+ [9.0,11.85,'One tap <em>saves you</em> in their phone.'],
+ [12.0,14.85,'Your <em>video plays</em> right on your card.'],
+ [15.0,17.9,'Share it by <em>text, link or QR code.</em><span class="sub">Update it anytime. No reprinting.</span>']];
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const win=(t,s,e,fi=.3,fo=.25)=>t<s?0:t<s+fi?(t-s)/fi:t<e?1:t<e+fo?1-(t-e)/fo:0;
+let lastCap=-1;
+const TAPS={call:[105,246,6.4],email:[285,246,7.2],book:[195,296,8.0],save:[236,342,9.4]};
+window.render=async function(t,tr){if(tr===undefined)tr=t;
+ if(MODE==='end')return;
+ // caption
+ const ci=CAPS.findIndex(c=>t>=c[0]&&t<c[1]+.25);
+ if(ci!==lastCap){cap.innerHTML=ci<0?'':CAPS[ci][2];lastCap=ci;}
+ if(ci>=0){const c=CAPS[ci];const a=win(t,c[0],c[1]);cap.style.opacity=a;cap.style.transform=`translateY(${(1-eo((t-c[0])/.35))*14}px)`;
+  const sub=cap.querySelector('.sub');if(sub)sub.style.opacity=cl((t-15.7)/.35);
+  let top=L.cap.t;if(ci===5&&L.s6cap)top=L.s6cap.t;
+  if(L.cap.vc&&!(ci===5&&L.s6cap))top=(L.H-cap.offsetHeight)/2;cap.style.top=top+'px';}
+ else cap.style.opacity=0;
+ // paper cards
+ const cs=cw.children;const cx=L.px-(F==='1x1'||F==='16x9'?0:0), cy=L.H*(F==='9x16'?.5:.52);
+ for(let i=0;i<CARDS.length;i++){const [x,y,r,d]=CARDS[i];const fall=eo((t-d)/.55);const drop=eio((t-2.0-i*.06)/.75);
+  const s=F==='9x16'?1:F==='4x5'?.82:.72;const ccx=F==='1x1'?405:F==='16x9'?L.px:L.W/2+22;
+  const X=ccx+x*s-85,Y=cy+y*s-50-(1-fall)*L.H*.8+drop*L.H*.9;
+  Object.assign(cs[i].style,{left:X+'px',top:Y+'px',opacity:t<d?0:1-drop*.3,transform:`scale(${s}) rotate(${r+(1-fall)*25+drop*40}deg)`});
+  cs[i].style.display=t>3.2?'none':'block';}
+ // phone entrance, float, S6 shift
+ const inn=eo((t-2.9)/.8);const s6=eio((t-14.9)/.7);
+ const flo=Math.sin(t*1.3)*3;
+ const dx=L.s6.dx*s6, dy=L.s6.dy*s6+flo+(1-inn)*L.H*.75, sc=1+(L.s6.sc-1)*s6;
+ ph.style.opacity=t<2.9?0:cl((t-2.9)/.3);ph.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;
+ // reel frame
+ const RD=window.REEL||{dir:'img/reel/',t0:2.9,n:456};const fi=Math.max(1,Math.min(RD.n,Math.floor((tr-RD.t0)*30)+1));const im=$('reel');const src=RD.dir+String(fi).padStart(4,'0')+'.jpg';
+ if(!im.src.endsWith(src)){im.src=src;await im.decode().catch(()=>{});}
+ // taps
+ for(const k in TAPS){const [x,y,tt]=TAPS[k];const p=(t-tt)/.6;const r=$('r_'+k);
+  if(p>0&&p<1){const R=20+p*70;r.style.cssText=`left:${x-R}px;top:${y-R}px;width:${2*R}px;height:${2*R}px;opacity:${(1-p)*.9}`}else r.style.opacity=0;
+  $('h_'+k).style.opacity=win(t,tt-.05,tt+(k==='save'?.5:.55),.12,.3);}
+ const cur=Object.entries(TAPS).find(([k,v])=>t>=v[2]-.35&&t<v[2]+.25);const dt=$('d_tap');
+ if(cur){const [x,y,tt]=cur[1];const prev=Object.values(TAPS).filter(v=>v[2]<tt).pop();
+  const m=eio((t-(tt-.35))/.3);const px=prev?prev[0]+(x-prev[0])*m:x,py=prev?prev[1]+(y-prev[1])*m:y;
+  dt.style.left=px+'px';dt.style.top=py+'px';dt.style.opacity=win(t,tt-.35,tt+.05,.1,.2);dt.style.transform=`scale(${t>tt-.05&&t<tt+.12?.82:1})`}
+ else dt.style.opacity=0;
+ // contact sheet
+ const shIn=eo((t-9.95)/.45),shOut=eio((t-11.75)/.35);$('sheet').style.transform=`translateY(${(1-shIn+shOut)*620}px)`;
+ const sv=$('saved');const sva=win(t,10.85,11.65,.2,.25);sv.style.opacity=sva;sv.style.transform=`translateX(-50%) scale(${.85+.15*eo((t-10.85)/.25)})`;
+ // video scene: reel glow + sound pulse
+ $('reelglow').style.opacity=win(t,12.1,14.6,.35,.35)*(.75+.25*Math.sin(t*5));
+ for(const [id,o] of [['s1',0],['s2',.55]]){const p=((t-12.3+o)%1.1)/1.1;const on=t>12.3-o&&t<14.7;const R=22+p*26;const e=$(id);
+  e.style.cssText=`left:${358-R}px;top:${812-R}px;width:${2*R}px;height:${2*R}px;opacity:${on?(1-p):0}`;}
+ // share: QR and text bubble
+ const qa=eo((t-15.35)/.45),ba=eo((t-15.9)/.45);
+ qr.style.opacity=t>17.95?1:qa;qr.style.transform=`translateY(${(1-qa)*30}px) scale(${.9+.1*qa})`;
+ bub.style.opacity=ba;bub.style.transform=`translateY(${(1-ba)*24}px)`;
+};
+window.ready=Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]);
+</script></body></html>
