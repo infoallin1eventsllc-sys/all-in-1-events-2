@@ -4020,3 +4020,8 @@ kept picking his personal Instagram; told him to use a private window or the app
 - QA found a new npm advisory (ws, high) in big-boy-subs, fog-city and frame-shop lockfiles: fixed with `npm audit fix --package-lock-only`. Static 0 FAIL, browser 0 FAIL, card diagnostic all PASS.
 - He said "Yes, go live": website main 3d3e875 (rollback c9ea764). Preview page: https://claude.ai/artifact/22AEqoq1zsdWW6Ym1C27i2.
 - Otis liked both voices and said "save both": all 8 videos (Sarah and Eric, four shapes each), the build sources and the trimmed voice lines are in system/promo-ad/digital-card-ad/ (README there). Not posted anywhere; not on Higgsfield.
+
+## 1 Dec 2026: Fun TikTok ad for the animated-ad card (draft, waiting on Otis)
+- Otis asked for a TikTok-only, fun ad for his other card (the one with the animated ad, /card/?v=b). He picked the playful voice "Jessica" (vidIQ cgSgspJ2msm6clMCkdW9, 28 credits; 84 of 150 used this cycle), about 15 s, and asked to hear music options.
+- Built in code, 9:16 only, 18.4 s: paper card tossed in a trash can ("OOPS!"), starburst and confetti as the card pops in, tap stickers CALL/TEXT/EMAIL/BOOK, the animated ad pops out of the card, QR code and "BOOM!", then the clean logo ending. Voice sped up 7%; pop, whoosh and boom sounds made with ffmpeg; mix -15 LUFS.
+- Four music versions on the review page (Upbeat Funky Pop, Retro Groove, Inspiring Happy, Epic Energy Trap): https://claude.ai/artifact/GsNnKdxifvprsDbj5Cj2mR. Build files in the session scratchpad (tt/). Waiting on his song number and "approved". Not posted.
