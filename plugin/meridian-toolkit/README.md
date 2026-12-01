@@ -18,6 +18,7 @@ plugin so they load in **every** project instead of only in this repo.
 | `apple-interface` | The four states, navigation models, glass rules, spring motion — app-like surfaces |
 | `dashboard-design` | Every dashboard: the default command-center look, anatomy, filters that move every number, honest sample data, an opt-in clickable 3D world view, the done-check |
 | `humanizer` | Vendored blader/humanizer v4.0.0: removes the 26 signs of AI writing from client-facing prose; house note forbids adding facts |
+| `motion-effects` | 20 named motion design effects (pop-in, count-up, mask transition, line draw, overshoot, impact shake and more): the job each does, the CSS build for no-build pages, the Remotion package for renders, and which are dropped and why |
 | `reverse-engineer-video` | A creator video into kept knowledge: the read scripts, how to trace each feature to its mechanism with a source, the library of every video read, where findings land |
 
 ## Install

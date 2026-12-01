@@ -26,6 +26,7 @@ Match the job, not the brand name. Everything below is on this account.
 | Polish or audit a real product surface | The `impeccable` skill — Otis's own design vocabulary |
 | Build or review a dashboard, admin panel, KPI screen, ops console | the `dashboard-design` skill — default look with checked tokens, anatomy, filter/export/state behaviour, opt-in clickable 3D world view, done-check |
 | Strip AI-writing tells from a client email, follow-up, proposal, post or caption | the `humanizer` skill (blader/humanizer v4.0.0, vendored): 26 patterns from Wikipedia's "Signs of AI writing"; the house note forbids adding facts |
+| Add motion to a page, app, dashboard or render, or an effect named by its motion-design term | the `motion-effects` skill — 20 named effects, each with its job, the CSS build, the Remotion package and a verdict against `taste` |
 | A TikTok, Reel or Short Otis wants read, traced and kept | the `reverse-engineer-video` skill — the read scripts, the tool that reaches TikTok, one card per feature with a source, the video library, where each finding lands |
 | Charts and stat tiles, inside a dashboard or alone | The bundled `dataviz` skill |
 | Find or preview a typeface | **Adobe** — `font_search`, `font_recommend`, `font_preview` |

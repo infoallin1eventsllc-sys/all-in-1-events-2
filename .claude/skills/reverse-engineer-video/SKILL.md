@@ -15,7 +15,7 @@ section to an existing skill, not a new skill.
 
 | What | Where |
 |---|---|
-| A rule, a look, a technique | The matching skill in `.claude/skills/` (`taste`, `dashboard-design`, `cinematic-web`, `scroll-reveal`, `remotion-video`, `apple-interface`, `img2threejs`). A new topic gets a new skill with a "Where this came from" section at the end |
+| A rule, a look, a technique | The matching skill in `.claude/skills/` (`taste`, `dashboard-design`, `cinematic-web`, `scroll-reveal`, `remotion-video`, `motion-effects`, `apple-interface`, `img2threejs`). A new topic gets a new skill with a "Where this came from" section at the end |
 | Every video read | A row in `references/library.md` here: date, creator and link, claim, how it was read, what was kept and where, what was dropped or is pending |
 | Scripts | `scripts/` here. Never leave a working script only in a sandbox: the remote box resets between sessions |
 | Making it reach other projects | `/sync-toolkit`, bump `version` in `plugin/meridian-toolkit/.claude-plugin/plugin.json`, commit, push. For claude.ai chats, zip the skill folder and send it; he uploads it at Settings → Capabilities → Skills |
@@ -33,6 +33,11 @@ TikTok and most creator domains are blocked from this sandbox
    English auto-captions, every comment (the creator's own comment usually
    holds the link) and saves the MP4 to `/tmp/video.mp4`. A 403 from the
    tool itself is the tool, not the site: retry with a shorter command.
+   **Facebook reels** go through the same box with
+   `scripts/reel_read.sh "<url>"` (yt-dlp): caption, stats, and the MP4 at
+   `/tmp/video.mp4`. Firecrawl refuses facebook.com, and Facebook hides
+   comments from signed-out readers, so say the comments were not read.
+   Worked 1 Dec 2026; Instagram through it is untested.
 2. **Frames and OCR** for on-screen text: lists, the URL shown at the end,
    code, UI labels. `scripts/frames_ocr.sh` samples 1.5 frames a second
    and prints the text that changes. To look at one frame, shrink it to

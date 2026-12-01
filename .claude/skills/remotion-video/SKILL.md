@@ -107,6 +107,10 @@ breaks the moment the container loses ffmpeg.
 Use `<Img>` and `<OffthreadVideo>`, never a bare `<img>` or `<video>` — the
 Remotion components make the renderer wait for the asset before capturing.
 
+Named effects (zoom through, iris and wipe transitions, line draw, shape
+morph, motion trail, impact shake and the rest) and the `@remotion/*`
+package that builds each: the `motion-effects` skill.
+
 ## Craft — what separates a render from a slideshow
 
 Load `cinematic-web` and `taste` for the full argument. The parts that apply
