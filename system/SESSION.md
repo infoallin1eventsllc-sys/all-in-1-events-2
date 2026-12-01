@@ -4014,3 +4014,8 @@ kept picking his personal Instagram; told him to use a private window or the app
 - Review page: https://claude.ai/artifact/V9Phej7hLPPm2AFnk8Pjmu. Nothing posted, nothing stored on Higgsfield. Next: his "approved" or changes; ask before any Higgsfield storage or posting.
 - Version 2 (same review page, 1 Dec): Otis asked for a voiceover and new music. He picked voice A "Eric" (vidIQ voiceover, 28 of 150 free monthly credits used, he approved) and song 7 Sunshine State (start 24 s, music about 10 dB under the voice, mix -16 LUFS). Scenes re-timed to the voice; now 37.2 s, all four shapes. 6 more free Adobe Stock business songs licensed with his OK (988591917, 526742019, 1124610755, 1536842345, 462872740, 513024483). Default environment now allows assets.vidiq.com (to download vidIQ audio). Pick page: https://claude.ai/artifact/KFcHnvg1ER4CimYgFUCPHJ. Waiting on his "approved".
 - Version 3 (same review page): Otis asked to try voice E "Sarah" (vidIQ, another 28 credits, so 56 of 150 used this cycle). Scenes re-timed to her lines, 39 s, all four shapes. The page shows Sarah and Eric side by side, with a Sarah/Eric switch for the other three sizes. Waiting on his pick and "approved".
+
+## 1 Dec 2026: Instagram back on the card (live)
+- Otis said his Instagram works again. INSTAGRAM_URL set to https://www.instagram.com/meridianinterface/ in tools/card/build_card.py and src/components/Footer.tsx; card rebuilt.
+- QA found a new npm advisory (ws, high) in big-boy-subs, fog-city and frame-shop lockfiles: fixed with `npm audit fix --package-lock-only`. Static 0 FAIL, browser 0 FAIL, card diagnostic all PASS.
+- He said "Yes, go live": website main 3d3e875 (rollback c9ea764). Preview page: https://claude.ai/artifact/22AEqoq1zsdWW6Ym1C27i2.
