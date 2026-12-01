@@ -18,7 +18,7 @@ section to an existing skill, not a new skill.
 | A rule, a look, a technique | The matching skill in `.claude/skills/` (`taste`, `dashboard-design`, `cinematic-web`, `scroll-reveal`, `remotion-video`, `motion-effects`, `apple-interface`, `img2threejs`). A new topic gets a new skill with a "Where this came from" section at the end |
 | Every video read | A row in `references/library.md` here: date, creator and link, claim, how it was read, what was kept and where, what was dropped or is pending |
 | Scripts | `scripts/` here. Never leave a working script only in a sandbox: the remote box resets between sessions |
-| Making it reach other projects | `/sync-toolkit`, bump `version` in `plugin/meridian-toolkit/.claude-plugin/plugin.json`, commit, push. For claude.ai chats, zip the skill folder and send it; he uploads it at Settings → Capabilities → Skills |
+| Making it reach other projects | `/sync-toolkit`, bump `version` in `plugin/meridian-toolkit/.claude-plugin/plugin.json`, commit, push. Every surface (claude.ai chats, Cowork, Claude Code on the web and on his Mac) gets it from the `meridian` marketplace added once at claude.ai/customize/plugins, after the branch merges to `main`. Zip a skill only if he asks for a one-off copy, never alongside the plugin |
 
 ## Read: get everything the video carries
 
@@ -101,7 +101,7 @@ never run it from inside its own directory.
 - [ ] Caption, auto-captions, comments and frames read; link followed, or the gate reported and left to him.
 - [ ] One card per named feature, each with a source and a verdict.
 - [ ] Rules landed in the right skill; the library row is written.
-- [ ] Plugin synced and version bumped; zip sent when he wants it in claude.ai.
+- [ ] Plugin synced and version bumped; he knows it reaches other projects when the branch merges to `main`.
 - [ ] Nothing built.
 
 ## Where this came from

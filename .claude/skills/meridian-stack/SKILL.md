@@ -18,6 +18,7 @@ Match the job, not the brand name. Everything below is on this account.
 
 | Job | Reach for |
 |---|---|
+| Have these skills in every new project, on every surface | the `meridian-toolkit` plugin from the `meridian` marketplace (this repo), added once at claude.ai/customize/plugins. It syncs to chats, Cowork, Claude Code on the web and the signed-in CLI. Ships what is on `main`. Repo `.claude/skills/` alone reaches only this repo's sessions |
 | Reference how real apps solve a UI problem | **Mobbin** — `search_screens`, `search_flows`, `search_sections` |
 | Read an existing design, or push code into Figma | **Figma** — `get_design_context`, `use_figma`, `get_variable_defs` |
 | Animation and motion design | `figma:figma-use-motion`, `figma:figma-implement-motion` |

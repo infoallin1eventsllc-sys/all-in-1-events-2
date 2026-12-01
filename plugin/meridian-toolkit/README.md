@@ -1,6 +1,6 @@
 # meridian-toolkit
 
-The six skills built for Otis's projects, packaged as an installable Claude Code
+The skills built for Otis's projects, packaged as an installable Claude Code
 plugin so they load in **every** project instead of only in this repo.
 
 | Skill | What it carries |
@@ -23,7 +23,18 @@ plugin so they load in **every** project instead of only in this repo.
 
 ## Install
 
-From a terminal on your own machine, once this branch is on GitHub:
+**Every surface at once (recommended).** On claude.ai, open Customize →
+Plugins (claude.ai/customize/plugins), choose Add → Add marketplace, enter
+`infoallin1eventsllc-sys/all-in-1-events-2`, then install `meridian-toolkit`.
+That one step reaches claude.ai chats, Cowork, Claude Code on the web, and
+Claude Code in the terminal or desktop app when signed in to the same account
+(run `/reload-plugins` in an open session). The marketplace reads the repo's
+default branch, `main`, so new skills reach it only once their branch merges.
+
+Do not also upload the same skills as zips (claude.ai/customize/skills): that
+gives Claude two copies of one skill.
+
+**Terminal only.** From a terminal on your own machine:
 
 ```bash
 claude plugin marketplace add infoallin1eventsllc-sys/all-in-1-events-2
