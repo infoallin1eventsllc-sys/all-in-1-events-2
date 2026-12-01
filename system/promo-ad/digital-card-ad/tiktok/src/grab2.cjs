@@ -1,0 +1,11 @@
+const {chromium}=require('/home/user/mi-color/node_modules/playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'});
+const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:3});
+await p.goto('http://localhost:4799/card/?v=b',{waitUntil:'networkidle'});
+const face='data:image/jpeg;base64,'+fs.readFileSync('jess/face.jpg').toString('base64');
+await p.evaluate(async f=>{const v=document.querySelector('video');v.pause();v.style.visibility='hidden';
+ const i=document.querySelector('.face');i.src=f;i.alt='Jessica Stevenson';await i.decode();document.querySelector('h1').textContent='Jessica Stevenson'},face);
+await p.waitForTimeout(500);await p.screenshot({path:'img/card.png'});
+const r=await p.evaluate(()=>{const q=s=>{const e=document.querySelector(s).getBoundingClientRect();return [e.x,e.y,e.width,e.height].map(Math.round)};
+ const h=document.querySelector('h1');return {reel:q('.reel'),call:q('.pill[href^="tel"]'),email:q('.pill[href^="mailto"]'),book:q('.pill.book'),text:q('.dots a[href^="sms"]'),h1:q('h1'),h1lines:Math.round(h.getBoundingClientRect().height/parseFloat(getComputedStyle(h).lineHeight))}});
+console.log(JSON.stringify(r));await b.close()})();
