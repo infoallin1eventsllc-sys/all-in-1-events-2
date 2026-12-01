@@ -150,6 +150,24 @@ with an SVG gooey filter (blur, then an alpha threshold). As a hover it breaks
 `taste` #4: hover is a lift, not a spectacle. Allowed in a render only when
 the brand itself is fluid.
 
+## Connectors that already carry effects
+
+Checked 1 Dec 2026. No new connector is needed; these are connected now.
+
+| Need | Connector | Notes |
+|---|---|---|
+| A ready-made effect for a page: typewriter, shimmer (light sweep), text that animates by letter or word, glitch text, number tickers | 21st.dev `search` (free), then `get_component` | Free tier: 2 code retrievals a day, no AI generation. The code is React; on no-build pages keep the technique and rewrite it as CSS and plain JS under the rules above |
+| Ready-made Remotion effect blocks: scenes, transitions, overlay effects, captions | 21st.dev `search` with `runtime: 'remotion'` (and `kind`) | e.g. "Light Streak Screen Swap", "Liquid Fill Number", "Error Glitch To Calm". Same 2-a-day limit. Recolour to `meridian-stack` tokens |
+| Motion measured from real product films, to start from | Raylight `search_motion_references`, then `get_motion_reference` | 29 shots from 9 films, every curve fitted, tagged (draw-on, typing, scale, matte, group-move). Edits run in his open Raylight editor tab |
+| A promo or product video with effects, finished in a browser editor | Clipkit (`create_promo`, or a project written by hand) | Particles, 3D camera, lighting, keyframes. Deliver with `open_in_editor` (free); rendering an MP4 from here is paid |
+| HTML video with GSAP motion, rendered in HeyGen's cloud | HyperFrames `compose` | Works from claude.ai chat; Claude Code is refused and pointed at the local HyperFrames skills |
+| Animate an Adobe Express design | Adobe `animate_design` | |
+| Shaders and motion from a Figma file | Figma `create_shader`, `get_motion_context`, `export_video` | |
+| Generated video effects (viral and motion presets) | Higgsfield `get_presets` | Costs credits. `cinematic-web` ranks generated clips last; never a hero |
+
+Checked and skipped: Stewdio, Picsart Media Studio and Moda. Each repeats
+Raylight, Clipkit or Canva.
+
 ## Still to come
 
 - The reel ends on "part 2". Read it when it posts and add only what is new.
