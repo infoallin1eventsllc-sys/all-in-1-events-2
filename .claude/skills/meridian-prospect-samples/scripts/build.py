@@ -56,6 +56,7 @@ h2{font:800 38px/1.1 var(--display);letter-spacing:-.01em;margin:10px 0 0;text-w
 .svc div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
 .svc b{display:block;font:800 18px/1.2 var(--display);margin-bottom:10px}
 .svc ul{margin:0;padding:0;list-style:none;color:var(--soft);font-size:15px;display:grid;gap:5px}
+.svc div{color:var(--text)}.light .svc div:not(.hot){background:#fff;border-color:rgba(0,0,0,.08);color:var(--papertext)}.light .svc div:not(.hot) ul{color:var(--papersoft)}
 .svc .hot{background:var(--acc);border-color:var(--acc);color:var(--acctext)}.svc .hot ul{color:var(--acctext)}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
 .quote{background:var(--panel);border-block:1px solid var(--line);text-align:center}
@@ -174,6 +175,8 @@ ICON = {
  'save': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
  'web': '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
  'tag': '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>',
+ 'star': '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+ 'tool': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
 }
 def sv(n): return f'<svg viewBox="0 0 24 24">{ICON[n]}</svg>'
 rounds = ''.join(f'<a{" class=save" if n == "save" else ""}><span class="dot">{sv(n)}</span>{e(l)}</a>' for n, l in K['round'])
@@ -203,7 +206,7 @@ h1{{margin:12px 0 0;font:800 30px/1.05 "Hanken Grotesk";letter-spacing:.01em;tex
 <h1>{e(c['card_name_a'])}{f' <i>{e(c["card_name_b"])}</i>' if c.get('card_name_b') else ''}</h1><div class="role">{K['role']}</div>
 <div class="pills"><a class="pill">{sv('phone')}Call</a><a class="pill">{sv('mail')}Email</a><a class="pill go">{sv(K['go_icon'])}{e(K['go'])}</a></div></div>
 <div class="dots">{rounds}</div>
-<div class="reel"><img src="{img(K['video_img'])}" alt=""><span class="tag">YOUR VIDEO AD PLAYS HERE</span>
+<div class="reel"><img src="{img(K['video_img'])}" alt="">
 <div class="cap"><i></i><b>{e(K['video_title'])}</b><span>{e(K['video_sub'])}</span></div>
 <span class="snd"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></span></div>
 <div class="wm" id="wm"></div></div><script>var h='';for(var i=0;i<60;i++)h+='<span>SAMPLE<small>MERIDIAN INTERFACE</small></span>';document.getElementById('wm').innerHTML=h</script></body></html>"""

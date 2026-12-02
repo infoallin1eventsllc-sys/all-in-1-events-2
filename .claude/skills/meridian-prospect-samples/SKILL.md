@@ -52,12 +52,12 @@ He chose **3 leads a day** so he is not overwhelmed.
    free samples, no obligation, reply with the ones you like and we will send a quote.
 
 ## The card is always live (2 Dec 2026)
-Otis: every digital card carries a live video promoting that business. Build a short reel in the card's video
-area (their own video if it can be had, otherwise a clip from their own photos with captions), render the card
-with the reel playing (see the salon lead: `reel.html` at the reel's size, frames fed into `card-live.html`,
-24 fps, 12 s loop, encoded with music as `sample-card-live.mp4`) and show that video, not a still picture.
-A lead whose niche needs its own look (a salon, a restaurant) can get hand-built `site/index.html`, `ad/ad.html`
-and `card/card.html` instead of `build.py`, as long as they keep the same contracts so the scripts still work.
+Otis: every digital card carries a live video promoting that business. `videos.sh` now makes `sample-card-live.mp4`
+for every lead: `card-live.cjs` renders the card with an empty video area plus a top layer (watermark, sound button),
+and ffmpeg plays the lead's own 15 s ad in that area (full width, centred on the ad's picture band, with the ad's sound).
+Show that video, never a still card. A lead whose niche needs its own look (a salon, a restaurant) can get hand-built
+`site/index.html`, `ad/ad.html` and `card/card.html` instead of `build.py`, as long as they keep the same contracts.
+`NO_SITE=1 videos.sh` skips the walk-through for a lead that gets no website sample.
 
 ## Licensed songs on his Adobe account (free collection)
 Dirty Hot Rods 487400052 (his pick for body shops), Garage Indie Rock 372214408 (start 16 s),
@@ -65,6 +65,8 @@ Epic Rock Trailer 513024860, Epic Energy Trap 526743236, Retro Groove 2244550836
 Sunshine State 353745496 (start 24 s).
 
 ## Traps
+- Run ffmpeg with `-nostdin` in background jobs, or it stops reading input and writes an empty file.
+- Read sites whose certificate has expired from the Internet Archive copy (web.archive.org via Firecrawl), never with TLS checks off. An expired certificate is itself a finding: visitors get a full-page warning.
 - The Google Drive connector refuses uploads over about 3 MB per call: pictures back up
   fine, videos do not.
 - The walk-through script needs every section as a direct child of `body`; a fixed
