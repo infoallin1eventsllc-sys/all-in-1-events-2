@@ -4057,3 +4057,5 @@ kept picking his personal Instagram; told him to use a private window or the app
   - Final copy to otis@meridianinterface.com, exact client subject, no tag: message 1a23805d734e0cb2 (7 pictures inline, links intact). The earlier "[Test copy]" 1a237f9f5fd2e8e7 has the old ad link.
   - Lead email files: scratchpad minette/email (email.json, out/). Review page updated: https://claude.ai/artifact/V9KQvQ7cGSrxvgwcLhDL7g
   - Next: his "send it", then the same files to minettesamazinghair@gmail.com. Not sent to the salon.
+- 2 Dec: Otis: "everything looks good. Let's go ahead and send it to the client." Re-checked first: all 7 picture files unchanged, all 3 video links play. Sent the same email (same subject, pictures and links as his copy) from his Gmail to the salon's public address. Sixth outreach email, first one built with the meridian-client-email skill.
+  - Next: wait for a reply; quote only if they answer. If no reply in about a week, call or text the salon (number is on their site and in the scratchpad lead files).
