@@ -13,7 +13,7 @@ Rules:
   `restraint`, `cinematic-web`, `apple-interface`, `ui-ux-pro-max`,
   `remotion-video`, `client-security-gate`, `scroll-reveal`,
   `dashboard-design`, `reverse-engineer-video`, `humanizer`,
-  `motion-effects`.
+  `motion-effects`, `ux-laws`.
 - `meridian-marketing` and `meridian-deploy` are THIS repo's operations and
   stay out of the plugin on purpose. Do not copy them.
 - Copy is one-way: repo → plugin. Never write back into `.claude/skills/`.

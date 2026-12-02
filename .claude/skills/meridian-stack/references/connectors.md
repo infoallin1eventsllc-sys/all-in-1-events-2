@@ -14,6 +14,9 @@ Perplexity Computer.
 Sign-in expired: UX Pilot, 3DOptix. Railway was reconnected by 29 Nov.
 **Brandfetch** (free plan): a client's real logo, colors and fonts from
 their domain. Recommended 28 Nov, connected 29 Nov 2026.
+**Purist** (free plan, custom connector `https://purist.design/mcp`): an
+agentic design canvas that exports HTML + CSS. Recommended for a free trial
+2 Dec 2026, not connected.
 Checked and skipped: Glif (paid for Claude use, duplicates Higgsfield),
 Subframe, Wonder, Framer, Orshot, Moda (each duplicates Figma, Magic
 Patterns or Canva).

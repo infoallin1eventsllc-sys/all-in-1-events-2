@@ -28,6 +28,7 @@ Match the job, not the brand name. Everything below is on this account.
 | Build or review a dashboard, admin panel, KPI screen, ops console | the `dashboard-design` skill — default look with checked tokens, anatomy, filter/export/state behaviour, opt-in clickable 3D world view, done-check |
 | Strip AI-writing tells from a client email, follow-up, proposal, post or caption | the `humanizer` skill (blader/humanizer v4.0.0, vendored): 26 patterns from Wikipedia's "Signs of AI writing"; the house note forbids adding facts |
 | Add motion to a page, app, dashboard or render, or an effect named by its motion-design term | the `motion-effects` skill — 20 named effects, each with its job, the CSS build, the Remotion package and a verdict against `taste` |
+| Lay out a form, pricing page, booking flow, menu or dashboard so it works, or use a persuasion pattern honestly | the `ux-laws` skill — 35 laws as build rules, with the honesty rules for defaults, anchoring, urgency and social proof |
 | A TikTok, Reel or Short Otis wants read, traced and kept | the `reverse-engineer-video` skill — the read scripts, the tool that reaches TikTok, one card per feature with a source, the video library, where each finding lands |
 | Charts and stat tiles, inside a dashboard or alone | The bundled `dataviz` skill |
 | Find or preview a typeface | **Adobe** — `font_search`, `font_recommend`, `font_preview` |
@@ -475,6 +476,34 @@ one is and how it connects, from each vendor's own docs:
 | **ChatGPT** | No connector into Claude | It is the account behind Codex. For a second opinion on a bug, Codex review on the PR is the repeatable route; pasting code into ChatGPT also works. Never paste keys or client secrets into it |
 | **Cursor** | No. Cursor is an MCP client (it connects to servers), not a server. It has a Cloud Agents API (`api.cursor.com`, API key) but no connector | Install it on his computer and open this repo. It reads `AGENTS.md`, and the skills here follow the Agent Skills standard. He can point Cursor at the same MCP servers he uses here (Supabase, Figma, Perplexity) |
 | **Voice Cursor** | No. A dictation app (voicecursor.ai) | Install it on his computer; it types speech into any app, Claude and Cursor included. Claude Code (`/voice`) and the Claude app also take voice input |
+
+## Purist: an agentic design canvas (checked 2 Dec 2026)
+
+purist.design. A canvas where every layer is real HTML and CSS. The agent
+researches real sites and Purist's own "design studies", reads their code
+(headline sizes, spacing, colours), builds a whole site in passes, and
+previews it as a working site (Smart Preview). Image, vector and video models
+(Gemini 3 Pro Image, GPT Image, Recraft V4.1 Vector, Kling 3.0, Seedance,
+Flux 2 Pro, Veo 3.1) run on Purist's credits. Export is per layer as
+**HTML + CSS** or **HTML + Tailwind**, which fits the no-build stack;
+animations come across as code for the Motion package, so on a no-build page
+rewrite them as CSS under `motion-effects`.
+
+- **Connector:** remote MCP `https://purist.design/mcp` (Purist docs:
+  purist.design/docs/connect). On claude.ai: add a custom connector with that
+  address, then Connect and sign in to Purist. Not in the claude.ai directory
+  search. Not connected as of 2 Dec 2026.
+- **Price:** Free plan $0, no card: 50 credits a month, 150 agent tool calls
+  a week; designing, preview, motion and shaders are free on every plan.
+  Starter $20, Growth $40, Studio $80 a month (2,000 / 4,000 / 8,000 credits).
+- **Overlap:** Mobbin (references), Figma and Magic Patterns (canvas),
+  21st.dev (components), Higgsfield (models), Firecrawl `branding` (reading a
+  site's styles). What Purist adds is all of it in one file with plain HTML
+  output.
+- **Verdict:** worth the free plan for exploring client styles. Do not pay
+  until it carries a real client job. It is promoted by @bymarcoperez, who
+  says "we built Purist", so his palette and background videos are also ads
+  for it.
 
 ## Three facts that repeatedly cost time
 

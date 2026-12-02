@@ -108,6 +108,25 @@ and one memorable move (a type treatment, a layout break, a texture) with
 everything else kept quiet. Present 2–4 genuinely different directions and
 let the client pick; five shades of one idea is not a choice.
 
+**Three colours: two set the mood, the third makes it memorable.** Pick two
+base colours of one temperature, then one accent from the opposite side: a
+cool accent on a warm pair, a warm accent on a cool pair. The accent is the
+one accent of call #1, used where the eye should land. Six starting trios
+for client directions (hexes sampled from the source video, so approximate;
+tune them in oklch and check contrast before use):
+
+| Mood | Base pair | Accent |
+|---|---|---|
+| Classic → bold | Bottle green `#0F372B`, bone `#EFE7D9` | Vermilion `#E9392A` |
+| Warm, relaxed → crisp | Sand `#E0BFA0`, terracotta `#7A3F25` | Cobalt `#0C44B0` |
+| Cool, quiet → premium | Indigo `#0B1326`, celadon `#AACDBE` | Gold `#F1B439` |
+| Playful → personality | Sugar violet `#9471DB`, vanilla cream `#FFF6D8` | Cherry red `#E52F49` |
+| Calm → impossible to ignore | Pool blue `#B9E6EC`, dark cocoa `#3F251F` | Solar yellow `#FFD43F` |
+| Clean, precise → directed | Porcelain `#E8ECED`, carbon `#181A1E` | Ultramarine `#244CFE` |
+
+These are for brand-less client work. Otis's own two brands keep their
+locked tokens in `meridian-stack`.
+
 ## Floors that never move
 
 Body ≥16px screen, ≥12pt print. Hit targets ≥44px on touch. Focus states
