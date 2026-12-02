@@ -18,14 +18,23 @@ Match the job, not the brand name. Everything below is on this account.
 
 | Job | Reach for |
 |---|---|
+| Have these skills in every new project, on every surface | the `meridian-toolkit` plugin from the `meridian` marketplace (this repo), added once at claude.ai/customize/plugins. It syncs to chats, Cowork, Claude Code on the web and the signed-in CLI. Ships what is on `main`. Repo `.claude/skills/` alone reaches only this repo's sessions |
 | Reference how real apps solve a UI problem | **Mobbin** — `search_screens`, `search_flows`, `search_sections` |
 | Read an existing design, or push code into Figma | **Figma** — `get_design_context`, `use_figma`, `get_variable_defs` |
 | Animation and motion design | `figma:figma-use-motion`, `figma:figma-implement-motion` |
 | Multi-artboard mockups Otis will hand-edit | The bundled `design` skill (Claude Design canvas) |
 | Critique, design system, a11y audit, dev handoff, UX copy | `design:*` plugin skills |
 | Polish or audit a real product surface | The `impeccable` skill — Otis's own design vocabulary |
-| Charts, dashboards, stat tiles | The bundled `dataviz` skill |
+| Build or review a dashboard, admin panel, KPI screen, ops console | the `dashboard-design` skill — default look with checked tokens, anatomy, filter/export/state behaviour, opt-in clickable 3D world view, done-check |
+| Strip AI-writing tells from a client email, follow-up, proposal, post or caption | the `humanizer` skill (blader/humanizer v4.0.0, vendored): 26 patterns from Wikipedia's "Signs of AI writing"; the house note forbids adding facts |
+| Add motion to a page, app, dashboard or render, or an effect named by its motion-design term | the `motion-effects` skill — 20 named effects, each with its job, the CSS build, the Remotion package and a verdict against `taste` |
+| Study a site a client points to ('make it feel like this'): its fonts, colours, heading sizes, spacing unit, corner radius, button style | **Firecrawl** `firecrawl_scrape` with `formats: ["branding"]` (plus `screenshot`). Verified 2 Dec 2026: returns fonts by role, colour roles, h1/h2/body sizes, base spacing unit, radius, button styles and a tone read. Adapt the decisions into the client's own direction, never copy the site; the client's own logo and colours come from **Brandfetch**; app flows from **Mobbin**. This is the part of Purist already covered |
+| Lay out a form, pricing page, booking flow, menu or dashboard so it works, or use a persuasion pattern honestly | the `ux-laws` skill — 35 laws as build rules, with the honesty rules for defaults, anchoring, urgency and social proof |
+| A TikTok, Reel or Short Otis wants read, traced and kept | the `reverse-engineer-video` skill — the read scripts, the tool that reaches TikTok, one card per feature with a source, the video library, where each finding lands |
+| Charts and stat tiles, inside a dashboard or alone | The bundled `dataviz` skill |
 | Find or preview a typeface | **Adobe** — `font_search`, `font_recommend`, `font_preview` |
+| A client's existing logo, colors and fonts, from their domain | **Brandfetch** — free plan, connected 29 Nov 2026. `get_brand_data` when the result feeds a build, `get_brand` to show a brand card |
+| Real photography instead of an AI image | **Unsplash** — free; finish its connection in claude.ai Settings → Connectors |
 | Photo/video edit, background removal, vectorize | **Adobe for creativity** |
 | Client-facing marketing collateral, bulk variants | **Canva** — `generate-design`, `create-design-from-brand-template` |
 | Generate UI from a prompt, iterate visually | **Magic Patterns** |
@@ -244,6 +253,65 @@ Lovable is the only one worth trying — for throwaway prototypes to show a
 client fast, then rebuild the keeper in his own stack. Base44's hosted backend
 is lock-in; Manus overlaps with Claude itself.
 
+
+## ChatifyIT — a creator's lead-magnet page, not a Claude connector
+
+Checked 4 Nov 2026 on chatifyit.com after a TikTok (@dr.erinjacques, "the 5
+most powerful Claude connectors") listed it fifth with "Claude writes the post
+and the email when you ship, you approve, it goes to LinkedIn and your list".
+The creator fronts the product: her page is the homepage illustration.
+
+What it is: a link-in-bio page with an AI "guide" that chats with visitors and
+collects their email, Instagram comment-to-DM, posting to a personal LinkedIn
+(company page on Growth), and emailing the list from inside it (Growth).
+$9 / $29 / $49 a month, Systeme.io is the only email integration. Nothing on
+the site mentions Claude, MCP or an API. Not in his connectors, not found in
+the directory.
+
+Position: **no.** It is the marketing system in `system/` as a subscription
+(draft → approval queue → SendGrid, with the LinkedIn adapter), minus his
+data staying his. The other four in that video he already has: Supabase,
+PostHog and Firecrawl are connected; Playwright is the local MCP or a script
+in a cloud session (see above).
+
+
+## Glif — real MCP, duplicates what is connected, paid to use from Claude
+
+Checked 28 Nov 2026 on glif.app and docs.glif.app. Official hosted MCP at
+`https://glif.app/api/mcp`, OAuth: claude.ai → Settings → Connectors → Add
+custom connector, paste the URL, approve the Glif sign-in. Generates images,
+video and audio across 100+ models, billed in Glif credits.
+
+The catch: "Glif MCP inside Claude or ChatGPT" is a **Pro** feature (about
+$30/month, 3,000 credits). A free account gets 50 bonus credits for 30 days,
+usable on glif.app itself, not through the connector.
+
+Position: **not needed.** Higgsfield (connected, Nano Banana included),
+Adobe Firefly, Canva, ElevenLabs, HyperFrames and Descript already cover
+image, video and audio generation. Revisit only if one of those loses a
+model he needs.
+
+## The 21 "viral Claude plugins" — gap check, 17 Nov 2026
+
+From a @bengusberg TikTok Otis uploaded. Each name was checked at its
+source before the verdict. None is an MCP connector (ScrapeGraphAI has one,
+needs a paid key); they are skill files and plugins. Installing a GitHub
+plugin needs a terminal; from a browser the route is: read the file, vendor
+it into `.claude/skills/`, zip it for the account.
+
+| Name | Verdict |
+|---|---|
+| Impeccable, UI UX Pro Max, anthropics/skills | **Has them** (account skills; `ui-ux-pro-max` vendored) |
+| Taste skill (Leonxlnx), Awesome DESIGN.md | **Has his own**: `taste` is built from his decisions, `awesome-design` is the distilled one |
+| Ponytail (DietrichGebert) | **Has his own**: its "cheapest rung first" ladder is `restraint`. Its own issue #121 found more tool calls and cost on reasoning models |
+| OmniRoute | **No** (routes prompts to third-party providers; see above) |
+| caveman | **No**: independent tests show 12–25% off output tokens, and output is under 3% of a session's bill. He also wants plain answers |
+| ScrapeGraphAI, Scrapling | **No**: Firecrawl and browser-use already cover it; Scrapling's point is anti-bot bypass |
+| Superpowers (obra), mattpocock/skills, gstack, Karpathy skills, Everything Claude Code | **Optional, no gap**: workflow packs for bigger codebases; `meridian-engineering`, `restraint`, `/ship`, the two repo hooks and `/council` cover this stack. ECC alone is 135 skills, the plugin-noise problem in one install |
+| last30days, Agent Reach, Understand Anything | **Optional, no gap**: social-trend research needs scraping keys (vidIQ and Firecrawl cover it); the codebase graph pays off past ~500 files, this repo has ~96 |
+| Humanizer (blader) or Stop Slop (hardikpandya) | **Was the one gap; closed 17 Nov 2026.** `humanizer` v4.0.0 vendored into `.claude/skills/humanizer/` and the plugin (MIT, read in full). Its `NOTICE.md` carries the one house override: never add a fact |
+| No AI Slop | Not found as a project |
+
 ## Framer Motion is a library, not a plugin
 
 It comes up because tutorials say "install the Framer Motion plugin." There is
@@ -392,6 +460,51 @@ what the tool does and what it would cost him, not with an install promise.
   OpenCode and others. Every skill in `.claude/skills/` and in
   `plugin/meridian-toolkit/` already conforms to it, so they are portable to
   those tools as-is. Nothing to install.
+
+## Dev stack outside Claude: Codex, Cursor, Voice Cursor, ChatGPT, Perplexity, n8n
+
+Checked 29 Nov 2026. Claude Code builds and ships everything here. Otis then
+decided he wants all six in his process anyway: a second opinion on code,
+debugging help, research. That is his call; do not re-argue it. What each
+one is and how it connects, from each vendor's own docs:
+
+| Tool | Connector for Claude? | How it joins the stack |
+|---|---|---|
+| **Perplexity API** | Yes, remote MCP `https://api.perplexity.ai/mcp` (docs.perplexity.ai). Not in the claude.ai directory | Custom connector: claude.ai → Customize → Connectors → Add custom connector, name `Perplexity`, that URL, "Sign in now", sign in with his Perplexity account and pick the API organization to bill. Tools: `perplexity_search`, `perplexity_ask`, `perplexity_research`, `perplexity_reason`, `perplexity_context`. Every call bills at API pricing; the docs mention no free credits |
+| **Perplexity Computer** | Yes, in the directory (`https://www.perplexity.ai/rest/computer/mcp`, no API key). Installed, never finished | Finish connecting in claude.ai. It hands Claude dashboards to Perplexity Computer to keep building there; it is not search |
+| **n8n** | Yes, official directory connector. Needs an n8n account first | n8n → Settings → Instance-level MCP → Enable MCP access → Connect → OAuth → client "Claude.ai" → one-click setup. Claude can then find, run, test, create and edit his workflows. Works on n8n Cloud and self-hosted |
+| **Codex** (OpenAI) | No. OpenAI removed "Codex as an MCP server"; Codex only uses other servers | Code review on GitHub pull requests: connect the repo in Codex, then chatgpt.com/settings/code-review → pick the repo → Automatic review on. Or comment `@codex review` on a PR. It follows the `## Code Review Rules` section of `AGENTS.md` (heading renamed to match on 29 Nov 2026). The setup page does not state which ChatGPT plan is required |
+| **ChatGPT** | No connector into Claude | It is the account behind Codex. For a second opinion on a bug, Codex review on the PR is the repeatable route; pasting code into ChatGPT also works. Never paste keys or client secrets into it |
+| **Cursor** | No. Cursor is an MCP client (it connects to servers), not a server. It has a Cloud Agents API (`api.cursor.com`, API key) but no connector | Install it on his computer and open this repo. It reads `AGENTS.md`, and the skills here follow the Agent Skills standard. He can point Cursor at the same MCP servers he uses here (Supabase, Figma, Perplexity) |
+| **Voice Cursor** | No. A dictation app (voicecursor.ai) | Install it on his computer; it types speech into any app, Claude and Cursor included. Claude Code (`/voice`) and the Claude app also take voice input |
+
+## Purist: an agentic design canvas (checked 2 Dec 2026)
+
+purist.design. A canvas where every layer is real HTML and CSS. The agent
+researches real sites and Purist's own "design studies", reads their code
+(headline sizes, spacing, colours), builds a whole site in passes, and
+previews it as a working site (Smart Preview). Image, vector and video models
+(Gemini 3 Pro Image, GPT Image, Recraft V4.1 Vector, Kling 3.0, Seedance,
+Flux 2 Pro, Veo 3.1) run on Purist's credits. Export is per layer as
+**HTML + CSS** or **HTML + Tailwind**, which fits the no-build stack;
+animations come across as code for the Motion package, so on a no-build page
+rewrite them as CSS under `motion-effects`.
+
+- **Connector:** remote MCP `https://purist.design/mcp` (Purist docs:
+  purist.design/docs/connect). On claude.ai: add a custom connector with that
+  address, then Connect and sign in to Purist. Not in the claude.ai directory
+  search. Not connected as of 2 Dec 2026.
+- **Price:** Free plan $0, no card: 50 credits a month, 150 agent tool calls
+  a week; designing, preview, motion and shaders are free on every plan.
+  Starter $20, Growth $40, Studio $80 a month (2,000 / 4,000 / 8,000 credits).
+- **Overlap:** Mobbin (references), Figma and Magic Patterns (canvas),
+  21st.dev (components), Higgsfield (models), Firecrawl `branding` (reading a
+  site's styles). What Purist adds is all of it in one file with plain HTML
+  output.
+- **Verdict:** worth the free plan for exploring client styles. Do not pay
+  until it carries a real client job. It is promoted by @bymarcoperez, who
+  says "we built Purist", so his palette and background videos are also ads
+  for it.
 
 ## Three facts that repeatedly cost time
 

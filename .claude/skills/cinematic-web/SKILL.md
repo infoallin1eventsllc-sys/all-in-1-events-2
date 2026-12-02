@@ -74,6 +74,27 @@ orchestrated reveal — hero settles, headline rises, accent arrives last —
 reads as directed. Scattered fade-ins on eight elements read as a template.
 One moment, not eight.
 
+## Backgrounds that are not flat
+
+A flat fill is often right. When a hero or one section needs surface, these
+eleven do it. Rules: one textured surface per page, text always on a solid
+or scrimmed area, CSS or SVG first (zero bytes), a real photograph over a
+generated one, and the weight budget above still applies.
+
+| Background | How it is made | Verdict |
+|---|---|---|
+| Grainy gradient | A soft gradient plus an SVG `feTurbulence` noise layer at low opacity | Use. It is the grain technique above |
+| Speckled graphite | Dark ground, high-frequency noise, tiny light flecks | Use on dark brands (Meridian's register) |
+| Felt texture | A scanned or photographed felt tile, or tinted turbulence | Use for warm, tactile brands: hospitality, events, craft |
+| Single-hue landscape | A real landscape photo graded to one hue (CSS `filter` or blend overlay, or Adobe) | Use. Unsplash photo, graded; not a generated scene |
+| Fluted glass | Reeded-glass stripes over an image: a repeating gradient plus backdrop blur, or an SVG displacement map; a shader for the live version (Figma `create_shader`) | Use over imagery only; glass rules in `apple-interface`, no body text on it |
+| Halftone | A dot screen over an image, pre-processed or a radial-gradient mask | When the brand is print, editorial or retro |
+| Dithered image | A photo reduced to 1-bit or a few colours by ordered dithering (ImageMagick `-ordered-dither o8x8`) | When the brand is technical or editorial. Small files |
+| Blueprint grid | Fine line grid on a blue ground (repeating linear gradients) | Only for architecture, engineering or production plans (stage plots, floor plans). Otherwise it is the dot-grid tell `taste` rejects |
+| Grass texture | A real grass photograph or close-up | Only for outdoor, garden, golf or turf clients |
+| Water ripples | An animated displacement (SVG or WebGL) | Heavy. A still frame or a short muted loop within the budget; static under reduced motion |
+| Thermal gradient | Heat-map style multi-hue gradient | Dropped by default: the harsh or rainbow gradient `taste` rejects. Only when the brand is about heat, energy or data |
+
 ## The tells that mark a site as cheap
 
 No budget fixes these, and a better generator makes several worse.

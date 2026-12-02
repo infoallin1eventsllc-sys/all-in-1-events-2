@@ -73,6 +73,31 @@ Reject on sight, including in generated drafts of your own:
 - Fake device chrome: painted iOS status bars, fake keyboards.
 - A palette invented from scratch when a governing system exists.
 
+## The vibecoded tells
+
+From @rishitships' "30 reasons your site looks vibecoded" (TikTok, read
+26 Oct 2026), sorted against the calls above. Already banned there:
+purple-to-blue gradients, emoji as icons, the colored left stripe, uniform
+radius plus shadow, fake testimonials (call #7).
+
+**Added to the slop list.** Harsh or rainbow gradients. Radial orbs and glow
+blobs. Dot-grid backgrounds. Sparkle icons and "AI" sparkles on buttons.
+Animated arrows. Liquid glass on content (chrome only, per
+`apple-interface`). "It's not X, it's Y" copy. A terminal window on a page
+with no command line. Checkmark bullet lists. Neon or pastel palettes picked
+for no brand. Purple-and-black as a default. Em dashes in page copy: write
+two sentences.
+
+**Fine only when earned.** Three feature cards in a row, three pricing
+tiers, a bento grid, hover motion, soft radius, a pure white page. Each is
+the default the model reaches for; use it when the content has exactly that
+shape, never to fill a layout. Lucide stays (call #6 asks for stroke icons);
+the tell is an icon that says nothing.
+
+**Absences that read as unfinished.** No skeleton loaders (call #5). No
+real product demo: a screenshot captioned "see it in action" is not one.
+No terms of service or privacy policy link in the footer.
+
 ## When no brand governs
 
 Client work with no design system yet: commit to one deliberate direction
@@ -82,6 +107,25 @@ toned neutrals (whites and blacks with a hue bias toward the accent, chroma
 and one memorable move (a type treatment, a layout break, a texture) with
 everything else kept quiet. Present 2–4 genuinely different directions and
 let the client pick; five shades of one idea is not a choice.
+
+**Three colours: two set the mood, the third makes it memorable.** Pick two
+base colours of one temperature, then one accent from the opposite side: a
+cool accent on a warm pair, a warm accent on a cool pair. The accent is the
+one accent of call #1, used where the eye should land. Six starting trios
+for client directions (hexes sampled from the source video, so approximate;
+tune them in oklch and check contrast before use):
+
+| Mood | Base pair | Accent |
+|---|---|---|
+| Classic → bold | Bottle green `#0F372B`, bone `#EFE7D9` | Vermilion `#E9392A` |
+| Warm, relaxed → crisp | Sand `#E0BFA0`, terracotta `#7A3F25` | Cobalt `#0C44B0` |
+| Cool, quiet → premium | Indigo `#0B1326`, celadon `#AACDBE` | Gold `#F1B439` |
+| Playful → personality | Sugar violet `#9471DB`, vanilla cream `#FFF6D8` | Cherry red `#E52F49` |
+| Calm → impossible to ignore | Pool blue `#B9E6EC`, dark cocoa `#3F251F` | Solar yellow `#FFD43F` |
+| Clean, precise → directed | Porcelain `#E8ECED`, carbon `#181A1E` | Ultramarine `#244CFE` |
+
+These are for brand-less client work. Otis's own two brands keep their
+locked tokens in `meridian-stack`.
 
 ## Floors that never move
 
