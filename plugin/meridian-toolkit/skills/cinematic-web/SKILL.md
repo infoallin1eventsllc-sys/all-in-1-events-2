@@ -81,6 +81,11 @@ eleven do it. Rules: one textured surface per page, text always on a solid
 or scrimmed area, CSS or SVG first (zero bytes), a real photograph over a
 generated one, and the weight budget above still applies.
 
+Working code for six of them (reeded glass, one-hue photo, felt, speckled
+graphite, halftone, grainy gradient), built as salon homepage heroes:
+`references/background-samples.html`. Copy a hero and its CSS block, then
+swap in the client's photos and tokens.
+
 | Background | How it is made | Verdict |
 |---|---|---|
 | Grainy gradient | A soft gradient plus an SVG `feTurbulence` noise layer at low opacity | Use. It is the grain technique above |
