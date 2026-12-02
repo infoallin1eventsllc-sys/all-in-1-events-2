@@ -51,6 +51,14 @@ He chose **3 leads a day** so he is not overwhelmed.
    draft to the business. The email must say clearly near the top and again at the end:
    free samples, no obligation, reply with the ones you like and we will send a quote.
 
+## The card is always live (2 Dec 2026)
+Otis: every digital card carries a live video promoting that business. Build a short reel in the card's video
+area (their own video if it can be had, otherwise a clip from their own photos with captions), render the card
+with the reel playing (see the salon lead: `reel.html` at the reel's size, frames fed into `card-live.html`,
+24 fps, 12 s loop, encoded with music as `sample-card-live.mp4`) and show that video, not a still picture.
+A lead whose niche needs its own look (a salon, a restaurant) can get hand-built `site/index.html`, `ad/ad.html`
+and `card/card.html` instead of `build.py`, as long as they keep the same contracts so the scripts still work.
+
 ## Licensed songs on his Adobe account (free collection)
 Dirty Hot Rods 487400052 (his pick for body shops), Garage Indie Rock 372214408 (start 16 s),
 Epic Rock Trailer 513024860, Epic Energy Trap 526743236, Retro Groove 2244550836 (start 10 s),

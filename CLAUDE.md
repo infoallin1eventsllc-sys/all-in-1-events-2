@@ -35,6 +35,12 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Before any email with video goes out, check every video link plays (right type, partial-content support, iPhone-friendly) and the email is tested on his own address first.
 - Planned upgrade, his go needed before building: moving (animated) previews inside the email, and one branded watch page per business on his own domain, with the videos stored somewhere he owns (not public git).
 
+## Every digital business card is live (2 Dec 2026)
+"Remember, all digital business cards are live. They need to promote the business on the digital business card. So when we send them out, they have a live video promoting their niche and their product, their brand."
+- Every digital card made for a prospect or client has a video playing on it that promotes that business: their own work, product and brand. Never send a card with a still picture or a "your video plays here" placeholder.
+- Use the business's own video when it can be had (their site, their social pages, a file they send). Otherwise build the clip from their own photos.
+- Show the card to Otis and to the business as a video of the card with its video playing, so they see what a live card does.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video and digital card rules.
