@@ -1,0 +1,204 @@
+<!--
+  Background samples: working code for six backgrounds from the cinematic-web
+  table, shown as hair salon homepage heroes (2 Dec 2026). Each hero uses one
+  three-colour trio from the taste skill. Salon names, copy, prices and phone
+  numbers are samples.
+
+  Reuse: copy one hero's markup and its CSS block (marked A to F in the style
+  sheet), swap the photo paths below for the client's own or Unsplash photos,
+  and swap the colours for the client's tokens. Felt, speckled graphite and
+  grainy gradient need no image file. Reeded glass needs the short script at
+  the bottom. The halftone needs a portrait on a light background; a dark
+  photo comes out as solid colour.
+
+  Live preview (Otis's private artifact): https://claude.ai/artifact/PLZHNQrmxdmEzkcq2pcHiX
+  Photos in the preview: Greg Trowman, Farhad Ibrahimzade, Aiony Haust on Unsplash.
+-->
+<title>Salon Background Samples</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Bodoni+Moda:wght@500;700&family=Cormorant+Garamond:wght@500;600&family=Hanken+Grotesk:wght@400;600&family=Instrument+Serif&family=Outfit:wght@500;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: six salon homepages seen side by side, each finished
+   IDEA a lookbook of storefronts: each hero is a real first screen a salon could ship
+   PICTURE the six heroes themselves, each with its own background technique
+   COLOUR page chrome neutral; each hero carries one trio from the taste skill
+   TYPE Hanken Grotesk for the page; one display face per salon
+   LAYOUT stacked full-width heroes, caption above each; heroes stack copy over picture on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f0,#121212);--ink:light-dark(#141414,#ecebe7);--soft:light-dark(#55534e,#a9a7a1);--rule:light-dark(#dcdad4,#2c2c2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font:600 clamp(32px,4.4vw,48px)/1.05 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+header p{margin:0;max-width:68ch;color:var(--soft)}
+.sample{margin-top:clamp(36px,5vw,64px)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;margin-bottom:14px}
+.cap h2{font:600 22px/1.2 "Hanken Grotesk",sans-serif;margin:0}
+.cap p{margin:2px 0 0;color:var(--soft);font-size:15px;max-width:72ch}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);white-space:nowrap}
+.chip i{width:18px;height:18px;border-radius:4px;border:1px solid var(--rule);display:block}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;min-height:470px;border-radius:12px;overflow:hidden;isolation:isolate}
+.hero nav{grid-column:1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(20px,3vw,36px);position:relative;z-index:2;flex-wrap:wrap}
+.hero nav b{font-size:20px;font-weight:inherit}
+.hero nav span{display:flex;gap:22px;font-size:14px}
+.copy{padding:8px clamp(20px,3vw,40px) 32px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.copy h3{margin:0 0 14px;font-size:clamp(38px,4.6vw,60px);line-height:1.02;letter-spacing:-.02em;font-weight:400;max-width:12ch}
+.copy p{margin:0 0 22px;max-width:36ch}
+.btn{align-self:flex-start;display:inline-block;padding:12px 22px;border-radius:999px;font:600 15px/1 "Hanken Grotesk",sans-serif;text-decoration:none}
+.meta{margin:18px 0 0!important;font-size:14px;opacity:.85}
+.vis{position:relative;grid-row:1/3;grid-column:2;min-height:300px}
+.vis>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card{position:absolute;right:clamp(20px,4vw,48px);bottom:clamp(20px,4vw,44px);width:min(320px,80%);padding:22px 24px;border-radius:10px}
+.card h4{margin:0 0 10px;font-size:15px;font-weight:600}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);font-size:15px}
+.card li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* A reeded glass */
+.h-reed{background:#E0BFA0;color:#7A3F25}
+.h-reed nav b,.h-reed h3{font-family:"Instrument Serif",serif}
+.h-reed nav b{font-size:24px}
+.h-reed .btn{background:#0C44B0;color:#fff}
+.reed{display:flex;overflow:hidden;background:#3b2a22}
+.flute{position:relative;flex:1;overflow:hidden}
+.flute img{position:absolute;top:0;height:100%;width:calc(var(--n)*100%);left:calc(var(--i)*-100% - var(--shift));object-fit:cover;transform:scaleX(1.09);filter:blur(1.4px) saturate(.9)}
+.flute::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.26),rgba(255,255,255,0) 32%,rgba(0,0,0,0) 66%,rgba(0,0,0,.22))}
+/* B single hue */
+.h-hue{background:#FFF6D8;color:#2E1F52}
+.h-hue nav b,.h-hue h3{font-family:"Young Serif",serif}
+.h-hue .btn{background:#E52F49;color:#fff}
+.hue{background:#9471DB}
+.hue img{filter:grayscale(1) contrast(1.15) brightness(1.05);mix-blend-mode:multiply}
+/* C felt */
+.h-felt{background:#0F372B;color:#EFE7D9}
+.h-felt::before,.h-felt::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none}
+.h-felt::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .5' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.1 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");opacity:.32}
+.h-felt::after{inset:12px;border:1.5px dashed rgba(239,231,217,.38);border-radius:8px}
+.h-felt nav b,.h-felt h3{font-family:"Bodoni Moda",serif}
+.h-felt h3{font-weight:500}
+.h-felt .btn{background:#D3311F;color:#fff}
+.h-felt .card{background:#EFE7D9;color:#0F372B}
+/* D speckled graphite */
+.h-graph{background:linear-gradient(160deg,#141E36,#0B1326 60%);color:#AACDBE}
+.h-graph::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 7 0 0 0 -4.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");opacity:.45}
+.h-graph nav b,.h-graph h3{font-family:"Cormorant Garamond",serif;font-weight:500}
+.h-graph h3{font-size:clamp(40px,4.6vw,60px);max-width:15ch}
+.h-graph .btn{background:#F1B439;color:#0B1326}
+.h-graph .card{border:1px solid #F1B439;color:#AACDBE;background:rgba(11,19,38,.55)}
+.h-graph .card h4{color:#F1B439}
+/* E halftone */
+.h-half{background:#E8ECED;color:#181A1E}
+.h-half nav b,.h-half h3{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.03em}
+.h-half h3{font-size:clamp(36px,4.4vw,56px)}
+.h-half .btn{background:#244CFE;color:#fff}
+.half{overflow:hidden;background:#fff;isolation:isolate}
+.ht{position:absolute;inset:0;filter:contrast(14);background:#fff}
+.ht img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(1) blur(1.2px) brightness(1.32) contrast(.9)}
+.ht::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,#9a9a9a,#fff) 0 0/8px 8px;mix-blend-mode:multiply}
+.tint{position:absolute;inset:0;background:#244CFE;mix-blend-mode:screen}
+.paper{position:absolute;inset:0;background:#E8ECED;mix-blend-mode:multiply}
+/* F grainy gradient */
+.h-grain{background:linear-gradient(155deg,#CDEFF3 0%,#B9E6EC 45%,#8FCFD9 100%);color:#3F251F}
+.h-grain::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");opacity:.38;mix-blend-mode:overlay}
+.h-grain nav b,.h-grain h3{font-family:Outfit,sans-serif;font-weight:700;letter-spacing:-.03em}
+.h-grain .btn{background:#FFD43F;color:#3F251F}
+.h-grain .card{background:#3F251F;color:#FFF6E8}
+.h-grain .card h4{color:#FFD43F}
+footer p{margin:0 0 6px;color:var(--soft);font-size:14px}
+footer a{color:inherit}
+@media(max-width:760px){
+.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;min-height:0}
+.vis{grid-row:auto;grid-column:1;min-height:280px}
+.card{position:relative;right:auto;bottom:auto;margin:0 20px 24px;width:auto}
+.vis:has(.card){min-height:0}
+.cap{grid-template-columns:minmax(0,1fr)}.chips{justify-content:flex-start}
+.hero nav span{gap:14px}
+}
+</style>
+
+<div class="band"><div class="wrap">
+<header>
+<h1>Salon background samples</h1>
+<p>Six homepage heroes for a hair salon, each on a different background from your cinematic-web list and one colour trio from your taste skill. Salon names, copy, prices and phone numbers are samples.</p>
+</header>
+
+<section class="sample">
+<div class="cap"><div><h2>Reeded glass</h2><p>A real salon photo split into 18 glass flutes, each one shifting and softening its slice. CSS with a few lines of script.</p></div>
+<div class="chips"><span class="chip"><i style="background:#E0BFA0"></i>Sand</span><span class="chip"><i style="background:#7A3F25"></i>Terracotta</span><span class="chip"><i style="background:#0C44B0"></i>Cobalt</span></div></div>
+<div class="hero h-reed">
+<nav><b>Atelier Sable</b><span><a>Services</a><a>Stylists</a><a>Book</a></span></nav>
+<div class="copy"><h3>Color that grows out well.</h3><p>Balayage, glosses and lived-in blondes. Every color starts with a free consult.</p><a class="btn" href="#reeded">Book a consult</a><p class="meta">Tue to Sat, 9 to 7. (555) 014-2290</p></div>
+<div class="vis reed" id="reed" role="img" aria-label="Salon chairs and round mirrors seen through reeded glass"></div>
+</div>
+</section>
+
+<section class="sample">
+<div class="cap"><div><h2>One-hue photo</h2><p>A real photo turned grayscale and multiplied into a single violet, so any stock shot matches the brand.</p></div>
+<div class="chips"><span class="chip"><i style="background:#9471DB"></i>Sugar violet</span><span class="chip"><i style="background:#FFF6D8"></i>Vanilla cream</span><span class="chip"><i style="background:#E52F49"></i>Cherry red</span></div></div>
+<div class="hero h-hue">
+<nav><b>Pin Curl Studio</b><span><a>Cuts</a><a>Color</a><a>Book</a></span></nav>
+<div class="copy"><h3>Bold cuts, kind chairs.</h3><p>Precision cuts, curtain bangs and big chops, by stylists who listen first.</p><a class="btn" href="#hue">Book a cut</a><p class="meta">Wed to Sun, 10 to 8. (555) 014-7731</p></div>
+<div class="vis hue"><img alt="A stylist cutting long dark hair, toned violet" src="photo-stylist-at-work.jpg"></div>
+</div>
+</section>
+
+<section class="sample">
+<div class="cap"><div><h2>Felt texture</h2><p>SVG noise stretched into fibres and tinted bottle green, with a stitched edge. No image file at all.</p></div>
+<div class="chips"><span class="chip"><i style="background:#0F372B"></i>Bottle green</span><span class="chip"><i style="background:#EFE7D9"></i>Bone</span><span class="chip"><i style="background:#E9392A"></i>Vermilion</span></div></div>
+<div class="hero h-felt">
+<nav><b>Fern &amp; Barrow</b><span><a>Services</a><a>Barbers</a><a>Book</a></span></nav>
+<div class="copy"><h3>Classic cuts, hot towels.</h3><p>Walk-ins welcome before noon. Appointments the rest of the day.</p><a class="btn" href="#felt">Book a chair</a><p class="meta">Mon to Sat, 8 to 6. (555) 014-5508</p></div>
+<div class="vis"><div class="card"><h4>Services</h4><ul><li><span>Cut and finish</span><span>$45</span></li><li><span>Hot towel shave</span><span>$38</span></li><li><span>Beard shape</span><span>$25</span></li><li><span>Kids cut, under 12</span><span>$30</span></li></ul></div></div>
+</div>
+</section>
+
+<section class="sample">
+<div class="cap"><div><h2>Speckled graphite</h2><p>Fine SVG noise cut down to sparse flecks on deep indigo, for an evening, members-club feel. No image file.</p></div>
+<div class="chips"><span class="chip"><i style="background:#0B1326"></i>Indigo</span><span class="chip"><i style="background:#AACDBE"></i>Celadon</span><span class="chip"><i style="background:#F1B439"></i>Gold</span></div></div>
+<div class="hero h-graph">
+<nav><b>Maison Indigo</b><span><a>Color</a><a>Evenings</a><a>Book</a></span></nav>
+<div class="copy"><h3>Evening color, by appointment.</h3><p>Late chairs Thursday to Saturday for color, glosses and blowouts after work.</p><a class="btn" href="#graphite">Reserve an evening</a><p class="meta">Thu to Sat, 4 to 11. (555) 014-9902</p></div>
+<div class="vis"><div class="card"><h4>Evening hours</h4><ul><li><span>Thursday</span><span>4 pm to 10 pm</span></li><li><span>Friday</span><span>4 pm to 11 pm</span></li><li><span>Saturday</span><span>2 pm to 11 pm</span></li></ul></div></div>
+</div>
+</section>
+
+<section class="sample">
+<div class="cap"><div><h2>Halftone</h2><p>The portrait rebuilt as print dots in the browser: grayscale, a dot screen and a hard contrast filter, then inked ultramarine.</p></div>
+<div class="chips"><span class="chip"><i style="background:#E8ECED"></i>Porcelain</span><span class="chip"><i style="background:#181A1E"></i>Carbon</span><span class="chip"><i style="background:#244CFE"></i>Ultramarine</span></div></div>
+<div class="hero h-half">
+<nav><b>Shape Studio</b><span><a>Cuts</a><a>Texture</a><a>Book</a></span></nav>
+<div class="copy"><h3>Precision cuts. Nothing extra.</h3><p>Short hair, sharp lines, and curls cut dry so they fall the way they grow.</p><a class="btn" href="#halftone">Book a cut</a><p class="meta">Tue to Sat, 9 to 7. (555) 014-3374</p></div>
+<div class="vis half" role="img" aria-label="Portrait of a woman with a curly bob, printed as blue halftone dots"><div class="ht"><img alt="" src="photo-portrait-light-background.jpg"></div><div class="tint"></div><div class="paper"></div></div>
+</div>
+</section>
+
+<section class="sample">
+<div class="cap"><div><h2>Grainy gradient</h2><p>A soft pool-blue gradient under a fine grain layer, so it reads printed, not plastic. No image file.</p></div>
+<div class="chips"><span class="chip"><i style="background:#B9E6EC"></i>Pool blue</span><span class="chip"><i style="background:#3F251F"></i>Dark cocoa</span><span class="chip"><i style="background:#FFD43F"></i>Solar yellow</span></div></div>
+<div class="hero h-grain">
+<nav><b>Pool Hair Co.</b><span><a>Color</a><a>Prices</a><a>Book</a></span></nav>
+<div class="copy"><h3>Fresh color, easy mornings.</h3><p>Glosses, balayage and root touch-ups, with aftercare that keeps it bright.</p><a class="btn" href="#grain">See color prices</a><p class="meta">Tue to Sun, 9 to 6. (555) 014-6619</p></div>
+<div class="vis"><div class="card"><h4>Color menu</h4><ul><li><span>Gloss</span><span>from $60</span></li><li><span>Root touch-up</span><span>$95</span></li><li><span>Balayage</span><span>from $220</span></li></ul></div></div>
+</div>
+</section>
+</div></div>
+
+<footer class="band"><div class="wrap">
+<p>Photos from Unsplash: salon chairs by <a href="https://unsplash.com/@gregtrow">Greg Trowman</a>, haircut by <a href="https://unsplash.com/@ferhadd">Farhad Ibrahimzade</a>, curly bob portrait by <a href="https://unsplash.com/@aiony">Aiony Haust</a>.</p>
+<p>Every background here is plain CSS or inline SVG, so it works on your no-build sites as is.</p>
+</div></footer>
+
+<script>
+{
+const reed = document.getElementById('reed');
+const src = "photo-salon-interior.jpg";
+const n = 18;
+reed.style.setProperty('--n', n);
+reed.innerHTML = Array.from({length: n}, (_, i) => {
+  const shift = (Math.sin(i * 1.7) * 12).toFixed(1);
+  return '<div class="flute" style="--i:' + i + ';--shift:' + shift + '%"><img alt="" src="' + src + '"></div>';
+}).join('');
+}
+</script>
