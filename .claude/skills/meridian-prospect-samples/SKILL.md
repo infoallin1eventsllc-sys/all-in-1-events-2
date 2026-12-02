@@ -59,6 +59,14 @@ Show that video, never a still card. A lead whose niche needs its own look (a sa
 `site/index.html`, `ad/ad.html` and `card/card.html` instead of `build.py`, as long as they keep the same contracts.
 `NO_SITE=1 videos.sh` skips the walk-through for a lead that gets no website sample.
 
+## Background texture (2 Dec 2026)
+Otis: the builds looked "too plain", they need background texture. Add `"bg": {"hero": "photo.jpg", "texture": "photo.jpg"}` to
+`config.json` (photos in the lead's photos folder). The website gets the hero photo behind the top section with an accent glow,
+the texture photo behind the dark sections, and a fine film grain; the ad and the card get the hero photo, tinted with the
+theme ink, slowly drifting behind everything, and the end card lets it show through. Pick the photos from the Unsplash
+connector (search_photos with `plus: "none"`, then download_asset, then fetch from images.unsplash.com): a scene of the
+trade for `hero` (a classic barbershop, blue water for a plumber) and a quieter pattern for `texture`.
+
 ## Licensed songs on his Adobe account (free collection)
 Dirty Hot Rods 487400052 (his pick for body shops), Garage Indie Rock 372214408 (start 16 s),
 Epic Rock Trailer 513024860, Epic Energy Trap 526743236, Retro Groove 2244550836 (start 10 s),

@@ -22,6 +22,29 @@ theme_css = (":root{--ink:%(ink)s;--panel:%(panel)s;--line:%(line)s;--text:%(tex
              "--display:\"Hanken Grotesk\",Arial,sans-serif;--body:\"Inter\",Arial,sans-serif}") % T
 FONTS = ('@font-face{font-family:"Hanken Grotesk";src:url(hanken-grotesk-var-latin.woff2) format("woff2");font-weight:100 900}'
          '@font-face{font-family:"Inter";src:url(inter-var-latin.woff2) format("woff2");font-weight:100 900}')
+# ---------------- background texture (optional cfg['bg'] = {"hero": photo, "texture": photo}) ----------------
+BG = cfg.get('bg') or {}
+def rgba(hx, a):
+    hx = hx.lstrip('#'); return 'rgba(%d,%d,%d,%s)' % (int(hx[0:2], 16), int(hx[2:4], 16), int(hx[4:6], 16), a)
+GRAIN = ('url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'220\' height=\'220\'>'
+         "<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/>"
+         "<feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")")
+def bg_site_css():
+    if not BG: return ''
+    hero = img(BG['hero']); tex = img(BG.get('texture', BG['hero'])); ink = T['ink']
+    return ('.hero{position:relative;background:radial-gradient(ellipse at 85%% 15%%,%s 0%%,transparent 55%%),'
+            'linear-gradient(90deg,%s 0%%,%s 48%%,%s 100%%),url(%s) center/cover}'
+            'section.block:not(.light):not(.quote){background:linear-gradient(180deg,%s,%s),url(%s) center/cover fixed}'
+            '.strip{background-image:linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.06),rgba(0,0,0,.12))}'
+            '.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.09;background:%s}'
+            % (rgba(T['acc'], .28), rgba(ink, .93), rgba(ink, .76), rgba(ink, .45), hero, rgba(ink, .8), rgba(ink, .9), tex, GRAIN))
+def bg_layer(cls, a_top, a_bot):  # a photo layer under a stage or card, tinted with the theme ink
+    if not BG: return ''
+    return (f'<div class="{cls}" style="position:absolute;inset:0;z-index:0;overflow:hidden">'
+            f'<img src="{img(BG["hero"])}" alt="" style="position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:saturate(.85)">'
+            f'<i style="position:absolute;inset:0;background:linear-gradient(180deg,{rgba(T["ink"], a_top)},{rgba(T["ink"], a_bot)})"></i>'
+            f'<i style="position:absolute;inset:0;opacity:.1;background:{GRAIN}"></i></div>')
+
 def mark(a, b):  # wordmark: plain part + accent part
     return f'{e(a)} <i>{e(b)}</i>' if b else e(a)
 
@@ -100,7 +123,7 @@ def sec(s):
 
 c = cfg; h = c['hero']; ct = c['contact']
 site = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(c['name'])} | Sample design by Meridian Interface</title><style>{SITE_CSS}</style></head><body>
+<title>{e(c['name'])} | Sample design by Meridian Interface</title><style>{SITE_CSS}{bg_site_css()}</style></head><body>
 <div class="top"><div class="wrap"><span>{e(c['topbar'][0])}</span><span>{e(c['topbar'][1])}</span></div></div>
 <header class="bar"><div class="wrap"><a class="mark" href="#">{mark(c['mark_a'], c.get('mark_b'))}</a>
 <nav class="main">{''.join(f'<a href="#{a}">{e(b)}</a>' for a, b in c['nav'])}</nav><a class="btn acc" href="#contact">{e(c['phone'])}</a></div></header>
@@ -115,7 +138,7 @@ site = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 {f'<p class="sub" style="margin-top:24px">{e(ct["chips_label"])}</p><div class="deal">' + ''.join(f'<span>{e(x)}</span>' for x in ct['chips']) + '</div>' if ct.get('chips') else ''}</div>
 <div class="form"><b style="font:800 20px var(--display)">{e(ct['form_title'])}</b><label>Name<i></i></label><label>Phone or email<i></i></label><label>{e(ct['form_q'])}<i class="tall"></i></label><span class="btn acc">Send</span></div></div></div></section>
 <footer><div class="wrap"><span>{e(c['name'])} · Katy, Texas</span><span>Sample design by Meridian Interface</span></div></footer>
-<div class="wm" aria-hidden="true"></div><div class="tagbar">SAMPLE DESIGN by Meridian Interface · not the live website</div>
+{'<div class="grain" aria-hidden="true"></div>' if BG else ''}<div class="wm" aria-hidden="true"></div><div class="tagbar">SAMPLE DESIGN by Meridian Interface · not the live website</div>
 <script>(function(){{var w=document.querySelector('.wm'),h='';for(var i=0;i<140;i++)h+='<span>SAMPLE · MERIDIAN INTERFACE</span>';w.innerHTML=h}})();</script></body></html>"""
 open(f'{out}/site/index.html', 'w').write(site)
 
@@ -137,27 +160,28 @@ for i, s in enumerate(sc):
 ad = f"""<!doctype html><html><head><meta charset="utf-8"><style>{FONTS}{theme_css}
 *{{box-sizing:border-box}}html,body{{margin:0;background:var(--ink)}}
 #st{{position:relative;width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--text);font-family:"Inter",sans-serif}}
-.mk{{position:absolute;left:0;right:0;top:118px;text-align:center;font:800 19px/1 "Hanken Grotesk";letter-spacing:.2em;text-transform:uppercase}}.mk i{{font-style:normal;color:var(--hi)}}
-.ph{{position:absolute;left:0;right:0;top:176px;height:500px;overflow:hidden;background:#000}}.ph img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}}
+.mk{{z-index:5;position:absolute;left:0;right:0;top:118px;text-align:center;font:800 19px/1 "Hanken Grotesk";letter-spacing:.2em;text-transform:uppercase}}.mk i{{font-style:normal;color:var(--hi)}}
+.ph{{z-index:2;position:absolute;left:0;right:0;top:176px;height:500px;overflow:hidden;background:{'transparent' if BG else '#000'}}}.ph img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}}
 .tagc{{position:absolute;left:18px;top:194px;font:800 15px "Inter";letter-spacing:.16em;padding:9px 13px;border-radius:5px;background:#111;color:#fff;opacity:0;z-index:200}}.tagc.a{{background:var(--acc);color:var(--acctext)}}
-.tx{{position:absolute;left:34px;right:34px;top:734px;opacity:0}}.tx b{{display:block;font:800 46px/1.05 "Hanken Grotesk";letter-spacing:-.015em}}.tx span{{display:block;margin-top:14px;font:500 23px/1.3 "Inter";color:var(--soft)}}
-.bar{{position:absolute;left:34px;top:712px;width:64px;height:5px;background:var(--hi)}}
-#end{{position:absolute;inset:0;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;padding:0 34px;z-index:300}}
+.tx{{z-index:5;position:absolute;left:34px;right:34px;top:734px;opacity:0}}.tx b{{display:block;font:800 46px/1.05 "Hanken Grotesk";letter-spacing:-.015em}}.tx span{{display:block;margin-top:14px;font:500 23px/1.3 "Inter";color:var(--soft)}}
+.bar{{z-index:5;position:absolute;left:34px;top:712px;width:64px;height:5px;background:var(--hi)}}
+#end{{position:absolute;inset:0;background:{rgba(T['ink'], .62) if BG else 'var(--ink)'};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;padding:0 34px;z-index:300}}
 #end .w{{font:800 44px/1.05 "Hanken Grotesk";letter-spacing:.08em;text-transform:uppercase}}#end .w i{{font-style:normal;color:var(--hi);display:block}}
 #end .l{{margin-top:18px;font:600 21px "Inter";color:var(--soft)}}#end .p{{margin-top:30px;font:800 46px "Hanken Grotesk";background:var(--acc);color:var(--acctext);padding:14px 26px;border-radius:10px}}#end .s{{margin-top:22px;font:600 21px "Inter"}}
 .wm{{position:absolute;inset:-30%;z-index:999;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:120px 60px;transform:rotate(-24deg);opacity:.2;pointer-events:none}}
 .wm span{{font:800 40px/1 "Hanken Grotesk";letter-spacing:.2em;color:#fff;white-space:nowrap}}.wm small{{display:block;font:700 15px "Inter";letter-spacing:.3em;margin-top:8px;text-align:center}}
-</style></head><body><div id="st"><div class="mk">{mark(c['mark_a'], c.get('mark_b'))}</div><div class="ph">{''.join(photos)}</div>{''.join(tags)}<div class="bar"></div>{''.join(texts)}
+</style></head><body><div id="st">{bg_layer("bgx", .6, .86)}<div class="mk">{mark(c['mark_a'], c.get('mark_b'))}</div><div class="ph">{''.join(photos)}</div>{''.join(tags)}<div class="bar"></div>{''.join(texts)}
 <div id="end"><div class="w">{e(c['mark_a'])}{f'<i>{e(c["mark_b"])}</i>' if c.get('mark_b') else ''}</div><div class="l">{e(A['end_line'])}</div><div class="p">{e(c['phone'])}</div><div class="s">{e(A['end_cta'])}</div></div>
 <div class="wm" id="wm"></div></div><script>
 (function(){{var h='';for(var i=0;i<40;i++)h+='<span>SAMPLE<small>MERIDIAN INTERFACE</small></span>';document.getElementById('wm').innerHTML=h}})();
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),ez=x=>1-Math.pow(1-cl(x,0,1),3),$=id=>document.getElementById(id);
 const P={json.dumps(P)},T={json.dumps(TT)},G={json.dumps(TG)},END={END};
 window.render=function(t){{
+ const bx=document.querySelector('.bgx img');if(bx)bx.style.transform='scale('+(1+.06*t/15)+') translateY('+(-1.2*t)+'px)';
  P.forEach(([id,a,b])=>{{const el=$(id);const o=cl((t-a)/.3,0,1);el.style.opacity=t>=a&&t<b+.3?o:0;el.style.zIndex=Math.round(a*10);el.style.transform='scale('+(1.04+.06*cl((t-a)/(b-a),0,1.2))+')'}});
  G.forEach(([id,a,b])=>{{$(id).style.opacity=t>=a&&t<b?1:0}});
  T.forEach(([id,a,b])=>{{const el=$(id);const i=ez((t-a)/.45),o=cl((b-t)/.25,0,1);el.style.opacity=t>=a&&t<b?Math.min(i,o):0;el.style.transform='translateY('+(18*(1-i))+'px)'}});
- $('end').style.opacity=cl((t-END)/.35,0,1);const pe=ez((t-END-.4)/.5);const p=document.querySelector('#end .p');p.style.transform='scale('+(.9+.1*pe)+')';p.style.opacity=pe;
+ $('end').style.opacity=cl((t-END)/.35,0,1);document.querySelector('.mk').style.opacity=document.querySelector('.bar').style.opacity=1-cl((t-END)/.35,0,1);const pe=ez((t-END-.4)/.5);const p=document.querySelector('#end .p');p.style.transform='scale('+(.9+.1*pe)+')';p.style.opacity=pe;
 }};render(0);</script></body></html>"""
 open(f'{out}/ad/ad.html', 'w').write(ad)
 
@@ -184,7 +208,7 @@ card = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 *{{box-sizing:border-box}}html,body{{margin:0;background:var(--ink)}}body{{font-family:"Inter",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}}
 svg{{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}}
 .page{{position:relative;width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel) 0%,var(--ink) 60%)}}
-.top{{padding:22px 18px 0;text-align:center}}
+.top{{position:relative;z-index:1;padding:22px 18px 0;text-align:center}}.dots{{position:relative;z-index:1}}.reel{{z-index:1}}
 .face{{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:{K.get('face_pos', '50% 50%')};box-shadow:0 0 0 3px #fff,0 10px 24px -8px rgba(0,0,0,.7);margin:0 auto;display:block;background:#fff}}
 h1{{margin:12px 0 0;font:800 30px/1.05 "Hanken Grotesk";letter-spacing:.01em;text-wrap:balance}}h1 i{{font-style:normal;color:var(--hi)}}
 .role{{margin-top:6px;font:600 14.5px/1.4 "Inter";color:var(--soft)}}
@@ -202,7 +226,7 @@ h1{{margin:12px 0 0;font:800 30px/1.05 "Hanken Grotesk";letter-spacing:.01em;tex
 .snd{{position:absolute;right:12px;bottom:14px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.7);display:grid;place-items:center;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}}.snd svg{{width:22px;height:22px;stroke:#fff}}
 .wm{{position:absolute;inset:-30%;z-index:9;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:92px 46px;transform:rotate(-24deg);opacity:.17;pointer-events:none}}
 .wm span{{font:800 30px/1 "Hanken Grotesk";letter-spacing:.2em;color:#fff;white-space:nowrap;mix-blend-mode:difference}}.wm small{{display:block;font:700 11.5px "Inter";letter-spacing:.3em;margin-top:6px;text-align:center}}
-</style></head><body><div class="page"><div class="top"><img class="face" src="{img(K['face'])}" alt="">
+</style></head><body><div class="page">{bg_layer("bgc", .72, .97)}<div class="top"><img class="face" src="{img(K['face'])}" alt="">
 <h1>{e(c['card_name_a'])}{f' <i>{e(c["card_name_b"])}</i>' if c.get('card_name_b') else ''}</h1><div class="role">{K['role']}</div>
 <div class="pills"><a class="pill">{sv('phone')}Call</a><a class="pill">{sv('mail')}Email</a><a class="pill go">{sv(K['go_icon'])}{e(K['go'])}</a></div></div>
 <div class="dots">{rounds}</div>
