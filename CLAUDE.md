@@ -41,6 +41,13 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Use the business's own video when it can be had (their site, their social pages, a file they send). Otherwise build the clip from their own photos.
 - Show the card to Otis and to the business as a video of the card with its video playing, so they see what a live card does.
 
+## Every client email looks the same, is checked, and reaches Otis first (2 Dec 2026)
+"The way you set this up to be sent, make sure we do this on every project. I would like for it to look this way. It's very professional. So when we send something out to a client, make sure it looks just like this one, to make it easier for the customer to understand what we're trying to gain and what we did for them." Also: "run a system diagnostic check and troubleshoot and make sure all videos are working properly and everything opens properly for the client", and "send it to Meridian Interface first so I can see what it looks like when it's sent. And then if I like it, we'll send it to the client."
+- Every email to a prospect or client is built with the `meridian-client-email` skill, in that layout. Do not hand-write a different one.
+- Before any send, run the skill's diagnostic. Nothing goes out with a FAIL; fix it and run it again.
+- The finished email goes to otis@meridianinterface.com first, exactly as the client will get it. It goes to the client only when he says so.
+- It says upgrades and other designs are available, and that he will build what they ask for (website, digital business cards, video ads) and send a quote for exactly that.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
-- Skills in `.claude/skills/` carry the brand, pre-launch QA, video and digital card rules.
+- Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.

@@ -1,0 +1,34 @@
+{
+ "business": "Example Hair Studio",
+ "location": "Katy, Texas",
+ "to": "owner@example.com",
+ "subject": "A sample website, video ad and live digital card for Example Hair Studio",
+ "headline": "Three free samples, built for your salon",
+ "greeting": "Hi Jordan,",
+ "intro": [
+  "My name is Otis Williams. I own Meridian Interface, a Katy studio that builds websites, video ads and digital business cards for local businesses.",
+  "One real compliment about their business, then at most two things on their site that you checked yourself. So I built three samples from your own photos and your own words to show what your business could look like online."
+ ],
+ "samples": [
+  {"title": "A new website", "layout": "wide",
+   "text": "What is on the page, in one or two sentences. Tap the picture to watch a 30 second walk-through.",
+   "bullets": ["First thing it does for them.", "Second thing.", "Third thing."],
+   "button": "Watch the website walk-through",
+   "url": "https://example.com/hosted/website.mp4",
+   "video": "videos/sample-website.mp4", "frame_at": 1.0,
+   "image": "pic-website.jpg", "image_name": "example-sample-website.jpg"},
+  {"title": "A 15 second video ad",
+   "text": "Where it runs and what it is made from. Tap the picture and turn the sound on.",
+   "button": "Watch the video ad",
+   "url": "https://example.com/hosted/ad.mp4",
+   "video": "videos/sample-ad.mp4", "frame_at": 1.5,
+   "image": "pic-ad.jpg", "image_name": "example-sample-video-ad.jpg"},
+  {"title": "A live digital business card",
+   "text": "Not a picture of a card. A live page that opens on any phone from a link, a text or a QR code, with a video of your work playing on it.",
+   "bullets": ["One tap to call, text or book.", "One tap saves the business in a customer's contacts."],
+   "button": "Watch the card",
+   "url": "https://example.com/hosted/card.mp4",
+   "video": "videos/sample-card-live.mp4", "frame_at": 3.0,
+   "image": "pic-card.jpg", "image_name": "example-sample-live-card.jpg"}
+ ]
+}
