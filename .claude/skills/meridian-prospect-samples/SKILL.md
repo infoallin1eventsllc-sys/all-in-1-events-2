@@ -71,3 +71,22 @@ Sunshine State 353745496 (start 24 s).
   watermark and tag bar are skipped on purpose.
 - Some sites show a loading spinner on desktop after load (Midway BBQ): wait longer or
   read the phone view.
+
+## The outreach email (2 Dec 2026)
+
+Otis wants the email "Fortune 500 professional" and wants to see it before it goes. What it carries, in order:
+
+1. Logo header (his lockup on a white plate) with "Prepared for <business>".
+2. A short introduction, one real compliment, at most two findings, then the quote line in a box: free samples, no obligation, reply with the ones you like and I will send you a quote.
+3. The samples, each with a play picture and a button.
+4. "See it live": his own two cards side by side, `meridianinterface.com/card/` and `meridianinterface.com/card/?v=b` (the animated one).
+5. "Want something different?": upgrades and other designs are available; whatever they want (website, digital cards, video ads), he builds it and sends a quote for exactly what they asked for.
+6. A closing box with the quote line again and a "Reply for a quote" button, his signature, the footer.
+
+Rules learned building it:
+
+- Only put a finding in the email after checking it in the page's own HTML, scripts included. A booking button that looks like it links to the booking software's sales page can be a pop-up widget that works fine.
+- Build with tables and inline styles; every picture is an inline attachment (`cid:attN`). Use percentage widths so it holds on a phone, and `white-space:nowrap` on buttons and phone numbers.
+- No `tel:` links: Gmail strips them. Write the phone number as plain text.
+- Render the email at 760 and 390 wide and look at both before sending the test copy. Then read the delivered test copy back and confirm every picture and link survived.
+- Python's simple web server cannot serve part of a file, so a browser cannot skip ahead in a video served by it. To photograph a card at a chosen moment, let the video play to that time and pause it.
