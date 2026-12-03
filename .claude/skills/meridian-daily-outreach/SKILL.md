@@ -64,10 +64,14 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
    against the page's own HTML (see the samples skill: the Minette lesson), build the three
    samples with a look of their own: a different layout, type, colours and motion for each niche,
    never the previous lead's design (Otis, 3 Dec).
-   If their own website is already good, skip the website sample and make a second video ad
-   of a different kind of marketing instead (for example social proof from their own reviews,
-   an offer, a before-and-after), with its own look and music (Otis, 3 Dec, Katy Cleaning), run `shots.cjs`
-   and look at every picture, then `videos.sh`.
+   If their own website is already good, skip the website sample and make two different video
+   ads (two kinds of marketing, for example the problem you solve and social proof from their
+   own reviews, each with its own look and music) and two different live digital cards (two
+   layouts and colour schemes, each playing one of the ads): four samples (Otis, 3 Dec, Mama
+   Bear Pest: "They need 2 different variations of video ads and 2 different variations of
+   digital business cards"). Otherwise run `shots.cjs` and look at every picture, then `videos.sh`
+   (with `NO_SITE=1` when there is no website sample). A second card: build it in `out/card2/`,
+   run `card-live.cjs` on a folder whose `card` points at it, and lay the second ad into it.
 4. Store the three MP4s in his Google Drive folder "Meridian Samples" (id 1FE3Eyb5dUsyGt4HC0Y71uBTFzpzwKpKs):
    Google Drive `create_file` with `base64Content` set to `sha256:<hash>:<path>`, `contentMimeType`
    video/mp4, `disableConversionToGoogleType` true, title "<Business> - <website|video ad|live card> sample
