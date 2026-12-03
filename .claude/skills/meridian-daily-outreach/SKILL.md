@@ -41,8 +41,8 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
   diagnostic has no HOLD. HOLD today means no postal address in
   `.claude/skills/meridian-client-email/postal-address.txt` (US law). While it is empty, set
   `meta/status.address_ok=false`, send nothing to businesses, keep the copies coming.
-- Higgsfield: standing yes for the FREE parts on sample work only (sandbox, media_import_url,
-  storage of sample videos). Never credits or generation without his yes to the job and cost.
+- Higgsfield: standing yes for the FREE parts on sample work only (sandbox, media_import_url to
+  bring a business's photos over). Never credits or generation without his yes to the job and cost.
   If a Higgsfield step is refused or fails, do not retry it or work around it: put the lead on
   `hold` with the reason and say it in `meta/status.message`.
 - Search budget: 1,200 Firecrawl credits a month. Add every call's credits to `credits_used`
@@ -62,10 +62,18 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
 3. For each: read the site (Firecrawl markdown and screenshot; photos through Higgsfield
    `media_import_url` then curl from cloudfront), write 2 or 3 findings that are checked
    against the page's own HTML (see the samples skill: the Minette lesson), build the three
-   samples with a look of their own (style and palette per the samples skill), run `shots.cjs`
+   samples with a look of their own: a different layout, type, colours and motion for each niche,
+   never the previous lead's design (Otis, 3 Dec), run `shots.cjs`
    and look at every picture, then `videos.sh`.
-4. Store the three MP4s on his Higgsfield storage (media_upload, PUT with If-None-Match: *,
-   media_confirm) and check each link answers 206 video/mp4.
+4. Store the three MP4s in his Google Drive folder "Meridian Samples" (id 1FE3Eyb5dUsyGt4HC0Y71uBTFzpzwKpKs):
+   Google Drive `create_file` with `base64Content` set to `sha256:<hash>:<path>`, `contentMimeType`
+   video/mp4, `disableConversionToGoogleType` true, title "<Business> - <website|video ad|live card> sample
+   (watermarked).mp4"; then `share_file` permissionId anyoneWithLink, role reader. The email links
+   are the viewer links `https://drive.google.com/file/d/<id>/view`. Check each file: a request to
+   `https://drive.usercontent.google.com/download?id=<id>&export=download` with an iPhone Safari
+   user agent and a Range header answers 206 video/mp4, and the bytes match the local file.
+   (Google refuses headless browsers, so the browser playback test cannot run on Drive links;
+   Otis's inbox copy is the playback test.)
 5. Build the email (email.json like the last sent ones: Prepared for, findings, three samples,
    his two cards, "Want something different?", quote line twice, signature "Otis Williams" /
    "Meridian Interface", no Owner). `pictures.cjs`, `build_email.py`, `diagnose.py`.

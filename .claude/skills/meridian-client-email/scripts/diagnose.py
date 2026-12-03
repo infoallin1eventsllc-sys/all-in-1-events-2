@@ -57,8 +57,10 @@ def main():
         ok(not re.search(pat,h+txt,re.I),label)
     ok(len(re.findall(r'send you a quote',h))>=2,'The quote line is near the top and again at the end',f'{len(re.findall(r"send you a quote",h))} times')
     ap=os.path.join(os.path.dirname(HERE),'postal-address.txt'); addr=open(ap).read().strip() if os.path.isfile(ap) else ''
-    if addr and addr in h and addr in txt: ok(True,'Footer carries the postal mailing address (US law for business email)')
-    elif addr: ok(False,'Footer carries the postal mailing address (US law for business email)','rebuild the email')
+    real=bool(re.search(r'\d|p\.?\s?o\.?\s?box',addr,re.I)); waived=os.path.isfile(os.path.join(os.path.dirname(HERE),'no-postal-address-approved.txt'))
+    if addr and not (addr in h and addr in txt): ok(False,'Footer carries the address line','rebuild the email')
+    elif addr and real: ok(True,'Footer carries the postal mailing address (US law for business email)')
+    elif waived: rec('NOTE','No postal address in the footer: Otis chose to send without one on 3 Dec (see no-postal-address-approved.txt)')
     else: rec('HOLD','No postal mailing address yet: copy to Otis only, nothing to a business','add it to postal-address.txt')
     urls=[s['url'] for s in c.get('samples',[])]
     ok(all(u in txt for u in urls),'The plain-text version carries every sample link')

@@ -55,7 +55,9 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - 5 new businesses a workday (all with an email address), rotating local trades in Katy and Houston unless he names others.
 - Search budget: 1,200 Firecrawl credits a month. Keep a running count; stop and tell him before the cap.
 - His job is one tap per business on the daily page: Send, Fix (with a note) or Skip. A Send tap is his "send it" for that exact copy.
-- Nothing goes to a business until the email footer carries a postal mailing address (US CAN-SPAM). He offered his email address; that does not count. Waiting on a PO box or business address.
+- Postal address: he has none. On 3 Dec, told that US law (CAN-SPAM) asks for one, he decided to send with "Katy, Texas" and his email in the footer instead ("Just override it and use it. You have my approval."). Recorded in `meridian-client-email/no-postal-address-approved.txt`; swap in a PO box when he gets one.
+- Sample videos for emails live in his Google Drive, folder "Meridian Samples", shared "anyone with the link"; the email links open Drive's viewer (he tested it on his iPhone, 3 Dec). Move to his own storage (Cloudflare) at about 50 to 100 clients.
+- Every business gets its own look: different layout, type, colours, images and motion per niche (3 Dec: "I don't want everything to look identical. I want different styles for different niches"). Never reuse the previous lead's design.
 - Plan and checklist: `system/daily-outreach/PLAN.md`. Runbook: the `meridian-daily-outreach` skill.
 
 ## Where the rest lives
