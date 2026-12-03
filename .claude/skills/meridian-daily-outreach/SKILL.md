@@ -25,7 +25,7 @@ Plan and checklist: `system/daily-outreach/PLAN.md`. Standing rules: `CLAUDE.md`
   `.claude/skills/meridian-client-email` (email, pictures, diagnostic). Follow both skills.
 
 ## Stages
-`waiting` (copy in Otis's inbox, buttons on the page) -> his tap sets `decision`:
+`building` (found, samples in progress) -> `waiting` (copy in Otis's inbox, buttons on the page) -> his tap sets `decision`:
 `send` -> `sent` | `fix` -> rebuilt, new copy, back to `waiting` with `decision` removed | `skip`.
 After `sent`: `replied` | `optout` (said no thanks: never contact again) | 7 days quiet ->
 follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet days -> `call`.
@@ -50,7 +50,9 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
 - A step refused by a safety check is never retried another way. Note it and carry on.
 
 ## Morning run (workdays, before 7 a.m. Houston)
-1. Read the page and `meta`. If yesterday's leads still wait, still add today's 5.
+1. Read the page and `meta`. If yesterday's leads still wait, still add today's 5. If
+   `meta/status.batch_ready_for` is today's date, today's 5 were found early: do not search;
+   finish any of them still at `stage: building` (steps 3 to 8) and report.
 2. **Find 5 businesses.** Rotate trades by weekday (Mon plumbing, HVAC, electricians; Tue salons,
    barbers, nail and spa; Wed auto repair, detailing, tire shops; Thu restaurants, bakeries,
    caterers, food trucks; Fri cleaning, landscaping, pest control, roofing, fitness studios).
