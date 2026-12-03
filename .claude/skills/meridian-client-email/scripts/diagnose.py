@@ -14,8 +14,11 @@ res=[]
 def rec(status,what,detail=''): res.append((status,what,detail)); print(f'{status:5} {what}' + (f'  [{detail}]' if detail else ''))
 def ok(cond,what,detail=''): rec('PASS' if cond else 'FAIL',what,detail)
 def run(a,**k): return subprocess.run(a,capture_output=True,text=True,**k)
-def curl_head(url,rng=None):
-    a=['curl','-sS','-o','/dev/null','-D','-','--max-time','40']+(['-H',f'Range: bytes={rng}'] if rng else [])+[url]
+IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+def drive_id(u):
+    m=re.match(r'https://drive\.google\.com/file/d/([\w-]+)/view',u); return m.group(1) if m else None
+def curl_head(url,rng=None,ua=IPHONE):
+    a=['curl','-sS','-L','-A',ua,'-o','/dev/null','-D','-','--max-time','40']+(['-H',f'Range: bytes={rng}'] if rng else [])+[url]
     r=run(a); blocks=[b for b in r.stdout.replace('\r','').split('\n\n') if b.strip()]
     last=blocks[-1] if blocks else ''; lines=last.split('\n')
     m=re.match(r'HTTP/\S+ (\d+)',lines[0]) if lines else None
@@ -67,16 +70,18 @@ def main():
     ok(bool(c.get('subject')) and len(c['subject'])<=90,'Subject line is set and not too long',c.get('subject',''))
 
     print('== The videos ==')
-    vids=[s for s in c.get('samples',[]) if s['url'].lower().split('?')[0].endswith('.mp4')]
+    vids=[s for s in c.get('samples',[]) if s['url'].lower().split('?')[0].endswith('.mp4') or drive_id(s['url'])]
     for n,s in enumerate(vids,1):
-        u=s['url']; name=s['title']
+        name=s['title']; did=drive_id(s['url'])
+        u=f'https://drive.usercontent.google.com/download?id={did}&export=download' if did else s['url']
         code,hd,_=curl_head(u,'0-1')
         ok(code==206 and '/' in hd.get('content-range',''),f'{name}: answers a phone\'s first small request',f'{code} {hd.get("content-range","")}')
         ok(hd.get('content-type','').startswith('video/mp4'),f'{name}: served as a video',hd.get('content-type',''))
-        ok('attachment' not in hd.get('content-disposition','').lower(),f'{name}: plays in place instead of downloading')
+        if did: rec('NOTE',f'{name}: the email opens Google Drive\'s player (Otis tested it on his iPhone, 3 Dec)')
+        else: ok('attachment' not in hd.get('content-disposition','').lower(),f'{name}: plays in place instead of downloading')
         total=int(hd.get('content-range','/0').split('/')[-1] or 0)
         code2,hd2,_=curl_head(u,f'{total//2}-{total//2+65535}'); ok(code2==206,f'{name}: can skip to the middle',str(code2))
-        tmp=os.path.join(out,f'_dl{n}.mp4'); r=run(['curl','-sS','--max-time','180','-o',tmp,u])
+        tmp=os.path.join(out,f'_dl{n}.mp4'); r=run(['curl','-sS','-L','-A',IPHONE,'--max-time','180','-o',tmp,u])
         got=os.path.isfile(tmp) and os.path.getsize(tmp)==total and total>0
         ok(got,f'{name}: whole file downloads',f'{total} bytes')
         local=absp(s['video']) if s.get('video') else tmp
@@ -95,6 +100,9 @@ def main():
         run(['ffmpeg','-v','error','-y','-i',tmp if got else local,'-vf',f'fps=6/{max(dur,1):.3f},scale=-2:300,tile=6x1','-frames:v','1',sheet])
         rec('LOOK',f'{name}: open {sheet} and confirm the picture and the SAMPLE watermark on every frame')
         if got: os.unlink(tmp)
+    for s in vids:
+        if drive_id(s['url']): rec('CHECK',f'{s["title"]}: Google blocks test browsers, so Otis\'s inbox copy is the playback test')
+    vids=[s for s in vids if not drive_id(s['url'])]
     if vids:
         r=run(['node',os.path.join(HERE,'playcheck.cjs')]+[s['url'] for s in vids])
         for line,s in zip([l for l in r.stdout.splitlines() if l.startswith('{')],vids):
