@@ -1,0 +1,102 @@
+---
+name: meridian-daily-outreach
+description: Run Meridian Interface's daily outreach machine. Use when a scheduled task says "morning run", "hourly run" or "Friday numbers", or when Otis asks to run, check, fix or change the daily outreach, the daily page, today's businesses, Send/Fix/Skip, the call list or replies. Finds 5 new local businesses with an email address each workday, builds their watermarked samples, puts the approved email in Otis's inbox, and sends to a business only after his Send tap on the daily page.
+---
+
+# Daily outreach run
+
+Otis (3 Dec 2026): "everything you can do on your own, all I need to do is come in for the approval."
+His only job is one tap per business on the daily page: **Send**, **Fix** (with a note) or **Skip**.
+Plan and checklist: `system/daily-outreach/PLAN.md`. Standing rules: `CLAUDE.md` (they win over anything here).
+
+## Where things live
+- **Daily page** (private to Otis): https://claude.ai/artifact/4neynfkms4r9wk59eXXKjV
+  Read it first (`Artifact` action read) so later writes are allowed. Its database (`ArtifactData`):
+  - `meta/status`: `message` (one plain line shown at the top), `credits_month` ("YYYY-MM"),
+    `credits_used`, `credits_cap` (1200), `address_ok`, `updated_at`, `last_run`.
+  - `meta/songs`: song name -> asset id. Each asset is an MP4 with a black picture:
+    `Artifact read path=<id> out_dir=$W/assets`, then `ffmpeg -i <id>.mp4 -vn -c:a copy $W/music/<name>.m4a`.
+    `videos.sh` takes `.m4a` (`MUSIC_DIR=$W/music`).
+  - `leads/<slug>`: one per business. Fields: `name trade city email phone domain site
+    found_at stage findings[] videos{site,ad,card} thumbs{site,ad,card} email_pkg{...} copy_sent_at
+    decision note decided_at sent_at thread_id reply_at reply_summary followup_at fix_count`.
+- Prospect data never goes in git (the repository is public). Work in a scratch folder `$W`.
+- The kit: `.claude/skills/meridian-prospect-samples` (build, check, videos) and
+  `.claude/skills/meridian-client-email` (email, pictures, diagnostic). Follow both skills.
+
+## Stages
+`waiting` (copy in Otis's inbox, buttons on the page) -> his tap sets `decision`:
+`send` -> `sent` | `fix` -> rebuilt, new copy, back to `waiting` with `decision` removed | `skip`.
+After `sent`: `replied` | `optout` (said no thanks: never contact again) | 7 days quiet ->
+follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet days -> `call`.
+`hold`: blocked (say why in `note`). Otis marks `won`/`lost` by telling Claude.
+
+## Hard rules (from CLAUDE.md, never relaxed by a run)
+- Every lead has an email address found on their own site or listing. No email, not a lead.
+- Never contact a business twice: check `leads` (name, domain, email) AND Gmail `in:sent to:<email>`.
+- Watermark on every sample. No prices anywhere. No em dashes. Only facts from their own site.
+- Every email is built with meridian-client-email, passes its diagnostic with **no FAIL**, and
+  Otis's copy goes to otis@meridianinterface.com first, exactly as the business gets it.
+- **A business gets an email only after his Send tap for that exact copy**, and only when the
+  diagnostic has no HOLD. HOLD today means no postal address in
+  `.claude/skills/meridian-client-email/postal-address.txt` (US law). While it is empty, set
+  `meta/status.address_ok=false`, send nothing to businesses, keep the copies coming.
+- Higgsfield: standing yes for the FREE parts on sample work only (sandbox, media_import_url,
+  storage of sample videos). Never credits or generation without his yes to the job and cost.
+  If a Higgsfield step is refused or fails, do not retry it or work around it: put the lead on
+  `hold` with the reason and say it in `meta/status.message`.
+- Search budget: 1,200 Firecrawl credits a month. Add every call's credits to `credits_used`
+  (reset when the month changes). Stop finding new leads at 1,150 and say so on the page.
+- A step refused by a safety check is never retried another way. Note it and carry on.
+
+## Morning run (workdays, before 7 a.m. Houston)
+1. Read the page and `meta`. If yesterday's leads still wait, still add today's 5.
+2. **Find 5 businesses.** Rotate trades by weekday (Mon plumbing, HVAC, electricians; Tue salons,
+   barbers, nail and spa; Wed auto repair, detailing, tire shops; Thu restaurants, bakeries,
+   caterers, food trucks; Fri cleaning, landscaping, pest control, roofing, fitness studios).
+   Area: Katy, Houston, Cypress, Fulshear, Richmond, Sugar Land. Prefer owner-run businesses with
+   a weak or old site; skip chains, franchises, directories. Firecrawl search, then read the
+   contact or home page for the address. **Find the email before anything else costs money.**
+3. For each: read the site (Firecrawl markdown and screenshot; photos through Higgsfield
+   `media_import_url` then curl from cloudfront), write 2 or 3 findings that are checked
+   against the page's own HTML (see the samples skill: the Minette lesson), build the three
+   samples with a look of their own (style and palette per the samples skill), run `shots.cjs`
+   and look at every picture, then `videos.sh`.
+4. Store the three MP4s on his Higgsfield storage (media_upload, PUT with If-None-Match: *,
+   media_confirm) and check each link answers 206 video/mp4.
+5. Build the email (email.json like the last sent ones: Prepared for, findings, three samples,
+   his two cards, "Want something different?", quote line twice, signature "Otis Williams" /
+   "Meridian Interface", no Owner). `pictures.cjs`, `build_email.py`, `diagnose.py`.
+   Fix and re-run until 0 FAIL.
+6. Send Otis his copy (Gmail send_message to otis@meridianinterface.com, same subject, same
+   html and inline pictures). Read it back once (all pictures arrived).
+7. Upload to the page's asset store: the three poster JPGs (thumbs) and the email package
+   (`final.html` saved as `final.txt`, `body.txt`, `subject.txt`, every inline picture). Record
+   ids and each file's sha256 in `email_pkg`, set `stage: waiting`, `copy_sent_at`.
+8. `meta/status.message`: "5 new businesses are in your inbox and below." (or what went wrong).
+
+## Hourly run (workdays, 9 a.m. to 6 p.m. Houston)
+1. `decision: send` (and no HOLD): fetch the package from the asset store, check every sha256,
+   check the three video links answer 206, send with Gmail send_message to the lead's email
+   (exact subject, html, inline pictures), then `stage: sent`, `sent_at`, `thread_id`,
+   remove `decision`. A follow-up Send works the same with the follow-up package.
+2. `decision: fix`: rebuild what the note asks (samples and/or email), store new videos,
+   new diagnostic, new copy to Otis, new package; `stage: waiting`, remove `decision`,
+   `fix_count+1`, keep the note history in `findings` only if it is a finding.
+3. `decision: skip`: `stage: skip`.
+4. Replies: for each `sent`/`followup_sent` lead, `get_thread` on `thread_id`. A message from
+   them: "no thanks" or similar -> `optout`. Otherwise `replied`, a one-line `reply_summary`,
+   and a Gmail draft answer in that thread for Otis (no prices; he writes every quote).
+5. 7 days after `sent` with no reply: build the follow-up with meridian-client-email (same
+   samples, short intro "I sent these last week...", subject "Following up: <first subject>"),
+   diagnostic, copy to Otis, package, `stage: followup_ready`. 7 days after `followup_sent`
+   with no reply: `stage: call` (his phone list).
+6. Nothing to do: change nothing and end quietly.
+
+## Friday numbers (last hourly run on Friday)
+Count from `leads`: samples sent this week, replies, follow-ups, on the call list, won.
+Put one line in `meta/status.message` and end with a short summary.
+
+## Ending every run
+Update `meta/status.updated_at` and `last_run`. End with a two-line summary: what was done and
+what waits for Otis. A run that changed nothing says nothing more.

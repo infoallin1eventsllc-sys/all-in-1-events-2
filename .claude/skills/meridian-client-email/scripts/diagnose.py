@@ -56,6 +56,10 @@ def main():
     for label,pat in (('No long dashes',r'[\u2014\u2013]'),('No prices',r'\$\s?\d|\d\s?(dollars|USD)'),('No tap-to-call links (Gmail strips them)',r'tel:'),('No script links',r'javascript:')):
         ok(not re.search(pat,h+txt,re.I),label)
     ok(len(re.findall(r'send you a quote',h))>=2,'The quote line is near the top and again at the end',f'{len(re.findall(r"send you a quote",h))} times')
+    ap=os.path.join(os.path.dirname(HERE),'postal-address.txt'); addr=open(ap).read().strip() if os.path.isfile(ap) else ''
+    if addr and addr in h and addr in txt: ok(True,'Footer carries the postal mailing address (US law for business email)')
+    elif addr: ok(False,'Footer carries the postal mailing address (US law for business email)','rebuild the email')
+    else: rec('HOLD','No postal mailing address yet: copy to Otis only, nothing to a business','add it to postal-address.txt')
     urls=[s['url'] for s in c.get('samples',[])]
     ok(all(u in txt for u in urls),'The plain-text version carries every sample link')
     ok(bool(c.get('subject')) and len(c['subject'])<=90,'Subject line is set and not too long',c.get('subject',''))
@@ -104,6 +108,6 @@ def main():
             rec('CHECK',f'Cannot be reached from this workspace, check it another way: {u}',str(code))
         else: ok(False,f'Opens: {u}',str(code))
     f=[r for r in res if r[0]=='FAIL']
-    print(f'\n{len([r for r in res if r[0]=="PASS"])} PASS, {len(f)} FAIL, {len([r for r in res if r[0]=="CHECK"])} to check another way, {len([r for r in res if r[0]=="LOOK"])} to look at')
+    print(f'\n{len([r for r in res if r[0]=="PASS"])} PASS, {len(f)} FAIL, {len([r for r in res if r[0]=="CHECK"])} to check another way, {len([r for r in res if r[0]=="LOOK"])} to look at, {len([r for r in res if r[0]=="HOLD"])} HOLD (blocks the business send, not the copy to Otis)')
     sys.exit(1 if f else 0)
 if __name__=='__main__': main()

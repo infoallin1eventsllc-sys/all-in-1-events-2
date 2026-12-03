@@ -29,6 +29,7 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - No Higgsfield credits are spent without his yes to that exact job and its cost.
 - Every image or video generated in Higgsfield is shown to him and approved before it is used anywhere (a card, an email, the website, a sample).
 - Before any use of Higgsfield at all, tell him what and why first and wait. That includes the free parts (file storage for hosting a video, the sandbox, checking the balance).
+- Standing yes (3 Dec 2026, for the daily outreach run): the FREE parts only, on prospect sample work only: the sandbox to read a business's website and bring its photos over, and storage for watermarked sample videos and the licensed songs the samples use. List every such use on the daily page. Credits, generation, and any other use still need his yes to the exact job and cost every time.
 
 ## Videos in client emails must be easy to watch (30 Nov 2026)
 "I just wanted to make it really easy for the client to watch them and make sure everything works properly and be professional. Because when the client opens it, if they can't open it or have a problem with it, I'm just wasting my time here." He prefers no browser at all if possible; if a browser is the only way, he accepts it.
@@ -48,6 +49,14 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - The finished email goes to otis@meridianinterface.com first, exactly as the client will get it. It goes to the client only when he says so.
 - The signature reads "Otis Williams", then "Meridian Interface". No "Owner" title (3 Dec 2026: "Can we take the owner off of the next ones?").
 - It says upgrades and other designs are available, and that he will build what they ask for (website, digital business cards, video ads) and send a quote for exactly that.
+
+## The daily outreach run (3 Dec 2026)
+"Let's set all this up ... where this happens every day. And everything you can do on your own, all I need to do is come in for the approval."
+- 5 new businesses a workday (all with an email address), rotating local trades in Katy and Houston unless he names others.
+- Search budget: 1,200 Firecrawl credits a month. Keep a running count; stop and tell him before the cap.
+- His job is one tap per business on the daily page: Send, Fix (with a note) or Skip. A Send tap is his "send it" for that exact copy.
+- Nothing goes to a business until the email footer carries a postal mailing address (US CAN-SPAM). He offered his email address; that does not count. Waiting on a PO box or business address.
+- Plan and checklist: `system/daily-outreach/PLAN.md`. Runbook: the `meridian-daily-outreach` skill.
 
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.

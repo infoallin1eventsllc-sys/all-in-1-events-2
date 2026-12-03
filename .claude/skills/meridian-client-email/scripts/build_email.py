@@ -16,6 +16,10 @@ KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INK='#0f172a'; BODY='#191c1f'; MUTED='#475569'; LINE='#e2e8f0'; SURF='#f7f9fd'; ACC='#2563eb'
 F="font-family:Arial,Helvetica,sans-serif"
 PHONE='281-882-9198'; EMAIL='otis@meridianinterface.com'; SITE='https://meridianinterface.com'
+# Postal mailing address for the footer (US CAN-SPAM). One line in postal-address.txt next to SKILL.md;
+# empty until Otis gives one. diagnose.py holds every business send (HOLD) while it is empty.
+_ap=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'postal-address.txt')
+ADDRESS=(open(_ap).read().strip() if os.path.isfile(_ap) else '')
 CARD_A='https://meridianinterface.com/card/'; CARD_B='https://meridianinterface.com/card/?v=b'
 QUOTE_PLAIN='The samples are free, with no obligation.'
 QUOTE_BOLD='If you like what you see, reply and tell me which ones you like, and I will send you a quote.'
@@ -115,7 +119,7 @@ def main():
         wm='Each sample carries a SAMPLE watermark, which comes off in the final version.<br><br>' if c.get('watermark_note',True) else ''
         foot=c.get('footer_note','These samples were made by Meridian Interface using photos and information from your public website. If you would rather not hear from me again, reply "no thanks" and I will not email you again.')
         o.append(f'<tr><td bgcolor="{SURF}" style="background:{SURF};border-top:1px solid {LINE};border-radius:0 0 10px 10px;padding:16px 28px;{F};font-size:12px;line-height:18px;color:#64748b">{wm}'
-          f'Meridian Interface &nbsp;|&nbsp; <a href="mailto:{EMAIL}" style="color:#64748b">{EMAIL}</a><br>{e(foot)}</td></tr>')
+          f'Meridian Interface &nbsp;|&nbsp; '+(e(ADDRESS)+' &nbsp;|&nbsp; ' if ADDRESS else '')+f'<a href="mailto:{EMAIL}" style="color:#64748b">{EMAIL}</a><br>{e(foot)}</td></tr>')
         o.append('</table></td></tr></table></div>')
         return '\n'.join(o)
 
@@ -129,7 +133,7 @@ def main():
     if order: t+=['WANT SOMETHING DIFFERENT?',c.get('order_1','Every sample here is a starting point. If you would like upgrades or a different style of design, Meridian Interface can do that.')+' '+c.get('order_2','Whether you want a website, digital business cards, video ads or all three, tell me what you have in mind. I will build it for you and send you a quote for exactly what you asked for.'),'']
     t+=[c.get('closing_title','Like what you see?').upper(),f'{close_bold_plain(c)} {c.get("closing_rest","The samples are free and there is no obligation.")}','','Thank you for your time,','Otis Williams','Meridian Interface',f'{PHONE} | {EMAIL} | meridianinterface.com','']
     if c.get('watermark_note',True): t+=['Each sample carries a SAMPLE watermark, which comes off in the final version.','']
-    t+=[f'Meridian Interface | {EMAIL}',c.get('footer_note','These samples were made by Meridian Interface using photos and information from your public website. If you would rather not hear from me again, reply "no thanks" and I will not email you again.')]
+    t+=['Meridian Interface | '+(ADDRESS+' | ' if ADDRESS else '')+EMAIL,c.get('footer_note','These samples were made by Meridian Interface using photos and information from your public website. If you would rather not hear from me again, reply "no thanks" and I will not email you again.')]
     atts=[{'filename':nm,'mimeType':'image/png' if pth.endswith('.png') else 'image/jpeg','inline':True,
            'content':'sha256:'+hashlib.sha256(open(pth,'rb').read()).hexdigest()+':'+pth} for nm,pth in imgs]
     for name,data in (('final.html',final),('preview.html',preview),('body.txt','\n'.join(t)+'\n'),('subject.txt',c['subject']+'\n'),('attachments.json',json.dumps(atts,indent=1))):
