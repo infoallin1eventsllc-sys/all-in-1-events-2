@@ -87,7 +87,10 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
    Fix and re-run until 0 FAIL.
 6. Send Otis his copy (Gmail send_message to otis@meridianinterface.com, same subject, same
    html and inline pictures). Read it back once (all pictures arrived).
-7. Upload to the page's asset store: the three poster JPGs (thumbs) and the email package
+7. Upload to the page's asset store: one clean poster per sample (thumbs), taken straight from
+   each MP4 with ffmpeg at a frame that shows the design (website 960 px wide, ads and cards
+   420 px wide; never the email's play-button pictures, which Otis said looked nothing like the
+   samples), and the email package
    (`final.html` saved as `final.txt`, `body.txt`, `subject.txt`, every inline picture). Record
    ids and each file's sha256 in `email_pkg`, set `stage: waiting`, `copy_sent_at`.
 8. `meta/status.message`: "5 new businesses are in your inbox and below." (or what went wrong).
