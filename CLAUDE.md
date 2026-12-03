@@ -60,6 +60,13 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Every business gets its own look: different layout, type, colours, images and motion per niche (3 Dec: "I don't want everything to look identical. I want different styles for different niches"). Never reuse the previous lead's design.
 - Plan and checklist: `system/daily-outreach/PLAN.md`. Runbook: the `meridian-daily-outreach` skill.
 
+## System check before anything goes out, and Otis checks first (3 Dec 2026)
+"Before we send anything out, we need to do a system check, diagnostic check, troubleshoot, and make sure everything is working properly. And let me check everything before we send it to the client."
+- Every package gets a full system check (the runbook's "System check": stored files, diagnostic, every video and link, a read-through of the email, the samples, his inbox copy) before it can go to a business, and again right before the send.
+- The daily page shows each business's check result and keeps Send locked until it has passed. A fail is fixed, a new copy goes to him, and the check runs again.
+- He reviews everything (his inbox copy and the samples) before his Send tap. Nothing goes to a business without his tap.
+- Work files are kept in his private Drive folder "Meridian Work Files (private, do not share)", so nothing is lost overnight.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.

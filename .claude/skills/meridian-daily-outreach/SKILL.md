@@ -98,10 +98,41 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
    (`final.html` saved as `final.txt`, `body.txt`, `subject.txt`, every inline picture). Record
    ids and each file's sha256 in `email_pkg`, set `stage: waiting`, `copy_sent_at`.
 8. `meta/status.message`: "5 new businesses are in your inbox and below." (or what went wrong).
+9. Run the System check (below) on every waiting lead, including yesterday's, and save the
+   new batch's work files to the private Drive folder.
+
+## System check (before anything goes to a business; Otis, 3 Dec)
+"Before we send anything out, we need to do a system check, diagnostic check, troubleshoot, and
+make sure everything is working properly. And let me check everything before we send it to the
+client." Run it at the end of every morning run for every lead at `waiting` or `followup_ready`,
+again after any Fix, and again (steps b to d) right before a send. Nothing goes to a business
+without a `pass`, and the page keeps Send locked until then.
+a. Work files present: if the scratchpad lost a lead's build folder, restore it from Otis's
+   private Drive folder "Meridian Work Files (private, do not share)" (id
+   1oLywiTzWlNTre-8oNKY79qgzvQmdYQPf; one `<batch> - <Business> work files.tar.gz` per lead,
+   songs in "Sample songs A/B.tar" as .m4a). Never share that folder. Save each new batch there.
+b. The stored package: fetch `final.txt`, `body.txt` and every inline picture from the page's
+   asset store; each sha256 matches `email_pkg`; the subject matches.
+c. `diagnose.py` on the lead's email.json: 0 FAIL, 0 HOLD. Look at every check-N.jpg (picture and
+   SAMPLE watermark on every frame). Every Drive video answers 206 video/mp4 with the approved
+   bytes, plays on iPhone (h264, aac, faststart) and has sound.
+d. Content read-through of final.html: no prices, no em dashes, only facts from their own site,
+   signature "Otis Williams" / "Meridian Interface" (no Owner), "upgrades and other designs" and
+   the quote line present, footer "Katy, Texas" with his email and the no-thanks line.
+e. Samples: each card's buttons listed side by side (same social buttons on both cards; every
+   social account linked from their site has a button); every card has its video playing;
+   every poster on the page loads.
+f. His inbox copy: `copy_message_id` is the latest copy and it arrived with every picture.
+g. Write `system_check: {result: pass|fail, at, summary}` on the lead (summary: one plain line,
+   for example "All 49 checks passed: videos play, links open, pictures arrive."). On a fail, fix
+   it, send Otis a new copy, and run the check again. Put the results in `meta/status.message`.
 
 ## Hourly run (workdays, 9 a.m. to 6 p.m. Houston)
-1. `decision: send` (and no HOLD): fetch the package from the asset store, check every sha256,
-   check the three video links answer 206, send with Gmail send_message to the lead's email
+1. `decision: send` (and no HOLD): only when the lead's `system_check.result` is `pass` (see
+   "System check"); otherwise run the system check first. Then, right before sending, fetch the
+   package from the asset store, check every sha256, check every video link answers 206 with the
+   approved bytes; if anything fails, do not send: set `system_check` to `fail` with a plain
+   summary, clear `decision`, and push-notify Otis. Send with Gmail send_message to the lead's email
    (exact subject, html, inline pictures), then `stage: sent`, `sent_at`, `thread_id`,
    remove `decision`. A follow-up Send works the same with the follow-up package.
 2. `decision: fix`: rebuild what the note asks (samples and/or email), store new videos,
