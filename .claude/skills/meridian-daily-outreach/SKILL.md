@@ -72,6 +72,10 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
    digital business cards"). Otherwise run `shots.cjs` and look at every picture, then `videos.sh`
    (with `NO_SITE=1` when there is no website sample). A second card: build it in `out/card2/`,
    run `card-live.cjs` on a folder whose `card` points at it, and lay the second ad into it.
+   Every card version carries a button with its logo for each social account the business links
+   from its own site (Instagram, Facebook, YouTube, TikTok). When one card has it, the other card
+   has it too (Otis, 3 Dec: Results PT card 2 went out without the Instagram logo card 1 had).
+   Before the email, list each card's buttons side by side and compare them.
 4. Store the three MP4s in his Google Drive folder "Meridian Samples" (id 1FE3Eyb5dUsyGt4HC0Y71uBTFzpzwKpKs):
    Google Drive `create_file` with `base64Content` set to `sha256:<hash>:<path>`, `contentMimeType`
    video/mp4, `disableConversionToGoogleType` true, title "<Business> - <website|video ad|live card> sample
