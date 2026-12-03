@@ -6,42 +6,58 @@ import json, sys, os, shutil, html as H
 
 cfg = json.load(open(sys.argv[1])); out = sys.argv[2]
 KIT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, KIT); import fx
 src_dir = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), cfg.get('photo_dir', 'photos'))
 for sub in ('site', 'ad', 'card'):
     os.makedirs(f'{out}/{sub}/img', exist_ok=True)
-    for f in ('hanken-grotesk-var-latin.woff2', 'inter-var-latin.woff2'):
+    for f in ('hanken-grotesk-var-latin.woff2', 'inter-var-latin.woff2', 'instrument-serif-latin.woff2'):
         shutil.copy(f'{KIT}/{f}', f'{out}/{sub}/{f}')
 
 used = set()
 def img(name):
     used.add(name); return 'img/' + name
 e = H.escape
-T = cfg['theme']
+# theme: cfg "palette" (a name from fx.PALETTES) gives a full theme; cfg "theme" values override it
+T = dict(fx.theme_from_palette(cfg['palette'])) if cfg.get('palette') else {}
+T.update(cfg.get('theme') or {})
 theme_css = (":root{--ink:%(ink)s;--panel:%(panel)s;--line:%(line)s;--text:%(text)s;--soft:%(soft)s;"
              "--acc:%(acc)s;--acctext:%(acc_text)s;--hi:%(hi)s;--paper:%(paper)s;--papertext:%(paper_text)s;--papersoft:%(paper_soft)s;--paperhi:%(paper_hi)s;"
              "--display:\"Hanken Grotesk\",Arial,sans-serif;--body:\"Inter\",Arial,sans-serif}") % T
 FONTS = ('@font-face{font-family:"Hanken Grotesk";src:url(hanken-grotesk-var-latin.woff2) format("woff2");font-weight:100 900}'
-         '@font-face{font-family:"Inter";src:url(inter-var-latin.woff2) format("woff2");font-weight:100 900}')
-# ---------------- background texture (optional cfg['bg'] = {"hero": photo, "texture": photo}) ----------------
+         '@font-face{font-family:"Inter";src:url(inter-var-latin.woff2) format("woff2");font-weight:100 900}'
+         '@font-face{font-family:"Instrument Serif";src:url(instrument-serif-latin.woff2) format("woff2");font-weight:400}')
+EDIT = cfg.get('type') == 'editorial'   # big editorial serif headlines (Instrument Serif)
+SERIF = '"Instrument Serif",Georgia,serif'
+# ---------------- backgrounds (optional cfg['bg']) ----------------
+#  {"hero": photo, "texture": photo}   photo backgrounds (Dec 2026 first version)
+#  {"style": one of fx.STYLES, "hero": optional photo for landscape/dither/halftone, "texture": optional photo for lower sections}
 BG = cfg.get('bg') or {}
-def rgba(hx, a):
-    hx = hx.lstrip('#'); return 'rgba(%d,%d,%d,%s)' % (int(hx[0:2], 16), int(hx[2:4], 16), int(hx[4:6], 16), a)
-GRAIN = ('url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'220\' height=\'220\'>'
-         "<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/>"
-         "<feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")")
+rgba = fx.rgba
+GRAIN = fx.GRAIN
+FX_FILES = []
+FX = ''
+if BG.get('style') and BG['style'] != 'photo':
+    FX, FX_FILES = fx.make_bg(BG['style'], T, f'{out}/fx', os.path.join(src_dir, BG['hero']) if BG.get('hero') else None)
 def bg_site_css():
     if not BG: return ''
-    hero = img(BG['hero']); tex = img(BG.get('texture', BG['hero'])); ink = T['ink']
-    return ('.hero{position:relative;background:radial-gradient(ellipse at 85%% 15%%,%s 0%%,transparent 55%%),'
-            'linear-gradient(90deg,%s 0%%,%s 48%%,%s 100%%),url(%s) center/cover}'
-            'section.block:not(.light):not(.quote){background:linear-gradient(180deg,%s,%s),url(%s) center/cover fixed}'
+    ink = T['ink']; glow = f'radial-gradient(ellipse at 85% 15%,{rgba(T["acc"], .28)} 0%,transparent 55%)'
+    if FX:
+        hero = f'{glow},linear-gradient(90deg,{rgba(ink, .62)} 0%,{rgba(ink, .28)} 50%,{rgba(ink, 0)} 100%),{FX}'
+        low = (f'linear-gradient(180deg,{rgba(ink, .8)},{rgba(ink, .9)}),url({img(BG["texture"])}) center/cover fixed' if BG.get('texture')
+               else f'linear-gradient(180deg,{rgba(ink, .55)},{rgba(ink, .75)}),{FX}')
+    else:
+        hero = f'{glow},linear-gradient(90deg,{rgba(ink, .93)} 0%,{rgba(ink, .76)} 48%,{rgba(ink, .45)} 100%),url({img(BG["hero"])}) center/cover'
+        low = f'linear-gradient(180deg,{rgba(ink, .8)},{rgba(ink, .9)}),url({img(BG.get("texture", BG["hero"]))}) center/cover fixed'
+    return (f'.hero{{position:relative;background:{hero}}}'
+            f'section.block:not(.light):not(.quote){{background:{low}{";background-attachment:fixed" if FX and not BG.get("texture") else ""}}}'
             '.strip{background-image:linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.06),rgba(0,0,0,.12))}'
-            '.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.09;background:%s}'
-            % (rgba(T['acc'], .28), rgba(ink, .93), rgba(ink, .76), rgba(ink, .45), hero, rgba(ink, .8), rgba(ink, .9), tex, GRAIN))
-def bg_layer(cls, a_top, a_bot):  # a photo layer under a stage or card, tinted with the theme ink
+            f'.grain{{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.09;background:{GRAIN}}}')
+def bg_layer(cls, a_top, a_bot):  # a background layer under a stage or card, tinted with the theme ink
     if not BG: return ''
-    return (f'<div class="{cls}" style="position:absolute;inset:0;z-index:0;overflow:hidden">'
-            f'<img src="{img(BG["hero"])}" alt="" style="position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:saturate(.85)">'
+    if FX: a_top, a_bot = round(a_top * .5, 2), round(a_bot * .72, 2)   # textures are made to be seen
+    pic = (f'<b class="fxl" style="position:absolute;inset:-4%;background:{FX};background-size:cover"></b>' if FX else
+           f'<img src="{img(BG["hero"])}" alt="" style="position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:saturate(.85)">')
+    return (f'<div class="{cls}" style="position:absolute;inset:0;z-index:0;overflow:hidden">{pic}'
             f'<i style="position:absolute;inset:0;background:linear-gradient(180deg,{rgba(T["ink"], a_top)},{rgba(T["ink"], a_bot)})"></i>'
             f'<i style="position:absolute;inset:0;opacity:.1;background:{GRAIN}"></i></div>')
 
@@ -102,6 +118,41 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:13px}footer 
 .strip .wrap{grid-template-columns:1fr 1fr;font-size:14px}section.block{padding:52px 0}h2{font-size:28px}.feature,.contact,.cards,.revs{grid-template-columns:1fr!important}
 .svc{grid-template-columns:1fr 1fr;gap:10px}.svc div{padding:16px}.gal{grid-template-columns:1fr 1fr}.quote p{font-size:25px}.contact dl{font-size:16px}.wm{gap:90px 50px}.wm span{font-size:24px}.tagbar{font-size:12px}}
 """
+# ---- Dec 2026 upgrades: glass surfaces, motion on scroll, social proof, tap-to-choose form, connected steps ----
+SITE_CSS += f"""
+header.bar{{position:sticky;top:0;z-index:30;background:{rgba(T['ink'], .62)};backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);transition:box-shadow .3s}}
+header.bar.stuck{{box-shadow:0 12px 30px -18px #000}}
+section.block:not(.light) .svc>div:not(.hot),section.block:not(.light) .revs>div,.form,.heroimg{{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.035));backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 22px 44px -26px rgba(0,0,0,.75)}}
+.heroimg{{padding:8px;border-radius:16px}}.heroimg img{{box-shadow:none}}
+.btn{{transition:transform .2s,box-shadow .2s}}.btn:hover{{transform:translateY(-2px)}}
+.btn.acc{{position:relative;overflow:hidden;box-shadow:0 10px 26px -12px {rgba(T['acc'], .9)}}}
+.btn.acc::after{{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-130%);animation:shine 4.8s ease-in-out infinite}}
+@keyframes shine{{0%,72%{{transform:translateX(-130%)}}100%{{transform:translateX(130%)}}}}
+.svc>div,.revs>div,.cards>div{{transition:transform .35s,box-shadow .35s}}.svc>div:hover,.revs>div:hover,.cards>div:hover{{transform:translateY(-4px)}}
+.rv{{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}}.rv.in{{opacity:1;transform:none}}
+.hero .wrap>div:first-child>*{{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}}.hero .wrap>div:first-child>:nth-child(2){{animation-delay:.08s}}.hero .wrap>div:first-child>:nth-child(3){{animation-delay:.16s}}.hero .wrap>div:first-child>:nth-child(n+4){{animation-delay:.24s}}
+@keyframes rise{{from{{opacity:0;transform:translateY(24px)}}to{{opacity:1;transform:none}}}}
+@media (prefers-reduced-motion:reduce){{.rv{{opacity:1;transform:none;transition:none}}.hero .wrap>div:first-child>*,.btn.acc::after{{animation:none}}}}
+.proof{{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;font:600 14.5px var(--body);color:var(--soft)}}.proof b{{color:var(--hi);letter-spacing:.14em;font-size:15px}}
+.note{{margin-top:10px;font:500 13.5px var(--body);color:var(--soft)}}
+.chips{{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}}.chips span{{padding:8px 13px;border-radius:999px;border:1px solid var(--line);font:600 13.5px var(--body);color:var(--text)}}.chips span.on{{background:var(--acc);border-color:var(--acc);color:var(--acctext)}}
+.steps{{list-style:none;padding:0;margin:38px 0 0;display:grid;gap:26px;position:relative;counter-reset:s}}
+.steps::before{{content:"";position:absolute;left:22px;right:22px;top:22px;height:2px;background:linear-gradient(90deg,var(--hi),var(--acc))}}
+.steps li{{position:relative;counter-increment:s}}.steps li::before{{content:counter(s);position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--acctext);font:800 18px var(--display);box-shadow:0 0 0 7px var(--ink)}}
+.light .steps li::before{{box-shadow:0 0 0 7px var(--paper)}}.steps b{{display:block;margin-top:16px;font:800 20px/1.2 var(--display)}}.steps p{{margin:6px 0 0;color:var(--soft);font-size:15px}}.light .steps p{{color:var(--papersoft)}}
+@media (max-width:820px){{.steps{{grid-template-columns:1fr!important;gap:22px}}.steps::before{{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto;background:linear-gradient(180deg,var(--hi),var(--acc))}}
+.steps li{{display:grid;grid-template-columns:44px 1fr;column-gap:16px}}.steps li::before{{grid-row:span 2}}.steps b{{margin-top:8px}}}}
+"""
+if EDIT:
+    SITE_CSS += f"""h1,h2,.mark,.quote p,.steps b,.cards h3{{font-family:{SERIF};font-weight:400;letter-spacing:-.01em}}h1{{font-size:76px;line-height:.96}}h2{{font-size:52px;line-height:1}}
+.mark{{letter-spacing:.02em;text-transform:none;font-size:28px}}.steps b{{font-size:26px}}.quote p{{font-size:42px}}
+@media (max-width:820px){{h1{{font-size:48px}}h2{{font-size:38px}}.mark{{font-size:22px}}}}"""
+REVEAL_JS = """(function(){var st=location.hash=='#static'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+var sel='section.block .eyebrow,section.block h2,section.block .sub,.svc>div,.revs>div,.gal>img,.feature>img,.feature .side img,.cards>div,.steps li,.contact>div,.quote p';
+document.querySelectorAll(sel).forEach(function(e){var i=[].indexOf.call(e.parentNode.children,e);e.classList.add('rv');e.style.setProperty('--d',Math.min(i,6)*.09+'s')});
+var els=document.querySelectorAll('.rv');if(st){els.forEach(function(e){e.classList.add('in')});document.querySelectorAll('.hero *').forEach(function(e){e.style.animation='none'});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)});
+var hi=document.querySelector('.heroimg'),hb=document.querySelector('header.bar');addEventListener('scroll',function(){var y=scrollY;if(hi&&y<900)hi.style.transform='translateY('+(y*-.07)+'px)';hb.classList.toggle('stuck',y>40)},{passive:true})})();"""
 def sec(s):
     t = s['type']; cls = 'block light' if s.get('light') else 'block'
     idp = f' id="{s["id"]}"' if s.get('id') else ''
@@ -117,6 +168,8 @@ def sec(s):
         body = '<div class="gal">' + ''.join(f'<img src="{img(a)}" alt="{e(b)}">' for a, b in s['imgs']) + '</div>'
     elif t == 'reviews':
         body = f'<div class="revs" style="grid-template-columns:repeat({len(s["items"])},1fr)">' + ''.join(f'<div><span class="st">★★★★★</span><p>"{e(r["text"])}"</p><b>{e(r["by"])}</b></div>' for r in s['items']) + '</div>'
+    elif t == 'steps':
+        body = f'<ol class="steps" style="grid-template-columns:repeat({len(s["items"])},1fr)">' + ''.join(f'<li><b>{e(i["title"])}</b><p>{e(i["text"])}</p></li>' for i in s['items']) + '</ol>'
     elif t == 'quote':
         return f'<section class="block quote"><div class="wrap"><p>"{e(s["text"])}"</p><span>{e(s["by"])}</span></div></section>'
     return f'<section class="{cls}"{idp}><div class="wrap">{head}{body}</div></section>'
@@ -128,7 +181,8 @@ site = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <header class="bar"><div class="wrap"><a class="mark" href="#">{mark(c['mark_a'], c.get('mark_b'))}</a>
 <nav class="main">{''.join(f'<a href="#{a}">{e(b)}</a>' for a, b in c['nav'])}</nav><a class="btn acc" href="#contact">{e(c['phone'])}</a></div></header>
 <section class="hero"><div class="wrap"><div><div class="eyebrow">{e(h['eyebrow'])}</div><h1>{e(h['h1'])}</h1><p class="lede">{e(h['lede'])}</p>
-<div class="cta"><a class="btn acc" href="#contact">{e(h['cta1'])}</a><a class="btn line" href="#{h.get('cta2_to','contact')}">{e(h['cta2'])}</a></div></div>
+<div class="cta"><a class="btn acc" href="#contact">{e(h['cta1'])}</a><a class="btn line" href="#{h.get('cta2_to','contact')}">{e(h['cta2'])}</a></div>
+{f'<p class="note">{e(h["cta_note"])}</p>' if h.get('cta_note') else ''}{f'<div class="proof"><b>★★★★★</b><span>{e(h["proof"])}</span></div>' if h.get('proof') else ''}</div>
 <div class="heroimg"><img src="{img(h['img'])}" alt="{e(h['alt'])}">{f'<span>{e(h["cap"])}</span>' if h.get('cap') else ''}</div></div></section>
 <div class="strip"><div class="wrap">{''.join(f'<span>{e(x)}</span>' for x in c['strip'])}</div></div>
 {''.join(sec(s) for s in c['sections'])}
@@ -136,10 +190,11 @@ site = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <div class="contact"><div><dl>{''.join(f'<dt>{e(a)}</dt><dd>{b}</dd>' for a, b in ct['rows'])}</dl>
 <div class="cta"><a class="btn acc" href="#">{e(ct['cta1'])}</a><a class="btn line" href="#">{e(ct['cta2'])}</a></div>
 {f'<p class="sub" style="margin-top:24px">{e(ct["chips_label"])}</p><div class="deal">' + ''.join(f'<span>{e(x)}</span>' for x in ct['chips']) + '</div>' if ct.get('chips') else ''}</div>
-<div class="form"><b style="font:800 20px var(--display)">{e(ct['form_title'])}</b><label>Name<i></i></label><label>Phone or email<i></i></label><label>{e(ct['form_q'])}<i class="tall"></i></label><span class="btn acc">Send</span></div></div></div></section>
+<div class="form"><b style="font:800 20px var(--display)">{e(ct['form_title'])}</b><label>Name<i></i></label><label>Phone or email<i></i></label><label>{e(ct['form_q'])}{('<div class="chips">' + ''.join(f'<span{" class=on" if k == 0 else ""}>{e(x)}</span>' for k, x in enumerate(ct.get('form_chips') or c['strip'])) + '</div><i></i>') if ct.get('form_chips') is not False else '<i class="tall"></i>'}</label><span class="btn acc">Send</span></div></div></div></section>
 <footer><div class="wrap"><span>{e(c['name'])} · Katy, Texas</span><span>Sample design by Meridian Interface</span></div></footer>
 {'<div class="grain" aria-hidden="true"></div>' if BG else ''}<div class="wm" aria-hidden="true"></div><div class="tagbar">SAMPLE DESIGN by Meridian Interface · not the live website</div>
-<script>(function(){{var w=document.querySelector('.wm'),h='';for(var i=0;i<140;i++)h+='<span>SAMPLE · MERIDIAN INTERFACE</span>';w.innerHTML=h}})();</script></body></html>"""
+<script>(function(){{var w=document.querySelector('.wm'),h='';for(var i=0;i<140;i++)h+='<span>SAMPLE · MERIDIAN INTERFACE</span>';w.innerHTML=h}})();</script><script>__REVEAL__</script></body></html>"""
+site = site.replace('__REVEAL__', REVEAL_JS)
 open(f'{out}/site/index.html', 'w').write(site)
 
 # ---------------- ad (540x960 stage, rendered at 2x) ----------------
@@ -155,7 +210,7 @@ for i, s in enumerate(sc):
         if s.get('tags'):
             tags.append(f'<div class="tagc{" a" if j else ""}" id="g{k}">{e(s["tags"][j])}</div>'); TG.append([f'g{k}', round(t0 + j * part, 3), round(t0 + (j + 1) * part, 3)])
         k += 1
-    texts.append(f'<div class="tx" id="t{i}"><b>{e(s["title"])}</b><span>{e(s["sub"])}</span></div>')
+    texts.append(f'<div class="tx" id="t{i}"><b>' + ' '.join(f'<em>{e(w)}</em>' for w in s['title'].split()) + f'</b><span>{e(s["sub"])}</span></div>')
     TT.append([f't{i}', round(t0, 3), round(t0 + dur, 3)]); t0 += dur
 ad = f"""<!doctype html><html><head><meta charset="utf-8"><style>{FONTS}{theme_css}
 *{{box-sizing:border-box}}html,body{{margin:0;background:var(--ink)}}
@@ -164,7 +219,9 @@ ad = f"""<!doctype html><html><head><meta charset="utf-8"><style>{FONTS}{theme_c
 .ph{{z-index:2;position:absolute;left:0;right:0;top:176px;height:500px;overflow:hidden;background:{'transparent' if BG else '#000'}}}.ph img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}}
 .tagc{{position:absolute;left:18px;top:194px;font:800 15px "Inter";letter-spacing:.16em;padding:9px 13px;border-radius:5px;background:#111;color:#fff;opacity:0;z-index:200}}.tagc.a{{background:var(--acc);color:var(--acctext)}}
 .tx{{z-index:5;position:absolute;left:34px;right:34px;top:734px;opacity:0}}.tx b{{display:block;font:800 46px/1.05 "Hanken Grotesk";letter-spacing:-.015em}}.tx span{{display:block;margin-top:14px;font:500 23px/1.3 "Inter";color:var(--soft)}}
-.bar{{z-index:5;position:absolute;left:34px;top:712px;width:64px;height:5px;background:var(--hi)}}
+.bar{{z-index:5;position:absolute;left:34px;top:712px;width:64px;height:5px;background:var(--hi)}}.tx b em{{font-style:normal;display:inline-block}}
+.ph{{box-shadow:0 1px 0 rgba(255,255,255,.18),0 -1px 0 rgba(255,255,255,.12)}}
+{f'.tx b,#end .w,.mk{{font-family:{SERIF}!important;font-weight:400!important;letter-spacing:0!important}}.tx b{{font-size:60px!important;line-height:.98!important}}#end .w{{font-size:64px!important;text-transform:none!important}}.mk{{font-size:30px!important;text-transform:none!important}}' if EDIT else ''}
 #end{{position:absolute;inset:0;background:{rgba(T['ink'], .62) if BG else 'var(--ink)'};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;padding:0 34px;z-index:300}}
 #end .w{{font:800 44px/1.05 "Hanken Grotesk";letter-spacing:.08em;text-transform:uppercase}}#end .w i{{font-style:normal;color:var(--hi);display:block}}
 #end .l{{margin-top:18px;font:600 21px "Inter";color:var(--soft)}}#end .p{{margin-top:30px;font:800 46px "Hanken Grotesk";background:var(--acc);color:var(--acctext);padding:14px 26px;border-radius:10px}}#end .s{{margin-top:22px;font:600 21px "Inter"}}
@@ -177,10 +234,12 @@ ad = f"""<!doctype html><html><head><meta charset="utf-8"><style>{FONTS}{theme_c
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),ez=x=>1-Math.pow(1-cl(x,0,1),3),$=id=>document.getElementById(id);
 const P={json.dumps(P)},T={json.dumps(TT)},G={json.dumps(TG)},END={END};
 window.render=function(t){{
- const bx=document.querySelector('.bgx img');if(bx)bx.style.transform='scale('+(1+.06*t/15)+') translateY('+(-1.2*t)+'px)';
+ const bx=document.querySelector('.bgx img, .bgx .fxl');if(bx)bx.style.transform='scale('+(1+.06*t/15)+') translateY('+(-1.2*t)+'px)';
  P.forEach(([id,a,b])=>{{const el=$(id);const o=cl((t-a)/.3,0,1);el.style.opacity=t>=a&&t<b+.3?o:0;el.style.zIndex=Math.round(a*10);el.style.transform='scale('+(1.04+.06*cl((t-a)/(b-a),0,1.2))+')'}});
  G.forEach(([id,a,b])=>{{$(id).style.opacity=t>=a&&t<b?1:0}});
- T.forEach(([id,a,b])=>{{const el=$(id);const i=ez((t-a)/.45),o=cl((b-t)/.25,0,1);el.style.opacity=t>=a&&t<b?Math.min(i,o):0;el.style.transform='translateY('+(18*(1-i))+'px)'}});
+ T.forEach(([id,a,b])=>{{const el=$(id);const o=cl((b-t)/.25,0,1);el.style.opacity=t>=a&&t<b?o:0;
+  el.querySelectorAll('b em').forEach((w,k)=>{{const i=ez((t-a-.07*k)/.42);w.style.opacity=i;w.style.transform='translateY('+(26*(1-i))+'px)'}});
+  const sb=el.querySelector('span'),j=ez((t-a-.35)/.45);sb.style.opacity=j;sb.style.transform='translateY('+(12*(1-j))+'px)'}});
  $('end').style.opacity=cl((t-END)/.35,0,1);document.querySelector('.mk').style.opacity=document.querySelector('.bar').style.opacity=1-cl((t-END)/.35,0,1);const pe=ez((t-END-.4)/.5);const p=document.querySelector('#end .p');p.style.transform='scale('+(.9+.1*pe)+')';p.style.opacity=pe;
 }};render(0);</script></body></html>"""
 open(f'{out}/ad/ad.html', 'w').write(ad)
@@ -210,7 +269,7 @@ svg{{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}}
 .page{{position:relative;width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel) 0%,var(--ink) 60%)}}
 .top{{position:relative;z-index:1;padding:22px 18px 0;text-align:center}}.dots{{position:relative;z-index:1}}.reel{{z-index:1}}
 .face{{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:{K.get('face_pos', '50% 50%')};box-shadow:0 0 0 3px #fff,0 10px 24px -8px rgba(0,0,0,.7);margin:0 auto;display:block;background:#fff}}
-h1{{margin:12px 0 0;font:800 30px/1.05 "Hanken Grotesk";letter-spacing:.01em;text-wrap:balance}}h1 i{{font-style:normal;color:var(--hi)}}
+h1{{margin:12px 0 0;font:800 30px/1.05 "Hanken Grotesk";letter-spacing:.01em;text-wrap:balance}}h1 i{{font-style:normal;color:var(--hi)}}{f'h1{{font:400 40px/1 {SERIF}}}' if EDIT else ''}
 .role{{margin-top:6px;font:600 14.5px/1.4 "Inter";color:var(--soft)}}
 .pills{{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}}
 .pill{{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:#fff;color:#14171b;font:600 16px "Inter";box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}}
@@ -239,4 +298,7 @@ open(f'{out}/card/card.html', 'w').write(card)
 for n in used:
     for sub in ('site', 'ad', 'card'):
         shutil.copy(os.path.join(src_dir, n), f'{out}/{sub}/img/{n}')
+for n in FX_FILES:
+    for sub in ('site', 'ad', 'card'):
+        shutil.copy(os.path.join(out, 'fx', n), f'{out}/{sub}/img/{n}')
 print('built', out, 'photos', len(used))

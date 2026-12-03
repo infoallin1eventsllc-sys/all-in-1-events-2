@@ -65,7 +65,38 @@ Otis: the builds looked "too plain", they need background texture. Add `"bg": {"
 the texture photo behind the dark sections, and a fine film grain; the ad and the card get the hero photo, tinted with the
 theme ink, slowly drifting behind everything, and the end card lets it show through. Pick the photos from the Unsplash
 connector (search_photos with `plus: "none"`, then download_asset, then fetch from images.unsplash.com): a scene of the
-trade for `hero` (a classic barbershop, blue water for a plumber) and a quieter pattern for `texture`.
+trade for `hero` (a classic barbershop, a dark modern kitchen for a plumber; Otis turned down bright blue water as not
+professional) and a quieter pattern for `texture`.
+
+## Styles, palettes and motion (3 Dec 2026)
+From five design videos Otis sent (11 "less flat" backgrounds, three-colour palettes, 15 UX laws, a design tool's
+glass and scroll effects). Code in `scripts/fx.py` and `scripts/build.py`; all free, nothing generated.
+
+- **Background styles:** `"bg": {"style": "<name>"}`, one of `felt, fluted, thermal, ripples, graphite, landscape,
+  blueprint, halftone, grainy, grass, dither`. `landscape` (one-hue photo), `dither` (two-colour 1-bit) and `halftone`
+  (dots from the photo) use `bg.hero`; the rest are drawn from noise and gradients. `"texture"` still puts a photo
+  behind the lower sections. Without `style` the old photo behaviour is unchanged.
+  Fits: blueprint for plumbing, electrical, construction; felt for barbers and bars; graphite for auto and tech;
+  ripples for pools and cleaning; thermal for HVAC; grass for lawn care; landscape or dither for any strong photo.
+- **Palettes:** `"palette": "<name>"` instead of `theme` (theme values still override). `bottle-green` (bone,
+  vermilion), `sand` (terracotta, cobalt), `indigo` (celadon, gold), `sugar-violet` (vanilla, cherry), `pool-blue`
+  (cocoa, solar yellow), `porcelain` (carbon, ultramarine). Two colours set the mood, the third is the accent; text
+  contrast is checked automatically. Moods are listed in `fx.PALETTES`.
+- **Editorial type:** `"type": "editorial"` sets headlines, the wordmark and the ad titles in Instrument Serif (OFL).
+- **Website motion and glass (always on):** sticky frosted header, frosted glass review cards, form and hero frame,
+  a light sweep on the main button, sections that rise in as you scroll, a slow parallax on the hero picture, hover
+  lift. Turned off for people who ask their device for less motion. Screenshots load the page with `#static` so
+  everything shows.
+- **Ad:** headline words rise in one by one; the background style drifts behind the ad and the card.
+- **UX laws in the template:** `hero.proof` puts the star rating under the buttons (social proof at the decision);
+  `hero.cta_note` a short line under the buttons; the form's "What do you need?" is tap-to-choose chips from the
+  services strip with the first one picked (recognition over recall, default effect; set `form_chips` to a list or to
+  `false`); section type `steps` (`items: [{title, text}]`) is a numbered row joined by a line (uniform connectedness).
+  Checklist for every sample: the phone and the main button first (Pareto), one clear group per box (common region),
+  look-alike things that work alike (similarity), no ad-looking banners near the buttons (banner blindness), no
+  instructions needed (paradox of the active user), a standard menu (mental models), three form fields at most
+  (Occam's razor). Anchoring needs prices, so it is never used (no prices on samples).
+- Don't promise what the business has not said (for example "same-day"): steps and notes only repeat their own claims.
 
 ## Licensed songs on his Adobe account (free collection)
 Dirty Hot Rods 487400052 (his pick for body shops), Garage Indie Rock 372214408 (start 16 s),
