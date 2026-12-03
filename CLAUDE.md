@@ -46,6 +46,7 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Every email to a prospect or client is built with the `meridian-client-email` skill, in that layout. Do not hand-write a different one.
 - Before any send, run the skill's diagnostic. Nothing goes out with a FAIL; fix it and run it again.
 - The finished email goes to otis@meridianinterface.com first, exactly as the client will get it. It goes to the client only when he says so.
+- The signature reads "Otis Williams", then "Meridian Interface". No "Owner" title (3 Dec 2026: "Can we take the owner off of the next ones?").
 - It says upgrades and other designs are available, and that he will build what they ask for (website, digital business cards, video ads) and send a quote for exactly that.
 
 ## Where the rest lives

@@ -110,7 +110,7 @@ def main():
           f'<div style="{F};font-size:14px;line-height:20px;color:#e2e8f0;padding-top:14px">Or call <b style="color:#ffffff;white-space:nowrap">{PHONE}</b></div></td></tr></table></td></tr>')
         o.append(f'<tr><td style="padding:0 28px 24px 28px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
           f'<td valign="top" style="padding:0 14px 0 0"><img src="{I(k)}" width="56" height="56" alt="Otis Williams" style="display:block;border:0;border-radius:28px"></td>'
-          f'<td valign="top" style="{F};font-size:14px;line-height:21px;color:{BODY}">Thank you for your time,<br><b style="color:{INK};font-size:15px">Otis Williams</b><br>Owner, Meridian Interface<br>'
+          f'<td valign="top" style="{F};font-size:14px;line-height:21px;color:{BODY}">Thank you for your time,<br><b style="color:{INK};font-size:15px">Otis Williams</b><br>Meridian Interface<br>'
           f'{nowrap(PHONE)}<br><a href="mailto:{EMAIL}" style="color:{ACC}">{EMAIL}</a><br><a href="{SITE}" style="color:{ACC}">meridianinterface.com</a></td></tr></table></td></tr>')
         wm='Each sample carries a SAMPLE watermark, which comes off in the final version.<br><br>' if c.get('watermark_note',True) else ''
         foot=c.get('footer_note','These samples were made by Meridian Interface using photos and information from your public website. If you would rather not hear from me again, reply "no thanks" and I will not email you again.')
@@ -127,7 +127,7 @@ def main():
         t+=[head.upper(),s['text']]+[f'- {b}' for b in s.get('bullets',[])]+[s['url'],'']
     if cards: t+=['SEE IT LIVE: MY OWN CARDS','These are my Meridian Interface digital business cards, live right now. Open one, tap the buttons and turn on the video sound.',f'My business card: {CARD_A}',f'My animated card: {CARD_B}','']
     if order: t+=['WANT SOMETHING DIFFERENT?',c.get('order_1','Every sample here is a starting point. If you would like upgrades or a different style of design, Meridian Interface can do that.')+' '+c.get('order_2','Whether you want a website, digital business cards, video ads or all three, tell me what you have in mind. I will build it for you and send you a quote for exactly what you asked for.'),'']
-    t+=[c.get('closing_title','Like what you see?').upper(),f'{close_bold_plain(c)} {c.get("closing_rest","The samples are free and there is no obligation.")}','','Thank you for your time,','Otis Williams','Owner, Meridian Interface',f'{PHONE} | {EMAIL} | meridianinterface.com','']
+    t+=[c.get('closing_title','Like what you see?').upper(),f'{close_bold_plain(c)} {c.get("closing_rest","The samples are free and there is no obligation.")}','','Thank you for your time,','Otis Williams','Meridian Interface',f'{PHONE} | {EMAIL} | meridianinterface.com','']
     if c.get('watermark_note',True): t+=['Each sample carries a SAMPLE watermark, which comes off in the final version.','']
     t+=[f'Meridian Interface | {EMAIL}',c.get('footer_note','These samples were made by Meridian Interface using photos and information from your public website. If you would rather not hear from me again, reply "no thanks" and I will not email you again.')]
     atts=[{'filename':nm,'mimeType':'image/png' if pth.endswith('.png') else 'image/jpeg','inline':True,

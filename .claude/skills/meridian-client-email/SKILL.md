@@ -38,7 +38,7 @@ So every email to a prospect or client uses this layout, passes the diagnostic, 
 3. Each sample or deliverable: a label ("Sample 1 of 3"), a title, one or two sentences, a picture with a play button, up to three points, one button. Use `"layout": "wide"` for a landscape video and leave it out for an upright one.
 4. "See it live": his own two cards side by side, `meridianinterface.com/card/` and `meridianinterface.com/card/?v=b`. Turn off with `"show_cards": false`.
 5. "Want something different?": upgrades and other designs are available; whatever they want (website, digital business cards, video ads), he builds it and sends a quote for exactly what they asked for. Turn off with `"made_to_order": false`.
-6. A dark closing box with the quote line again and a "Reply for a quote" button, his signature with his photo, and the footer with his email address as the mailing address.
+6. A dark closing box with the quote line again and a "Reply for a quote" button, his signature with his photo (name, then "Meridian Interface", with no "Owner" title: his request, 3 Dec 2026), and the footer with his email address as the mailing address.
 
 For a paying client (a delivery, not samples) set `"item_word": "Delivery"` or similar, `"watermark_note": false`, and replace `quote_plain`, `quote_bold`, `closing_title`, `closing_bold`, `closing_rest`, `closing_button` and `footer_note` with wording that fits. The look stays the same.
 
