@@ -42,7 +42,8 @@ def bg_site_css():
     if not BG: return ''
     ink = T['ink']; glow = f'radial-gradient(ellipse at 85% 15%,{rgba(T["acc"], .28)} 0%,transparent 55%)'
     if FX:
-        hero = f'{glow},linear-gradient(90deg,{rgba(ink, .62)} 0%,{rgba(ink, .28)} 50%,{rgba(ink, 0)} 100%),{FX}'
+        k = {'dither': .86, 'halftone': .8, 'grass': .75, 'landscape': .72, 'thermal': .7}.get(BG['style'], .62)   # busy styles need more shade behind the words
+        hero = f'{glow},linear-gradient(90deg,{rgba(ink, k)} 0%,{rgba(ink, k * .6)} 42%,{rgba(ink, 0)} 100%),{FX}'
         low = (f'linear-gradient(180deg,{rgba(ink, .8)},{rgba(ink, .9)}),url({img(BG["texture"])}) center/cover fixed' if BG.get('texture')
                else f'linear-gradient(180deg,{rgba(ink, .55)},{rgba(ink, .75)}),{FX}')
     else:
