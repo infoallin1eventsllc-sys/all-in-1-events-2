@@ -40,7 +40,7 @@ if BG.get('style') and BG['style'] != 'photo':
     FX, FX_FILES = fx.make_bg(BG['style'], T, f'{out}/fx', os.path.join(src_dir, BG['hero']) if BG.get('hero') else None)
 def bg_site_css():
     if not BG: return ''
-    ink = T['ink']; glow = f'radial-gradient(ellipse at 85% 15%,{rgba(T["acc"], .28)} 0%,transparent 55%)'
+    ink = T['ink']; k = .62; glow = f'radial-gradient(ellipse at 85% 15%,{rgba(T["acc"], .28)} 0%,transparent 55%)'
     if FX:
         k = {'dither': .86, 'halftone': .8, 'grass': .75, 'landscape': .72, 'thermal': .7}.get(BG['style'], .62)   # busy styles need more shade behind the words
         hero = f'{glow},linear-gradient(90deg,{rgba(ink, k)} 0%,{rgba(ink, k * .6)} 42%,{rgba(ink, 0)} 100%),{FX}'
@@ -49,7 +49,8 @@ def bg_site_css():
     else:
         hero = f'{glow},linear-gradient(90deg,{rgba(ink, .93)} 0%,{rgba(ink, .76)} 48%,{rgba(ink, .45)} 100%),url({img(BG["hero"])}) center/cover'
         low = f'linear-gradient(180deg,{rgba(ink, .8)},{rgba(ink, .9)}),url({img(BG.get("texture", BG["hero"]))}) center/cover fixed'
-    return (f'.hero{{position:relative;background:{hero}}}'
+    mob = f'@media (max-width:820px){{.hero{{background:linear-gradient({rgba(ink, k)},{rgba(ink, k * .8)}),{FX}}}}}' if FX else ''
+    return (f'.hero{{position:relative;background:{hero}}}' + mob +
             f'section.block:not(.light):not(.quote){{background:{low}{";background-attachment:fixed" if FX and not BG.get("texture") else ""}}}'
             '.strip{background-image:linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.06),rgba(0,0,0,.12))}'
             f'.grain{{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.09;background:{GRAIN}}}')
@@ -121,7 +122,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:13px}footer 
 """
 # ---- Dec 2026 upgrades: glass surfaces, motion on scroll, social proof, tap-to-choose form, connected steps ----
 SITE_CSS += f"""
-header.bar{{position:sticky;top:0;z-index:30;background:{rgba(T['ink'], .62)};backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);transition:box-shadow .3s}}
+header.bar{{position:sticky;top:0;z-index:30;background:{rgba(T['ink'], .88)};backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);transition:box-shadow .3s}}
 header.bar.stuck{{box-shadow:0 12px 30px -18px #000}}
 section.block:not(.light) .svc>div:not(.hot),section.block:not(.light) .revs>div,.form,.heroimg{{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.035));backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 22px 44px -26px rgba(0,0,0,.75)}}
 .heroimg{{padding:8px;border-radius:16px}}.heroimg img{{box-shadow:none}}
@@ -235,7 +236,7 @@ ad = f"""<!doctype html><html><head><meta charset="utf-8"><style>{FONTS}{theme_c
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),ez=x=>1-Math.pow(1-cl(x,0,1),3),$=id=>document.getElementById(id);
 const P={json.dumps(P)},T={json.dumps(TT)},G={json.dumps(TG)},END={END};
 window.render=function(t){{
- const bx=document.querySelector('.bgx img, .bgx .fxl');if(bx)bx.style.transform='scale('+(1+.06*t/15)+') translateY('+(-1.2*t)+'px)';
+ const bx={'true' if BG.get('style') in ('dither', 'halftone') else 'false'}?null:document.querySelector('.bgx img, .bgx .fxl');if(bx)bx.style.transform='scale('+(1+.06*t/15)+') translateY('+(-1.2*t)+'px)';
  P.forEach(([id,a,b])=>{{const el=$(id);const o=cl((t-a)/.3,0,1);el.style.opacity=t>=a&&t<b+.3?o:0;el.style.zIndex=Math.round(a*10);el.style.transform='scale('+(1.04+.06*cl((t-a)/(b-a),0,1.2))+')'}});
  G.forEach(([id,a,b])=>{{$(id).style.opacity=t>=a&&t<b?1:0}});
  T.forEach(([id,a,b])=>{{const el=$(id);const o=cl((b-t)/.25,0,1);el.style.opacity=t>=a&&t<b?o:0;
