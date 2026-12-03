@@ -63,7 +63,10 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
    `media_import_url` then curl from cloudfront), write 2 or 3 findings that are checked
    against the page's own HTML (see the samples skill: the Minette lesson), build the three
    samples with a look of their own: a different layout, type, colours and motion for each niche,
-   never the previous lead's design (Otis, 3 Dec), run `shots.cjs`
+   never the previous lead's design (Otis, 3 Dec).
+   If their own website is already good, skip the website sample and make a second video ad
+   of a different kind of marketing instead (for example social proof from their own reviews,
+   an offer, a before-and-after), with its own look and music (Otis, 3 Dec, Katy Cleaning), run `shots.cjs`
    and look at every picture, then `videos.sh`.
 4. Store the three MP4s in his Google Drive folder "Meridian Samples" (id 1FE3Eyb5dUsyGt4HC0Y71uBTFzpzwKpKs):
    Google Drive `create_file` with `base64Content` set to `sha256:<hash>:<path>`, `contentMimeType`
