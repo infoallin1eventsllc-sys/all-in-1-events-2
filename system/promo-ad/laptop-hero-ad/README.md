@@ -11,3 +11,14 @@ He prefers this website version to the earlier Higgsfield cut on his laptop.
   ending crops y=270 (4:5) and y=330 (1:1, 16:9 with the outer 4 px columns stretched to the edges, no blur).
 - No credits used. Build: `node plates.cjs && ./build.sh` in a work folder holding the two fonts from the website's `public/fonts/`.
 - Shown to Otis: https://claude.ai/artifact/Lkq47wKVQVXaA94aFW8kmJ (files also sent in chat). Not posted by us.
+
+## Voice at the logo (4 Dec, round 2)
+
+Otis: "There should be a voice at the end of the ad that says Meridian Interface in a woman's voice when the M lights up."
+- vidIQ voice Sarah (`EXAVITQu4vr4xnSDxMaL`), three takes in one job (28 vidIQ credits, 13 left until the 6 Dec reset):
+  `voice/take1.mp3` plain, `take2.mp3` with a pause, `take3.mp3` confident ([confident] tag). About -16 LUFS each.
+- The M starts to light at 0.43 s into the clean ending and peaks at 0.73 s; the voice starts at 0.47 s (12.87 s in the ad;
+  take 3 has 0.14 s of lead-in, so 12.73 s). Cross-fade shortened to 0.4 s so the flash lands on clean navy.
+- Voice at 0 dB over the film's ring-out (about -21 dB RMS and falling there). Mix -15.8 LUFS, peak -1.4 dBFS.
+- `VOICE=voice/takeN.mp3 VDELAY=ms TAG=-takeN ONLY=9x16 ./build.sh` builds one take; default build uses take 1 for all four shapes.
+- Waiting on Otis's pick of take.
