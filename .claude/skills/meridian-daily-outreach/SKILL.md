@@ -66,6 +66,8 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
    never the previous lead's design (Otis, 3 Dec).
    Design with the `meridian-design-playbook` skill: a named style for the niche, one accent, two or
    three motion effects for the trade (Otis, 4 Dec).
+   Start each design from two or three references for the trade (Mobbin, 21st.dev, Raylight; the playbook's
+   "Finding more"), and use the kit's hero layouts, motion library and sound effects (samples skill, 4 Dec).
    If their own website is already good, skip the website sample and make two different video
    ads (two kinds of marketing, for example the problem you solve and social proof from their
    own reviews, each with its own look and music) and two different live digital cards (two

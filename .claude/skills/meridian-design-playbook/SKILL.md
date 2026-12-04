@@ -223,7 +223,23 @@ for mood only, credited in our notes. Mockup scenes (signage, stationery, object
 or drawn in code; never use a paid mockup template or another studio's board. Generated mockup scenes need Otis's
 yes and approval (Higgsfield rule). A board made for a prospect carries the SAMPLE / MERIDIAN INTERFACE watermark.
 
-## 10. Earlier lessons still in force
+## Finding more: references for every build, and where new upgrades come from
+**Every build starts from references** (the first "unslop" fix): before designing a lead, pull two or three
+references for that trade and match or combine their styling, never their artwork or words.
+- Mobbin (connected): `search_screens` for real, shipped app and web screens by pattern (for example "booking form",
+  "service pricing page", "before and after gallery").
+- 21st.dev (connected): `search` / `get_inspiration` for current UI sections (hero, pricing, testimonials, galleries)
+  with thumbnails; use the structure, keep our fonts and colours.
+- Raylight (connected): `search_motion_references` for motion ideas by mood.
+- Unsplash (connected): mood photos when the client's own photos are thin.
+Write the references used in the lead's `design` line (site or screen name only).
+**Where Otis can find more upgrades to send:** reels from Charles Liu, Kienobi, Zakaria Ourhou, Logan Forsyth and
+UIUXMaestro; free galleries godly.website, awwwards.com, land-book.com, lapa.ninja and siteinspire.com (websites),
+behance.net (whole brand identities like Evohomes), tympanus.net/codrops (web effects with free code), Google Fonts
+and fontshare.com (free fonts), his Adobe Fonts and Adobe Stock free collection (fonts, photos, music, sound).
+Anything he sends is read, checked against the rights rule, and added here.
+
+## 11. Earlier lessons still in force
 Background styles, three-colour palettes, editorial type, glass and scroll motion, and the UX-law checklist are in
 `meridian-prospect-samples` ("Styles, palettes and motion"). Every prospect sample still carries the SAMPLE /
 MERIDIAN INTERFACE watermark; no prices anywhere.
