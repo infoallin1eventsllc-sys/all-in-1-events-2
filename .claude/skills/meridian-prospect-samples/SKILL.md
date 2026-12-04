@@ -98,6 +98,32 @@ glass and scroll effects). Code in `scripts/fx.py` and `scripts/build.py`; all f
   (Occam's razor). Anchoring needs prices, so it is never used (no prices on samples).
 - Don't promise what the business has not said (for example "same-day"): steps and notes only repeat their own claims.
 
+## Accent colour, 20 styles, 20 motion effects (4 Dec 2026)
+From three reels Otis sent to sharpen the designs.
+- **Accent: less than you think.** Two calm colours set the mood; the accent goes on one thing only (one headline
+  word, one stripe, the main button or the product). Examples from the reel: violet and white + electric cyan on one
+  word ("where you end up at 2 a.m."), ice blue and navy + cherry red on the product only ("now it looks comfy"),
+  white and graphite + one line of signal red ("now you feel the speed"). Check every sample: if the accent covers more
+  than about a tenth of the screen, cut it back. When the business's own brand colour is loud, it is the accent, not
+  the background (exception: a full-colour slide used as a hit, held for a beat).
+- **20 graphic styles, so no two niches look alike:** minimalism, maximalism, futuristic, vector art, collage, retro,
+  cyberpunk, pop art, glassmorphism, clay style, pixel art, editorial, Y2K, Swiss design, surreal, bohemian,
+  Victorian, graffiti, aurora, handwritten. Starting fits: graffiti or retro for barbers and streetwear; pop art or
+  collage for food trucks and BBQ; Swiss or editorial for law, accounting, real estate; clay style for dentists,
+  daycares, kids; glassmorphism or futuristic for tech and auto; aurora for spas and wellness; handwritten or
+  Victorian for bakeries and cafes; bohemian for florists and yoga; Y2K for salons and nails; maximalism for events;
+  minimalism or Swiss for premium trades. Name the chosen style in the lead's `design` line; never repeat the
+  previous lead's style.
+- **20 motion effects** (what each is for): zoom through (intros), pop-in (new items), liquid transition (switching
+  products), count-up (stats), particles (backgrounds), mask transition (opening a project), kinetic typography (big
+  headlines), shape morph (icon swaps), parallax (fakes depth), glitch (edgy brands), burst (rewards a tap), shape
+  transition and typewriter (hide a load), motion trail (feels fast), flip (saves space, two sides), liquid motion
+  (hover), line draw (charts, maps, routes), overshoot (feels less robotic), light sweep (feels premium), impact shake
+  (gives weight to a stamp or a big number). Already in the kit: count-up, pop-in with overshoot (the `back` easing),
+  shape-transition bar wipes, kinetic headlines, parallax and light sweep on the site, stamps. Use two or three per ad,
+  matched to the niche (impact shake for a roofer's "hail damage" stamp, line draw for a plumber's pipe or a mover's
+  route, light sweep for a salon or a car detailer, glitch only for edgy brands), never all at once.
+
 ## Licensed songs on his Adobe account (free collection)
 Dirty Hot Rods 487400052 (his pick for body shops), Garage Indie Rock 372214408 (start 16 s),
 Epic Rock Trailer 513024860, Epic Energy Trap 526743236, Retro Groove 2244550836 (start 10 s),
