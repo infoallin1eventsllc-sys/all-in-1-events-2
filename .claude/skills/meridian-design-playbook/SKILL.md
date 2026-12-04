@@ -1,11 +1,11 @@
 ---
 name: meridian-design-playbook
-description: Otis's design playbook for every Meridian Interface visual (client websites, mockups, video ads, live digital cards, social graphics, his own site). Carries the accent-colour rule, 20 named graphic styles matched to niches with how to build each without copying anyone's artwork, 20 named motion effects with what each is for and ready easing code, and the rules on artwork rights and Higgsfield. Use whenever designing, styling, animating or reviewing anything visual for Otis or a client, when he names a style ("make it graffiti", "Swiss", "Y2K", "clay"), a motion effect ("count-up", "light sweep", "impact shake"), says "upgrade the design", "make it less flat", "different style for this niche", or asks which style or animation fits a business. Works with the Impeccable skill (vocabulary and anti-slop) and meridian-brand (his own logo and colours).
+description: Otis's design playbook for every Meridian Interface visual (client websites, mockups, video ads, live digital cards, social graphics, his own site). Carries the accent-colour rule, 20 named graphic styles matched to niches, a brand identity system (logo, mark, colour, pattern, type, signage, stationery, mockups), typography by job, an unslop list with how to build each without copying anyone's artwork, 40 named motion effects with what each is for and ready easing code, and the rules on artwork rights and Higgsfield. Use whenever designing, styling, animating or reviewing anything visual for Otis or a client, when he names a style ("make it graffiti", "Swiss", "Y2K", "clay"), a motion effect ("count-up", "light sweep", "impact shake"), says "upgrade the design", "make it less flat", "different style for this niche", asks which style or animation fits a business, or asks for a brand identity, brand kit, brand board, logo and logo mark, colour system, brand pattern, typography, signage, stationery or brand mockups. Works with the Impeccable skill (vocabulary and anti-slop) and meridian-brand (his own logo and colours).
 ---
 
 # Meridian design playbook
 
-Built from design reels Otis sent (3 and 4 Dec 2026) to raise the level of every sample and client build. Use it
+Built from design reels Otis sent (3 and 4 Dec 2026; a second set of seven on 4 Dec) to raise the level of every sample and client build. Use it
 with Impeccable (name the mode, avoid AI-default looks) and, for his own brand, meridian-brand.
 
 ## Rights: take the idea, never the artwork
@@ -24,6 +24,15 @@ button, the product).
 - White + graphite feels sleek but grey; one line of signal red: "now you feel the speed".
 Checks: the accent covers about a tenth of the screen or less; it marks what you want tapped or remembered; a
 loud brand colour becomes the accent, not the background (a full-colour slide may be used as a beat, held briefly).
+
+More tested trios (two calm colours + the accent, from the second set of reels):
+- Dust blue + midnight navy, calm but cool; sunset orange accent: "now people actually click".
+- Oxblood + apricot, warm but sleepy; electric cyan: "now nobody scrolls by".
+- Chalk white + ink black, sharp but too safe; acid green: "now it's worth paying for".
+- Butter yellow + espresso; cobalt blue feels electric. Black + lilac; lava orange feels wild. Cream + charcoal;
+  electric blue feels sharp and modern.
+- Four-colour palettes that work: sky blue / apple red / white; beige / royal blue / burgundy; periwinkle / vanilla /
+  lime; moss / pastel purple / rose pink.
 
 ## 2. Twenty graphic styles, matched to niches
 Never give two niches the same style, never repeat the previous lead's style, and name the style in the notes.
@@ -54,7 +63,7 @@ Never give two niches the same style, never repeat the previous lead's style, an
 Body text stays plain and readable in every style; the style lives in headlines, backgrounds and shapes. Use only
 fonts with an open licence (Google Fonts / OFL).
 
-## 3. Twenty motion effects, and what each is for
+## 3. Forty motion effects, and what each is for
 | Effect | What it does | Use it for |
 |---|---|---|
 | Zoom through | Camera dives into something and out the other side | Intros |
@@ -97,6 +106,67 @@ const back=x=>{x=cl(x,0,1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow
 // flip:         card.style.transform=`perspective(900px) rotateY(${180*io((t-a)/.6)}deg)`; // backface-visibility hidden
 ```
 
+Twenty more effects (second motion reel), same rule of two or three per piece:
+shatter (glass cracks and flies off: a dramatic reveal), exploded view (a product splits into its layers: show
+what's inside, e.g. a roof's layers, a water heater), text scramble (letters shuffle then lock: tech, security),
+pixelate (blocks then sharp: before/after, retro), page curl (peels like paper: menus, flyers, stationery), wave text
+(letters rise and fall in turn: playful brands), cube transition (next screen turns in like a cube side: switching
+services), kaleidoscope (mirrored pattern from the middle: events, salons), text mask (photo or video shows through
+the letters: big headlines with their own work inside), push transition (new scene shoves the old one out),
+variable font animation (letters grow bolder or thinner smoothly), motion path (follows a drawn route: delivery,
+movers, service area), blinds transition (opens through thin strips: window-blind and shutter trades), repeater (one
+shape copied around a circle: loaders, badges), text on a path (text follows a curve: stamps, seals, circular
+logos), stop-motion style (choppy, about 8 frames a second, feels hand-made: bakeries, crafts), wiggle (small
+endless shakes: attention on a button), ping-pong loop (plays forward then back: card backgrounds), line boil
+(hand-drawn lines wobble every frame: handwritten style), split screen (several scenes at once: before/after, team).
+
+## 3b. Typography: match the font to the job, two typefaces at most
+Pick by what the piece does, then stick to two families per project. Only open-licence fonts (Google Fonts / OFL,
+or Fontshare's free licence); for well-known paid fonts use the free look-alike.
+| Job | Fonts from the reel | Free to use here |
+|---|---|---|
+| Talking-head reels, loud headlines | Anton, Bebas Neue, Switzer, a script | Anton, Bebas Neue, Switzer (Fontshare) |
+| Storytelling, premium, editorial | Playfair Display, Garamond, Inter, Fraunces | Playfair Display, EB Garamond, Inter, Fraunces |
+| Educational, explainers, clean UI | Helvetica, SF Pro, Sequel | Inter, Hanken Grotesk (Helvetica-like) |
+| Carousels, modern social | Coolvetica, Syne, Satoshi, Outfit | Syne, Satoshi (Fontshare), Outfit |
+| Cinematic, luxury | Cinzel, Epic Pro, Bodoni, a script | Cinzel, Bodoni Moda |
+| Subtitles and captions | Montserrat, Poppins, Sequel, Futura | Montserrat, Poppins, Jost (Futura-like) |
+
+## 3c. Unslop: the AI-default looks to avoid unless the brand asks for them
+From "how to unslop your designs": tags and pills everywhere, lots of italic words, Instrument Serif by default,
+tight negative letter-spacing, over-detailed UI, too many dividers, many shades and opacities of one colour, boxes
+inside boxes, overly detailed diagrams, wordy or repeated text, breadcrumbs, numbered sections, eyebrow labels,
+dithering, ASCII pictures, squircles, too much monospace, ALL-CAPS subtitles, gradient backgrounds, full stops in
+titles. Our kit has some of these (editorial serif, dither background, eyebrow labels): use them only when the
+style calls for it, never as the default. His three fixes: start from a reference he likes (match or combine its
+styling), choose the fonts and colours on purpose, and make a few variants to mix and match into a design system.
+
+## 3d. Brand identity system (the brand board)
+What a full identity has, in this order (from the Evohomes brand board). Use it for a client who asks for branding,
+for a logo refresh, or to present any brand on one page. Build it as HTML/SVG pages (one per part, 16:9, white
+board with the part's name top left, a two-line note under it, the visual on the right).
+1. **Primary logo:** the full wordmark (name set in the brand font, one small custom touch), shown on the brand
+   colour and on a photo. Clear space and minimum size noted.
+2. **Logo mark:** the short symbol (often the first letter with the same custom touch) for app icons, avatars,
+   favicons, stamps. Shown in a 2x2: brand colour, dark, light, and reversed.
+3. **Tone and mood:** a grid of photos and one line of words that says how the brand feels (e.g. "Where living
+   meets art"). This sets the photography direction: light, colour, subjects, crop.
+4. **Colour system:** a primary colour, a dark, a light, a neutral and one accent, with HEX (and RGB/CMYK for print)
+   and where each is used. The accent rule above applies.
+5. **Brand pattern:** one repeating graphic built from the logo mark or a line from it (waves, arcs, stripes),
+   for backgrounds, packaging, uniforms, social posts. SVG `<pattern>` so it tiles at any size.
+6. **Typography:** the official font(s), at most two, with the type scale (headline, subhead, body, caption) and a
+   sample paragraph.
+7. **Signage design:** the logo on a storefront, wall sign or vehicle, shown in a real setting.
+8. **Stationery design:** business card (front and back), letterhead, envelope, email signature; matches his
+   meridian-brand and digital-card rules for live cards.
+9. **Brand mockups:** the identity applied to real objects (cards, tote, shirt, cup, phone screen, truck, yard sign),
+   shown in a grid.
+Photography rules for the board: use the client's own photos where they are good; otherwise free Unsplash photos
+for mood only, credited in our notes. Mockup scenes (signage, stationery, objects) are built from free mockup photos
+or drawn in code; never use a paid mockup template or another studio's board. Generated mockup scenes need Otis's
+yes and approval (Higgsfield rule). A board made for a prospect carries the SAMPLE / MERIDIAN INTERFACE watermark.
+
 ## 4. Earlier lessons still in force
 Background styles, three-colour palettes, editorial type, glass and scroll motion, and the UX-law checklist are in
 `meridian-prospect-samples` ("Styles, palettes and motion"). Every prospect sample still carries the SAMPLE /
@@ -107,4 +177,6 @@ MERIDIAN INTERFACE watermark; no prices anywhere.
 - One accent, used on one thing.
 - Two or three motion effects, each with a reason.
 - Nothing copied from anyone else's artwork; any Higgsfield picture approved by Otis.
+- Two typefaces at most, chosen for the job, open licence.
+- Nothing from the unslop list used by default.
 - Impeccable's anti-slop check passed; text readable on a phone.
