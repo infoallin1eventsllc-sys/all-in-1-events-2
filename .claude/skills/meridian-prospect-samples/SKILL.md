@@ -103,6 +103,29 @@ Use the `meridian-design-playbook` skill on every sample: one accent on one thin
 niche (never the previous lead's), two or three motion effects chosen for the trade, nothing copied from anyone
 else's artwork. Name the style in the lead's `design` line.
 
+## Kit upgrades: layouts, motion library, sound effects (4 Dec 2026)
+- **Website hero layouts:** `hero.layout` in config.json, one per lead, never the previous lead's:
+  `default` (words left, framed photo right), `split` (photo fills the right half edge to edge), `central` (one
+  product in the middle with space around it, one line, one button: best with a cut-out product photo), `splittype`
+  (two giant words `hero.words: [a, b]`, the photo between them, `hero.left` / `hero.right` small lines),
+  `circle` (photo fills the hero, a clear circle of it in the middle; `hero.pos` sets the focus), `frame` (photo fills
+  the hero, every word inside a plain frame), `editorial` (big headline left, four picture columns with titles above
+  some and below others: `hero.tiles: [[photo, title] x4]`). Checked at desktop and phone width (4 Dec).
+- **Editorial gallery:** a `gallery` section with `"style": "editorial"` lays pictures out in mixed sizes, and
+  `"big": "WORD"` adds a huge word cropped off the bottom edge.
+- **Motion library:** `scripts/motion.js` (copied into `out/ad/` by build.py; copy it next to any hand-built ad.html
+  and load it with `<script src="motion.js">`). `M.pop, rise, count, shake, draw, sweep, type, scramble, wave, mask,
+  blinds, flip, push, glitch, wiggle, explode, along, burst`, plus the easings. Every call is a pure function of `t`,
+  so frames render in any order. Pick two or three per ad from the design playbook.
+- **Sound effects (ours, synthesised, free):** `assets/sfx/` holds pop, whoosh, hit, tick, count, shine, glitch,
+  riser, flash, flip, type (`python3 scripts/sfx.py make` rebuilds them, all levelled to the same peak). In an ad,
+  declare cues once at load (not inside render): `M.cue(3.1,'whoosh',-3)`. `render-ad.cjs` saves `cues.json`;
+  `videos.sh` then mixes the effects over the song automatically (`sfx.py mix`). Template ads get a whoosh on each
+  scene change, a shine and a pop on the end card (`"ad": {"sfx": false}` turns them off). Gains: -1 to -5 dB reads
+  clearly over the music without clipping (measured 4 Dec). Hand-built ads: same `M.cue` calls, then
+  `python3 scripts/sfx.py mix <ad_dir> <song> <start> <audio.m4a>` and mux that audio.
+- Ads already sent or waiting are not re-made with these (Otis, 4 Dec: upgrades are for the next projects).
+
 ## Licensed songs on his Adobe account (free collection)
 Dirty Hot Rods 487400052 (his pick for body shops), Garage Indie Rock 372214408 (start 16 s),
 Epic Rock Trailer 513024860, Epic Energy Trap 526743236, Retro Groove 2244550836 (start 10 s),

@@ -150,11 +150,86 @@ if EDIT:
 .mark{{letter-spacing:.02em;text-transform:none;font-size:28px}}.steps b{{font-size:26px}}.quote p{{font-size:42px}}
 @media (max-width:820px){{h1{{font-size:48px}}h2{{font-size:38px}}.mark{{font-size:22px}}}}"""
 REVEAL_JS = """(function(){var st=location.hash=='#static'||matchMedia('(prefers-reduced-motion: reduce)').matches;
-var sel='section.block .eyebrow,section.block h2,section.block .sub,.svc>div,.revs>div,.gal>img,.feature>img,.feature .side img,.cards>div,.steps li,.contact>div,.quote p';
+var sel='section.block .eyebrow,section.block h2,section.block .sub,.svc>div,.revs>div,.gal>img,.galx>img,.feature>img,.feature .side img,.cards>div,.steps li,.contact>div,.quote p';
 document.querySelectorAll(sel).forEach(function(e){var i=[].indexOf.call(e.parentNode.children,e);e.classList.add('rv');e.style.setProperty('--d',Math.min(i,6)*.09+'s')});
 var els=document.querySelectorAll('.rv');if(st){els.forEach(function(e){e.classList.add('in')});document.querySelectorAll('.hero *').forEach(function(e){e.style.animation='none'});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)});
 var hi=document.querySelector('.heroimg'),hb=document.querySelector('header.bar');addEventListener('scroll',function(){var y=scrollY;if(hi&&y<900)hi.style.transform='translateY('+(y*-.07)+'px)';hb.classList.toggle('stuck',y>40)},{passive:true})})();"""
+# ---- Dec 2026 layouts (design playbook): hero "layout" and an editorial gallery ----
+SITE_CSS += """
+.hx>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.hx>:nth-child(2){animation-delay:.08s}.hx>:nth-child(3){animation-delay:.16s}.hx>:nth-child(n+4){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){.hx>*{animation:none}}
+.hero.central .wrap,.hero.circle .wrap{grid-template-columns:1fr}.hero.central .wrap{gap:0}.hero.central h1{margin-top:10px}.hero.splittype .wrap{display:block}
+/* split: picture fills the right half edge to edge, words on the left */
+.hero.split{padding:0}.hero.split .hs{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.hero.split .hx{align-self:center;padding:64px 56px 64px max(28px,calc((100vw - 1160px)/2 + 28px))}.hero.split .pic{position:relative;overflow:hidden}
+.hero.split .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* central: one product in the middle with space around it, one heading, one line, one button */
+.hero.central .wrap{display:grid;justify-items:center;text-align:center;padding-block:56px 72px}.hero.central .pic{width:min(520px,86%);margin:34px 0 30px}
+.hero.central .pic img{width:100%;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}.hero.central h1{font-size:40px;max-width:20ch}.hero.central .lede{margin-inline:auto}
+.hero.central .cta{justify-content:center}
+/* splittype: two big words, the picture in the gap, small words either side */
+.hero.splittype{overflow:hidden}.hero.splittype .wrap{padding-block:40px 56px}.st-w{display:block;font:800 clamp(64px,13.5vw,190px)/.86 var(--display);letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap}
+.st-w.b{text-align:right;color:var(--hi)}.st-mid{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:28px;align-items:center;margin:18px 0}
+.st-mid .pic img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}.st-mid p{margin:0;color:var(--soft);font-size:15px}.st-mid .r{text-align:right}
+/* circle: photo fills the frame, a clear circle of it in the middle, small words at the edges */
+.hero.circle{position:relative;min-height:680px;overflow:hidden;display:grid}.hero.circle .bgp{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.42) saturate(.8) blur(2px);transform:scale(1.04)}
+.hero.circle .ring{position:absolute;left:50%;top:50%;width:min(400px,62vw);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background-size:cover;background-position:center;box-shadow:0 0 0 1.5px rgba(255,255,255,.7),0 40px 80px -30px #000}
+.hero.circle .wrap{position:relative;display:grid;grid-template-rows:auto 1fr auto;padding-block:48px;width:100%}.hero.circle h1{font-size:42px;max-width:14ch}
+.hero.circle .foot{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;position:relative;z-index:2}.hero.circle{min-height:760px}.hero.circle .ring{top:47%;width:min(360px,58vw)}.hero.circle .lede{max-width:34ch;margin:0}
+/* frame: photo fills the screen, a plain frame in the middle holds every word */
+.hero.frame{position:relative;min-height:700px;display:grid;place-items:center;overflow:hidden}.hero.frame .bgp{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.5)}
+.hero.frame .fr{position:relative;width:min(760px,86%);border:1.5px solid rgba(255,255,255,.85);padding:56px 48px;text-align:center;display:grid;justify-items:center}.hero.frame .cta{justify-content:center}
+.hero.frame .fr .eyebrow{color:#fff;opacity:.85}
+/* editorial: big headline and one short paragraph on the left, four columns of pictures with titles above some and below others */
+.hero.editorial .wrap{display:grid;grid-template-columns:1fr 1.7fr;gap:48px;padding-block:64px 72px;align-items:start}.hero.editorial h1{font-size:60px}
+.ed-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.ed-cols figure{margin:0;display:grid;gap:8px;align-content:start}.ed-cols figure:nth-child(even){margin-top:64px}
+.ed-cols img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}.ed-cols figcaption{font:700 13px/1.3 var(--body);letter-spacing:.04em;color:var(--soft)}
+/* editorial gallery: pictures of different sizes, one short paragraph, huge cropped word at the bottom */
+.galx{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:120px;grid-auto-flow:dense;gap:12px;margin-top:34px}.galx img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.galx img:nth-child(6n+1){grid-column:span 3;grid-row:span 3}.galx img:nth-child(6n+2){grid-column:span 3;grid-row:span 2}.galx img:nth-child(6n+3){grid-column:span 2;grid-row:span 2}
+.galx img:nth-child(6n+4){grid-column:span 1;grid-row:span 1}.galx img:nth-child(6n+5){grid-column:span 2;grid-row:span 2}.galx img:nth-child(6n){grid-column:span 2;grid-row:span 2}
+.bigword{overflow:hidden;margin:34px -28px -76px;line-height:.78}.bigword span{display:block;font:800 clamp(90px,19vw,280px)/.8 var(--display);letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap;transform:translateX(-2%);opacity:.92}
+@media (max-width:820px){.hero.split .hs{grid-template-columns:1fr;min-height:0}.hero.split .pic{min-height:320px;order:-1}.hero.split .hx{padding:32px 18px 44px}
+.st-mid{grid-template-columns:1fr}.st-mid .r{text-align:left}.hero.circle{min-height:0;padding-top:28px}.hero.circle .ring{position:relative;left:auto;top:auto;transform:none;margin:0 auto;width:64vw}.hero.circle .wrap{padding-block:24px 40px}.hero.circle .wrap>div:nth-child(2){display:none}.hero.circle h1{font-size:32px}.hero.frame .fr{padding:40px 22px}
+.hero.editorial .wrap{grid-template-columns:1fr}.hero.editorial h1{font-size:40px}.ed-cols{grid-template-columns:1fr 1fr}.ed-cols figure:nth-child(even){margin-top:32px}
+.galx{grid-template-columns:repeat(2,1fr);grid-auto-rows:110px}.galx img{grid-column:span 1!important;grid-row:span 1!important}.galx img:nth-child(3n+1){grid-column:span 2!important;grid-row:span 2!important}.bigword{margin:24px -18px -52px}}
+"""
+
+def hero_html(h):
+    """hero 'layout': default | split | central | splittype | circle | frame | editorial (see the design playbook)."""
+    L = h.get('layout', 'default')
+    eb = f'<div class="eyebrow">{e(h["eyebrow"])}</div>' if h.get('eyebrow') else ''
+    cta2 = f'<a class="btn line" href="#{h.get("cta2_to","contact")}">{e(h["cta2"])}</a>' if h.get('cta2') else ''
+    cta = f'<div class="cta"><a class="btn acc" href="#contact">{e(h["cta1"])}</a>{cta2}</div>'
+    extra = (f'<p class="note">{e(h["cta_note"])}</p>' if h.get('cta_note') else '') + (f'<div class="proof"><b>★★★★★</b><span>{e(h["proof"])}</span></div>' if h.get('proof') else '')
+    words = f'{eb}<h1>{e(h["h1"])}</h1><p class="lede">{e(h["lede"])}</p>{cta}{extra}'
+    pic = f'<img src="{img(h["img"])}" alt="{e(h["alt"])}">'
+    if L == 'split':
+        return f'<section class="hero split"><div class="hs"><div class="hx">{words}</div><div class="pic">{pic}</div></div></section>'
+    if L == 'central':
+        return f'<section class="hero central"><div class="wrap hx">{eb}<h1>{e(h["h1"])}</h1><div class="pic">{pic}</div><p class="lede">{e(h["lede"])}</p><div class="cta"><a class="btn acc" href="#contact">{e(h["cta1"])}</a></div></div></section>'
+    if L == 'splittype':
+        a, b = h['words']
+        return (f'<section class="hero splittype"><div class="wrap hx"><span class="st-w">{e(a)}</span>'
+                f'<div class="st-mid"><p>{e(h.get("left", h.get("eyebrow", "")))}</p><div class="pic">{pic}</div><p class="r">{e(h.get("right", ""))}</p></div>'
+                f'<span class="st-w b">{e(b)}</span><h1 style="font-size:28px;margin-top:26px">{e(h["h1"])}</h1><p class="lede">{e(h["lede"])}</p>{cta}{extra}</div></section>')
+    if L == 'circle':
+        u = img(h['img']); pos = h.get('pos', '50% 50%')
+        return (f'<section class="hero circle"><div class="bgp" style="background-image:url({u});background-position:{pos}"></div>'
+                f'<div class="ring" style="background-image:url({u});background-position:{pos}" role="img" aria-label="{e(h["alt"])}"></div>'
+                f'<div class="wrap hx"><div>{eb}<h1>{e(h["h1"])}</h1></div><div></div><div class="foot"><p class="lede">{e(h["lede"])}</p>{cta}</div></div></section>')
+    if L == 'frame':
+        u = img(h['img'])
+        return (f'<section class="hero frame"><div class="bgp" style="background-image:url({u});background-position:{h.get("pos", "50% 50%")}" role="img" aria-label="{e(h["alt"])}"></div>'
+                f'<div class="fr hx">{eb}<h1>{e(h["h1"])}</h1><p class="lede" style="margin-inline:auto">{e(h["lede"])}</p>{cta}{extra}</div></section>')
+    if L == 'editorial':
+        figs = ''.join((f'<figure><figcaption>{e(t)}</figcaption><img src="{img(i)}" alt="{e(t)}"></figure>' if k % 2 == 0 else
+                        f'<figure><img src="{img(i)}" alt="{e(t)}"><figcaption>{e(t)}</figcaption></figure>') for k, (i, t) in enumerate(h['tiles'][:4]))
+        return f'<section class="hero editorial"><div class="wrap"><div class="hx">{words}</div><div class="ed-cols">{figs}</div></div></section>'
+    cap = f'<span>{e(h["cap"])}</span>' if h.get('cap') else ''
+    return f'<section class="hero"><div class="wrap"><div>{words}</div><div class="heroimg">{pic}{cap}</div></div></section>'
+
 def sec(s):
     t = s['type']; cls = 'block light' if s.get('light') else 'block'
     idp = f' id="{s["id"]}"' if s.get('id') else ''
@@ -166,6 +241,8 @@ def sec(s):
         body = '<div class="cards">' + ''.join(f'<div><img src="{img(c["img"])}" alt="{e(c["alt"])}"><h3>{e(c["title"])}</h3><p>{e(c["text"])}</p></div>' for c in s['cards']) + '</div>'
     elif t == 'services':
         body = '<div class="svc">' + ''.join(f'<div{" class=hot" if c.get("hot") else ""}><b>{e(c["title"])}</b><ul>' + ''.join(f'<li>{e(i)}</li>' for i in c['items']) + '</ul></div>' for c in s['cols']) + '</div>'
+    elif t == 'gallery' and s.get('style') == 'editorial':
+        body = '<div class="galx">' + ''.join(f'<img src="{img(a)}" alt="{e(b)}">' for a, b in s['imgs']) + '</div>' + (f'<div class="bigword" aria-hidden="true"><span>{e(s["big"])}</span></div>' if s.get('big') else '')
     elif t == 'gallery':
         body = '<div class="gal">' + ''.join(f'<img src="{img(a)}" alt="{e(b)}">' for a, b in s['imgs']) + '</div>'
     elif t == 'reviews':
@@ -182,10 +259,7 @@ site = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <div class="top"><div class="wrap"><span>{e(c['topbar'][0])}</span><span>{e(c['topbar'][1])}</span></div></div>
 <header class="bar"><div class="wrap"><a class="mark" href="#">{mark(c['mark_a'], c.get('mark_b'))}</a>
 <nav class="main">{''.join(f'<a href="#{a}">{e(b)}</a>' for a, b in c['nav'])}</nav><a class="btn acc" href="#contact">{e(c['phone'])}</a></div></header>
-<section class="hero"><div class="wrap"><div><div class="eyebrow">{e(h['eyebrow'])}</div><h1>{e(h['h1'])}</h1><p class="lede">{e(h['lede'])}</p>
-<div class="cta"><a class="btn acc" href="#contact">{e(h['cta1'])}</a><a class="btn line" href="#{h.get('cta2_to','contact')}">{e(h['cta2'])}</a></div>
-{f'<p class="note">{e(h["cta_note"])}</p>' if h.get('cta_note') else ''}{f'<div class="proof"><b>★★★★★</b><span>{e(h["proof"])}</span></div>' if h.get('proof') else ''}</div>
-<div class="heroimg"><img src="{img(h['img'])}" alt="{e(h['alt'])}">{f'<span>{e(h["cap"])}</span>' if h.get('cap') else ''}</div></div></section>
+{hero_html(h)}
 <div class="strip"><div class="wrap">{''.join(f'<span>{e(x)}</span>' for x in c['strip'])}</div></div>
 {''.join(sec(s) for s in c['sections'])}
 <section class="block" id="contact"><div class="wrap"><div class="eyebrow">{e(ct['eyebrow'])}</div><h2>{e(ct['h2'])}</h2>
@@ -229,12 +303,13 @@ ad = f"""<!doctype html><html><head><meta charset="utf-8"><style>{FONTS}{theme_c
 #end .l{{margin-top:18px;font:600 21px "Inter";color:var(--soft)}}#end .p{{margin-top:30px;font:800 46px "Hanken Grotesk";background:var(--acc);color:var(--acctext);padding:14px 26px;border-radius:10px}}#end .s{{margin-top:22px;font:600 21px "Inter"}}
 .wm{{position:absolute;inset:-30%;z-index:999;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:120px 60px;transform:rotate(-24deg);opacity:.2;pointer-events:none}}
 .wm span{{font:800 40px/1 "Hanken Grotesk";letter-spacing:.2em;color:#fff;white-space:nowrap}}.wm small{{display:block;font:700 15px "Inter";letter-spacing:.3em;margin-top:8px;text-align:center}}
-</style></head><body><div id="st">{bg_layer("bgx", .6, .86)}<div class="mk">{mark(c['mark_a'], c.get('mark_b'))}</div><div class="ph">{''.join(photos)}</div>{''.join(tags)}<div class="bar"></div>{''.join(texts)}
+</style><script src="motion.js"></script></head><body><div id="st">{bg_layer("bgx", .6, .86)}<div class="mk">{mark(c['mark_a'], c.get('mark_b'))}</div><div class="ph">{''.join(photos)}</div>{''.join(tags)}<div class="bar"></div>{''.join(texts)}
 <div id="end"><div class="w">{e(c['mark_a'])}{f'<i>{e(c["mark_b"])}</i>' if c.get('mark_b') else ''}</div><div class="l">{e(A['end_line'])}</div><div class="p">{e(c['phone'])}</div><div class="s">{e(A['end_cta'])}</div></div>
 <div class="wm" id="wm"></div></div><script>
 (function(){{var h='';for(var i=0;i<40;i++)h+='<span>SAMPLE<small>MERIDIAN INTERFACE</small></span>';document.getElementById('wm').innerHTML=h}})();
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),ez=x=>1-Math.pow(1-cl(x,0,1),3),$=id=>document.getElementById(id);
 const P={json.dumps(P)},T={json.dumps(TT)},G={json.dumps(TG)},END={END};
+if(window.M&&{'false' if A.get('sfx') is False else 'true'}){{T.forEach(([id,a],i)=>{{if(i)M.cue(a,'whoosh',-3)}});M.cue(END,'shine',-5);M.cue(END+.4,'pop',-1)}}
 window.render=function(t){{
  const bx={'true' if BG.get('style') in ('dither', 'halftone') else 'false'}?null:document.querySelector('.bgx img, .bgx .fxl');if(bx)bx.style.transform='scale('+(1+.06*t/15)+') translateY('+(-1.2*t)+'px)';
  P.forEach(([id,a,b])=>{{const el=$(id);const o=cl((t-a)/.3,0,1);el.style.opacity=t>=a&&t<b+.3?o:0;el.style.zIndex=Math.round(a*10);el.style.transform='scale('+(1.04+.06*cl((t-a)/(b-a),0,1.2))+')'}});
@@ -303,4 +378,5 @@ for n in used:
 for n in FX_FILES:
     for sub in ('site', 'ad', 'card'):
         shutil.copy(os.path.join(out, 'fx', n), f'{out}/{sub}/img/{n}')
+shutil.copy(f'{KIT}/motion.js', f'{out}/ad/motion.js')
 print('built', out, 'photos', len(used))
