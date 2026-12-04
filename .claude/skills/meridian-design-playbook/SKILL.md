@@ -120,7 +120,7 @@ logos), stop-motion style (choppy, about 8 frames a second, feels hand-made: bak
 endless shakes: attention on a button), ping-pong loop (plays forward then back: card backgrounds), line boil
 (hand-drawn lines wobble every frame: handwritten style), split screen (several scenes at once: before/after, team).
 
-## 3b. Typography: match the font to the job, two typefaces at most
+## 4. Typography: match the font to the job, two typefaces at most
 Pick by what the piece does, then stick to two families per project. Only open-licence fonts (Google Fonts / OFL,
 or Fontshare's free licence); for well-known paid fonts use the free look-alike.
 | Job | Fonts from the reel | Free to use here |
@@ -141,7 +141,7 @@ Font pairs that work (bold display + a script or hand-written accent, one dark a
 | Anton | Just Wright (script) | deep plum wine + butter yellow | Anton + Yellowtail |
 The script word is small, sits across the bottom of the bold word, and is the accent colour.
 
-## 3e. Layouts that look editorial or modern
+## 5. Layouts that look editorial or modern
 Editorial (magazine feel):
 - **Blog or list page:** a big headline with one short paragraph on the left; the rest of the page in four columns,
   titles above some pictures and below others.
@@ -159,7 +159,7 @@ Modern (clean, premium):
 - **Frame over photo:** one photo fills the screen, a plain frame (outline box) sits over the middle, and every bit
   of text lives on or in the frame.
 
-## 3f. Sound: half of what people see
+## 6. Sound: half of what people see
 Good sound gives an ad rhythm and keeps people watching. Keep a small folder of the same sounds and use them every
 time, timed to the motion:
 | Sound | Put it on |
@@ -180,7 +180,7 @@ than one effect at the same moment. Use only sound we own or are licensed for: s
 ticks, shine) can be synthesised free with ffmpeg or sox; others from Otis's licensed Adobe collection. Never rip
 sounds from reels.
 
-## 3g. Social post formats (carousels and reels) for clients and for Meridian
+## 7. Social post formats (carousels and reels) for clients and for Meridian
 Twenty formats that get shared, each easy to build from a client's own facts: notes-app screenshot, tweet-style
 quote, photo dump, hype vs value, sticky notes, split screen, breaking news, storytelling, old vs new, "maxing" (one
 habit pushed to the limit), problem / solution, tier list, diagram, minimal (one line on a plain slide), do's and
@@ -188,7 +188,7 @@ don'ts, myth vs fact, visual listicle, book pages, podcast clip, four-square gri
 (a myth vs fact for a pest company, before/after split screen for a cleaner or roofer, tier list for a menu,
 breaking news for a new service). Social posts still follow the social-video skill's shapes and safe zones.
 
-## 3c. Unslop: the AI-default looks to avoid unless the brand asks for them
+## 8. Unslop: the AI-default looks to avoid unless the brand asks for them
 From "how to unslop your designs": tags and pills everywhere, lots of italic words, Instrument Serif by default,
 tight negative letter-spacing, over-detailed UI, too many dividers, many shades and opacities of one colour, boxes
 inside boxes, overly detailed diagrams, wordy or repeated text, breadcrumbs, numbered sections, eyebrow labels,
@@ -197,7 +197,7 @@ titles. Our kit has some of these (editorial serif, dither background, eyebrow l
 style calls for it, never as the default. His three fixes: start from a reference he likes (match or combine its
 styling), choose the fonts and colours on purpose, and make a few variants to mix and match into a design system.
 
-## 3d. Brand identity system (the brand board)
+## 9. Brand identity system (the brand board)
 What a full identity has, in this order (from the Evohomes brand board). Use it for a client who asks for branding,
 for a logo refresh, or to present any brand on one page. Build it as HTML/SVG pages (one per part, 16:9, white
 board with the part's name top left, a two-line note under it, the visual on the right).
@@ -223,7 +223,7 @@ for mood only, credited in our notes. Mockup scenes (signage, stationery, object
 or drawn in code; never use a paid mockup template or another studio's board. Generated mockup scenes need Otis's
 yes and approval (Higgsfield rule). A board made for a prospect carries the SAMPLE / MERIDIAN INTERFACE watermark.
 
-## 4. Earlier lessons still in force
+## 10. Earlier lessons still in force
 Background styles, three-colour palettes, editorial type, glass and scroll motion, and the UX-law checklist are in
 `meridian-prospect-samples` ("Styles, palettes and motion"). Every prospect sample still carries the SAMPLE /
 MERIDIAN INTERFACE watermark; no prices anywhere.
