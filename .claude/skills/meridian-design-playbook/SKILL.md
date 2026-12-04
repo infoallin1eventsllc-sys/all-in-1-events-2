@@ -1,11 +1,11 @@
 ---
 name: meridian-design-playbook
-description: Otis's design playbook for every Meridian Interface visual (client websites, mockups, video ads, live digital cards, social graphics, his own site). Carries the accent-colour rule, 20 named graphic styles matched to niches with how to build each without copying anyone's artwork, a brand identity system (logo, mark, colour, pattern, type, signage, stationery, mockups), typography by job, an unslop list, 40 named motion effects with what each is for and ready easing code, and the rules on artwork rights and Higgsfield. Use whenever designing, styling, animating or reviewing anything visual for Otis or a client, when he names a style ("make it graffiti", "Swiss", "Y2K", "clay"), a motion effect ("count-up", "light sweep", "impact shake"), says "upgrade the design", "make it less flat", "different style for this niche", asks which style or animation fits a business, or asks for a brand identity, brand kit, brand board, logo and logo mark, colour system, brand pattern, typography, signage, stationery or brand mockups. Works with the Impeccable skill (vocabulary and anti-slop) and meridian-brand (his own logo and colours).
+description: Otis's design playbook for every Meridian Interface visual (client websites, mockups, video ads, live digital cards, social graphics, his own site). Carries the accent-colour rule, 20 named graphic styles matched to niches with how to build each without copying anyone's artwork, a brand identity system (logo, mark, colour, pattern, type, signage, stationery, mockups), typography and font pairs, editorial and modern layouts, sound effects for ads, 20 social post formats, an unslop list, 40 named motion effects with what each is for and ready easing code, and the rules on artwork rights and Higgsfield. Use whenever designing, styling, animating or reviewing anything visual for Otis or a client, when he names a style ("make it graffiti", "Swiss", "Y2K", "clay"), a motion effect ("count-up", "light sweep", "impact shake"), says "upgrade the design", "make it less flat", "different style for this niche", asks which style or animation fits a business, or asks for sound effects, a layout, a carousel or social post format, or a brand identity, brand kit, brand board, logo and logo mark, colour system, brand pattern, typography, signage, stationery or brand mockups. Works with the Impeccable skill (vocabulary and anti-slop) and meridian-brand (his own logo and colours).
 ---
 
 # Meridian design playbook
 
-Built from design reels Otis sent (3 and 4 Dec 2026; a second set of seven on 4 Dec) to raise the level of every sample and client build. Use it
+Built from design reels Otis sent (3 and 4 Dec 2026; sets of three, seven and six reels) to raise the level of every sample and client build. Use it
 with Impeccable (name the mode, avoid AI-default looks) and, for his own brand, meridian-brand.
 
 ## Rights: take the idea, never the artwork
@@ -132,6 +132,62 @@ or Fontshare's free licence); for well-known paid fonts use the free look-alike.
 | Cinematic, luxury | Cinzel, Epic Pro, Bodoni, a script | Cinzel, Bodoni Moda |
 | Subtitles and captions | Montserrat, Poppins, Sequel, Futura | Montserrat, Poppins, Jost (Futura-like) |
 
+Font pairs that work (bold display + a script or hand-written accent, one dark and one light colour):
+| Display | Accent | Colours | Free versions |
+|---|---|---|---|
+| Modern (wide bold) | Constane (script) | burgundy + powder blue | Archivo Expanded Black + Great Vibes |
+| Buck (heavy sans) | Noodle (hand-written) | midnight navy + butter yellow | Archivo Black + Caveat Brush |
+| True Fate (serif) | Pinyon Script | deep forest green + warm ivory | Cormorant Garamond Bold + Pinyon Script |
+| Anton | Just Wright (script) | deep plum wine + butter yellow | Anton + Yellowtail |
+The script word is small, sits across the bottom of the bold word, and is the accent colour.
+
+## 3e. Layouts that look editorial or modern
+Editorial (magazine feel):
+- **Blog or list page:** a big headline with one short paragraph on the left; the rest of the page in four columns,
+  titles above some pictures and below others.
+- **Gallery page:** let the pictures talk: different sizes spread across the layout, one short paragraph for the
+  whole set, and very large type across the bottom with its edges cropped off the page.
+- **Landing page:** split the screen in two: the main picture fills the right half edge to edge, all the words on
+  the left.
+Modern (clean, premium):
+- **One central product:** the product in the middle with white space around it, then one small heading, a short
+  paragraph and one button.
+- **Split type:** two big words, one at the top and one at the bottom; a picture in the gap between them; small text
+  on each side.
+- **Circle crop:** one photo as the full background with a circle of it cropped in the middle and small text near
+  the edges.
+- **Frame over photo:** one photo fills the screen, a plain frame (outline box) sits over the middle, and every bit
+  of text lives on or in the frame.
+
+## 3f. Sound: half of what people see
+Good sound gives an ad rhythm and keeps people watching. Keep a small folder of the same sounds and use them every
+time, timed to the motion:
+| Sound | Put it on |
+|---|---|
+| Counting (fast ticks) | count-ups |
+| Glitch | glitch effects, scrambles |
+| Cinematic whoosh | push, mask and shape transitions, fast moves |
+| Metallic riser | the build-up just before a reveal |
+| Low hit (deep boom) | a big word or number landing, impact shake |
+| Camera flash, flash + shutter | photo reveals, before/after, gallery cuts |
+| Page flip | flips, page curl, carousels, menus |
+| Shine | light sweep, a logo or price-free badge appearing |
+| Pop | pop-in, stickers, icons, bubbles |
+Text animations "are not boring, just quiet": pair each with its sound: letters typed or shuffled in with a typing
+sound, a squeeze with a pop, a stretch-in with a whoosh, a flicker with a glitch or electric buzz.
+Rules: music stays the bed; effects sit on top, short and a little quieter than the voice or the beat; never more
+than one effect at the same moment. Use only sound we own or are licensed for: simple ones (pop, whoosh, low hit,
+ticks, shine) can be synthesised free with ffmpeg or sox; others from Otis's licensed Adobe collection. Never rip
+sounds from reels.
+
+## 3g. Social post formats (carousels and reels) for clients and for Meridian
+Twenty formats that get shared, each easy to build from a client's own facts: notes-app screenshot, tweet-style
+quote, photo dump, hype vs value, sticky notes, split screen, breaking news, storytelling, old vs new, "maxing" (one
+habit pushed to the limit), problem / solution, tier list, diagram, minimal (one line on a plain slide), do's and
+don'ts, myth vs fact, visual listicle, book pages, podcast clip, four-square grid. Pick the format for the message
+(a myth vs fact for a pest company, before/after split screen for a cleaner or roofer, tier list for a menu,
+breaking news for a new service). Social posts still follow the social-video skill's shapes and safe zones.
+
 ## 3c. Unslop: the AI-default looks to avoid unless the brand asks for them
 From "how to unslop your designs": tags and pills everywhere, lots of italic words, Instrument Serif by default,
 tight negative letter-spacing, over-detailed UI, too many dividers, many shades and opacities of one colour, boxes
@@ -178,5 +234,7 @@ MERIDIAN INTERFACE watermark; no prices anywhere.
 - Two or three motion effects, each with a reason.
 - Nothing copied from anyone else's artwork; any Higgsfield picture approved by Otis.
 - Two typefaces at most, chosen for the job, open licence.
+- Layout chosen on purpose (editorial or modern pattern), not a default stack of boxes.
+- Ads: each key motion has its sound, all owned or licensed.
 - Nothing from the unslop list used by default.
 - Impeccable's anti-slop check passed; text readable on a phone.
