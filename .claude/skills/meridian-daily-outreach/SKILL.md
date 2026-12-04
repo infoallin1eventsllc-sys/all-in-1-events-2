@@ -64,6 +64,8 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
    against the page's own HTML (see the samples skill: the Minette lesson), build the three
    samples with a look of their own: a different layout, type, colours and motion for each niche,
    never the previous lead's design (Otis, 3 Dec).
+   Design with the `meridian-design-playbook` skill: a named style for the niche, one accent, two or
+   three motion effects for the trade (Otis, 4 Dec).
    If their own website is already good, skip the website sample and make two different video
    ads (two kinds of marketing, for example the problem you solve and social proof from their
    own reviews, each with its own look and music) and two different live digital cards (two
