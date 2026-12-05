@@ -21,4 +21,4 @@ Otis: "There should be a voice at the end of the ad that says Meridian Interface
   take 3 has 0.14 s of lead-in, so 12.73 s). Cross-fade shortened to 0.4 s so the flash lands on clean navy.
 - Voice at 0 dB over the film's ring-out (about -21 dB RMS and falling there). Mix -15.8 LUFS, peak -1.4 dBFS.
 - `VOICE=voice/takeN.mp3 VDELAY=ms TAG=-takeN ONLY=9x16 ./build.sh` builds one take; default build uses take 1 for all four shapes.
-- Waiting on Otis's pick of take.
+- Otis kept all three takes (4 Dec): every take built in all four shapes, 12 files, on the page and sent in chat.
