@@ -66,6 +66,9 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
    never the previous lead's design (Otis, 3 Dec).
    Every sample must be clearly better than what they have now: sharper, larger pictures, clearer
    information, easier to read and reach (Otis, 4 Dec; CLAUDE.md). Compare side by side before the email.
+   First judge their current site on a phone: needs an update, or good (Otis, 5 Dec). Needs an update:
+   website, ad and card. Good: no website; two video ads that look different from each other, and the card.
+   Put the verdict and its reason on the daily page.
    Design with the `meridian-design-playbook` skill: a named style for the niche, one accent, two or
    three motion effects for the trade (Otis, 4 Dec).
    Start each design from two or three references for the trade (Mobbin, 21st.dev, Raylight; the playbook's

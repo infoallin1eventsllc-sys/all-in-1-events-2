@@ -74,6 +74,13 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Text large and high-contrast, key facts (phone, service, area, licence, rating) readable at a glance on a phone; one clear action per screen.
 - In the system check, compare the sample side by side with their current site, card or ad; if it is not clearly better, it is not ready.
 
+## A good website gets two ads instead of a new site (5 Dec 2026)
+"A few of them don't need websites. We'll just add 2 different variations of ads for them."
+- Look at every lead's current site on a phone first and judge it: needs an update, or good.
+- Needs an update (old, broken on a phone, hard to find the number, no way to ask for service, poor pictures): website sample, video ad, live card.
+- Good (modern, clear on a phone, number and action in the first screen): no website sample. Two video ads that look different from each other, plus the live card.
+- Write the verdict and the reason on the daily page for each lead.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.

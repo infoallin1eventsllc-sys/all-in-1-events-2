@@ -267,7 +267,7 @@ site = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <div class="cta"><a class="btn acc" href="#">{e(ct['cta1'])}</a><a class="btn line" href="#">{e(ct['cta2'])}</a></div>
 {f'<p class="sub" style="margin-top:24px">{e(ct["chips_label"])}</p><div class="deal">' + ''.join(f'<span>{e(x)}</span>' for x in ct['chips']) + '</div>' if ct.get('chips') else ''}</div>
 <div class="form"><b style="font:800 20px var(--display)">{e(ct['form_title'])}</b><label>Name<i></i></label><label>Phone or email<i></i></label><label>{e(ct['form_q'])}{('<div class="chips">' + ''.join(f'<span{" class=on" if k == 0 else ""}>{e(x)}</span>' for k, x in enumerate(ct.get('form_chips') or c['strip'])) + '</div><i></i>') if ct.get('form_chips') is not False else '<i class="tall"></i>'}</label><span class="btn acc">Send</span></div></div></div></section>
-<footer><div class="wrap"><span>{e(c['name'])} · Katy, Texas</span><span>Sample design by Meridian Interface</span></div></footer>
+<footer><div class="wrap"><span>{e(c['name'])} · {e(c.get('city','Katy, Texas'))}</span><span>Sample design by Meridian Interface</span></div></footer>
 {'<div class="grain" aria-hidden="true"></div>' if BG else ''}<div class="wm" aria-hidden="true"></div><div class="tagbar">SAMPLE DESIGN by Meridian Interface · not the live website</div>
 <script>(function(){{var w=document.querySelector('.wm'),h='';for(var i=0;i<140;i++)h+='<span>SAMPLE · MERIDIAN INTERFACE</span>';w.innerHTML=h}})();</script><script>__REVEAL__</script></body></html>"""
 site = site.replace('__REVEAL__', REVEAL_JS)
