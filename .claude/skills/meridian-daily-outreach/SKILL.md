@@ -64,6 +64,8 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
    against the page's own HTML (see the samples skill: the Minette lesson), build the three
    samples with a look of their own: a different layout, type, colours and motion for each niche,
    never the previous lead's design (Otis, 3 Dec).
+   Every sample must be clearly better than what they have now: sharper, larger pictures, clearer
+   information, easier to read and reach (Otis, 4 Dec; CLAUDE.md). Compare side by side before the email.
    Design with the `meridian-design-playbook` skill: a named style for the niche, one accent, two or
    three motion effects for the trade (Otis, 4 Dec).
    Start each design from two or three references for the trade (Mobbin, 21st.dev, Raylight; the playbook's

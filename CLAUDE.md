@@ -67,6 +67,13 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - He reviews everything (his inbox copy and the samples) before his Send tap. Nothing goes to a business without his tap.
 - Work files are kept in his private Drive folder "Meridian Work Files (private, do not share)", so nothing is lost overnight.
 
+## Every sample must beat what they already have (4 Dec 2026)
+"When you're making their websites, they have to be better than what they already have. So they'll choose to upgrade. Give them better graphics, better imaging, better pixels, clarity, information. It needs to be easier for their customers to read it and access it. That goes for their advertisement on their digital business card and for their ads."
+- Before building, look at their current site, card and ads, and list what the sample does better: sharper and larger pictures, clearer information, easier to read and to reach (call, book, quote).
+- Use their photos at full resolution (never small thumbnails), cleaned and sharpened; fill gaps with crisp licensed stock, never blurry or stretched images.
+- Text large and high-contrast, key facts (phone, service, area, licence, rating) readable at a glance on a phone; one clear action per screen.
+- In the system check, compare the sample side by side with their current site, card or ad; if it is not clearly better, it is not ready.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.
