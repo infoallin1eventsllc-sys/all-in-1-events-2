@@ -38,3 +38,10 @@ Total 71.5 credits. Any retry is asked first with its cost.
 4. Which button: the laptop's Enter key or a big separate button? (Enter key)
 5. Come back to him once more before the logo? Adds a 35-credit clip. (no)
 6. Any words on screen during the opening? (none; captions start with the ad)
+
+## Which cut of the ad goes in the middle (Otis, 6 Dec: "the version that I uploaded in TikTok")
+- The cut sent to his TikTok was `out/meridian-agent-swarm-ad-9x16-NO-MUSIC.mp4`: typing, effects and the logo voice, our score removed
+  (Higgsfield media d93fdf33). He added "Lay Low" on top inside TikTok. That TikTok copy cannot be brought back out.
+- So the long film is built on the NO-MUSIC cut and delivered two ways: (A) no music, for TikTok, where he adds the song in the app;
+  (B) with our own score and the slow fades, for everywhere else.
+- A slow fade of a song added in TikTok has to be done in the app's editor, not by us.
