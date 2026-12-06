@@ -31,3 +31,11 @@ Idea taken, nothing copied: every pixel is drawn in code. The page being built i
 - No credits used, no Higgsfield. JetBrains Mono (OFL) for the terminal line.
 - Encode: crf 23 (11 to 14 MB each; crf 18 came out 30 to 48 MB because of the film grain). `out/` holds the four finished files.
 - Shown to Otis: https://claude.ai/artifact/RncHTXtwFUPYMrHubXim2o (first cut, 6 Dec). Not posted by us; waiting for his changes or his yes.
+
+## Music test with "Lay Low" (6 Dec)
+Otis wanted to hear the Dr. Dre "Lay Low" instrumental under the ad, as a private test only. We do not copy the track from
+YouTube, Spotify or TikTok. Route used instead: a copy of the 9:16 with our score removed (effects and logo voice kept),
+`out/meridian-agent-swarm-ad-9x16-NO-MUSIC.mp4` (`mix.py` with the music at -90 dB), sent to his TikTok drafts so he adds
+the song inside TikTok. With his yes: one free upload to Higgsfield storage (media d93fdf33) and his TikTok connection
+through Higgsfield, draft mode; no credits. He finishes the draft form himself. Posting with that song needs a licence
+or TikTok's own library for his account type.
