@@ -142,3 +142,13 @@ Deliverables: copy A without music for TikTok (he adds the song in the app), cop
   Done in shot 3 (`film-src/second-screen-logo.jpg`, his picture fitted to 16:9 on its own off-white ground; s3.html reads it as
   every frame of `s3/card/`). No-music film and the seven music previews rebuilt. The full-quality with-music copy is rebuilt
   once he picks a song (the old one, with the card ad on screen two, was removed from `out/`).
+
+## Change asked 6 Dec: he thinks before he gets up (not made yet)
+Otis: "When he's laying in the bed, he needs to be pondering and thinking to himself, I need to finish this agent dashboard.
+Let me get up and have Meridian pull up the Swarm ad."
+Thought line (inner voice, lips closed): "I need to finish this agent dashboard. Let me get up and have Meridian pull up the swarm ad."
+Options quoted (free quotes): A still picture A2 with a slow move for 6 s + a voice made by us (no Higgsfield credits; he would be
+frozen and the voice may not match the living-room voice); B extend clip 1 backward by 6 s with seedance video_extension, 42 credits,
+voice reference from clip 2 (recommended); C a new 11 s bedroom clip, 77 credits. Film grows from 42 s to about 48 s. Waiting for his choice.
+Also waiting: OK to license six free-collection hip hop songs from Adobe Stock (429392860, 519160439, 513024075, 1536841831,
+1536841819, 1536841820), his music number, his check of the spoken lines, and the 61-credit shirt-front edit on clip 2 or leave it.
