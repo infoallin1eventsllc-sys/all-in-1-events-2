@@ -63,3 +63,9 @@ then they'll play." This replaces shots 1 and 2 above; still planning only, noth
 - Open: the exact line he says; whether we see his mouth (generated speech, can look off) or see him from behind with the
   voice added by us (safer); which voice. A voice line made by us costs a few voice credits, quoted before use.
 - Cost of pictures and clips unchanged: 1.5 + 70 = 71.5 Higgsfield credits.
+
+## Idea under discussion (Otis, 6 Dec): start in the bedroom
+Pictures 1 (bedroom, one screen) and 2 (living room, two screens) are different rooms in the same style, so they read as one house.
+Option: shot 1 in room 1, he gets up off the bed already dressed in the hoodie set; cut; shot 2 in room 2, he walks up to the two
+screens and speaks. Same count (two pictures, two clips), same 71.5 credits unless shot 2 needs to run longer than 5 s (quote first).
+Not decided.
