@@ -152,3 +152,14 @@ frozen and the voice may not match the living-room voice); B extend clip 1 backw
 voice reference from clip 2 (recommended); C a new 11 s bedroom clip, 77 credits. Film grows from 42 s to about 48 s. Waiting for his choice.
 Also waiting: OK to license six free-collection hip hop songs from Adobe Stock (429392860, 519160439, 513024075, 1536841831,
 1536841819, 1536841820), his music number, his check of the spoken lines, and the 61-credit shirt-front edit on clip 2 or leave it.
+
+## 6 Dec: new outfit for the whole film (asked, not made yet)
+Otis chose option B for the thinking intro, then sent a new look for the character: plain black hoodie with "420 FRIENDLY" and a
+leaf on the chest, plain black joggers with the same mark on the left thigh. "I'm also going to change his entire [look] to this new look."
+Effect: both generated clips (old all-over-lettering outfit, 91 credits) have to be replaced, so option B's reason (keep the approved
+bedroom clip) no longer holds. Proposed to him:
+1. Two new stills (bed, and from behind in the living room) in the new outfit: 1.5 credits. Show, stop.
+2. Living-room clip, 8 s: 56 credits. Show, stop.
+3. Bedroom clip as one 11 s take (he thinks, then gets up), with the living-room voice given as a guide: 77 credits (same price as 5 s + a 6 s extension).
+Total 134.5. The 61-credit shirt-front edit is no longer needed. Flagged once: the leaf and "420" are what paid-ad review on
+Instagram and TikTok reacts to. Waiting for his go.
