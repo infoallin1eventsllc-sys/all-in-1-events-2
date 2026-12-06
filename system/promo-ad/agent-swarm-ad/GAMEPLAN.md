@@ -89,3 +89,22 @@ edit and do the move-in ourselves. Free, and the screens stay sharp instead of g
   after Marvel objected, so it is a risk in a public ad. Offered instead: "Meridian" (his own brand as the AI's name). His call.
 - Offered: the AI answers in the same woman's voice that says "Meridian Interface" at the logo ("Good morning. Pulling it up.").
 - The line is longer, so shot 2 probably needs about 8 s instead of 5; quote before making.
+
+# THE PLAN, version 3 (6 Dec, read back to Otis; nothing generated until he says go)
+Decided by Otis: made-up character, cap off; AI is called "Meridian"; the AI answers him; second screen shows his digital card ad;
+camera comes from behind and moves to his side; bedroom then living room; yes to still pictures first.
+
+| # | Time | Where | What happens | Made how |
+|---|---|---|---|---|
+| 1 | 0 to 5 s | Bedroom (library picture 1) | He gets up off the bed, already dressed in the hoodie set. | Generated clip from still picture A |
+| 2 | 5 to 13 s | Living room (library picture 2) | He walks in. Camera starts behind him and moves to his side. He says "Good morning, Meridian. Pull up the swarm ad." The AI answers "Good morning. Pulling it up now." Screens are dim. | Generated clip from still picture B; voices added by us |
+| 3 | 13 to 16 s | Living room, facing the two screens | Both screens wake: main screen the swarm ad, second screen his digital card ad (silent). Camera moves into the main screen. | Built by us from still picture C with the real videos laid on the screens |
+| 4 | 16 to 39 s | | The swarm ad, the cut he used in TikTok. Music fades in slowly (music copy only). | Already made |
+| 5 | 39 to 45 s | | Logo, "Meridian Interface" in the same woman's voice as the AI, music fades out slowly. | Already made |
+
+Stills: A him on the bed (room 1); B him from behind facing the screens (room 2, the man in the library picture removed);
+C the two screens straight on, blank and glowing, nobody in frame. 0.75 credits each = 2.25 (he approved two at 1.5; C is one more, asked).
+Clips: clip 1 five seconds = 35 credits; clip 2 about eight seconds, price to be quoted before making.
+Voices: his line in a man's voice, the AI's reply in the logo voice; a few voice credits, quoted before making.
+Stops: after the stills; after the quote for clip 2 and the voices; after the clips. Every picture and clip shown to him.
+Deliverables: copy A without music for TikTok (he adds the song in the app), copy B with our music and slow fades, each in four shapes.
