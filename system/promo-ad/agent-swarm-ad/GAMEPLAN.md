@@ -69,3 +69,9 @@ Pictures 1 (bedroom, one screen) and 2 (living room, two screens) are different 
 Option: shot 1 in room 1, he gets up off the bed already dressed in the hoodie set; cut; shot 2 in room 2, he walks up to the two
 screens and speaks. Same count (two pictures, two clips), same 71.5 credits unless shot 2 needs to run longer than 5 s (quote first).
 Not decided.
+
+## Decided so far (6 Dec)
+- Made-up character, cap off, hoodie set with hood down.
+- Bedroom-to-living-room version: shot 1 in room 1 (gets up off the bed, dressed), shot 2 in room 2 (walks to the two screens, speaks, screens wake).
+- The ad in the middle is the cut he used in TikTok (no-music cut; he adds the song in the app). A second copy carries our own music with slow fades.
+Still open before any generation: his line, seen from behind or from the front, and his yes to spend (two pictures first, 1.5 credits).
