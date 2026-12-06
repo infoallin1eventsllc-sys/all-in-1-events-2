@@ -1,0 +1,40 @@
+# Game plan: the desk-scene opening for the agent swarm ad (6 Dec 2026, waiting on Otis)
+
+Otis: "Before we generate anything, I need a step-by-step process on the characters and what they're going to do in the ad ...
+I don't want to generate something that I don't want and have to pay for it." Nothing is generated until he agrees to this plan.
+
+## The character (one person, no one else)
+- Young man, short fade haircut, calm and confident, from Otis's two reference pictures.
+- Black hoodie covered in green and white lettering, matching joggers. Hood down. Cap: his call (default off).
+- He never talks and never looks at the camera.
+
+## The room
+- His room at night, dark, lit by the screens: a desk, a laptop in the middle, three monitors with code scrolling,
+  a keyboard glowing in changing colours. Same blue and purple mood as the ad so the join is clean.
+
+## Shot by shot (about 39 s)
+| # | Time | What we see | Camera | Sound |
+|---|---|---|---|---|
+| 1 | 0 to 5 s | The door opens, he walks in and crosses to the desk. | Inside the room, facing him, slow push in. | Door, footsteps, quiet room hum. No music. |
+| 2 | 5 to 10 s | He sits, reaches to the laptop, presses one key. The middle screen flashes white. He leans back with a small smile. | Over his shoulder, screens in view. | Chair, one key click. |
+| 3 | 10 to 33 s | The swarm ad as it is now, starting from the blank white screen. | The ad's own camera. | Music fades in slowly over 4.5 s; typing and effects as now. |
+| 4 | 33 to 39 s | Logo lights up, "Agent CRM", meridianinterface.com. | | Voice says "Meridian Interface"; music fades out slowly. |
+
+## What generated video cannot promise
+- The small words on the hoodie will come out scrambled in motion. The colours and the look will hold.
+- The code on the three screens will be made-up symbols, not real code.
+- His face can shift a little between the two clips. Making both clips from approved still pictures keeps him consistent.
+
+## Order of work and cost (Higgsfield, quoted 6 Dec; balance 797.86)
+1. Two still pictures (doorway, at the desk): 0.75 credits each. Shown to Otis. Stop.
+2. Only after he approves the pictures: clip 1 and clip 2, 35 credits each, made from those pictures. Shown to Otis. Stop.
+3. Free: join to the ad, sound, fades, four shapes, page.
+Total 71.5 credits. Any retry is asked first with its cost.
+
+## Open choices (defaults in brackets)
+1. Made-up character, or a real person who agrees? (must be answered)
+2. Cap on or off? (off)
+3. Walk-in seen from the front or from behind? (front)
+4. Which button: the laptop's Enter key or a big separate button? (Enter key)
+5. Come back to him once more before the logo? Adds a 35-credit clip. (no)
+6. Any words on screen during the opening? (none; captions start with the ad)
