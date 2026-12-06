@@ -81,3 +81,11 @@ Still open before any generation: his line, seen from behind or from the front, 
 (options offered: code scrolling, the finished Agent CRM dashboard, the hiring dashboard as a teaser, his logo).
 Method: generate shot 2 with a still camera, then lay the real ad and the real second-screen content onto the two screens in the
 edit and do the move-in ourselves. Free, and the screens stay sharp instead of generated mush.
+
+## His line (Otis, 6 Dec)
+"Have him walk in the room and say good morning to his AI, call the AI Jarvis, and have him pull up the Swarm ad."
+- Shot 2: he walks into the living room and says "Good morning, <AI name>. Pull up the swarm ad." The screens wake; the ad starts.
+- Name: he asked for "Jarvis". Flagged to him: that is the Iron Man AI's name (Marvel); a company called Jarvis.ai renamed itself
+  after Marvel objected, so it is a risk in a public ad. Offered instead: "Meridian" (his own brand as the AI's name). His call.
+- Offered: the AI answers in the same woman's voice that says "Meridian Interface" at the logo ("Good morning. Pulling it up.").
+- The line is longer, so shot 2 probably needs about 8 s instead of 5; quote before making.
