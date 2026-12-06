@@ -75,3 +75,9 @@ Not decided.
 - Bedroom-to-living-room version: shot 1 in room 1 (gets up off the bed, dressed), shot 2 in room 2 (walks to the two screens, speaks, screens wake).
 - The ad in the middle is the cut he used in TikTok (no-music cut; he adds the song in the app). A second copy carries our own music with slow fades.
 Still open before any generation: his line, seen from behind or from the front, and his yes to spend (two pictures first, 1.5 credits).
+
+## Two screens, two jobs (Otis, 6 Dec)
+"One screen should be the ad and the other screen should be something else." Main screen: the swarm ad. Second screen: his choice
+(options offered: code scrolling, the finished Agent CRM dashboard, the hiring dashboard as a teaser, his logo).
+Method: generate shot 2 with a still camera, then lay the real ad and the real second-screen content onto the two screens in the
+edit and do the move-in ourselves. Free, and the screens stay sharp instead of generated mush.
