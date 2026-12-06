@@ -117,3 +117,10 @@ Deliverables: copy A without music for TikTok (he adds the song in the app), cop
 - Noticed: shoes black in A, white in B. Stills are 752x1344 (C 1344x752), fine as clip start frames; C needs a clean upscale for the tall crop.
 - Quotes (free): clip 1, 5 s = 35 credits; clip 2, 8 s = 56 credits (seedance_2_5). Voices: vidIQ, 150 credits available, exact cost shown before making.
 - He confirmed the digital card ad on the second screen is silent.
+- 6 Dec: Otis approved the three stills and the two clips (91 credits). Clip 2 made first: seedance_2_5, 8 s, 720p, 9:16,
+  start picture B, job 132bad5e, 56 credits charged, Higgsfield reported 28 credits cashback (50%). Looks right in frames
+  (behind to side, side profile, big screen glows at the end); speech present from about 3 s but the words are not verified by ear.
+  Shown on the same page (version 2). Clip 1 is HELD: shoes are black in still A and white in clip 2; asked whether to remake A
+  with white shoes (0.75) first.
+- Found while building shot 3: still C is wide (16:9), so in the tall shape both screens cannot be in frame at once. Asked for
+  one tall version of C (0.75). The wide C still serves the 16:9 shape.
