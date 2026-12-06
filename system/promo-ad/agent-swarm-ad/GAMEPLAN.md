@@ -134,3 +134,7 @@ Deliverables: copy A without music for TikTok (he adds the song in the app), cop
 - Open: clip 2 still shows a plain black front panel on the hoodie from the side. A video edit to add the lettering is quoted at
   61 credits (seedance video_edit); not done, asked. Voices in clip 2 are the video tool's own and not verified by ear.
   Other three shapes not built yet (9:16 first for approval).
+- 6 Dec: Otis asked for a different background sound on the copy with music. Six licensed Adobe songs mixed in with `mix2.py`
+  (levelled to -17 LUFS, 4.5 s fade in, 5.6 s fade out; starts: funky 0.5, retro 9.5, motivational 1.5, sunshine 23, garage 15.5,
+  hotrods 1.5) plus the first score as choice 7. Preview copies with buttons on the film page (version 2). Waiting for his number.
+  The trap and epic songs are under 24 s, too short for the 29 s ad, so they were left out.
