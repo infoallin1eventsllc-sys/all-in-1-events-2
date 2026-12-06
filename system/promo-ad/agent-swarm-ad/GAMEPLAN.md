@@ -124,3 +124,13 @@ Deliverables: copy A without music for TikTok (he adds the song in the app), cop
   with white shoes (0.75) first.
 - Found while building shot 3: still C is wide (16:9), so in the tall shape both screens cannot be in frame at once. Asked for
   one tall version of C (0.75). The wide C still serves the 16:9 shape.
+- 6 Dec, later: Otis: "Everything looks good ... make the front of the shirt look like the back of the shirt. Yes, continue the build."
+  Made: still A2 (white shoes, lettering across the front) e14ad00e and tall empty-room still Ct 3e582677 (0.75 each);
+  clip 1 from A2, 5 s, job 01008fd3, 35 credits (17.5 cashback reported). Shot 3 built in code (`s3.html`, `render3.cjs`):
+  the 16:9 swarm ad pinned onto the big screen and the digital card ad (silent) onto the purple one, push-in, then a 0.2 s
+  dissolve into the 9:16 ad at the same moment (ad time 2.1 s). `film.sh` joins it: 41.9 s.
+  Out: `out/meridian-swarm-film-9x16-with-music.mp4` (-16.3 LUFS) and `...-NO-MUSIC.mp4`. Page: https://claude.ai/artifact/P8sScFEHDsqgoSEcV2d5Ky
+- Higgsfield spend for this film so far: 5 stills 3.75 + clip 2 56 + clip 1 35 = 94.75 credits. Balance 703.11. Cashback balance shown by Higgsfield: 45.5.
+- Open: clip 2 still shows a plain black front panel on the hoodie from the side. A video edit to add the lettering is quoted at
+  61 credits (seedance video_edit); not done, asked. Voices in clip 2 are the video tool's own and not verified by ear.
+  Other three shapes not built yet (9:16 first for approval).
