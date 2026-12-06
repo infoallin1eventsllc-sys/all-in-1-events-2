@@ -39,3 +39,12 @@ YouTube, Spotify or TikTok. Route used instead: a copy of the 9:16 with our scor
 the song inside TikTok. With his yes: one free upload to Higgsfield storage (media d93fdf33) and his TikTok connection
 through Higgsfield, draft mode; no credits. He finishes the draft form himself. Posting with that song needs a licence
 or TikTok's own library for his account type.
+
+## Slow music fades and the desk-scene opening (6 Dec, asked, opening not built yet)
+Otis: a character walks into his room, sits at his desk (laptop, three screens running code), hits a button and this ad plays;
+"the music merges in slowly ... and merges out slower when it says Meridian Interface."
+- Fades done on the current cut: `mix-fade.py` (score fades in over 4.5 s, out over 5.6 s from the logo), 9:16 in
+  `out/meridian-agent-swarm-ad-9x16-SLOW-FADES.mp4`. Effects and voice unchanged.
+- The walk-in scene needs generated video (Higgsfield): waiting for his yes to quote it, then his yes to the exact cost,
+  then his approval of every generated picture and clip. Reference pictures of the character and outfit are his uploads
+  (not stored in this public repo).
