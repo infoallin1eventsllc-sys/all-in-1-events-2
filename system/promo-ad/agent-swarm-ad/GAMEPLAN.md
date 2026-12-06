@@ -108,3 +108,12 @@ Clips: clip 1 five seconds = 35 credits; clip 2 about eight seconds, price to be
 Voices: his line in a man's voice, the AI's reply in the logo voice; a few voice credits, quoted before making.
 Stops: after the stills; after the quote for clip 2 and the voices; after the clips. Every picture and clip shown to him.
 Deliverables: copy A without music for TikTok (he adds the song in the app), copy B with our music and slow fades, each in four shapes.
+
+## Progress log
+- 6 Dec: Otis said "Yes, this is the plan." Three stills made in Higgsfield (gpt_image_2_6, 0.75 each, 2.25 credits):
+  A bedroom 735bb66d, B living room from behind 5627212b, C empty room with blank screens d55b3a7d. References uploaded (free):
+  character 1c874fc4, outfit bec3d43a; room pictures were his library jobs c452a358 and 7c34b6cb.
+  Shown on https://claude.ai/artifact/N4mDaiB8JMjkodBxDtGo1r . Waiting for his approval.
+- Noticed: shoes black in A, white in B. Stills are 752x1344 (C 1344x752), fine as clip start frames; C needs a clean upscale for the tall crop.
+- Quotes (free): clip 1, 5 s = 35 credits; clip 2, 8 s = 56 credits (seedance_2_5). Voices: vidIQ, 150 credits available, exact cost shown before making.
+- He confirmed the digital card ad on the second screen is silent.
