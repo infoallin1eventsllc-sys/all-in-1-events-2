@@ -138,3 +138,7 @@ Deliverables: copy A without music for TikTok (he adds the song in the app), cop
   (levelled to -17 LUFS, 4.5 s fade in, 5.6 s fade out; starts: funky 0.5, retro 9.5, motivational 1.5, sunshine 23, garage 15.5,
   hotrods 1.5) plus the first score as choice 7. Preview copies with buttons on the film page (version 2). Waiting for his number.
   The trap and epic songs are under 24 s, too short for the 29 s ad, so they were left out.
+- 6 Dec: Otis sent his Meridian Interface logo picture and asked for it on the second screen in place of the digital card ad.
+  Done in shot 3 (`film-src/second-screen-logo.jpg`, his picture fitted to 16:9 on its own off-white ground; s3.html reads it as
+  every frame of `s3/card/`). No-music film and the seven music previews rebuilt. The full-quality with-music copy is rebuilt
+  once he picks a song (the old one, with the card ad on screen two, was removed from `out/`).
