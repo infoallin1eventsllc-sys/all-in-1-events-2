@@ -32,8 +32,8 @@ I don't want to generate something that I don't want and have to pay for it." No
 Total 71.5 credits. Any retry is asked first with its cost.
 
 ## Open choices (defaults in brackets)
-1. Made-up character, or a real person who agrees? (must be answered)
-2. Cap on or off? (off)
+1. Made-up character (answered 6 Dec: made up).
+2. Cap off (answered 6 Dec).
 3. Walk-in seen from the front or from behind? (front)
 4. Which button: the laptop's Enter key or a big separate button? (Enter key)
 5. Come back to him once more before the logo? Adds a 35-credit clip. (no)
@@ -45,3 +45,9 @@ Total 71.5 credits. Any retry is asked first with its cost.
 - So the long film is built on the NO-MUSIC cut and delivered two ways: (A) no music, for TikTok, where he adds the song in the app;
   (B) with our own score and the slow fades, for everywhere else.
 - A slow fade of a song added in TikTok has to be done in the app's editor, not by us.
+
+## Setting from his own library (6 Dec)
+Otis already has house and room pictures generated in Higgsfield and wants to use one as the room. All 24 are on a numbered page:
+https://claude.ai/artifact/QjVWjv95yGqmbZHkG2Exar (1 to 3 tech rooms at night, 4 to 5 home office with laptop, 6 to 7 hallway,
+8 to 12 warm rooms, 13 to 16 cutaway house, 17 to 24 hologram house). Waiting for his number. Using one as the base for the
+still pictures still costs 0.75 credits a picture; the room itself is not regenerated.
