@@ -163,3 +163,12 @@ bedroom clip) no longer holds. Proposed to him:
 3. Bedroom clip as one 11 s take (he thinks, then gets up), with the living-room voice given as a guide: 77 credits (same price as 5 s + a 6 s extension).
 Total 134.5. The 61-credit shirt-front edit is no longer needed. Flagged once: the leaf and "420" are what paid-ad review on
 Instagram and TikTok reacts to. Waiting for his go.
+
+## 6 Dec: Otis parked the new outfit and asked only for the thinking intro, free version first
+"When he's laying in his bed thinking, I think that's all I want to add and keep it the same." Then: "Let's try the free one first
+and see what it sounds like. If I like it, I'll keep it. If I don't, we'll go with the other version" (the 42-credit extension).
+- Built with `film2.sh`: the first frame of clip 1 held for the length of the thought with a slow pull-out (1.38 to 1.0), then the film as before.
+- Thought voice: vidIQ voice Will (bIHbv24MWmeRgasZH58o), one job, three readings (plain 5.3 s, thoughtful with a sigh 6.9 s, whispered 5.6 s),
+  28 vidIQ credits (122 of 150 left). Light echo and a soft room tone under it. Files in `film-src/think/`.
+- Preview page with the three readings: see the artifact link in SESSION notes below. Music on these previews is the first score.
+- The current film (before this intro) stays saved as it was; nothing was overwritten. New-outfit idea is on hold, nothing generated for it.
