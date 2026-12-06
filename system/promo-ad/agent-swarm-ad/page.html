@@ -1,0 +1,63 @@
+<title>Agent Swarm Ad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a draft ad shown to its owner for a yes or changes
+   IDEA a screening room: the ad on its own navy stage, the shapes lined up like prints
+   PICTURE the 9:16 ad itself, large
+   COLOUR the ad's navy #060d1d ground, white ink, Meridian blue #2563eb
+   TYPE Hanken Grotesk + Inter
+   LAYOUT laptop: Reel left, what you are seeing right, other shapes in a row below; phone: stacked */
+:root{color-scheme:dark;--bg:#060d1d;--ink:#eef2f8;--mut:#9fb0c8;--line:#1c2a44;--acc:#3b82f6;--card:#0c1730}
+:root:not([data-theme="light"]){--bg:#060d1d}
+:root[data-theme="dark"]{--bg:#060d1d}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{max-width:1240px;margin:0 auto;padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(30px,4.4vw,46px)/1.05 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.02em;margin:0}
+h2{font:700 22px/1.2 "Hanken Grotesk",Arial,sans-serif;margin:0 0 6px}
+.lead{margin:12px 0 0;color:var(--mut);max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:start}
+video{display:block;width:100%;height:auto;border-radius:12px;background:#000;border:1px solid var(--line)}
+.reel video{max-height:78vh;width:auto;max-width:100%;margin:0 auto}
+.tag{font-size:14px;color:var(--mut);margin-top:8px}
+.guide{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row b{font:700 17px/1.3 "Hanken Grotesk",Arial,sans-serif;white-space:nowrap}
+.row span{color:var(--mut)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--mut);font-size:15px;margin:0}
+.note strong{color:var(--ink)}
+.shapes{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4.4fr) minmax(0,7.8fr);gap:20px;align-items:end}
+@media(max-width:760px){.top{grid-template-columns:1fr}.shapes{grid-template-columns:1fr 1fr}.shapes .wide{grid-column:1/-1}}
+</style>
+
+<div class="band">
+  <h1>Your agent swarm ad, first cut</h1>
+  <p class="lead">Made in the style of the video you sent: a screen filmed in a dark room, a crowd of little cursors building the page live, typed captions and a glowing keyboard. The page they build is your real Agent CRM dashboard. Tap play and turn the sound on.</p>
+</div>
+
+<div class="band top" style="padding-top:0">
+  <figure class="reel" style="margin:0">
+    <video controls playsinline preload="metadata" poster="poster-9x16.jpg" src="meridian-agent-swarm-ad-9x16-reels-tiktok-shorts.mp4"></video>
+    <figcaption class="tag">9:16 · 29 seconds · music, sound effects and the "Meridian Interface" voice at the logo</figcaption>
+  </figure>
+  <div class="guide">
+    <h2>What happens in it</h2>
+    <div class="row"><b>0 to 3 s</b><span>An empty screen and one cursor marked "You". "Most CRMs wait for you." Five coloured cursors pop in, one for each of your agents.</span></div>
+    <div class="row"><b>3 to 12 s</b><span>About 40 cursors build the dashboard piece by piece: the numbers count up, the revenue line draws itself, each agent drops in its own row.</span></div>
+    <div class="row"><b>12 to 19 s</b><span>"You" types a question into Ask an agent. The deals that need attention, the stages, the meetings and the inbox fill in.</span></div>
+    <div class="row"><b>19 to 29 s</b><span>The finished dashboard, "Your Agent CRM. Built by Meridian Interface.", then your logo lights up with the voice and meridianinterface.com.</span></div>
+    <p class="note"><strong>No credits spent.</strong> Everything was drawn in code from your own dashboard; the music and sound effects are our own, and the voice is take 1 you already have. Nothing is posted. I picked the Agent CRM for this one; the same style works for the hiring dashboard if you want a second ad.</p>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <h2>The other three shapes</h2>
+  <div class="shapes">
+    <figure style="margin:0"><video controls playsinline preload="metadata" poster="poster-1x1.jpg" src="meridian-agent-swarm-ad-1x1-square.mp4"></video><figcaption class="tag">1:1 square: feed ads, LinkedIn, X</figcaption></figure>
+    <figure style="margin:0"><video controls playsinline preload="metadata" poster="poster-4x5.jpg" src="meridian-agent-swarm-ad-4x5-instagram-facebook-feed.mp4"></video><figcaption class="tag">4:5: Instagram and Facebook feed, LinkedIn</figcaption></figure>
+    <figure class="wide" style="margin:0"><video controls playsinline preload="metadata" poster="poster-16x9.jpg" src="meridian-agent-swarm-ad-16x9-youtube-linkedin-x-web.mp4"></video><figcaption class="tag">16:9: YouTube, LinkedIn, X, your website</figcaption></figure>
+  </div>
+  <p class="note" style="margin-top:20px"><strong>Tell me what to change.</strong> Easy swaps: the caption words, a spoken voiceover reading the lines, a faster or slower pace, the dark version of the dashboard, a different song. The 9:16 goes to Reels, TikTok and Shorts; on Instagram post it as a Reel, never as a feed post.</p>
+</div>

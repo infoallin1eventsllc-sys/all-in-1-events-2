@@ -4079,3 +4079,12 @@ kept picking his personal Instagram; told him to use a private window or the app
   - His new rule: a full system check before anything goes out, and he checks everything before his Send tap. Written into CLAUDE.md and the runbook ("System check"); the daily page (version 7) shows each business's check result and keeps Send locked until it passes. The 4:37 a.m. morning run does the check on all five.
   - Work files for all five (build folders without videos, and the songs as .m4a) are saved in his private Drive folder "Meridian Work Files (private, do not share)" so nothing is lost if this session's scratchpad is cleared. Videos are in "Meridian Samples".
   - Firecrawl credits: 32 of 1,200 this month. No Higgsfield credits used (free sandbox only, listed on the page).
+
+## 6 Dec 2026: Agent swarm ad for Meridian Interface (first cut, waiting on Otis)
+- Otis sent a TikTok reference (filmed monitor, cursor swarm building a page, typed terminal captions, RGB keyboard) and asked for a
+  Meridian ad in that style for the CRM agent dashboard or the hiring dashboard. Built for the Agent CRM; the hiring dashboard is open as a second ad.
+- 28.9 s, four shapes, all drawn in code from his real Agent Dashboard demo. No credits, no Higgsfield. Source, notes and the four
+  files: `system/promo-ad/agent-swarm-ad/`. Page: https://claude.ai/artifact/RncHTXtwFUPYMrHubXim2o
+- No spoken voiceover yet (captions, music, effects, and the "Meridian Interface" voice at the logo). Offered: a voiceover, caption
+  changes, pace, dark dashboard, another song. Nothing posted.
+- Monday 7 Dec, 8 a.m. Central: the five-business batch sends by the scheduled task (trig_01Lp5ant7pNpn6bFNrxF8Htk); skip any lead Otis marked Skip or Fix.
