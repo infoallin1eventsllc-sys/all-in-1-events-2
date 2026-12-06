@@ -51,3 +51,15 @@ Otis already has house and room pictures generated in Higgsfield and wants to us
 https://claude.ai/artifact/QjVWjv95yGqmbZHkG2Exar (1 to 3 tech rooms at night, 4 to 5 home office with laptop, 6 to 7 hallway,
 8 to 12 warm rooms, 13 to 16 cutaway house, 17 to 24 hologram house). Waiting for his number. Using one as the base for the
 still pictures still costs 0.75 credits a picture; the room itself is not regenerated.
+
+## Revision 2 (Otis, 6 Dec): room 2, no desk, he speaks to the screens
+"They already have 2 screens. You don't have to generate a desk. You can just stand right there and speak to the screens, and
+then they'll play." This replaces shots 1 and 2 above; still planning only, nothing generated.
+- Setting: library picture 2 (living room at night with two floating screens). No desk, no laptop, no third screen.
+  The man standing in that picture comes out; the character goes in. Tall crop on the screens.
+- Shot 1 (0 to 5 s): he walks into the room; the two screens idle with dim code.
+- Shot 2 (5 to 10 s): he stops in front of the screens and says one short line. The screens wake and flash white; the camera
+  pushes into the main screen until it fills the frame, then the ad starts.
+- Open: the exact line he says; whether we see his mouth (generated speech, can look off) or see him from behind with the
+  voice added by us (safer); which voice. A voice line made by us costs a few voice credits, quoted before use.
+- Cost of pictures and clips unchanged: 1.5 + 70 = 71.5 Higgsfield credits.
