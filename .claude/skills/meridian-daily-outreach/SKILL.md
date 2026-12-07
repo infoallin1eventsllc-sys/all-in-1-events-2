@@ -20,6 +20,9 @@ Plan and checklist: `system/daily-outreach/PLAN.md`. Standing rules: `CLAUDE.md`
   - `leads/<slug>`: one per business. Fields: `name trade city email phone domain site
     found_at stage findings[] videos{site,ad,card} thumbs{site,ad,card} email_pkg{...} copy_sent_at
     decision note decided_at sent_at thread_id reply_at reply_summary followup_at fix_count`.
+    Follow-ups add: `followup_pkg{to,subject,html_asset,html_sha256,body_asset,body_sha256,
+    inline_pictures_in_order,diagnostic}` (same shape as `email_pkg`), `followup_due_at`,
+    `followup_copy_message_id`, and after his Send `followup_sent_at`, `followup_thread_id`.
 - Prospect data never goes in git (the repository is public). Work in a scratch folder `$W`.
 - The kit: `.claude/skills/meridian-prospect-samples` (build, check, videos) and
   `.claude/skills/meridian-client-email` (email, pictures, diagnostic). Follow both skills.
@@ -155,6 +158,14 @@ g. Write `system_check: {result: pass|fail, at, summary}` on the lead (summary: 
    samples, short intro "I sent these last week...", subject "Following up: <first subject>"),
    diagnostic, copy to Otis, package, `stage: followup_ready`. 7 days after `followup_sent`
    with no reply: `stage: call` (his phone list).
+   Leads emailed before 3 Dec (old layout): their videos sat on other storage, so download them,
+   re-encode any above H.264 level 4.2 to 4.1, store them in Drive "Meridian Samples", and set
+   `videos` and `thumbs` so the page shows the follow-up card. Leave out a card sample that was only
+   a still picture (every card sample must be live); point to his own two live cards instead. Repeat
+   only findings that can be re-checked today. Store the package under `followup_pkg` and set
+   `system_check`. A follow-up Send goes to `followup_pkg.to`, then `stage: followup_sent`.
+   The Drive connector refuses uploads over about 7.5 MB, so keep a work-files archive under that
+   (leave out videos already in "Meridian Samples").
 6. Nothing to do: change nothing and end quietly.
 
 ## Friday numbers (last hourly run on Friday)
