@@ -155,6 +155,10 @@ g. Write `system_check: {result: pass|fail, at, summary}` on the lead (summary: 
    summary, clear `decision`, and push-notify Otis. Send with Gmail send_message to the lead's email
    (exact subject, html, inline pictures), then `stage: sent`, `sent_at`, `thread_id`,
    remove `decision`. A follow-up Send works the same with the follow-up package.
+   A lead whose `send_not_before` is still in the future is held until then, even with a Send tap.
+   When Otis names a send time for a batch (7 Dec and 9 Dec 2026: "8 a.m."), set `send_not_before`
+   on those leads, schedule one wake-up for that time, and at that time send every lead of the
+   batch with a `pass` that he has not marked Fix or Skip, after steps b to d of the System check.
 2. `decision: fix`: rebuild what the note asks (samples and/or email), store new videos,
    new diagnostic, new copy to Otis, new package; `stage: waiting`, remove `decision`,
    `fix_count+1`, keep the note history in `findings` only if it is a finding.

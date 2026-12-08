@@ -4088,3 +4088,12 @@ kept picking his personal Instagram; told him to use a private window or the app
 - No spoken voiceover yet (captions, music, effects, and the "Meridian Interface" voice at the logo). Offered: a voiceover, caption
   changes, pace, dark dashboard, another song. Nothing posted.
 - Monday 7 Dec, 8 a.m. Central: the five-business batch sends by the scheduled task (trig_01Lp5ant7pNpn6bFNrxF8Htk); skip any lead Otis marked Skip or Fix.
+
+## 8 Dec 2026: Beauty batch redone with the design upgrades; approved; sends 9 Dec, 8 a.m.
+- Morning batch (5 beauty businesses) was rebuilt the same day after Otis's notes: music must fit the brand and niche, samples must look better than what the client has, each email with a website sample says why a new site was built. All three are in CLAUDE.md; the upgrade pass is section 10 of `meridian-design-playbook`.
+- New ad looks, all drawn in code (no credits, no Higgsfield): Dark Deco, VHS and barber pole, one-colour with the product in colour, gradient glow, cool airy, flat poster blocks, neo Swiss, and two "in the look of their own website" looks (bronze and white with waves; soft lavender and cream with outlined review box). Songs came from his free Adobe Stock audio collection.
+- His calls: Full Body Hair Salon's site is good, so no website sample and a second ad in its own style (rule added to CLAUDE.md: judge the whole site; when close, ask first). Deluxe Nails & Spa keeps its website sample and also gets a second ad in the look of its current site.
+- "I like the new markups. Let's save them and prepare to send them in the morning on the 9th at 8 a.m." Done that evening: full system check on all five (0 FAIL, 0 HOLD, watermark on every frame), five fresh copies in his inbox, packages stored on the daily page, Send unlocked, `send_not_before` set to 8 a.m. Central.
+- 9 Dec, 8 a.m. Central: the five send by a one-time scheduled task (trig_01BSpoXddeSCHoD7mdhi8ij5), the same way as the 7 Dec batch; skip any lead Otis marked Fix or Skip. Runbook now covers a named send time (`send_not_before`).
+- Work files: private Drive folder, "2026-12-08 - APPROVED final (...)". Videos in "Meridian Samples". The ad engine (`mk3.py`) is in that archive, not in git.
+- Firecrawl credits: 89 of 1,200 this month.
