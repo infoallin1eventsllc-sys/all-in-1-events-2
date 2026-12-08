@@ -80,6 +80,9 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Needs an update (old, broken on a phone, hard to find the number, no way to ask for service, poor pictures): website sample, video ad, live card.
 - Good (modern, clear on a phone, number and action in the first screen): no website sample. Two video ads that look different from each other, plus the live card.
 - Write the verdict and the reason on the daily page for each lead.
+- Judge the whole site, not single flaws (8 Dec 2026, Full Body Hair Salon: "does not need a website... The website that they have is really good"). Claude had marked it "needs an update" over a pop-up flyer and some filler text; the site as a whole was well designed. A good-looking, complete site with a few slips is a good site.
+- For a good site, make the second ad in the style of their own website (its colours, type and shapes, their own photos): "Make sure this ad fits their niche style of their website."
+- When the verdict is close, show Otis the address and ask before building a website sample.
 
 ## The email tells the client why they got a new website (8 Dec 2026)
 "Make sure you inform the client. This is why we decided to show them a different version of their website. When the email is sent." Said about Deluxe Nails & Spa, after he asked why a website sample was made for them.
