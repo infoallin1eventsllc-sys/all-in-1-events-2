@@ -1,11 +1,13 @@
 ---
 name: meridian-design-playbook
-description: Otis's design playbook for every Meridian Interface visual (client websites, mockups, video ads, live digital cards, social graphics, his own site). Carries the accent-colour rule, 20 named graphic styles matched to niches with how to build each without copying anyone's artwork, a brand identity system (logo, mark, colour, pattern, type, signage, stationery, mockups), typography and font pairs, editorial and modern layouts, sound effects for ads, 20 social post formats, an unslop list, 40 named motion effects with what each is for and ready easing code, and the rules on artwork rights and Higgsfield. Use whenever designing, styling, animating or reviewing anything visual for Otis or a client, when he names a style ("make it graffiti", "Swiss", "Y2K", "clay"), a motion effect ("count-up", "light sweep", "impact shake"), says "upgrade the design", "make it less flat", "different style for this niche", asks which style or animation fits a business, or asks for sound effects, a layout, a carousel or social post format, or a brand identity, brand kit, brand board, logo and logo mark, colour system, brand pattern, typography, signage, stationery or brand mockups. Works with the Impeccable skill (vocabulary and anti-slop) and meridian-brand (his own logo and colours).
+description: Otis's design playbook for every Meridian Interface visual (client websites, mockups, video ads, live digital cards, social graphics, his own site). Carries the accent-colour rule, 20 named graphic styles matched to niches with how to build each without copying anyone's artwork, a brand identity system (logo, mark, colour, pattern, type, signage, stationery, mockups), typography and font pairs, editorial and modern layouts, sound effects for ads, 20 social post formats, an unslop list, 40 named motion effects with what each is for and ready easing code, and the rules on artwork rights and Higgsfield. Use whenever designing, styling, animating or reviewing anything visual for Otis or a client, when he names a style ("make it graffiti", "Swiss", "Y2K", "clay"), a motion effect ("count-up", "light sweep", "impact shake"), says "upgrade the design", "make it less flat", "different style for this niche", asks which style or animation fits a business, or asks for sound effects, a layout, a carousel or social post format, or a brand identity, brand kit, brand board, logo and logo mark, colour system, brand pattern, typography, signage, stationery or brand mockups. Also carries the sample upgrade pass every prospect or client sample starts with (accent found in their own product, chroma check for clashing colours, nested corners, 20 more niche graphic references), so use it whenever a sample is created, rebuilt or upgraded. Works with the Impeccable skill (vocabulary and anti-slop) and meridian-brand (his own logo and colours).
 ---
 
 # Meridian design playbook
 
-Built from design reels Otis sent (3 and 4 Dec 2026; sets of three, seven and six reels) to raise the level of every sample and client build. Use it
+Built from design reels Otis sent (3 and 4 Dec 2026; sets of three, seven and six reels; five more on 8 Dec, in
+section 10) to raise the level of every sample and client build. Every sample for a prospect or client starts with
+the "Sample upgrade pass" in section 10a. Use it
 with Impeccable (name the mode, avoid AI-default looks) and, for his own brand, meridian-brand.
 
 ## Rights: take the idea, never the artwork
@@ -223,6 +225,103 @@ for mood only, credited in our notes. Mockup scenes (signage, stationery, object
 or drawn in code; never use a paid mockup template or another studio's board. Generated mockup scenes need Otis's
 yes and approval (Higgsfield rule). A board made for a prospect carries the SAMPLE / MERIDIAN INTERFACE watermark.
 
+## 10. Upgrades from the 8 Dec uploads (Charles Liu, @charles.unemployed)
+Otis, 8 Dec 2026: "I want to upgrade some new design features before we move forward. I think we can do better with
+these samples." He asked for these upgrades to be a design skill used whenever samples are made. This section is
+that skill; more is added as he uploads more. Sources so far: five videos he uploaded (read from frames and
+on-screen captions) and the first lines of the captions of Charles's 48 newest TikToks (21 Nov to 7 Dec 2026).
+
+### 10a. Sample upgrade pass (do this on every sample, before building)
+1. **Pick the style reference** for the trade from section 2 or the table in 10c, and name it.
+2. **Find the accent in the product.** "Your accent is already in the product, you just have to find it": take
+   it from their own photo, logo or work (the pink of an ombre set, the gold of a salon sign).
+3. **Decide what people should look at first, then put the accent there.** Use it once and make it big. All
+   the colour goes on one thing; everything else stays neutral. The brightest colour on the screen is the accent.
+4. **Dark page, go bright. Bright page, go deep.** On a dark ground the accent is a bright colour; on a light
+   ground it is a deep, saturated one.
+5. **Run the chroma check (10b).** Two loud colours never share a screen.
+6. **Check the corners (10d)** on every card, button and picture frame.
+7. Write the result in the lead's `design` line: style reference, the two calm colours, the accent and where it
+   sits, the motion effects, the song.
+
+### 10b. Chroma: when two loud colours fight, quiet one
+From "Unslopping AI Designs". Two fully saturated colours compete and the page looks AI-made. Keep the hue,
+lower the strength (chroma) of one so the other can stand out.
+| Fighting | Fixed | What changed |
+|---|---|---|
+| Purple + cyan | Night blue + cyan | The purple ground became a dark, quiet blue; cyan stays loud |
+| Blue + orange | Navy + sun orange | The blue dropped to navy; orange carries the page |
+| Orange ground + blue object | Peach ground + blue object | The ground went pale; the blue object is the star |
+Approximate values read from the video: night blue #15486C, cyan #14F4FD, navy #263A6C, sun orange #FD8109,
+peach #FFBC9D. Check: squint at the screen; if two colours both shout, one of them needs quieting.
+
+More accent trios (two calm colours, then the accent; values approximate):
+- Whitewash #EBE7E2 + olive green #313607, bougainvillea pink #D9389C: "now it's somewhere".
+- Deep plum #3D1219 + rice white #F7E9D7, matcha green #95CA41: "fresh".
+- Butter yellow #FDD77A + chocolate #421E0E, cobalt #0F41B5 on one object ("the hat first").
+- Orange #F34402 + cream #F3E6CC, lime.
+- Deep teal #014045 + bone white #FEFCF5, fuchsia.
+- Warm umber #2B150D + cream #F1E6D2, galaxy cyan: "see the show".
+- Seen in a caption only: aqua on blood orange.
+
+### 10c. Twenty niche, tasteful graphic references
+From "20 Niche + Tasteful Graphics for Design Inspo". These are looks from design history to borrow the idea of,
+never the artwork, names or logos (the rights rule above). "Good for" is Claude's matching to local trades.
+| Reference | Looks like | Build it with | Good for |
+|---|---|---|---|
+| Y2K Sony ads | Cool blue-grey, one cropped photo, tiny sans type, lots of air | Desaturated photo, small tracked caps, thin rules | Med spas, tech repair, dentists |
+| Mexico '68 optical art | Concentric lines radiating from the letters | Repeating outline strokes around type (SVG stroke copies) | Gyms, sports clubs, events |
+| Patrick Nagel | Flat poster portraits, pale skin, black hair, one block of colour | Posterised photo cut-out on a flat colour block | Hair salons, lash and brow bars |
+| NASA's graphics manual | Strict grid, red, white and black, plain sans, specification-sheet feel | 12-column grid, one sans, red accent, numbered spec rows | HVAC, electricians, engineers |
+| Googie signs | Roadside starbursts, boomerang shapes, tilted script | SVG starbursts, angled panels, script accent | Diners, car washes, burger spots |
+| Psychedelic pop ads | Melting letters, clashing warm colours, swirls | Warped type (SVG turbulence), wavy stripes | Smoke shops, vintage, music venues |
+| Dieter Rams' Braun | Off-white, grey, one orange dot; calm product on a grid | Neutral ground, product centred, one small accent control | Appliance repair, audio, premium trades |
+| VHS tape covers | Rainbow stripe bands, big number, black ground | Stripe gradients, condensed type, scan lines | Barbers, arcades, video services |
+| Dark Deco | Black and gold towers, strong verticals, dramatic light | Vertical line pattern, gold on black, tall serif caps | Law, jewellers, steakhouses, luxury salons |
+| Jet-age airline posters | Bright flat skies, one landmark, optimistic sans | Flat colour layers, sunburst, big destination word | Travel, movers, limo and shuttle |
+| Koichi Sato gradients | Soft glowing colour fades around one object | Blurred radial gradients, grain, object in the glow | Spas, wellness, candles, yoga |
+| Y2K clear plastic | See-through coloured shells, glossy highlights | Translucent panels, inner shadow, gloss streak | Phone repair, nail salons, boutiques |
+| French Open posters | One painterly shape, clay orange, hand lettering | Big abstract shape, textured fill, loose type | Tennis and sports, patios, wine bars |
+| Vintage matchbooks | Tiny two-colour illustrations, bold slab type, borders | Two-colour palette, small spot drawings, frame | Bars, BBQ, barbers, tattoo |
+| Mission control rooms | Dark screens, amber and green readouts, mono type | Dark panels, mono numerals, thin gauges, count-ups | Security, IT, auto diagnostics |
+| One-colour perfume ads | Whole frame in one colour, product and type in its shades | Monochrome wash over the photo, one tint for type | Salons, skin care, jewellers |
+| Italian Futurism ads | Diagonals, speed lines, bold geometric figures | Rotated type blocks, wedge shapes, strong diagonals | Auto, delivery, gyms |
+| Annual report covers | Calm abstract shapes, one big number, corporate serif | Large numeral, simple geometry, lots of margin | Accountants, insurance, real estate |
+| '50s Fortune covers | Flat geometric collage, dots and industrial shapes | Circles and bars in 3 or 4 flat colours, small type | Contractors, manufacturers, consultants |
+| Moody corporate futurism | Dark, cinematic offices and skylines, cool light | Dark photo, cool colour grade, thin sans, soft glow | Commercial cleaning, tech, finance |
+
+Poster styles named in his captions (the same idea-only rule applies):
+- **Japanese Swiss:** the Swiss half is sans serif text, a grid and a black and white photo; the Japanese half is
+  a giant red sun, a title running top to bottom, and a lot of empty paper.
+- **Neo Swiss:** a big sans serif title, everything lined up on a grid, a black and white photo and one loud
+  colour, plus a grainy gradient (the caption was cut off after this).
+- **Space age:** wide rounded type, mission patches and real space photos.
+- **The sports photo look:** a strong camera angle (from above or very low), motion blur on the background, one
+  colour over the whole photo, tiny technical details in the type (caption cut off).
+
+### 10d. Corners that nest
+Button radius = card radius - border - padding (for example 12 - 1 - 4 = 7). With a lot of padding, never go
+below half the card's radius. Applies to a picture inside a frame, a button inside a card, a chip inside a panel.
+
+### 10e. Website effects he names (names only so far)
+Exploded view, liquid distortion, particle portrait, spiral gallery, sky tear, video ribbon, pixel animals,
+halftone hover, liquid glass, shader backgrounds, scroll animations. How each is built is in videos not read yet;
+add the detail when Otis uploads them or approves watching them. Until then use only the ones already described
+in section 3.
+
+### 10f. Small interface rules seen in his captions
+- A submit button is disabled while its request runs and its label changes, so a double tap cannot send twice.
+- Buttons press in slightly (scale 0.97 while pressed). Things enter from slightly small (scale 0.95) and faded.
+- Visual hierarchy: the eye goes to the biggest thing on the page first, so the biggest thing must be the
+  message, not a decoration or a number nobody asked for.
+- People judge how a page feels before they read a word, so colour, type and shape have to match the business.
+
+### 10g. Still to read
+His full lists are in videos Otis has not uploaded yet (10 more design rules for every interface, 20 small
+animations with settings, ten standout website features, his unslop habits, 20 layout and colour tips). Charles
+gives his own rule files to people who comment a keyword on his videos (UNSLOP, accent, animations, COLOR, LAWS,
+TIPS, POSTER); only Otis can get those from his own TikTok.
+
 ## Finding more: references for every build, and where new upgrades come from
 **Every build starts from references** (the first "unslop" fix): before designing a lead, pull two or three
 references for that trade and match or combine their styling, never their artwork or words.
@@ -252,5 +351,10 @@ MERIDIAN INTERFACE watermark; no prices anywhere.
 - Two typefaces at most, chosen for the job, open licence.
 - Layout chosen on purpose (editorial or modern pattern), not a default stack of boxes.
 - Ads: each key motion has its sound, all owned or licensed.
+- The sample upgrade pass (10a) was done and written in `design`: accent found in their own product, placed on
+  the first thing to look at, used once.
+- Chroma check (10b): no two loud colours on one screen.
+- Corners nest (10d).
+- The song fits the brand and the niche (CLAUDE.md, 8 Dec).
 - Nothing from the unslop list used by default.
 - Impeccable's anti-slop check passed; text readable on a phone.

@@ -74,6 +74,9 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
    Put the verdict and its reason on the daily page.
    Design with the `meridian-design-playbook` skill: a named style for the niche, one accent, two or
    three motion effects for the trade (Otis, 4 Dec).
+   Before building, do the playbook's "Sample upgrade pass" (section 10a: accent found in their own
+   product and placed on the first thing to look at, chroma check, nested corners) and write it in
+   `design` (Otis, 8 Dec: "I think we can do better with these samples").
    Music must fit the business's brand and niche (Otis, 8 Dec; CLAUDE.md): search his free Adobe Stock
    audio (`asset_search` with contentType Audio, pricing free; short queries such as "lofi chill",
    "trap beat", "funk groove", "fashion pop" work, long ones return nothing), license with
