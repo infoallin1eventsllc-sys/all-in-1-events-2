@@ -47,6 +47,10 @@ For a paying client (a delivery, not samples) set `"item_word": "Delivery"` or s
 - **Most important first and last.** The quote line is near the top and again at the end.
 - **No prices** in the email, on a card or on a sample. No long dashes. They/them for third parties.
 - **Every prospect sample carries the SAMPLE / MERIDIAN INTERFACE watermark.** A digital card sample is shown as a video of the card with its video playing.
+- **Say why a new website was built (Otis, 8 Dec 2026).** When the email carries a website sample, the findings
+  paragraph starts "Here is why I built you a new version of your website." It names what was found on their
+  current site on a phone and ends with what the sample does about each point. When there is no website sample,
+  say their site already reads well, so no new one was built.
 - **Only confirmed findings.** Check a finding in the page's own HTML, scripts included, before it goes in. A booking button whose link address points at the booking software's sales page can be a pop-up widget that works fine (this nearly went out wrong once).
 - **The lead must have an email address,** confirmed on their own site. Addresses hidden by Cloudflare (`data-cfemail`) can be decoded; never copy one from a search preview.
 - **No `tel:` links.** Gmail strips them and leaves a dead link. The phone number is plain text.

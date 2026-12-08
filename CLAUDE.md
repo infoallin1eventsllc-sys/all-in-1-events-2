@@ -81,6 +81,12 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Good (modern, clear on a phone, number and action in the first screen): no website sample. Two video ads that look different from each other, plus the live card.
 - Write the verdict and the reason on the daily page for each lead.
 
+## The email tells the client why they got a new website (8 Dec 2026)
+"Make sure you inform the client. This is why we decided to show them a different version of their website. When the email is sent." Said about Deluxe Nails & Spa, after he asked why a website sample was made for them.
+- Every email that carries a website sample says plainly why a new version was built: what was found on their current site on a phone, each point checked on the page itself, and what the sample does about it. Start it "Here is why I built you a new version of your website."
+- An email with no website sample says the opposite just as plainly (their site already reads well, so no new one was built).
+- Keep it factual and respectful: only what can be re-checked on their site today. No guesses about their business.
+
 ## Sample music fits the brand and the niche (8 Dec 2026)
 "I know these are samples, but we have to put music that fits their brand and their niche." Said after hearing the 8 Dec beauty batch, whose songs were picked from a small general set.
 - Choose each ad's song for that business's trade and brand feel (for example calm and clean for a skin care studio, a hip hop beat for a barbershop, a smooth groove for a hair salon). Never put a general upbeat track on a sample only because it is already on hand.
