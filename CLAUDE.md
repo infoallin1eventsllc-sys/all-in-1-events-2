@@ -81,6 +81,12 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Good (modern, clear on a phone, number and action in the first screen): no website sample. Two video ads that look different from each other, plus the live card.
 - Write the verdict and the reason on the daily page for each lead.
 
+## Sample music fits the brand and the niche (8 Dec 2026)
+"I know these are samples, but we have to put music that fits their brand and their niche." Said after hearing the 8 Dec beauty batch, whose songs were picked from a small general set.
+- Choose each ad's song for that business's trade and brand feel (for example calm and clean for a skin care studio, a hip hop beat for a barbershop, a smooth groove for a hair salon). Never put a general upbeat track on a sample only because it is already on hand.
+- Use licensed music only (his free Adobe Stock audio collection first). Write the song's name and why it fits in the lead's `design` line on the daily page.
+- Claude's reading, not his words: when the fit is in doubt, give him two or three options to listen to before the copy goes to his inbox.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.

@@ -74,6 +74,11 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
    Put the verdict and its reason on the daily page.
    Design with the `meridian-design-playbook` skill: a named style for the niche, one accent, two or
    three motion effects for the trade (Otis, 4 Dec).
+   Music must fit the business's brand and niche (Otis, 8 Dec; CLAUDE.md): search his free Adobe Stock
+   audio (`asset_search` with contentType Audio, pricing free; short queries such as "lofi chill",
+   "trap beat", "funk groove", "fashion pop" work, long ones return nothing), license with
+   `asset_license_and_download_stock`, and name the song and why it fits in `design`. Do not fall back
+   on the general song set in `meta/songs` unless a track there truly suits the trade.
    Start each design from two or three references for the trade (Mobbin, 21st.dev, Raylight; the playbook's
    "Finding more"), and use the kit's hero layouts, motion library and sound effects (samples skill, 4 Dec).
    If their own website is already good, skip the website sample and make two different video
