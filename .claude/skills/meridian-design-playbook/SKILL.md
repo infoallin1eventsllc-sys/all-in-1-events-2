@@ -579,6 +579,56 @@ reading: pair the client's own product or tool with a familiar shape it resemble
 question mark, a nail polish bottle as a lighthouse), drawn in code or from their photos. Never use another
 company's characters or logos.
 
+### 10l. Fifth set of 9 Dec uploads ("More updates. Design taste.", five reels)
+**Six more accent makeovers** (two calm colours from the same family, the clash colour on the star):
+| Calm pair | Accent | On |
+|---|---|---|
+| Pink plaster + oxblood | Majorelle blue | The spiral staircase (an architecture page) |
+| Cloud grey + navy | Alpenglow pink | The mountain peak at first light |
+| Aubergine + cream | Optic yellow | The tennis ball ("kind of serious" becomes "looks fun") |
+| Night black + moon white | Bioluminescent blue | The paddle stroke ("every stroke lights up") |
+| Dusty rose + oxblood | Leaf green | The monstera leaf (a plant shop) |
+| Stormy grey + deep navy | Cherry red | The raincoat ("kinda gloomy" becomes the star) |
+His closing rule, the same as 10a: on a dark page go bright, on a light page go deep.
+
+**Landing-page makeover for a person or a brand** (his racing-driver page, Day-N "unslop"):
+1. Cut the eyebrows, the taglines and the repeated text.
+2. Make the name huge: the first thing the eye lands on.
+3. A cursor trail that uncovers something (his: a liquid trail that reveals the helmet). Desktop only.
+4. A loading screen that suits the subject (his: race start lights counting up), which also gives the browser
+   time to load the big pictures.
+5. The person looks up before the rest of the page animates in: one dramatic moment first, then the page.
+6. Let the scroll take you inside the subject (his: into the helmet, then the race numbers).
+For a local business: their name huge, one entrance moment from their own photo, a loading screen from their
+trade (a wrench turning, a timer), and a scroll that moves into their work. Prospect samples keep the SAMPLE
+watermark.
+
+**Ten more design hacks (his part 2):**
+1. Disable the button on submit and show "Sending…", so a double tap can't send twice.
+2. Bigger hit areas: an invisible `::before` box makes a small close button 44 by 44.
+3. No theme flash: set dark or light in a tiny script in `<head>` before the page draws, so dark mode doesn't
+   flash white.
+4. Image aspect ratios: give every picture its `aspect-ratio`, so the page doesn't jump while it loads.
+5. Enter submits: wrap fields in a real `<form>`, so pressing Enter works.
+6. Scroll margin: `scroll-margin-top` on headings, so a menu link doesn't hide the heading under a sticky header.
+7. Validate on blur: show "invalid" after people leave a field, not while they type.
+8. Error states: a spinner can spin forever; show "Couldn't load" with Try again.
+9. Pause toasts on hover, so "Email deleted / Undo" doesn't vanish while the mouse is on it.
+10. Open Graph images: set `og:title` and `og:image`, so a shared link shows a picture and the name (every
+    website sample and live card page gets these).
+
+**Twenty animation tips** (settings for websites, cards and ads):
+1. Buttons scale to 0.97 when pressed. 2. Never animate from scale 0: start from 0.95 and faded ("otherwise it
+comes from nowhere"). 3. Once one tooltip has shown, show the next one instantly. 4. Origin-aware pop-overs grow
+from the thing clicked. 5. Keep animations fast (under 300 ms). 6. Don't animate key presses or typing. 7. Don't
+animate things used many times a day. 8. Hover the parent, move the child (stops flicker at the edges). 9.
+Enlarge small tap areas (44 px). 10. Ease-out to enter and exit. 11. Ease-in-out for things moving on screen (like
+a car: speeds up, slows down). 12. No hover effects on touch screens (`@media (hover: hover)`). 13. Try custom
+easing curves for more energy. 14. Blur between icons when one swaps to another. 15. Chain items with a stagger.
+16. Swap elements in place (an icon changes where it is; nothing jumps). 17. Move along arcs. 18. Scale and add
+shadow mid-air when something is lifted or dragged. 19. Roll numbers, don't swap them ("4×" rolls up). 20. Fix
+shaky animations with `will-change: transform` so the graphics chip draws them (no one-pixel jump at the end).
+
 ### 10g. Still to read (some now read: the UX laws and design terms are in 10h)
 His full lists are in videos Otis has not uploaded yet (10 more design rules for every interface, 20 small
 animations with settings, ten standout website features, his unslop habits, 20 layout and colour tips). Charles
