@@ -514,6 +514,71 @@ only in code we build, never as a Higgsfield job):
 5. React Bits: copy-paste animated backgrounds and components (51,000 stars).
 This is his "part 2"; part 1 has not been uploaded.
 
+### 10k. Fourth set of 9 Dec uploads ("More taste design updates", five reels)
+**How to design with Claude without AI slop** (his five principles; they are now how every sample starts):
+1. **Turn off the anti-patterns** in a design file. His "stop using" list: purple gradients, gradient text, glow,
+   glossy blobs, emoji in the menu, a pill above the headline, hype words, everything centred, fake reviews, pill
+   corners on everything, stat banners, tiny ALL CAPS labels, icon boxes, bouncing. His preferences: brief, clear
+   wording; no repeated text; no Inter; no Instrument Serif; grainy gradients; OKLCH colour; quick, snappy motion.
+2. **Give it context. Show, don't tell:** screenshots and references, never a description alone. His reference
+   sources: Construct Design, Mobbin, ScreensDesign, Spotted in Prod, Awwwards, Cosmos (we have Mobbin and
+   21st.dev connected; see "Finding more").
+3. **Use familiar layouts** (Jakob's law): have Claude research how a known app or site lays out the same thing
+   (a post, a booking page) and use the same layout, so no manual is needed.
+4. **Start with wireframes:** layout first, then style it.
+5. **Ask for ten variations** for creative range, then combine the best bits: the layout from one, the type from
+   another, the colours from a third.
+For prospect samples this means: write down the trade's references before building, sketch the layout before
+picking colours, and when Otis asks for options, show several directions, not one.
+
+**The 60-30-10 colour rule, with real apps** (60 = background, 30 = a shade of the 60 for cards and panels,
+10 = the brand colour, used only on what people tap):
+| App | 60 | 30 | 10 |
+|---|---|---|---|
+| Spotify (dark) | #121212, 80% | #303637, 19% | #1ED760 green, 1% |
+| Pinterest (light) | #FFFFFF, 74% | #E8E7E1, 22% | #E60023 red, 4% (the Save button) |
+| Venmo (light) | #FFFFFF, 80% | light grey, 12% | #0074DE blue, 8% (only for paying or sending money) |
+His four rules: 1. the squint test (squint at the screen: only the one thing in the brand colour should stand
+out); 2. the 10 is the brand colour and goes on what people tap; 3. the 30 is a shade of the 60 (cards a few
+steps darker or lighter than the ground); 4. the 60 is the background.
+
+**Twenty practical design tips** (each is a check for website samples and cards):
+1. Left-align long text (never centre a paragraph). 2. Button text fills about half the button (padding about
+10 px by 20 px). 3. Keep body text regular weight, not semibold. 4. Tint your greys slightly blue (or toward the
+brand hue) so they don't look dead. 5. Keep Delete far from Save. 6. Tight headline line height (about 1.1 to 1.2;
+body about 1.5). 7. Layer shadows: a few small soft ones, not one big one. 8. Sentence case for labels and buttons,
+not Title Case. 9. Tint text on a coloured ground (dark amber on pale amber, not grey). 10. Align mixed sizes on
+the baseline (a $24 price and its "/month"). 11. Labels above fields, not placeholders (placeholders disappear
+when you type). 12. One hue per colour: shades of one colour keep the same hue. 13. More padding on the sides
+than on top and bottom. 14. Say what buttons do ("Pay $24", not "Submit"). 15. More space above a heading than
+below it. 16. Mute colours in dark mode (less saturated brand colours on dark). 17. Right-align numbers in
+tables. 18. The gap between a number and its label equals the small text's height. 19. Give every empty state a
+call to action ("No projects yet" plus "New project"). 20. Bigger landing-page buttons: the main button larger
+than feels normal.
+
+**Twenty design laws** (beyond the ones in 10h):
+aesthetic-usability effect (pretty designs feel easier to use); law of proximity (things close together look like
+a group); Von Restorff effect (the one different thing is remembered: our accent rule); Zeigarnik effect
+(unfinished tasks stay on the mind: show progress, "2 of 5 done"); Tesler's law (some complexity can't be
+removed, so the business should carry it, not the customer); law of Prägnanz (simple shapes are quicker to
+read: no 3D pie charts); serial position effect (people remember the first and last items best: put Call first
+and Book last); progressive disclosure; law of common region (things in the same box look like a group); goal-
+gradient effect (the closer the goal, the harder people push: a loyalty card that shows 9 of 10); law of
+similarity; recognition over recall (picking from a list is easier than remembering); Pareto principle (20% of
+the features get 80% of the use: make those big); Occam's razor (the simplest design that works); Parkinson's
+law (tasks fill the time given: short forms); uniform connectedness (a line or box links related things);
+paradox of the active user (people skip instructions and dive in: no tutorial screens); cognitive load (the
+brain can only juggle so much: fewer lines in a chart); default effect (people keep the default: pre-select the
+best option); peak-end rule (people judge an experience by its best moment and its end: make the end card of
+every ad and the last screen of every page strong).
+
+**Posters that make people feel clever** (incongruity resolution: an odd pairing that suddenly makes sense is
+what makes a joke work). His examples join a brand to a familiar thing it resembles: Pac-Man as a pizza, a Crocs
+clog as a crocodile, Google's offline dinosaur, a Pokémon ball as a fishing bobber. For our clients, Claude's
+reading: pair the client's own product or tool with a familiar shape it resembles (a plumber's pipe wrench as a
+question mark, a nail polish bottle as a lighthouse), drawn in code or from their photos. Never use another
+company's characters or logos.
+
 ### 10g. Still to read (some now read: the UX laws and design terms are in 10h)
 His full lists are in videos Otis has not uploaded yet (10 more design rules for every interface, 20 small
 animations with settings, ten standout website features, his unslop habits, 20 layout and colour tips). Charles
