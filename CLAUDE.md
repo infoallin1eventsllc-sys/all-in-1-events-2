@@ -90,6 +90,13 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - An email with no website sample says the opposite just as plainly (their site already reads well, so no new one was built).
 - Keep it factual and respectful: only what can be re-checked on their site today. No guesses about their business.
 
+## Show a client's current website on the phone-screen page (9 Dec 2026)
+"I like this format. Every time you pull up a client's information or website, pull it up this way... This is a good way to look at information when it comes to clients' websites." Said about the "their websites today" page for the 11 Dec batch.
+- Whenever a prospect's or client's current website or information is shown to him, use that page: one scrollable phone screen per business (their whole page as a phone shows it), the verdict (good, or needs an update) with the reason, and an "Open their site" button. Published as an Artifact.
+- Builder: `meridian-daily-outreach/scripts/current_sites.py`. Every batch gets this page alongside its samples page.
+- Never show a broken picture of their site: if a screenshot comes out wrong, say so on the page and give the link.
+- Claude's reading, not his words: "save it as a loop" means make it the standard step every time, not a new recurring schedule (none is created).
+
 ## Sample music fits the brand and the niche (8 Dec 2026)
 "I know these are samples, but we have to put music that fits their brand and their niche." Said after hearing the 8 Dec beauty batch, whose songs were picked from a small general set.
 - Choose each ad's song for that business's trade and brand feel (for example calm and clean for a skin care studio, a hip hop beat for a barbershop, a smooth groove for a hair salon). Never put a general upbeat track on a sample only because it is already on hand.

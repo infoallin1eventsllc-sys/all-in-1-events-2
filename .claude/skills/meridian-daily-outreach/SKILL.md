@@ -72,6 +72,12 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
    First judge their current site on a phone: needs an update, or good (Otis, 5 Dec). Needs an update:
    website, ad and card. Good: no website; two video ads that look different from each other, and the card.
    Put the verdict and its reason on the daily page.
+   Show Otis their current sites on the "their websites today" page (Otis, 9 Dec: "Every time you
+   pull up a client's information or website, pull it up this way"): one scrollable phone screen per
+   business, the verdict, the reason, and an "Open their site" button. Build it with
+   `scripts/current_sites.py sites.json OUT` (whole-page phone screenshots, 360 to 390 px wide) and
+   publish OUT as an Artifact with its `s/*.jpg` files. If a screenshot service breaks a site's
+   layout (Wix, 9 Dec: Flour Gals), set `shot` to null rather than show a broken picture.
    Design with the `meridian-design-playbook` skill: a named style for the niche, one accent, two or
    three motion effects for the trade (Otis, 4 Dec).
    Before building, do the playbook's "Sample upgrade pass" (section 10a: accent found in their own
