@@ -31,3 +31,8 @@ card on the navy plate (1:1 ending crop with the outer 4 px columns stretched to
 Review page: https://claude.ai/artifact/DRW14eWa3ziJrHUFHSVRk8 .
 
 Posted 9 Dec 2026, 23:02 UTC, on his word ("Add the video to my Meridian Interface Instagram account"): Instagram @meridianinterface, Reel 18148242487611425, https://www.instagram.com/reel/DgvtmMcNd_G/ , grid and Reels tab, caption "Post as drafted" (ends "Video made with AI." and six hashtags; read back intact). Posted through Composio (account instagram_tidal-steady) from a 6.45 MB two-pass copy (2.35 Mbps) hosted in his Drive "Meridian Samples" as "Meridian Interface - Street Market Reel (Instagram).mp4" (id 1Yeqf7WinEj7fHqiegNn297WyPiyPu3gw, anyone with the link; the usercontent download link served the exact bytes, no redirect). The API cannot set Instagram's AI label (is_ai_generated reads false): Otis adds it in the app.
+
+Facebook, 9 Dec 2026, 23:11 UTC, on his word ("Let's do the same thing for my Meridian Interface Facebook account"):
+Page 1483203828202922 (account meridian-new), Reel 1936110034044192, https://www.facebook.com/reel/1936110034044192/ ,
+same Drive copy and caption, published with Facebook's AI label on (`is_ai_generated: true`). Read back: published,
+ready, 20.9 s, all 6,450,753 bytes uploaded, copyright check complete with no matches.

@@ -4133,4 +4133,4 @@ kept picking his personal Instagram; told him to use a private window or the app
 - "Their websites today" page made the standard way to show a client's current site (CLAUDE.md rule, runbook step, `meridian-daily-outreach/scripts/current_sites.py`).
 - All Meridian ads made with Higgsfield gathered on one page: https://claude.ai/artifact/H2UhFCc3inzxr5R2xLcrhY (history read at his request, no credits).
 - Street Market ad finished from his Kling clip b7ac3339 (`system/promo-ad/street-market-ad/`), four shapes, review page https://claude.ai/artifact/DRW14eWa3ziJrHUFHSVRk8 .
-- Posted to Instagram @meridianinterface on his word: https://www.instagram.com/reel/DgvtmMcNd_G/ . He adds Instagram's AI label in the app (the API cannot). Not posted anywhere else.
+- Posted on his word to Instagram @meridianinterface (https://www.instagram.com/reel/DgvtmMcNd_G/ ; he adds the AI label in the app, the API cannot) and to the Facebook Page as a Reel with the AI label on (https://www.facebook.com/reel/1936110034044192/).
