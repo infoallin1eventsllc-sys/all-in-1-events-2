@@ -23,6 +23,8 @@ Build: `ad.html` is the overlay (540x960 @2x, `window.render(t)`), rendered as t
 24 fps, 280 wide), `c/` (PC Flat 16:9 raw 2.0 to 4.9 s, 280 wide, plus `card.jpg`). `end.html` renders the ending
 text (1080x1920 transparent). `build.sh` joins picture and sound.
 
+Safe zones (fixed on review): phones at left 44, top 190 (CSS px), so tags sit below the Reels top 270 px and 50 px in from the 4:5 edge.
+
 Shapes: 4:5 crop y=150; 1:1 crop y=228 for the clip and y=360 for the ending; 16:9 the 9:16 as a rounded 608x1080
 card on the navy plate (1:1 ending crop with the outer 4 px columns stretched to the edges, no blur).
 
