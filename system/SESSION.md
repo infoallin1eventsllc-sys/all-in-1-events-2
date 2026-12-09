@@ -4112,3 +4112,10 @@ kept picking his personal Instagram; told him to use a private window or the app
 - Review page: https://claude.ai/artifact/2yvoA5BBFPjcyjPe31tkpS . Send is locked on all five on the daily page (system_check set to fail with a plain note) until the new emails are built and pass the check. Nothing emailed.
 - Next: Otis's notes or "go", then Drive storage, the five emails with meridian-client-email, diagnostic, copies to his inbox, packages on the daily page.
 - Sources: private Drive folder, "2026-12-09 afternoon - auto rebuild, new direction (sources).tgz". Free Higgsfield use (sandbox reads, one video import) listed on the daily page. No credits.
+
+## 9 Dec 2026 (evening): rebuilt auto batch approved, set to send Thursday 10 Dec, 8 a.m.
+- Otis: "I like them all. They're good. Let's get them ready for tomorrow to be sent out at 8 a.m." Then: pull up the next 5 for a Friday send.
+- Done: 18 new videos in "Meridian Samples" (shared anyone-with-link; new uploads need share_file or the diagnostic fails). Five emails built with meridian-client-email: 0 FAIL, 0 HOLD. Fresh copies sent to his inbox and read back, with every picture and link present. The five old morning copies were trashed. Packages stored on the daily page (leads at v4, check pass, `send_not_before` 2026-12-10T14:00Z).
+- Thursday 10 Dec, 8 a.m. Central: a one-time scheduled task (trig_015LgNRwL5YqznkPyGjDaZbu) re-checks and sends all five; it skips any lead Otis marks Fix or Skip.
+- Asset store does not take .html: email pages are stored as `<lead>-final-html.txt` (same bytes, sha256 recorded).
+- Work files: private Drive folder, "2026-12-09 evening - auto rebuild emails and records (Thursday send).tgz".
