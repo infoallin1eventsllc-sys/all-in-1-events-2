@@ -98,3 +98,8 @@ Every Meridian video ends with Otis's logo light-up. Use the cleaned, silent fil
 ## 16:9 from a vertical video: no blurred sides
 
 Otis does not like blurred side fill on 16:9 (12 Nov 2026). When the video sits on a plain ground, centre the 1:1 crop on that same colour (black for a black stage) instead. For the navy end card, crop 1080x1080 at y=360 so the whole M and its light streak are in frame, and carry the navy to both edges by stretching the outer 4 px columns. Use blur fill only when the footage has no plain ground, and tell Otis first.
+
+## Captions on Otis's own posts (9 Dec 2026)
+No city or place hashtags (no #katytx, #houstonsmallbusiness and the like). He asked to remove them from the Street
+Market Reel caption. Posted captions cannot be edited through the connected Instagram or Facebook tools, so get the
+caption right before posting; a fix after posting is his edit in the app.
