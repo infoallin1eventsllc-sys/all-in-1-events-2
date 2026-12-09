@@ -459,6 +459,61 @@ Grotesk, Bricolage Grotesque, Instrument Sans, JetBrains Mono, Space Mono. This 
 defaults: do not pick these for a new sample. Most of his picks are paid fonts; only open-licence fonts go into
 client samples (licence check before use).
 
+### 10j. Third set of 9 Dec uploads (five more reels)
+Otis, 9 Dec: "Don't rebuild anything yet. I have a lot more taste updates." Recorded only; nothing rebuilt.
+
+**Three more accent makeovers** (same rule as 10i: two calm colours, the third on the star):
+| Calm pair | Accent | On | Result |
+|---|---|---|---|
+| Old paper + deep umber | Morpho blue | The butterfly and the "butterflies" headline | "alive" |
+| Lake blue + navy | Sun yellow | The balloon and the Book button | "now you want to go" |
+| Deep teal + bone | Magenta | The dancer's dress | "steals the show" |
+
+**App screenshots, second makeover (Spotify)**, his five steps in order: 1. swap the colours to the brand's own,
+2. cut the text to a single headline, 3. update the font to the brand's type, 4. add social proof (rating),
+5. sweat the details (the brand's own shape, here a vinyl record, running across the gaps between screenshots).
+
+**Twenty colour terms, with the rule each gives us:**
+| Term | Meaning | Rule for our work |
+|---|---|---|
+| Simultaneous contrast | Context changes colour | Judge colours on their real background, never on white |
+| Tint | Colour plus white | Light tints for panels; in OKLCH so the hue doesn't drift |
+| Chromostereopsis | Red on blue vibrates | Never set red text on blue (or blue on red) |
+| Increase contrast mode | The phone setting for more contrast | Darken muted text under `@media (prefers-contrast: more)` |
+| Analogous colours | Wheel neighbours | Calm pairs come from neighbours; the accent from across the wheel |
+| Shade | Colour plus black | Deep versions for text on light grounds |
+| Gamut | The range a screen can show | Very saturated colours print or show duller; test on a phone |
+| Tone | Colour plus grey | Quiet backgrounds and secondary buttons |
+| Abney effect | White shifts the hue | Mixing blue with white in RGB turns it purple; mix in OKLCH |
+| Chroma | How colourful it is | The chroma check in 10b |
+| Hue | The colour family | Keep one hue per role |
+| Irradiation illusion | Bright looks bigger | White type on a dark ground: drop one weight (600 to 500) |
+| Stevens' power law | Brightness isn't linear | Grey steps evenly spaced to the eye, not in raw light |
+| Hunt effect | More light, more colour | Colours look richer on a bright screen; check in dim mode too |
+| Additive colour | Mixing coloured light | `mix-blend-mode: plus-lighter` adds light, for glows |
+| Sequential scale | One hue, low to high | Charts and heat maps: one hue, light to dark |
+| Helmholtz–Kohlrausch effect | Vivid looks brighter | At the same lightness a vivid colour looks brighter; set lightness in OKLCH |
+| Opacity | How see-through it is | A see-through layer picks up the colour behind it; use solid colours for text |
+| Diverging scale | Two hues, grey middle | Before/after or above/below charts |
+| Relative luminance | The number contrast ratios use | Check every text colour against its ground (WCAG) |
+
+**Twenty years of design trends** (to know what looks dated and what looks AI-made): 2007 iPhone and Aero glass;
+2008 App Store; 2009 Angry Birds, Minecraft; 2010 skeuomorphism; 2011 Bootstrap; 2012 Windows 8 and flat design;
+2013 iOS 7 ends skeuomorphism; 2014 Material Design; 2015 Google's new logo, Apple Watch; 2016 Instagram's new icon,
+Figma; 2017 Corporate Memphis (flat cartoon people); 2018 dark mode everywhere; 2019 Cybertruck, Slack's logo; 2020
+neumorphism; 2021 glassmorphism and NFTs; 2022 Midjourney, ChatGPT; 2023 bento grids everywhere; 2024 purple AI
+gradients; 2025 Liquid Glass, vibe coding; 2026 AI slop everywhere. Claude's reading: Corporate Memphis people,
+neumorphism, bento grids and purple gradients now read as dated or AI-made; avoid them unless the brand asks.
+
+**Five open-source code libraries he recommends** (GitHub, free; check each one's licence before use, and use
+only in code we build, never as a Higgsfield job):
+1. ThreeUI: cinematic 3D landing pages (three.js).
+2. Shader Lab: "Photoshop for shaders": dot, CRT and halftone looks over photos and video.
+3. Glisse: Apple-style Liquid Glass for the web.
+4. GL Transitions: over 100 GPU transitions between photos or scenes (useful for our video ads).
+5. React Bits: copy-paste animated backgrounds and components (51,000 stars).
+This is his "part 2"; part 1 has not been uploaded.
+
 ### 10g. Still to read (some now read: the UX laws and design terms are in 10h)
 His full lists are in videos Otis has not uploaded yet (10 more design rules for every interface, 20 small
 animations with settings, ten standout website features, his unslop habits, 20 layout and colour tips). Charles
