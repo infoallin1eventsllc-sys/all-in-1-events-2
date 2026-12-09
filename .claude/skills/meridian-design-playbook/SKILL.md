@@ -241,6 +241,8 @@ on-screen captions) and the first lines of the captions of Charles's 48 newest T
    it from their own photo, logo or work (the pink of an ombre set, the gold of a salon sign).
 3. **Decide what people should look at first, then put the accent there.** Use it once and make it big. All
    the colour goes on one thing; everything else stays neutral. The brightest colour on the screen is the accent.
+   "Your headline makes a promise. The accent keeps it": the accent lands on the thing the headline names
+   (the drink, the hair, the show), not on a random shape.
 4. **Dark page, go bright. Bright page, go deep.** On a dark ground the accent is a bright colour; on a light
    ground it is a deep, saturated one.
 5. **Run the chroma check (10b).** Two loud colours never share a screen.
