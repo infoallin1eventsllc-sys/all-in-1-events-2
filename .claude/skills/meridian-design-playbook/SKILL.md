@@ -629,6 +629,52 @@ easing curves for more energy. 14. Blur between icons when one swaps to another.
 shadow mid-air when something is lifted or dragged. 19. Roll numbers, don't swap them ("4×" rolls up). 20. Fix
 shaky animations with `will-change: transform` so the graphics chip draws them (no one-pixel jump at the end).
 
+### 10m. Sixth set of 9 Dec uploads ("More update design taste", five reels)
+**Mixing two styles into one poster.** "Find one thing both styles already share and design around it."
+His pairs: Space Age + Dutch Golden Age painting (space photo with a Vermeer-style figure: "Melk Weg", the milky
+way); Japanese woodblock prints + Swiss design (a waterfall print with a strict Swiss type block); vintage type +
+botanical prints (a big ampersand wrapped in flowers); sports photos + HUD graphics (a high-jump photo with
+measurement lines and "1/4000" shutter speed). For local trades, Claude's matching: a roofer's photo + blueprint
+lines; a florist's flowers + vintage type; a mechanic's engine photo + a technical HUD readout. Use public-domain
+art only (old masters, woodblock prints, botanical plates from museum open-access collections).
+
+**Botanical illustration poster, step by step** (his foxglove makeover): make the subject bigger and let it run
+off the page; swap to a classic serif with the Latin name in italics; add an old-paper texture; put a pale blue
+panel behind it and let the flowers break out of the panel; label it like a field guide ("No. 1"); add line
+drawings of its parts. The look comes from 1700s plant books, which drew the whole plant and its parts cut open
+because there were no cameras. Good for florists, landscapers, nurseries, herbal and skin-care shops, tea and
+coffee (Claude's matching). Old botanical plates are public domain; still check the source says so.
+
+**Pricing or sign-up page scorecard** (his paywall from 0/10 to 10/10; use for any page that asks for money or a
+booking):
+| Score | What was added | Why |
+|---|---|---|
+| 0/10 | A list of features, the price, a small button | Nothing to want |
+| 2/10 | Outcome headline ("More muscle by April") and the goal date | Sell the result, not the features |
+| 4/10 | Price anchoring (yearly shown against monthly) | The main option looks cheap next to the other |
+| 6/10 | Social proof (reviews) | A product with 5 reviews is 270% more likely to sell than one with none (Spiegel Research Center, as quoted) |
+| 8/10 | Objection handling: a short FAQ ("Is it worth it?", "Can I get a refund?", "What if I forget to cancel?") | Blinkist's conversions went up 23% after promising a reminder before a trial ends (as quoted) |
+| 10/10 | A huge call-to-action button after every section, in the accent colour | Fitts's law |
+For a local business page: the result they'll get, then the options side by side, then real reviews from their
+site, then 3 to 5 honest questions and answers, and the Call or Book button after every section. Never invent
+reviews or prices (no prices in prospect samples at all).
+
+**Website effects that hit different** (two lists; names and how they look, for showcase pieces and Otis's own
+site; most need WebGL or canvas, so they are heavier than our client samples need):
+- List 1: layered image reveal (a picture opens into another inside it); pixelate on move (the photo breaks into
+  pixels while moving, then sharpens); draggable stickers (in a footer people can play with); hero hover reveal (the
+  hero image cracks open under the cursor); endless panels (new panels keep appearing as you scroll through);
+  moving sky (a 404 page with drifting clouds); frosted-glass glow (a colour glowing behind frosted glass); live
+  design file (the page looks like a Figma canvas you can drag around); image trail (the cursor leaves photos
+  everywhere it goes); hand behind the glass (a shape pressing against a frosted window).
+- List 2: liquid cursor reveal (a fluid simulation shows the image underneath); 3D page flythrough (the page tilts
+  into 3D as you scroll, built with HTML in canvas); object click momentum (3D objects you knock around); particle
+  disintegration (a figure made of 150,000 particles that scatter); genie scroll (pages squeeze in and out like
+  a genie); 3D product flip (scrolling spins the product to show its label); hyperspace tunnel (scrolling flies you
+  through a tunnel of images); clip-path reveal (the page opens from a thin slit); cylinder carousel (a giant 3D
+  carousel); agentic build (the site builds itself in front of you).
+Use for prospects only where they fit the trade and still load fast on a phone; always honour reduced motion.
+
 ### 10g. Still to read (some now read: the UX laws and design terms are in 10h)
 His full lists are in videos Otis has not uploaded yet (10 more design rules for every interface, 20 small
 animations with settings, ten standout website features, his unslop habits, 20 layout and colour tips). Charles
