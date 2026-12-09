@@ -28,4 +28,6 @@ Safe zones (fixed on review): phones at left 44, top 190 (CSS px), so tags sit b
 Shapes: 4:5 crop y=150; 1:1 crop y=228 for the clip and y=360 for the ending; 16:9 the 9:16 as a rounded 608x1080
 card on the navy plate (1:1 ending crop with the outer 4 px columns stretched to the edges, no blur).
 
-Review page: https://claude.ai/artifact/DRW14eWa3ziJrHUFHSVRk8 . Not posted; files not yet stored in his library.
+Review page: https://claude.ai/artifact/DRW14eWa3ziJrHUFHSVRk8 .
+
+Posted 9 Dec 2026, 23:02 UTC, on his word ("Add the video to my Meridian Interface Instagram account"): Instagram @meridianinterface, Reel 18148242487611425, https://www.instagram.com/reel/DgvtmMcNd_G/ , grid and Reels tab, caption "Post as drafted" (ends "Video made with AI." and six hashtags; read back intact). Posted through Composio (account instagram_tidal-steady) from a 6.45 MB two-pass copy (2.35 Mbps) hosted in his Drive "Meridian Samples" as "Meridian Interface - Street Market Reel (Instagram).mp4" (id 1Yeqf7WinEj7fHqiegNn297WyPiyPu3gw, anyone with the link; the usercontent download link served the exact bytes, no redirect). The API cannot set Instagram's AI label (is_ai_generated reads false): Otis adds it in the app.

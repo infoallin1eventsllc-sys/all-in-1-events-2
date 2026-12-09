@@ -4128,3 +4128,9 @@ kept picking his personal Instagram; told him to use a private window or the app
 - Review page: https://claude.ai/artifact/5JHNX7ECMudXzjYfa7db2b . Nothing emailed, no Drive uploads yet. Backyard ad 2 is 7.0 MB (re-encode smaller if Drive refuses it).
 - Next on his "go": Drive uploads + share, five emails (meridian-client-email; Texas Tradition starts its findings with "Here is why I built you a new version of your website."), diagnostic, copies to his inbox, packages on the daily page with send_not_before 2026-12-11T14:00Z, and a one-time 8 a.m. Friday send task.
 - Firecrawl credits: 132 of 1,200. Higgsfield: free sandbox reads, phone screenshots and one photo-pack upload; no credits.
+
+## 9 Dec 2026 (late): current-sites page standard, Higgsfield ads page, Street Market ad posted
+- "Their websites today" page made the standard way to show a client's current site (CLAUDE.md rule, runbook step, `meridian-daily-outreach/scripts/current_sites.py`).
+- All Meridian ads made with Higgsfield gathered on one page: https://claude.ai/artifact/H2UhFCc3inzxr5R2xLcrhY (history read at his request, no credits).
+- Street Market ad finished from his Kling clip b7ac3339 (`system/promo-ad/street-market-ad/`), four shapes, review page https://claude.ai/artifact/DRW14eWa3ziJrHUFHSVRk8 .
+- Posted to Instagram @meridianinterface on his word: https://www.instagram.com/reel/DgvtmMcNd_G/ . He adds Instagram's AI label in the app (the API cannot). Not posted anywhere else.
