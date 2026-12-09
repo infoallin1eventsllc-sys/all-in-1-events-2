@@ -4119,3 +4119,12 @@ kept picking his personal Instagram; told him to use a private window or the app
 - Thursday 10 Dec, 8 a.m. Central: a one-time scheduled task (trig_015LgNRwL5YqznkPyGjDaZbu) re-checks and sends all five; it skips any lead Otis marks Fix or Skip.
 - Asset store does not take .html: email pages are stored as `<lead>-final-html.txt` (same bytes, sha256 recorded).
 - Work files: private Drive folder, "2026-12-09 evening - auto rebuild emails and records (Thursday send).tgz".
+
+## 9 Dec 2026 (night): Friday 11 Dec batch built, waiting on Otis's review
+- Otis: "I looked at tomorrow's samples. I like them. Prepare them to be sent out at 8 a.m. in the morning tomorrow. Then pull up the new ones so I can see what they look like for Friday." Thursday's send was already prepared and scheduled (above).
+- Five food businesses, all with an email address: The Backyard Grill (Cypress), El Rancho Mexican Restaurant (Katy Fwy), Ice Cream Man (Katy), Flour Gals Bakery (Cypress home bakery) have good sites: two ads, two live cards each, the second ad in their own site's style. Texas Tradition (old Katy) needs an update: new website sample (call for to-go in the first screen, no pop-up over the address, menu folded into sections), one ad, one card.
+- Looks: letterpress show bill, lotería cards, neon roadside sign, pop art, pastel stop-motion, plus four "their own site" looks. Songs from the free Adobe Stock collection (named on the review page). Texas Tradition's four food close-ups are licensed Adobe Stock photos; the email must say so.
+- Notes for the emails: Ice Cream Man's site shows two different sets of hours, so samples leave hours out; Flour Gals lists no phone, so their cards have no Call button.
+- Review page: https://claude.ai/artifact/5JHNX7ECMudXzjYfa7db2b . Nothing emailed, no Drive uploads yet. Backyard ad 2 is 7.0 MB (re-encode smaller if Drive refuses it).
+- Next on his "go": Drive uploads + share, five emails (meridian-client-email; Texas Tradition starts its findings with "Here is why I built you a new version of your website."), diagnostic, copies to his inbox, packages on the daily page with send_not_before 2026-12-11T14:00Z, and a one-time 8 a.m. Friday send task.
+- Firecrawl credits: 132 of 1,200. Higgsfield: free sandbox reads, phone screenshots and one photo-pack upload; no credits.
