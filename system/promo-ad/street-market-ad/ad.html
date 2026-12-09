@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:HK;src:url(hk.woff2);font-weight:100 900}
+@font-face{font-family:IN;src:url(in.woff2);font-weight:100 900}
+html,body{margin:0;width:540px;height:960px;background:transparent;overflow:hidden}
+#st{position:absolute;inset:0;overflow:hidden}
+/* hook captions */
+.cap{position:absolute;left:0;right:0;top:548px;display:flex;justify-content:center;opacity:0}
+.cap b{font:800 31px/1.1 HK;color:#0f172a;background:#fff;padding:12px 20px 13px;border-radius:14px;letter-spacing:-.01em;box-shadow:0 10px 26px rgba(15,23,42,.28);white-space:nowrap}
+.cap b i{font-style:normal;color:#2563eb}
+/* product panel: device + tag */
+.pan{position:absolute;left:30px;top:168px;width:158px;transform-origin:30% 90%;opacity:0}
+.dev{position:relative;width:158px;height:318px;border-radius:24px;background:#0f172a;padding:6px;box-sizing:border-box;box-shadow:0 18px 40px rgba(15,23,42,.45),0 0 0 1.5px rgba(255,255,255,.35) inset}
+.scr{position:relative;width:100%;height:100%;border-radius:19px;overflow:hidden;background:#fff}
+.scr img{position:absolute;left:0;top:0;width:100%;display:block}
+.tag{position:absolute;left:-6px;top:-40px;z-index:2;background:#fff;color:#0f172a;font:800 19px/1.05 HK;padding:9px 14px 10px;border-radius:14px;white-space:nowrap;box-shadow:0 8px 20px rgba(15,23,42,.3);border-left:5px solid #2563eb}
+.tag small{display:block;font:600 12.5px/1.2 IN;color:#475569;margin-top:3px}
+#cardvid{top:auto!important;bottom:0}
+#vid{width:auto!important;height:100%;left:50%!important;transform:translateX(-50%)}
+</style>
+<div id="st">
+ <div class="cap" id="c1"><b>Run a small business?</b></div>
+ <div class="cap" id="c2"><b>Let's get you <i>seen</i>.</b></div>
+ <div class="pan" id="p1"><div class="tag">A website<small>that works on every phone</small></div><div class="dev"><div class="scr"><img id="site" src="w/site.jpg"></div></div></div>
+ <div class="pan" id="p2"><div class="tag">Video ads<small>that stop the scroll</small></div><div class="dev"><div class="scr"><img id="vid" src="v/001.jpg"></div></div></div>
+ <div class="pan" id="p3"><div class="tag">A live digital card<small>with your ad playing on it</small></div><div class="dev"><div class="scr"><img src="c/card.jpg"><img id="cardvid" src="c/001.jpg"></div></div></div>
+</div>
+<script src="base.js"></script>
+<script>
+const P=[[6.0,8.6],[8.6,11.2],[11.2,13.9]];
+window.CUES=[{t:.35,s:'pop'},{t:2.9,s:'pop'},{t:6.0,s:'whoosh'},{t:6.15,s:'pop'},{t:8.6,s:'whoosh'},{t:8.75,s:'pop'},{t:11.2,s:'whoosh'},{t:11.35,s:'pop'}];
+function cap(el,a,b,t){const i=win(t,a,a+.32),o=win(t,b-.22,b);el.style.opacity=Math.min(i,1-o);
+ el.style.transform=`translateY(${(1-back(i))*26+o*-10}px) scale(${.9+.1*back(i)})`;}
+const seq=async(img,dir,t,a,n)=>{const f=Math.min(n,Math.max(1,Math.floor((t-a)*24)+1));const s=dir+'/'+String(f).padStart(3,'0')+'.jpg';if(!img.src.endsWith(s)){img.src=s;await img.decode().catch(()=>{})}};
+window.render=async t=>{
+ cap($('#c1'),.35,2.75,t);cap($('#c2'),2.9,5.6,t);
+ P.forEach(([a,b],k)=>{const el=$('#p'+(k+1));const i=win(t,a,a+.42),o=win(t,b-.3,b);
+  const bob=Math.sin((t-a)*2.4)*3;
+  el.style.opacity=t<a||t>b?0:Math.min(1,i*3)*(1-o);
+  el.style.transform=`translate(${-60*(1-ez(i))-40*o}px,${bob+20*(1-ez(i))}px) rotate(${-8*(1-back(i))-3+6*o}deg) scale(${.55+.45*back(i)-.25*o})`;});
+ // screens
+ const sy=win(t,6.4,8.4);$('#site').style.transform=`translateY(${-io(sy)*(1020*146/280-306)*.95}px)`;
+ if(t>=8.6&&t<11.2)await seq($('#vid'),'v',t,8.6,70);
+ if(t>=11.2&&t<13.9)await seq($('#cardvid'),'c',t,11.2,70);
+};
+</script>
