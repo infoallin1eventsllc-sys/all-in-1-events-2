@@ -52,7 +52,7 @@ Never give two niches the same style, never repeat the previous lead's style, an
 | Glassmorphism | Frosted panels over colour | backdrop-filter blur, soft borders, gradient blobs | Tech, fintech, clinics |
 | Clay style | Soft 3D, rounded, pastel | Soft shadows and gradients in CSS; real 3D needs Higgsfield (ask) | Dentists, daycares, pets |
 | Pixel art | Blocky 8-bit | Image-rendering pixelated, pixel font, small palette | Gaming, arcades |
-| Editorial | Magazine: big serif, columns | Serif display (Instrument Serif), rules, captions | Law, real estate, salons |
+| Editorial | Magazine: big serif, columns | Serif display (EB Garamond, Erode or Gambetta; not Instrument Serif), rules, captions | Law, real estate, salons |
 | Y2K | Chrome, bubbles, early-2000s shine | Chrome gradients, star shapes, bubbly type | Nail salons, boutiques |
 | Swiss design | Strict grid, bold sans, flush left | 12-column grid, one sans, red or black accent | Accounting, consulting |
 | Surreal | Impossible scenes | Client photo cut-outs floating, odd scale; full scenes need Higgsfield (ask) | Creative agencies |
@@ -123,13 +123,17 @@ endless shakes: attention on a button), ping-pong loop (plays forward then back:
 (hand-drawn lines wobble every frame: handwritten style), split screen (several scenes at once: before/after, team).
 
 ## 4. Typography: match the font to the job, two typefaces at most
+The AI-slop font list in 10i (9 Dec) overrides this table: never Inter, Roboto, Arial, Instrument Serif, Fraunces,
+Playfair Display, Geist, Space Grotesk, Bricolage Grotesque, Instrument Sans, JetBrains Mono or Space Mono in a new
+sample. The website kit (`meridian-prospect-samples/scripts/build.py`) still uses Inter as its base text font:
+swap it before the next website sample.
 Pick by what the piece does, then stick to two families per project. Only open-licence fonts (Google Fonts / OFL,
 or Fontshare's free licence); for well-known paid fonts use the free look-alike.
 | Job | Fonts from the reel | Free to use here |
 |---|---|---|
 | Talking-head reels, loud headlines | Anton, Bebas Neue, Switzer, a script | Anton, Bebas Neue, Switzer (Fontshare) |
-| Storytelling, premium, editorial | Playfair Display, Garamond, Inter, Fraunces | Playfair Display, EB Garamond, Inter, Fraunces |
-| Educational, explainers, clean UI | Helvetica, SF Pro, Sequel | Inter, Hanken Grotesk (Helvetica-like) |
+| Storytelling, premium, editorial | Playfair Display, Garamond, Inter, Fraunces | EB Garamond, Erode, Sentient (Playfair, Inter and Fraunces are now on the AI-slop font list, 10i) |
+| Educational, explainers, clean UI | Helvetica, SF Pro, Sequel | Switzer, Hanken Grotesk (Helvetica-like); not Inter (10i) |
 | Carousels, modern social | Coolvetica, Syne, Satoshi, Outfit | Syne, Satoshi (Fontshare), Outfit |
 | Cinematic, luxury | Cinzel, Epic Pro, Bodoni, a script | Cinzel, Bodoni Moda |
 | Subtitles and captions | Montserrat, Poppins, Sequel, Futura | Montserrat, Poppins, Jost (Futura-like) |
@@ -316,7 +320,146 @@ in section 3.
   message, not a decoration or a number nobody asked for.
 - People judge how a page feels before they read a word, so colour, type and shape have to match the business.
 
-### 10g. Still to read
+### 10h. From the 9 Dec uploads (five more Charles Liu reels)
+Otis, 9 Dec: "These are updates, and I have more." Read from frames and on-screen text; the ideas only.
+
+**Twenty principles of UX and animation** (his one-line meaning, then how we use it):
+| # | Principle | Meaning | Use it on samples |
+|---|---|---|---|
+| 1 | Squash and stretch | Things squish on impact to show weight | A badge or button lands with a small squish |
+| 2 | Anticipation | A small wind-up before the big move | Pull back 3 to 5 percent before a slide or launch |
+| 3 | Staging | Direct the eye to one thing at a time | One thing moves at once; the rest waits |
+| 4 | Pose to pose | Set the key poses, let the rest fill in | Design the start and end frames first, then ease between |
+| 5 | Follow through | Parts keep moving a moment after the main stop | A card's shadow or label settles a beat after the card |
+| 6 | Slow in and slow out | Speed up and slow down, never constant | Never linear easing (the `ez`, `io` helpers in section 3) |
+| 7 | Arcs | Move along curves, not straight lines | Items fly in on a curve (motion path) |
+| 8 | Secondary action | A small flourish that backs up the main one | A tick draws on as the "Saved" button turns |
+| 9 | Timing | Duration sets the feel. Keep UI under 300 ms | Website and card buttons: 150 to 300 ms; ads may run slower |
+| 10 | Exaggeration | Push it past real so the moment lands | A wrong-password shake, a bigger bounce on success |
+| 11 | Solid drawing | Give flat things depth and volume | Light, shadow and a slight tilt on cards and product shots |
+| 12 | Appeal | The sum of every detail, done with care | The final polish pass |
+| 13 | Fitts's law | Bigger, closer targets are faster to hit | Call and Book buttons large and near the thumb |
+| 14 | Bigger hit areas | The clickable zone can be bigger than it looks | Icon buttons get at least a 44 px tap area |
+| 15 | Hick's law | More choices, slower decisions | One main action per screen; at most 3 or 4 card buttons in a row |
+| 16 | Miller's law | We hold about 7 things at once, so chunk it | Phone numbers and long numbers in groups |
+| 17 | Doherty threshold | Respond within 400 ms or it feels slow | Show a pressed state at once, a spinner if the wait is longer |
+| 18 | Postel's law | Accept messy input, give back clean output | Forms accept any phone format and tidy it |
+| 19 | Jakob's law | People expect your app to work like the others | Logo top left, menu where people look for it, familiar icons |
+| 20 | Frequency of use | The more it's used, the less it should animate | Buttons tapped often stay quick and plain; save big motion for rare moments |
+
+**Twenty design terms** (all of them apply to websites and cards):
+kerning (spacing between a pair of letters); optical centre (centred by eye, not by math: a play triangle sits a
+little right of centre); tabular numbers (every digit the same width, so prices, times and counters don't jiggle;
+CSS `font-variant-numeric: tabular-nums`, use it on every count-up); layout shift (content jumping as things load:
+give pictures and videos fixed sizes); tracking (even spacing across every letter: widen small caps a little,
+never tighten big type); optimistic update (show the result before the server confirms); x-height (how tall the
+lowercase letters are: pick fonts with a tall x-height for small text on phones); touch target (the tappable
+area, not just the icon); leading (the space between lines of text: about 1.5 for body copy); origin-aware
+animation (a menu animates out of the button you clicked); OKLCH (a colour system where equal lightness looks
+equal: use `oklch()` in CSS to build tints and to run the chroma check in 10b); widow (one word alone on the last
+line: fix with `text-wrap: balance` on headings and `pretty` on paragraphs); safe area (screen area clear of the
+notch and home bar: `env(safe-area-inset-*)` on card pages); stagger (items animate one after another);
+line length (about 45 to 75 characters a line); affordance (a visual cue for how to use something: a button looks
+pressable); combobox (a text field that filters a list); interruptible animation (can change course
+mid-animation: tap again and it reverses from where it is); progressive disclosure (show more only when it's
+needed: "More options"); shared element transition (one element grows into the next view, like a service tile
+opening into its page).
+
+**Eleven more "less flat" backgrounds.** Felt, fluted glass, thermal gradients, water ripples, speckled graphite,
+single-hue landscapes, blueprint grids, halftone, grainy gradients, grass and dithered images are already in the
+website kit (`meridian-prospect-samples`). New ideas, not yet in the kit, built in CSS or SVG or from the client's
+own photos:
+| Background | Build it with | Good for (Claude's matching) |
+|---|---|---|
+| Paper texture | Light paper grain (SVG turbulence noise) behind type | Bakeries, florists, stationery, law |
+| Contour lines | SVG topographic rings in one tint | Landscaping, surveying, outdoor and hiking |
+| Cloud sky | A real sky photo (theirs or Unsplash), soft and bright | Roofing, HVAC, pressure washing, travel |
+| Pixel mosaics | The photo broken into large square tiles | Gaming, tech repair, arcades |
+| Lens distortion | A bulge or ripple over a photo (SVG displacement map) | Optometrists, photographers, med spas |
+| Stippled gradients | A gradient made of fine dots | Tattoo, print shops, barbers |
+| Square-dot grids | An even grid of small square dots | Contractors, engineers, tech |
+| Blurred photos | Their own photo heavily blurred behind the card | Any trade with good photos: salons, restaurants |
+| Iridescent shapes | Soft oil-slick colour on rounded shapes | Nail salons, boutiques, Y2K looks |
+| Impressionist paintings | A public-domain painting (Monet, Van Gogh) as the ground | Florists, wedding, galleries, cafes |
+| ASCII and pixels | Text characters or big pixels forming a picture | Gaming, IT, tech only (on the unslop list otherwise) |
+Paintings must be public domain (painter died over 70 years ago, museum open-access file). Never use another
+designer's or studio's artwork.
+
+**Dark mode done well** (his "Day 7 of removing AI slop", a run-summary card with a map):
+1. Fix the visual hierarchy first: the main numbers big, the map expanded so the card feels balanced.
+2. In dark mode, swap shadows for a white hairline border and a thin top highlight: "now it has depth".
+3. A liquid-glass switch that bends what's behind it (refraction): "now it feels expensive".
+4. Grow the night from your finger: the dark theme spreads out from the switch, and lights come on staggered by
+   distance from it: "now it feels cinematic".
+5. Let people drag the sun down to switch: "feels playful". Use only as a delight on a showcase piece, not on a
+   client's working buttons (frequency-of-use rule above).
+
+**AI-slop indicators:** the same 20 as section 8; nothing new to add.
+
+### 10i. More from the 9 Dec uploads ("More design taste updates", five more reels)
+**Accent on the product: pick two colours that get along, then one that doesn't.** His three makeovers:
+| Calm pair | The one that doesn't | Where it goes | What it does |
+|---|---|---|---|
+| Blush + deep wine ("chic") | Kelly green | The product (the glasses) | "Now you see the glasses first" |
+| Navy + cream (every window dark) | Amber | The lit windows of the house | "Now it looks lived in" |
+| Pistachio + ink (a gelato shop with no gelato) | Raspberry pink | The gelato itself | "Now you want one" |
+Same rule as 10a: the clash colour goes on the thing being sold, once.
+
+**App and store screenshots that sell** (his Duolingo makeover; use for any client's App Store, Google Play or
+"how it works" screenshots, and for our own product tiles):
+1. Swap the generic purple for the brand's own colour ("now it feels on brand").
+2. Cut each headline down to one idea ("now it feels easy to read").
+3. Set the headline in word tiles that match the product (Duolingo's own word tiles): "has personality".
+4. Let the mascot or product burst out of one screenshot into the next: "feels immersive".
+5. Add social proof last (the rating and number of reviews): "trustworthy and fun".
+
+**Ten mobile hacks** (website samples, live cards and Otis's own site; all CSS or HTML, no cost):
+1. Inputs at 16 px or larger: under 16 px, iPhone zooms the page when a field is tapped.
+2. No grey flash on tap: `-webkit-tap-highlight-color: transparent`, and give every button its own pressed style.
+3. Number fields open the number pad: `inputmode="numeric"` (`"tel"` for phone numbers).
+4. Hover styles only where there is a mouse: `@media (hover: hover) { … }`, so a tapped button doesn't stay "stuck"
+   in its hover colour.
+5. One-time codes fill in from the text message: `autocomplete="one-time-code"`.
+6. A pop-up sheet that scrolls doesn't drag the page behind it: `overscroll-behavior: contain`.
+7. Email fields open the email keyboard (lower case, with @): `type="email"` and `autocomplete="email"`.
+8. No double-tap zoom on + and - buttons: `touch-action: manipulation`.
+9. The return key says what it does: `enterkeyhint="send"` (or "search", "next", "done").
+10. Swipe galleries and card rows snap card by card: `scroll-snap-type: x mandatory` with `scroll-snap-align: start`.
+
+**Ten typography hacks:**
+1. Reserved bold width: a tab that turns bold doesn't push its neighbours (reserve the bold width with a hidden
+   bold copy of the label in the same grid cell).
+2. Text-box trim: text inside a button sits truly centred (`text-box-trim: trim-both; text-box-edge: cap
+   alphabetic`), not high because of room kept for descenders.
+3. Underline offset: links drop the underline below g and y (`text-underline-offset` about 0.2 to 0.3em).
+4. Superscript spacing: a footnote number doesn't push its line apart (`sup { line-height: 0 }`).
+5. Fluid type: headlines scale smoothly with the screen (`font-size: clamp(2rem, 1rem + 5vw, 4rem)`) instead of
+   jumping at breakpoints.
+6. Small caps for acronyms: CRM, API, PDF stop shouting (`font-variant-caps: all-small-caps`).
+7. Curly quotes and apostrophes (“ ” ’), never straight typewriter marks. A text change, not a CSS one: our email
+   and site text should use them.
+8. Middle truncation: long file or business names keep their ending ("Studio Wren invoice … .pdf").
+9. Auto hyphenation in narrow columns: `<html lang="en">` with `hyphens: auto`, so phone columns don't get rivers
+   of space.
+10. Line-clamped titles: card titles stop at 2 lines so a row of cards lines up (`-webkit-line-clamp: 2`).
+
+**Fonts that don't look AI-made** (his full list, by feel):
+| Feel | His picks | Free ones we can use (Claude's matching for the free ones not on his list) |
+|---|---|---|
+| Clean Swiss | ABC Diatype, TWK Lausanne, Switzer, Saans, Areal, Strichpunkt Sans | Switzer (Fontshare) |
+| Friendly | Studio Feixen Sans, PP Mori, Aeonik, Degular, GT Walsheim, Circular | General Sans, Satoshi (Fontshare) |
+| A bit of personality | Apfel Grotezk, Aktiv Grotesk, ABC Favorit, Familjen Grotesk, ABC Monument Grotesk, ABC Oracle | Familjen Grotesk (Google Fonts), Apfel Grotezk (free from Collletttivo) |
+| Techy | ABC Diatype Mono, Söhne Mono, GT America Mono, IBM Plex Mono, Commit Mono, Departure Mono | IBM Plex Mono (Google), Commit Mono, Departure Mono (open licence) |
+| Vintage | Editorial New, ABC Arizona, ABC Marist, Concrette, GT Super, Blazeface | Gambetta, Zodiak (Fontshare) |
+| Modern serif | Tiempos Fine, Reckless, Signifier, Canela, Luperca, Domaine Display | Erode, Sentient (Fontshare) |
+| Soft serif | EB Garamond, Exposure, GT Alpina, Mioya, Tiempos Text, Lyon Text | EB Garamond (Google) |
+| Fun | Gautreaux, Hobeaux, Obviously, Absans, GT Maru, 5by7 | Cabinet Grotesk, Clash Display (Fontshare) |
+**AI-slop fonts (avoid):** Inter, Roboto, Arial, Instrument Serif, Fraunces, Playfair Display, Geist, Space
+Grotesk, Bricolage Grotesque, Instrument Sans, JetBrains Mono, Space Mono. This overrides section 4 and the kit's
+defaults: do not pick these for a new sample. Most of his picks are paid fonts; only open-licence fonts go into
+client samples (licence check before use).
+
+### 10g. Still to read (some now read: the UX laws and design terms are in 10h)
 His full lists are in videos Otis has not uploaded yet (10 more design rules for every interface, 20 small
 animations with settings, ten standout website features, his unslop habits, 20 layout and colour tips). Charles
 gives his own rule files to people who comment a keyword on his videos (UNSLOP, accent, animations, COLOR, LAWS,
