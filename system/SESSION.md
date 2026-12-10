@@ -4151,3 +4151,11 @@ kept picking his personal Instagram; told him to use a private window or the app
 - Daily page: leads at stage waiting, check pass, send_not_before 2026-12-11T13:00:00Z; meta/status v48. Asset uploads: .html is not an accepted asset type, so the html is stored as final-html.txt (same bytes and hash).
 - One-time scheduled send trig_01LKMYvLTSzT1cNkifZjvCDX at 7 a.m. Central Friday; it skips any lead Otis marks Fix or Skip.
 - Work files: private Drive "2026-12-10 morning - Friday 11 Dec batch emails" (id 1A2aGbzgyRIIDKZ-P8bDOERnwPjXeWnj9).
+
+## 10 Dec 2026 (late morning): Isabella's Cupcakes & More, samples for a Facebook message
+- Otis named this client himself (Riverside, California). Their website, Instagram and search show no email address, so by his rule it is not a lead. He asked to contact them through Facebook and said "Yes, build it": treated as a one-time exception (he did not make it a standing rule). Not added to the daily page, so the email Send flow never touches it.
+- Site verdict: good (their own photos, Place An Order / Get a Quote near the top, a working online shop for pickup or mailing). No website sample. Small slips noted: no Call button in the first screen, hours only as a picture, the "Text CUPCAKES" link dials the store, footer ©2021. Current-site page: https://claude.ai/artifact/NV1SyGns1YwWm3HnvkdViA
+- Built: ad 1 (fun, candy-bright purple, their cut-out cupcakes, macarons, cake fan; song Jazz Mice, Adobe Stock 487400373, start 30 s), ad 2 (their website's look, custom orders; song A Cup Of Warm Tea, 481020793, start 12 s), and an elegant live card (plum, ivory, champagne lines, Cormorant Garamond + Jost) playing ad 1. All watermarked. Review page with the ready-to-paste Facebook message: https://claude.ai/artifact/EogrXD6jUT23QHdTpB2Yyg
+- Drive (Meridian Samples, anyone with the link, 206 checked): ad 1 1xHNx8Ur0QxAO7w1IOyZghyb7ZEbj6pBo, ad 2 1M_9pCswU8xuA74uH0jAQ2x3YhxQKOym0, card 10kXvEShbOwxKCNIpuFG7jXIi4U3n90--. Work files: private Drive 1xoBesXuHf9GoQgJB7u1g2tAxFkqqTBii.
+- Otis sends the message himself from the Meridian Interface Facebook page (a page cannot start a Messenger chat through the API).
+- Firecrawl now 139 of 1,200 for December.
