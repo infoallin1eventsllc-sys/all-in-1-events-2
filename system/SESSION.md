@@ -4141,3 +4141,13 @@ kept picking his personal Instagram; told him to use a private window or the app
 - Sent from otis@meridianinterface.com between 8:04 and 8:10 a.m. Central: Silky Auto Spa, Webb's Automotive, Nexar Auto Repair, Auto-Scan, Pete's Performance Mobile Detail. Each was read back from the Sent folder with all its pictures. Nothing was held back.
 - Daily page: each lead is stage "sent" with its message id and Gmail's own send time; follow-ups are due 17 Dec. meta/status v47. Firecrawl count corrected to 133.
 - Still open: Friday's five wait for Otis's go on the review page. Otis edits the Instagram and Facebook captions himself (remove #katytx and #houstonsmallbusiness) and adds the AI label on Instagram.
+
+## 10 Dec 2026 (morning): Friday's five prepared, sending 7 a.m. Friday
+- Otis: "Let's prepare Fridays for delivery. And make sure everything is ready for Friday morning at 7 a.m."
+- 19 sample videos uploaded to Meridian Samples and shared one by one ("anyone with the link"; the folder share did not carry to new files, so each needed its own share). All answer 206 video/mp4 to an iPhone range request.
+- Five emails built with meridian-client-email: The Backyard Grill, El Rancho, Ice Cream Man and Flour Gals say their sites already read well (two ads, two cards each). Texas Tradition carries the website-sample wording and a footer note about the four licensed stock food photos. Ice Cream Man's email names the two sets of hours on their site.
+- Play pictures re-picked where the first frame was blank or mid-transition (Ice Cream Man, El Rancho ad 1, Backyard ad 2, Flour Gals).
+- Diagnostic 0 FAIL, 0 HOLD on all five. Copies sent to Otis 14:27 to 14:32 UTC; Texas Tradition read back with all 7 pictures.
+- Daily page: leads at stage waiting, check pass, send_not_before 2026-12-11T13:00:00Z; meta/status v48. Asset uploads: .html is not an accepted asset type, so the html is stored as final-html.txt (same bytes and hash).
+- One-time scheduled send trig_01LKMYvLTSzT1cNkifZjvCDX at 7 a.m. Central Friday; it skips any lead Otis marks Fix or Skip.
+- Work files: private Drive "2026-12-10 morning - Friday 11 Dec batch emails" (id 1A2aGbzgyRIIDKZ-P8bDOERnwPjXeWnj9).
