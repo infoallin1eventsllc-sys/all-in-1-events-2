@@ -4135,3 +4135,9 @@ kept picking his personal Instagram; told him to use a private window or the app
 - Street Market ad finished from his Kling clip b7ac3339 (`system/promo-ad/street-market-ad/`), four shapes, review page https://claude.ai/artifact/DRW14eWa3ziJrHUFHSVRk8 .
 - Posted on his word to Instagram @meridianinterface (https://www.instagram.com/reel/DgvtmMcNd_G/ ; he adds the AI label in the app, the API cannot) and to the Facebook Page as a Reel with the AI label on (https://www.facebook.com/reel/1936110034044192/).
 - Otis asked to take Houston and Katy out of the Street Market caption (#katytx, #houstonsmallbusiness). The connections cannot edit a posted caption (Facebook: permissions error; Instagram: no edit), so he edits both in the apps. Rule added to `meridian-social-video`: no city hashtags on his own posts.
+
+## 10 Dec 2026 (8 a.m.): five auto businesses sent
+- The scheduled send ran the full system check first: all five leads waiting with a passed check, stored copies matching their recorded hashes, no prices, em dashes or Owner title, and all 18 Drive videos answering 206 video/mp4 to an iPhone range request.
+- Sent from otis@meridianinterface.com between 8:04 and 8:10 a.m. Central: Silky Auto Spa, Webb's Automotive, Nexar Auto Repair, Auto-Scan, Pete's Performance Mobile Detail. Each was read back from the Sent folder with all its pictures. Nothing was held back.
+- Daily page: each lead is stage "sent" with its message id and Gmail's own send time; follow-ups are due 17 Dec. meta/status v47. Firecrawl count corrected to 133.
+- Still open: Friday's five wait for Otis's go on the review page. Otis edits the Instagram and Facebook captions himself (remove #katytx and #houstonsmallbusiness) and adds the AI label on Instagram.
