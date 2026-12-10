@@ -4159,3 +4159,5 @@ kept picking his personal Instagram; told him to use a private window or the app
 - Drive (Meridian Samples, anyone with the link, 206 checked): ad 1 1xHNx8Ur0QxAO7w1IOyZghyb7ZEbj6pBo, ad 2 1M_9pCswU8xuA74uH0jAQ2x3YhxQKOym0, card 10kXvEShbOwxKCNIpuFG7jXIi4U3n90--. Work files: private Drive 1xoBesXuHf9GoQgJB7u1g2tAxFkqqTBii.
 - Otis sends the message himself from the Meridian Interface Facebook page (a page cannot start a Messenger chat through the API).
 - Firecrawl now 139 of 1,200 for December.
+- 10 Dec, 12:40 p.m. Central: Otis said "let's give it a try" and is sending the message himself, by Messenger and/or Instagram DM. Checked first: no earlier thread with Isabella's in either inbox (Facebook page inbox empty; the one Instagram thread is @noorjahancollection7, new today, unread by Claude).
+- Watching for their reply: each hourly run checks the Facebook page conversations (page 1483203828202922) and the @meridianinterface Instagram conversations for Isabella's Cupcakes. When they reply, tell Otis (push) and draft the answer for his OK; nothing is sent in that thread without his yes to the exact text. A reply opens a 24-hour window for page replies.
