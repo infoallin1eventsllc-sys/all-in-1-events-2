@@ -88,7 +88,9 @@ const VIEWPORTS = [
 ];
 const goTab = async (p, tab) => {
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-  if (tab !== 'Home') await p.locator('footer button').filter({ hasText: new RegExp(tab === 'Studio login' ? 'Studio login' : '^' + tab + '$') }).first().click();
+  // Footer labels changed in Dec 2026 (Portfolio -> Work, Book Appointment -> Book a call); accept both.
+  const LABEL = { 'Portfolio': '^(Portfolio|Work)$', 'Book Appointment': '^(Book Appointment|Book a call)$', 'My Appointments': '^My appointments$', 'Studio login': 'Studio login' };
+  if (tab !== 'Home') await p.locator('footer button').filter({ hasText: new RegExp(LABEL[tab] || '^' + tab + '$', 'i') }).first().click();
   await p.waitForTimeout(900);
 };
 
@@ -120,9 +122,24 @@ if (ONLY !== 'demos') {
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     if (await p.locator('[role=dialog][aria-label="Search the studio"]').count()) FAIL(`${here}: search does not close on Escape`);
     let posted = false; await p.route('**/functions/v1/intake*', r => { if (r.request().method() === 'POST') posted = true; r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }); });
-    await p.locator('footer button').filter({ hasText: /Book Appointment/i }).last().click(); await p.waitForTimeout(500);
+    // Since Dec 2026 the footer's main button is "Get free samples" (a form on its own page, no dialog).
+    const samplesBtn = p.locator('footer button').filter({ hasText: /^Get free samples$/i });
+    if (await samplesBtn.count()) {
+      await samplesBtn.last().click(); await p.waitForTimeout(600);
+      const form = p.locator('main form').first();
+      if (!(await form.count())) FAIL(`${here}: free samples form does not open`);
+      else {
+        await form.locator('button[type=submit]').first().click(); await p.waitForTimeout(300);
+        if (posted) FAIL(`${here}: an EMPTY samples request was sent`);
+        for (const inp of await form.locator('input:visible:not([type=checkbox]):not([type=radio]):not([type=date]):not([tabindex="-1"])').all()) { const t = await inp.getAttribute('type'); await inp.fill(t === 'email' ? 'qa@example.com' : t === 'tel' ? '2815550100' : t === 'url' ? 'https://example.com' : 'QA Visitor'); }
+        for (const ta of await form.locator('textarea:visible').all()) await ta.fill('QA test');
+        await form.locator('button[type=submit]').first().click(); await p.waitForTimeout(1500);
+        if (!posted) FAIL(`${here}: a filled samples request was not sent to the server`);
+      }
+    } else await p.locator('footer button').filter({ hasText: /Book Appointment/i }).last().click(); await p.waitForTimeout(500);
     const dlg = p.locator('[role=dialog][aria-label="Book an appointment"]');
-    if (!(await dlg.count())) FAIL(`${here}: booking window does not open`);
+    if (await samplesBtn.count()) { /* checked above */ }
+    else if (!(await dlg.count())) FAIL(`${here}: booking window does not open`);
     else {
       await dlg.locator('button[type=submit]').first().click(); await p.waitForTimeout(300);
       if (posted) FAIL(`${here}: an EMPTY booking was sent`);
