@@ -184,6 +184,15 @@ g. Write `system_check: {result: pass|fail, at, summary}` on the lead (summary: 
    `system_check`. A follow-up Send goes to `followup_pkg.to`, then `stage: followup_sent`.
    The Drive connector refuses uploads over about 7.5 MB, so keep a work-files archive under that
    (leave out videos already in "Meridian Samples").
+5b. Website requests (added 11 Dec 2026): the site's "Get free samples" and "Book a call" forms
+   save to the marketing CRM (Supabase project glzodwhyavexpuusbqjy). Each hour, run
+   `select c.full_name, c.company, c.email, c.phone, a.subject, a.body, a.occurred_at from activities a
+   join contacts c on c.id = a.contact_id where a.subject in ('New free samples request','New booking request')
+   and a.occurred_at > now() - interval '70 minutes'` (skip names or notes containing "SITE TEST").
+   For each new row, push-notify Otis: who, their business, email and phone, and what they asked for.
+   The CRM also emails him (notify-owner, every 2 minutes), but that email depends on SendGrid,
+   which was refusing every send on 11 Dec ("Maximum credits exceeded"); this push is the safety
+   net. A request is a reply-worthy event, so it is allowed to notify.
 6. Nothing to do: change nothing and end quietly.
 
 ## Friday numbers (last hourly run on Friday)

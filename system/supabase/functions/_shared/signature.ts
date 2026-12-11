@@ -9,8 +9,9 @@ export const VCARD_URL = "https://meridianinterface.com/card/otis-williams.vcf";
 
 export function emailSignature(): string {
   return [
+    // Otis, 3 Dec 2026: name, then the studio, no title.
     "Otis Williams",
-    "Web Designer & Developer, Meridian Interface",
+    "Meridian Interface",
     "281-882-9198 | otis@meridianinterface.com",
     "",
     `My digital business card: ${CARD_URL}`,

@@ -173,6 +173,11 @@ Deno.serve(async (req) => {
   if (!p || Array.isArray(p)) return json({ ok: false, error: "expected a JSON object" }, 400);
   const kind = String((raw.type ?? "") as string);
   const isAppointment = kind === "appointment";
+  // The website's "Get free samples" form (Dec 2026) posts through the same
+  // booking envelope with serviceTitle "Free samples: ...". It books no call,
+  // so it carries no date or time, and its acknowledgement says so.
+  const isSamples = isAppointment &&
+    /^free samples\b/i.test(String((p as Record<string, unknown>).serviceTitle ?? ""));
 
   // Every field is capped before it reaches the database or an email body.
   // Without this an unauthenticated caller chooses how many megabytes of text
@@ -187,8 +192,8 @@ Deno.serve(async (req) => {
   const source = cap(p.source ?? (isAppointment ? "meridian-website:booking" : "meridian-website"), 120);
 
   // Build a readable message. For bookings, summarise the request.
-  const preferredDate = bookingDate(p.preferredDate);
-  const preferredSlot = bookingSlot(p.preferredTimeSlot);
+  const preferredDate = isSamples ? null : bookingDate(p.preferredDate);
+  const preferredSlot = isSamples ? null : bookingSlot(p.preferredTimeSlot);
   let message = cap(p.message ?? p.details ?? p.notes ?? "", CAP.message) || null;
   if (isAppointment) {
     const parts = [
@@ -202,7 +207,7 @@ Deno.serve(async (req) => {
         : null,
     ].filter(Boolean).join(" · ");
     const notes = cap(p.notes ?? "", CAP.message);
-    message = [`Booking request: ${parts}`, notes ? `Notes: ${notes}` : null].filter(Boolean).join(" — ");
+    message = [`${isSamples ? "Free samples request" : "Booking request"}: ${parts}`, notes ? `Notes: ${notes}` : null].filter(Boolean).join(" — ");
   }
 
   if (!email && !phone) return json({ ok: false, error: "email or phone required" }, 400);
@@ -289,7 +294,7 @@ Deno.serve(async (req) => {
 
   await sb.from("activities").insert({
     contact_id: contactId, type: isAppointment ? "booking" : "note", direction: "inbound",
-    subject: isAppointment ? "New booking request" : "New inquiry", body: message,
+    subject: isSamples ? "New free samples request" : isAppointment ? "New booking request" : "New inquiry", body: message,
     meta: {
       source,
       ...(existing ? { returning_contact: true } : {}),
@@ -382,24 +387,32 @@ Deno.serve(async (req) => {
           ? `${preferredDate}${preferredSlot && preferredSlot !== "To be arranged" ? ` at ${preferredSlot}` : ""}`
           : "";
 
-        const subject = isAppointment
+        const subject = isSamples
+          ? "We have your free samples request"
+          : isAppointment
           ? `We have your booking request${when ? ` for ${when}` : ""}`
           : "We have your message";
 
         const bodyText = [
           `Hi ${first},`,
           "",
-          isAppointment
+          isSamples
+            ? `Thanks for asking ${studio} for free samples. We have your request and it is in front of us now.`
+            : isAppointment
             ? `Thanks for booking with ${studio}. We have your request${when ? ` for ${when}` : ""} and it is in front of us now.`
             : `Thanks for getting in touch with ${studio}. Your message is in front of us now.`,
           "",
-          isAppointment
-            ? "This is an automatic acknowledgement so you know the form worked. A person will confirm the time with you and answer anything you asked — that reply comes from a human, not this message."
+          isSamples
+            ? "This is an automatic acknowledgement so you know the form worked. We will look at your business and email you your samples. That email comes from a person, not this message, and there is no cost or obligation."
+            : isAppointment
+            ? "This is an automatic acknowledgement so you know the form worked. A person will confirm the time with you and answer anything you asked. That reply comes from a human, not this message."
             : "This is an automatic acknowledgement so you know the form worked. A person will read it and reply.",
           "",
           website ? `In the meantime you can see the work, and try the demos, at ${website}.` : "",
           "",
-          "If you asked about a particular piece of work, the reply will include an itemised quote showing what each line is for.",
+          isSamples
+            ? "If you like what you see, the reply after that includes an itemised quote showing what each line is for."
+            : "If you asked about a particular piece of work, the reply will include an itemised quote showing what each line is for.",
           "",
           studio,
         ].filter((line) => line !== null).join("\n");

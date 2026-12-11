@@ -39,6 +39,11 @@ const MAX_PER_RUN = 20;
 const DEFAULT_OWNER_EMAIL = "otis@meridianinterface.com";
 const PORTAL_HINT = "Open the portal and look under Saved Lists to price it.";
 
+/** The activity subjects intake writes for a booking and for the website's
+ *  "Get free samples" form (Dec 2026). Both get an alert. */
+const BOOKING_SUBJECT = "New booking request";
+const SAMPLES_SUBJECT = "New free samples request";
+
 async function ownerEmail(sb: SupabaseClient): Promise<string> {
   const s = await getSetting<{ email?: string }>(sb, "owner_notify", {});
   return (s.email ?? "").trim() || DEFAULT_OWNER_EMAIL;
@@ -63,6 +68,21 @@ function alertBody(contact: any, activity: any): string {
     contact?.phone ? `Phone   : ${contact.phone}` : null,
     payload.id ? `Ref     : ${payload.id}` : null,
   ].filter(Boolean).join("\n");
+
+  if (activity?.subject === SAMPLES_SUBJECT) {
+    return [
+      "A business asked for free samples on meridianinterface.com.",
+      "",
+      who,
+      "",
+      "WHAT THEY SENT",
+      note || "(no note was attached)",
+      "",
+      "Build their samples, send yourself a test copy first, then send them to the business.",
+      "",
+      "Meridian Interface",
+    ].join("\n");
+  }
 
   return [
     "A client sent you their saved list.",
@@ -93,8 +113,8 @@ Deno.serve(async (req) => {
 
   const { data: activities, error: actErr } = await sb
     .from("activities")
-    .select("id, contact_id, occurred_at")
-    .eq("subject", "New booking request")
+    .select("id, contact_id, occurred_at, subject")
+    .in("subject", [BOOKING_SUBJECT, SAMPLES_SUBJECT])
     .gte("occurred_at", since)
     .order("occurred_at", { ascending: true })
     .limit(MAX_PER_RUN);
@@ -133,7 +153,9 @@ Deno.serve(async (req) => {
     // carry a link or anything else into the subject line of an email that
     // arrives looking like the studio's own (22 Oct test: a name of
     // "Visit http://evil.example now" went straight into it).
-    const subject = `New booking — ${subjectName(contact?.full_name)} sent their saved list`;
+    const subject = activity.subject === SAMPLES_SUBJECT
+      ? `Free samples request: ${subjectName(contact?.full_name)}`
+      : `New booking — ${subjectName(contact?.full_name)} sent their saved list`;
 
     const res = await sendEmail({ to, subject, body });
 
