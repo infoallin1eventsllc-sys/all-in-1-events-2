@@ -110,6 +110,11 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Payment details go only on a quote or invoice, after a client asks for one. Never in a first sample email (those carry no prices).
 - Square is on hold (denied 11 Dec); see `system/payments/PLAN.md`.
 
+## His website changes only with his approval (11 Dec 2026)
+"Don't change anything on my website without my approval."
+- Nothing on meridianinterface.com (the website repo, its main branch, Vercel, Photo Control) is changed, merged or deployed without his yes to that exact change. Reading it and building drafts on a separate branch for him to preview is fine; going live is his call every time.
+- The sales review of the site (11 Dec) is at https://claude.ai/artifact/UsFny5e2BFetTpTKAXfF2T; it waits for his decisions.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.
