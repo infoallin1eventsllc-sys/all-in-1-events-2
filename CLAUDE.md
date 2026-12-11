@@ -103,6 +103,13 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Use licensed music only (his free Adobe Stock audio collection first). Write the song's name and why it fits in the lead's `design` line on the daily page.
 - Claude's reading, not his words: when the fit is in doubt, give him two or three options to listen to before the copy goes to his inbox.
 
+## Every quote carries the "How to pay" box (11 Dec 2026)
+"So when a client needs a quote and a way to pay, we will send this information with the quote."
+- Every quote ends with the "How to pay" box: his Venmo and Cash App, each with a QR code and a pay button, and a line asking for the business name and quote number in the payment note.
+- The box and its QR codes (he scanned both, 11 Dec) are kept in his private Drive work folder and at https://claude.ai/artifact/56h3Jy4BH37j9MkEV8o8Lb. Keep his payment handles out of this public repo.
+- Payment details go only on a quote or invoice, after a client asks for one. Never in a first sample email (those carry no prices).
+- Square is on hold (denied 11 Dec); see `system/payments/PLAN.md`.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.
