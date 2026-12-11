@@ -42,6 +42,20 @@ brand surface colour, fits a round photo).
   clerk for working as "Meridian Interface"; whether his services need a Texas sales tax permit
   (ask the Comptroller). When he registers: open business checking and switch every app's payout.
 
+## Update 11 Dec (Square denied; Otis's decision)
+- Square: the first sign-up was opened as a United Kingdom account by mistake (balance showed in
+  pounds). Changing the location and time zone to Houston did not change it, because the currency
+  is fixed to the sign-up country. A second, US sign-up was then denied. Square is on hold: an
+  appeal to Square support is possible later. Do not keep opening new Square accounts.
+- Otis's decision (11 Dec, his words): "money is tight, so I have to do what I can to earn money by
+  using my personal account for Cash App and Venmo. Once I earn enough money, I will switch it over
+  to a company account."
+- So for now clients pay through his personal Venmo and Cash App. Claude's advice, given once: a free
+  Venmo business profile lives inside the same Venmo login and pays to the same bank; personal
+  accounts can be limited for business use. His call; respect it.
+- Stripe (or PayPal Business) is the option for card payments when he wants it.
+- When income allows: register the business, open business checking, move to a company account.
+
 ## Next (11 Dec)
 - Otis sets up Square and the Venmo business profile (Cash App only if needed).
 - He sends Claude the handles: Venmo @handle, $cashtag if made, and whether he wants a deposit line.
