@@ -746,9 +746,10 @@ their website is already good). Meridian's own ads follow it too: two hooks per 
 10 trade pages (`/for/<trade>/`), 5 owner-question pages (`/answers/<slug>/`) and a hub (`/for/`), plain HTML
 built by the website repo's `scripts/build-trade-pages.py` (edit the lists there, run it, it also updates
 the sitemap). Linked from the site footer ("Trades we serve"); every button opens the free samples form
-(`/?samples=<service>`). Facts only, no Meridian prices; the market ranges on the cost page are cited as
+(`/?samples=<service>`). No town names: Otis, 12 Dec, "Anywhere it says Houston and Katy needs to be removed
+from the website"; pages say "in your city or small town". Facts only, no Meridian prices; the market ranges on the cost page are cited as
 found in Dec 2026, so refresh them yearly. Once a month: ask ChatGPT (and Google) the five questions and
-"web design for <trade> in Katy", note which answers cite meridianinterface.com, and add a page for any
+"web design for <trade> near me", note which answers cite meridianinterface.com, and add a page for any
 question owners keep asking. New trades and questions are added only with Otis's yes (his website rule).
 
 ## Finding more: references for every build, and where new upgrades come from

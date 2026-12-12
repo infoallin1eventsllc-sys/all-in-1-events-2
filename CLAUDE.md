@@ -123,3 +123,7 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 "Apply these rules to clients and customers, and also Meridian Interface. When I create ads for Meridian Interface, I want to apply these rules too when it comes to the marketing and research."
 - The seven polish rules, the portal and dolly effects, ad research in Meta's Ad Library before every ad, and two hook versions per paid ad: `meridian-design-playbook` section 12. They apply to prospect samples, paid client work, and Meridian's own website, ads and posts.
 
+## No Katy or Houston on the website (12 Dec 2026)
+"That needs to be changed to websites and video ads for local businesses in your city or small town. Anywhere it says Houston and Katy needs to be removed from the website."
+- meridianinterface.com names no city: it says "in your city or small town". Applies to new pages, titles, structured data and share pictures. (Client emails keep "Katy, Texas" in the footer as his approved address line; that is not the website.)
+
