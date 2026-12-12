@@ -742,6 +742,15 @@ same brand and music family, so the client can see which brings more calls. Both
 shapes (meridian-social-video). Prospect samples keep the existing rule (one ad, or two different ads when
 their website is already good). Meridian's own ads follow it too: two hooks per ad.
 
+### 12e. Trade and question pages on meridianinterface.com (live 12 Dec)
+10 trade pages (`/for/<trade>/`), 5 owner-question pages (`/answers/<slug>/`) and a hub (`/for/`), plain HTML
+built by the website repo's `scripts/build-trade-pages.py` (edit the lists there, run it, it also updates
+the sitemap). Linked from the site footer ("Trades we serve"); every button opens the free samples form
+(`/?samples=<service>`). Facts only, no Meridian prices; the market ranges on the cost page are cited as
+found in Dec 2026, so refresh them yearly. Once a month: ask ChatGPT (and Google) the five questions and
+"web design for <trade> in Katy", note which answers cite meridianinterface.com, and add a page for any
+question owners keep asking. New trades and questions are added only with Otis's yes (his website rule).
+
 ## Finding more: references for every build, and where new upgrades come from
 **Every build starts from references** (the first "unslop" fix): before designing a lead, pull two or three
 references for that trade and match or combine their styling, never their artwork or words.
