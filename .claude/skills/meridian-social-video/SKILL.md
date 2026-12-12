@@ -103,3 +103,10 @@ Otis does not like blurred side fill on 16:9 (12 Nov 2026). When the video sits 
 No city or place hashtags (no #katytx, #houstonsmallbusiness and the like). He asked to remove them from the Street
 Market Reel caption. Posted captions cannot be edited through the connected Instagram or Facebook tools, so get the
 caption right before posting; a fix after posting is his edit in the app.
+
+## Two hook versions per client ad (12 Dec 2026)
+A paid client's ad, and every Meridian ad, is made in two versions with different hooks (playbook 12d),
+each in all four shapes: eight files. Before writing the hooks, run the ad research in playbook 12c and
+note which long-running hook idea each version borrows. Headlines in the video break by hand so no
+single word sits alone on a line (playbook 12a).
+

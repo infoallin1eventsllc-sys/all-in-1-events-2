@@ -683,6 +683,65 @@ animations with settings, ten standout website features, his unslop habits, 20 l
 gives his own rule files to people who comment a keyword on his videos (UNSLOP, accent, animations, COLOR, LAWS,
 TIPS, POSTER); only Otis can get those from his own TikTok.
 
+## 12. Reel review, 12 Dec 2026: seven polish rules, two effects, ad research
+Otis, 12 Dec: "Apply these rules to clients and customers, and also Meridian Interface. When I create ads
+for Meridian Interface, I want to apply these rules too when it comes to the marketing and research."
+So everything in this section applies to client samples, paid client work, AND Meridian's own website,
+ads and posts. Review page: https://claude.ai/artifact/TLo4ven3APyp9fXrwByMro
+
+### 12a. Seven polish rules (new; the other 13 tips in that reel were already in sections 8 and 10)
+1. **Enlarge the main feature.** The service or product that makes them the most money gets the big card
+   (double width or the first full-width band); the rest are smaller. Never a row of equal tiles.
+2. **Wrap headlines properly.** No single word alone on a headline's last line. CSS
+   `text-wrap: balance` on h1 to h3 (and `text-wrap: pretty` on short paragraphs); in videos, break the
+   line by hand.
+3. **Align by eye, not by pixels.** Play triangles, arrows and chevrons in circles or pills are nudged
+   toward their point (about 6 to 8 percent of the icon size) so they look centred.
+4. **One icon style per piece.** Same set, same stroke weight, same fill everywhere in a sample, ad or page.
+   Material Symbols outlined on Meridian's site; on a sample, one set chosen for the style.
+5. **Tabular numbers.** `font-variant-numeric: tabular-nums` on prices, menus, hours, phone numbers,
+   counters and tables, so digits line up and counters do not jump.
+6. **Feedback on every tap.** A button that does something changes to say it worked ("Added ✓",
+   "Sent", "Booked"), for at least 1.5 s, and never claims more than really happened.
+7. **Loading states.** Grey placeholder bars or a soft shimmer where photos or lists load, never a blank
+   box; off under reduced motion.
+Plus, already ours but now checked every time: a **specific headline** (what, for whom, where:
+"Same-day AC repair in Katy", not "Comfort, reimagined").
+
+### 12b. Two effects to use (from "10 website designs that don't look like AI slop")
+Built once as light, phone-safe pieces in `effects/` next to this file (no 3D library; respect
+reduced motion; 60 fps on a mid phone):
+- **Portal opening** (`effects/portal.html`): the first screen opens from a small framed window in the
+  middle that grows to fill the page as you scroll, so entering the site feels like stepping in.
+  For: restaurants, salons, venues, event spaces, Meridian's own showcase.
+- **Product dolly** (`effects/dolly.html`): one product photo moves toward the viewer as you scroll,
+  with weight (eased, slight overshoot), while the words change beside it: a product film, not a page.
+  For: detailers (the car), bakeries (the cake), any one-hero-product business.
+Use at most one of the two per sample, named in `design`. The heavy ones in that reel (particle morph,
+physics piles, glass shaders, flow fields, volumetric fog) are not for local clients' sites; fog and
+elastic type may appear in video ads only.
+
+### 12c. Ad research before every ad (clients and Meridian)
+"Their longest-running ads show you what converts." Before designing any video ad, sample or paid, look up
+the trade in Meta's Ad Library through Firecrawl (`adyntel` / `meta-ads/library/search`, keyword
+"<trade> <city>" such as "roofing Katy", country US; about 5 credits a page, often 0 from the free
+allowance; count them). Read it with `meridian-daily-outreach/scripts/ad_library.py <saved file>`.
+Note the two or three ads running longest (30+ days, best 60+): their hook, format (video, image,
+carousel), call to action and angle. Write in `design`: "Ad research: <hook idea> (<days> days, <format>)".
+Borrow the idea only, never footage, photos, music or words (rights rule). For Meridian's own ads use
+specific keywords ("web design Houston", "website for small business Texas"); broad ones pull in
+unrelated shops. First findings, 12 Dec: roofing near Katy ran "Your neighbor went cheap on their roof.
+Now they're paying for it twice" (59 days, video) and "Katy homeowners with a 2000 to 2020 roof..."
+(56 days, video, with a Spanish twin); web studios ran a free strategy session offer (709 days, image)
+and a customer transformation story (736 days, video).
+
+### 12d. Two versions of every client ad
+A paid client's ad (Ad of the month, or any package ad) is delivered as two versions with different hooks
+(for example the problem they solve, and proof from their own reviews or a long-running hook from 12c),
+same brand and music family, so the client can see which brings more calls. Both go out in all four social
+shapes (meridian-social-video). Prospect samples keep the existing rule (one ad, or two different ads when
+their website is already good). Meridian's own ads follow it too: two hooks per ad.
+
 ## Finding more: references for every build, and where new upgrades come from
 **Every build starts from references** (the first "unslop" fix): before designing a lead, pull two or three
 references for that trade and match or combine their styling, never their artwork or words.
@@ -719,3 +778,6 @@ MERIDIAN INTERFACE watermark; no prices anywhere.
 - The song fits the brand and the niche (CLAUDE.md, 8 Dec).
 - Nothing from the unslop list used by default.
 - Impeccable's anti-slop check passed; text readable on a phone.
+- The seven polish rules (12a) and a specific headline: checked one by one.
+- Ads: ad research (12c) written in `design`; a paid client's ad comes in two hook versions (12d).
+- All of the above applies to Meridian's own site, ads and posts too (Otis, 12 Dec).

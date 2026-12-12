@@ -11,6 +11,8 @@ make Gmail drafts for the ones he keeps. Nothing goes to a business until he say
 He chose **3 leads a day** so he is not overwhelmed.
 
 ## Rules that always apply (see CLAUDE.md)
+- Seven polish rules, ad research before the ad, and the portal or dolly effect where it fits: playbook
+  section 12 (Otis, 12 Dec). They apply to Meridian's own work too.
 - Only leads with an email address.
 - Every sample carries the SAMPLE / MERIDIAN INTERFACE watermark (the kit builds it in).
 - No prices anywhere. No em dashes in copy.

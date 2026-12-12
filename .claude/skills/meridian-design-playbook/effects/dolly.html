@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product dolly</title>
+<!--
+  PRODUCT DOLLY (Meridian design playbook 12b, 12 Dec 2026)
+  One product photo moves toward the viewer as you scroll, with weight and a
+  little momentum, while short lines change beside it: a product film rather
+  than a web page.
+  Use for: detailers (the car), bakeries (the cake), coffee and drinks, any
+  business with one hero product.
+
+  How to reuse in a sample:
+  1. Copy <section class="dolly">, the CSS between the DOLLY markers and the script.
+  2. Put the business's own sharpest product photo in .dolly-card img and set
+     --focus to the product's centre in the photo (x% y%), so the camera moves
+     toward the product, not the background.
+  3. Write three short, specific lines in .dolly-lines (what it is, what makes it
+     better, how to get it). The last one carries the call to action.
+  Light by design: transform and opacity only, eased toward the scroll target
+  each frame (the "weight"). With reduced motion it shows the final framing.
+  Demo photo: Meridian's own Fog City Roasters demo. Never use another studio's artwork.
+-->
+<style>
+:root{--ground:#1a120d;--ink:#f7efe6;--mut:#cdbba9;--accent:#e9a54c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.02em;text-wrap:balance;margin:0}
+/* DOLLY start */
+.dolly{position:relative;height:320vh}
+.dolly-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:4vw;padding-inline:max(5vw,16px)}
+.dolly-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 62% 55%,rgba(233,165,76,.18),transparent 70%);opacity:var(--glow,0)}
+.dolly-card{position:relative;justify-self:center;width:min(76vw,420px,52svh);aspect-ratio:4/5;border-radius:calc(28px * (1 - var(--q,0)) + 4px);overflow:hidden;box-shadow:0 calc(30px + 40px * var(--q,0)) calc(60px + 60px * var(--q,0)) rgba(0,0,0,.55);transform:perspective(1200px) translateY(calc((1 - var(--q,0)) * 8vh)) rotateX(calc((1 - var(--q,0)) * 9deg)) rotateZ(calc((1 - var(--q,0)) * -3deg)) scale(calc(.62 + var(--grow,.58) * var(--q,0)));will-change:transform}
+.dolly-card img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 58%);transform:scale(calc(1 + .45 * var(--q,0)));transform-origin:var(--focus,50% 58%);will-change:transform}
+.dolly-lines{position:relative;display:grid}
+.dolly-line{grid-area:1/1;opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.25)}
+.dolly-line.on{opacity:1;transform:none}
+.dolly-line small{display:block;color:var(--accent);font-weight:700;font-size:14px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.dolly-line h2{font-size:clamp(30px,5vw,58px);line-height:1.03;max-width:12ch}
+.dolly-line p{color:var(--mut);max-width:36ch;margin:12px 0 0;font-size:17px;text-wrap:pretty}
+.btn{display:inline-flex;margin-top:18px;background:var(--accent);color:#1b120a;font-weight:700;padding:14px 20px;border-radius:12px;text-decoration:none}
+@media (max-width:760px){.dolly-stage{grid-template-columns:minmax(0,1fr);align-content:center;gap:40px}.dolly-card{--grow:.38}.dolly-lines{order:2}.dolly-card{order:1}.dolly-line h2{font-size:clamp(26px,8vw,38px);max-width:none}.dolly-card{width:min(70vw,320px,40svh)}}
+@media (prefers-reduced-motion:reduce){.dolly{height:auto}.dolly-stage{position:relative;height:auto;padding-block:48px}.dolly-card{transform:none}.dolly-card img{transform:none}.dolly-line{position:relative;opacity:1;transform:none;grid-area:auto;margin-bottom:24px}}
+/* DOLLY end */
+.after{padding:72px max(5vw,16px);max-width:900px;margin:0 auto}
+.after p{color:var(--mut)}
+</style>
+</head>
+<body>
+<section class="dolly" aria-label="Our iced caramel latte" style="--focus:50% 60%">
+  <div class="dolly-stage">
+    <div class="dolly-lines">
+      <div class="dolly-line on"><small>01</small><h2>Cold brew, pulled slow overnight</h2><p>Eighteen hours over ice so it comes out smooth, never bitter.</p></div>
+      <div class="dolly-line"><small>02</small><h2>Caramel we make in house</h2><p>Burnt sugar and sea salt, stirred in by hand, no syrup bottles.</p></div>
+      <div class="dolly-line"><small>03</small><h2>Ready when you walk in</h2><p>Order ahead and skip the line. Open 6 a.m. to 3 p.m.</p><a class="btn" href="#order">Order ahead</a></div>
+    </div>
+    <div class="dolly-card"><img src="img/dolly-product.jpg" alt="An iced caramel latte on a wooden café table"></div>
+  </div>
+</section>
+<section class="after" id="order"><p>The page carries on as normal after the film.</p></section>
+<script>
+{
+  const root = document.querySelector('.dolly');
+  const lines = [...root.querySelectorAll('.dolly-line')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  let target = 0, q = 0, running = false, shown = 0;
+  const read = () => {
+    const r = root.getBoundingClientRect();
+    target = clamp(-r.top / (root.offsetHeight - innerHeight), 0, 1);
+    if (!running) { running = true; requestAnimationFrame(step); }
+  };
+  const step = () => {
+    q += (target - q) * 0.11;                       // the weight: eases toward the scroll position
+    if (Math.abs(target - q) < 0.0005) q = target;
+    root.style.setProperty('--q', Math.min(1, q / .8).toFixed(4));  // fully forward at 80%
+    root.style.setProperty('--glow', clamp(q * 1.6, 0, 1).toFixed(3));
+    const i = q < .33 ? 0 : q < .66 ? 1 : 2;
+    if (i !== shown) { lines[shown].classList.remove('on'); lines[i].classList.add('on'); shown = i; }
+    if (q !== target) requestAnimationFrame(step); else running = false;
+  };
+  if (!still) {
+    addEventListener('scroll', read, { passive: true });
+    addEventListener('resize', read);
+    read();
+  }
+}
+</script>
+</body>
+</html>

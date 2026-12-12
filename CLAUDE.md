@@ -118,3 +118,8 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.
+
+## Design and marketing rules apply to Meridian too (12 Dec 2026)
+"Apply these rules to clients and customers, and also Meridian Interface. When I create ads for Meridian Interface, I want to apply these rules too when it comes to the marketing and research."
+- The seven polish rules, the portal and dolly effects, ad research in Meta's Ad Library before every ad, and two hook versions per paid ad: `meridian-design-playbook` section 12. They apply to prospect samples, paid client work, and Meridian's own website, ads and posts.
+

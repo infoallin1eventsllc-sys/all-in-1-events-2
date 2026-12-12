@@ -88,6 +88,9 @@ follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet
    "trap beat", "funk groove", "fashion pop" work, long ones return nothing), license with
    `asset_license_and_download_stock`, and name the song and why it fits in `design`. Do not fall back
    on the general song set in `meta/songs` unless a track there truly suits the trade.
+   Before the ad: ad research for the trade (playbook 12c; `scripts/ad_library.py`), once per trade per
+   batch, credits counted. Apply the seven polish rules (playbook 12a) to every sample and check them in
+   the System check; one of the two effects in playbook 12b may be used where it fits the niche (Otis, 12 Dec).
    Start each design from two or three references for the trade (Mobbin, 21st.dev, Raylight; the playbook's
    "Finding more"), and use the kit's hero layouts, motion library and sound effects (samples skill, 4 Dec).
    If their own website is already good, skip the website sample and make two different video
@@ -148,6 +151,9 @@ d. Content read-through of final.html: no prices, no em dashes, only facts from 
 e. Samples: each card's buttons listed side by side (same social buttons on both cards; every
    social account linked from their site has a button); every card has its video playing;
    every poster on the page loads.
+   Polish (playbook 12a, Otis 12 Dec): main service enlarged, no lone word on a headline's last line,
+   play icons optically centred, one icon style, tabular numbers on prices and hours, tap feedback,
+   loading placeholders, a specific headline; the ad's `design` names its ad research (12c).
 f. His inbox copy: `copy_message_id` is the latest copy and it arrived with every picture.
 g. Write `system_check: {result: pass|fail, at, summary}` on the lead (summary: one plain line,
    for example "All 49 checks passed: videos play, links open, pictures arrive."). On a fail, fix
