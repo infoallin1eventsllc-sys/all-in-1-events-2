@@ -1,0 +1,183 @@
+<title>Marketing engineer roadmap</title>
+<meta name="claude:search" content="A step-by-step plan for a small web studio to adopt ten AI marketing engineering skills from a short video: where each skill stands today, what to set up and learn, the order to do it in, and resume lines to add. Laid out as a progress strip of ten skills, a four-phase plan, a detailed table and a resume section.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a plan the owner reads once, then works through for months
+   IDEA the reel's own "roadmap" card, turned into a progress board for Meridian
+   PICTURE ten skill cells in a row, filled by how far Meridian already is
+   COLOUR navy band #0f172a, white, Meridian blue #2563eb = have it, orange #f59e0b = partly, grey outline = not yet
+   TYPE Outfit + Inter
+   LAYOUT navy band with title, verdict and the ten-cell strip; then phases as four columns; table; resume; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1120);--ink:light-dark(#0f172a,#e8edf5);--mut:light-dark(#4b5563,#a3adbd);--edge:light-dark(#e2e6ee,#243049);--pan:light-dark(#f4f6fa,#121a2c);--navy:#0f172a;--blue:#2563eb;--org:#f59e0b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.04;max-width:18ch}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin-bottom:6px}
+h3{font-size:19px;line-height:1.2}
+p{margin:0;text-wrap:pretty}
+.lede{color:#c7d0de;font-size:17px;max-width:62ch;margin-top:12px}
+.tally{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px}
+.tally div{display:flex;align-items:baseline;gap:8px}
+.tally b{font:700 34px/1 Outfit,sans-serif}
+.tally span{color:#c7d0de;font-size:14px}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:26px}
+.cell{border-radius:10px;padding:10px 10px 12px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;border:1.5px solid rgba(255,255,255,.28)}
+.cell.have{background:var(--blue);border-color:var(--blue)}
+.cell.part{background:rgb(245 158 11 / .28);border-color:var(--org)}
+.cell .n{font:600 13px/1 Outfit,sans-serif;opacity:.85}
+.cell .t{font-size:13.5px;line-height:1.25;font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:13px;color:#c7d0de}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.key .kp{background:rgb(245 158 11 / .28);border:1.5px solid var(--org)}
+.sec p.sub{color:var(--mut);max-width:70ch;margin-bottom:18px}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ph{background:var(--pan);border:1px solid var(--edge);border-radius:14px;padding:16px}
+.ph .when{font-size:13px;color:var(--mut);margin:4px 0 10px}
+.ph ol{margin:0;padding-left:18px}
+.ph li{margin-bottom:8px;font-size:15px}
+.ph .you{border-top:1px solid var(--edge);margin-top:12px;padding-top:10px;font-size:14px}
+.ph .you b{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--edge);padding:10px;vertical-align:top}
+td b{font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.have{background:var(--blue);color:#fff}.tag.part{background:var(--org);color:#111}.tag.no{border:1px solid var(--mut);color:var(--mut)}
+.resume{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.cv{border:1px solid var(--edge);border-radius:14px;padding:20px;background:var(--pan)}
+.cv .role{font-weight:600}
+.cv .co{color:var(--mut);font-size:14px;margin-bottom:10px}
+.cv ul{margin:0;padding-left:18px}
+.cv li{margin-bottom:8px;font-size:15px}
+.cv .skills{margin-top:12px;font-size:14px;color:var(--mut)}
+.learn li{margin-bottom:10px}
+.note{font-size:13px;color:var(--mut);margin-top:14px;max-width:80ch}
+@media(max-width:900px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(5,minmax(0,1fr))}.resume{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.phases{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{min-height:84px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--mut)}}
+</style>
+
+<div class="band top"><div class="wrap">
+  <h1>Meridian already does 3 of the 10 skills, and half of 5 more</h1>
+  <p class="lede">From the reel "10 AI marketing engineering secrets". Measure first, get found second, paid ads third, then follow-up. Most of it costs nothing; the paid parts wait for your yes.</p>
+  <div class="tally">
+    <div><b>3</b><span>have it</span></div>
+    <div><b>5</b><span>partly</span></div>
+    <div><b>2</b><span>not yet</span></div>
+  </div>
+  <div class="strip" aria-label="Where each of the ten skills stands">
+    <div class="cell no"><span class="n">1</span><span class="t">Ads agent</span></div>
+    <div class="cell have"><span class="n">2</span><span class="t">Programmatic SEO</span></div>
+    <div class="cell have"><span class="n">3</span><span class="t">AI video ads</span></div>
+    <div class="cell have"><span class="n">4</span><span class="t">Competitors' winning ads</span></div>
+    <div class="cell no"><span class="n">5</span><span class="t">Influencer marketing</span></div>
+    <div class="cell part"><span class="n">6</span><span class="t">Cited by ChatGPT</span></div>
+    <div class="cell part"><span class="n">7</span><span class="t">Landing pages match ads</span></div>
+    <div class="cell part"><span class="n">8</span><span class="t">Conversion tracking</span></div>
+    <div class="cell part"><span class="n">9</span><span class="t">Email + text on behavior</span></div>
+    <div class="cell part"><span class="n">10</span><span class="t">Automated reports</span></div>
+  </div>
+  <div class="key"><span><i style="background:var(--blue)"></i>Have it</span><span><i class="kp"></i>Partly</span><span><i style="border:1.5px solid rgba(255,255,255,.5)"></i>Not yet</span></div>
+</div></div>
+
+<div class="band sec"><div class="wrap">
+  <h2>The plan, in four phases</h2>
+  <p class="sub">Each phase builds on the one before: there is no point paying for ads until you can see which ones bring requests.</p>
+  <div class="phases">
+    <div class="ph">
+      <h3>1. Measure</h3><p class="when">This week · free · skills 8 and 10</p>
+      <ol>
+        <li>Tag every link we send (outreach emails, your card, social bios) so the site knows where each visitor came from.</li>
+        <li>Count "Get free samples" and "Book a call" as goals in the site's visitor stats (PostHog, already on your site).</li>
+        <li>Put meridianinterface.com in Google Search Console to see which searches find you.</li>
+        <li>One report email every Friday: visits, where from, requests, samples sent, replies, won.</li>
+      </ol>
+      <p class="you"><b>Your part</b>Sign in to the PostHog connector in your Claude connector settings, and add one record in Squarespace for Google (I'll show you, like the Resend ones).</p>
+    </div>
+    <div class="ph">
+      <h3>2. Get found</h3><p class="when">Ongoing · free · skills 2, 4 and 6</p>
+      <ol>
+        <li>Add trade and question pages a few at a time, each with your yes.</li>
+        <li>Monthly from January: ask ChatGPT and Google the owner questions, log which answers quote your site.</li>
+        <li>Keep checking the Ad Library before every ad (already the rule).</li>
+      </ol>
+      <p class="you"><b>Your part</b>Pick the next trades and questions. Optional: a paid keyword tool later (the reel uses DataForSEO and Ahrefs).</p>
+    </div>
+    <div class="ph">
+      <h3>3. Paid ads</h3><p class="when">When you set a budget · skills 1, 3 and 7</p>
+      <ol>
+        <li>Meta ad account with the Meta pixel on your site, so Facebook knows which ads bring requests.</li>
+        <li>Each ad points to its matching page: a roofer ad opens the roofers page.</li>
+        <li>Two hooks per ad (already the rule), run side by side.</li>
+        <li>The ads agent: every hour, pause any ad whose cost per request is 3 times your target. It reports to you first; it only acts on its own once you trust it.</li>
+      </ol>
+      <p class="you"><b>Your part</b>Open the ad account, add a card, choose a test budget (a small daily amount is enough to learn).</p>
+    </div>
+    <div class="ph">
+      <h3>4. Follow up and grow</h3><p class="when">After paid ads work · skills 9 and 5</p>
+      <ol>
+        <li>Follow-ups triggered by what a business does: watched the sample video, clicked the quote, went quiet for a week. Drafts wait for your OK.</li>
+        <li>Text messages, only to people who agree to them, through Twilio (already wired in the code, needs an account and a US business texting registration).</li>
+        <li>Creators who review local businesses, once there is budget for them.</li>
+      </ol>
+      <p class="you"><b>Your part</b>A Twilio account when you want texting; a creator budget later.</p>
+    </div>
+  </div>
+</div></div>
+
+<div class="band sec"><div class="wrap">
+  <h2>All ten, one by one</h2>
+  <p class="sub">What the reel teaches, the tools it names, what Meridian has today, and what is missing.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Skill</th><th>Tools in the reel</th><th>Meridian today</th><th>Still to set up or learn</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Skill"><b>1. Ads agent</b><br>An AI that runs Meta ads by rules, all day.</td><td data-l="Tools">Claude Code + a Meta ads connector</td><td data-l="Today"><span class="tag no">Not yet</span> The connectors exist (Higgsfield and Supermetrics can both read and manage Meta ads), but there is no ad account.</td><td data-l="Missing">Ad account, budget, pixel. Higgsfield's Meta tools need your yes each time.</td></tr>
+      <tr><td data-l="Skill"><b>2. Programmatic SEO</b><br>One template + one data row = one page.</td><td data-l="Tools">Claude Code + DataForSEO</td><td data-l="Today"><span class="tag have">Have it</span> 10 trade pages from one template and a list, live since 12 Dec, in the sitemap.</td><td data-l="Missing">Search Console to see rankings; real search numbers to pick the next pages.</td></tr>
+      <tr><td data-l="Skill"><b>3. AI video ads</b><br>AI makes footage, voice and variants.</td><td data-l="Tools">Veo, Kling, ElevenLabs</td><td data-l="Today"><span class="tag have">Have it</span> Higgsfield (Veo, Kling and more), ElevenLabs and vidIQ connected; every ad in 4 social shapes; licensed music.</td><td data-l="Missing">Nothing to set up. Credits only with your yes, as now.</td></tr>
+      <tr><td data-l="Skill"><b>4. Competitors' winning ads</b><br>Longest-running ads show what converts.</td><td data-l="Tools">Meta Ad Library</td><td data-l="Today"><span class="tag have">Have it</span> Ad Library search through Firecrawl and a reader script; the rule runs before every ad.</td><td data-l="Missing">Nothing.</td></tr>
+      <tr><td data-l="Skill"><b>5. Influencer marketing</b><br>Find, pitch and sign creators with software.</td><td data-l="Tools">Klint + Claude</td><td data-l="Today"><span class="tag no">Not yet</span> vidIQ can find Instagram and TikTok accounts by niche, which covers the "find" part.</td><td data-l="Missing">A creator budget. Later.</td></tr>
+      <tr><td data-l="Skill"><b>6. Get cited by ChatGPT</b><br>Be the source AI answers quote.</td><td data-l="Tools">Ahrefs + keyword research</td><td data-l="Today"><span class="tag part">Partly</span> 5 owner-question pages live; the monthly citation check is in the rules.</td><td data-l="Missing">The log itself (from January) and a steady habit of new question pages. The reel does 10 a week; a few a month suits Meridian.</td></tr>
+      <tr><td data-l="Skill"><b>7. Landing pages match ads</b><br>The page says what the ad said.</td><td data-l="Tools">Page builder + A/B tests</td><td data-l="Today"><span class="tag part">Partly</span> A page per trade, and links that open the samples form ready for that service.</td><td data-l="Missing">Ads to match them to (phase 3), and a simple two-version test.</td></tr>
+      <tr><td data-l="Skill"><b>8. Conversion tracking</b><br>Know which source brings each request.</td><td data-l="Tools">Not shown (locked)</td><td data-l="Today"><span class="tag part">Partly</span> Every request is saved in your CRM; PostHog visitor stats run on the site.</td><td data-l="Missing">Link tags, goals in PostHog, the Meta pixel, my access to PostHog.</td></tr>
+      <tr><td data-l="Skill"><b>9. Email + text on behavior</b><br>Messages triggered by what people do.</td><td data-l="Tools">Not shown (locked)</td><td data-l="Today"><span class="tag part">Partly</span> Instant reply to website requests (Resend), alerts to you, 7-day follow-ups in the daily outreach.</td><td data-l="Missing">Triggers from clicks and video views; texting (Twilio).</td></tr>
+      <tr><td data-l="Skill"><b>10. Automated reports</b><br>Numbers arrive without anyone pulling them.</td><td data-l="Tools">Not shown (locked)</td><td data-l="Today"><span class="tag part">Partly</span> Friday numbers on the daily page; a weekly summary in the marketing system.</td><td data-l="Missing">One Friday email with everything, including site visits and, later, ad spend.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The reel's last four skills were locked behind "comment SYSTEM"; their titles were shown, so the plan for them is mine, not the reel's.</p>
+</div></div>
+
+<div class="band sec"><div class="wrap">
+  <h2>For your resume</h2>
+  <p class="sub">Everything below is true today. Add results (replies, clients won, cost per request) as they come in; numbers are what hiring managers look for, and the "AI marketing engineer" and "GTM engineer" job titles in the reel ask for exactly this mix.</p>
+  <div class="resume">
+    <div class="cv">
+      <p class="role">Founder and AI Marketing Engineer</p>
+      <p class="co">Meridian Interface · 2026 to present</p>
+      <ul>
+        <li>Designed and run an AI outreach system with Claude Code: finds 5 local businesses a day with a verified email, builds watermarked website, video ad and digital card samples, and sends each one after owner approval.</li>
+        <li>Launched programmatic SEO: 10 trade landing pages and 5 buyer-question pages generated from one template and a data list, aimed at Google and AI answer engines.</li>
+        <li>Research competitors' longest-running Meta ads through the Ad Library to choose hooks and formats before producing any ad.</li>
+        <li>Produce AI video ads in four social formats from one source (Higgsfield, ElevenLabs, licensed music), with two hook versions per paid ad.</li>
+        <li>Run lead intake on a Supabase CRM with instant replies and owner alerts by email (Resend).</li>
+      </ul>
+      <p class="skills">Skills: Claude Code, MCP connectors, programmatic SEO, answer engine optimisation, Meta Ad Library research, AI video production, Supabase, email automation.</p>
+    </div>
+    <div>
+      <h3>What to learn yourself</h3>
+      <ol class="learn">
+        <li><b>Meta Ads Manager and the pixel.</b> Meta's free Blueprint courses. Needed for phase 3 and the most asked-for skill in these jobs.</li>
+        <li><b>Google Search Console.</b> Google's free Skillshop and help pages. Ten minutes a week reading what people searched.</li>
+        <li><b>Reading your numbers.</b> Cost per request, request rate, and which source wins. The Friday report teaches this by doing.</li>
+        <li><b>Directing Claude Code.</b> Keep going with Claude Academy; being able to say "build me a page per trade from this list" is the skill.</li>
+      </ol>
+      <p class="note">I do the building; you should be able to explain each system and its numbers in an interview. Ask me to walk you through any of them.</p>
+    </div>
+  </div>
+</div></div>

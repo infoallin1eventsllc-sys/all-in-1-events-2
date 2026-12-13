@@ -4219,3 +4219,8 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Website, preview branch only (claude/sales-site-preview d1986f6; main untouched at dfc0fe5): photo loading shimmer (ImageWithFallback + .img-loading) and play triangles nudged 1px right (centred by eye). Static QA 0 FAIL.
 - New effect: playbook effects/story.html, two-colour illustrated story (pest control demo).
 - Preview page: https://claude.ai/artifact/JyxeXAFPwjLzjJ75zmRWUX. Otis approved all three (13 Dec): shimmer and play nudge pushed to main (d1986f6) after browser QA 0 FAIL; story effect approved for samples.
+
+### 13 Dec: AI marketing engineer roadmap (reel DfDgu1Ry-Gb, read 12 Dec)
+- Page: https://claude.ai/artifact/FXwZrA6u486TXXQN1XVHVf (copy in system/marketing-roadmap/). 10 skills: have 2, 3, 4; partly 6, 7, 8, 9, 10; not yet 1 (ads agent, needs Meta ad account) and 5 (influencers, later).
+- Plan: 1 Measure (link tags, PostHog goals, Search Console, Friday report email), 2 Get found, 3 Paid ads (Meta account + pixel, matched pages, ads agent), 4 Follow-up (behavior triggers, Twilio texting), influencers later.
+- Waiting on Otis to start phase 1: sign in to the PostHog connector; say go for the Search Console record.
