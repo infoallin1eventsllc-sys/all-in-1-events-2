@@ -4213,4 +4213,4 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Test 13 Dec 15:17 UTC: the free-samples reply to otis+sitetest@ was sent by Resend and arrived in his inbox; the owner alerts arrived too (3, one per test try). Test records deleted.
 - channels.ts now uses email.ts too; the runner picks it up at its next deploy (it sent no email in the last 30 days).
 - Hourly step 5b (push safety net for website requests) removed from the daily-outreach runbook: the email alert works again.
-- Later, his call: delete the old SendGrid DNS records in Squarespace.
+- 13 Dec: Otis deleted the 5 SendGrid CNAMEs in Squarespace (url1845, 114533649, em8387, s1._domainkey, s2._domainkey); checked gone. Google MX, SPF, DMARC, Resend (resend._domainkey, send) and the Vercel records checked still in place.
