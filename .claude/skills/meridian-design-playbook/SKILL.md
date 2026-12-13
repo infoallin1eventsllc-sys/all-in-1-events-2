@@ -717,7 +717,7 @@ reduced motion; 60 fps on a mid phone):
 - **Product dolly** (`effects/dolly.html`): one product photo moves toward the viewer as you scroll,
   with weight (eased, slight overshoot), while the words change beside it: a product film, not a page.
   For: detailers (the car), bakeries (the cake), any one-hero-product business.
-- **Two-colour story** (`effects/story.html`, preview 13 Dec, waiting for Otis's yes): simple line drawings
+- **Two-colour story** (`effects/story.html`, approved by Otis 13 Dec): simple line drawings
   in two colours build the business's process in four scroll steps (problem, first step, the fix, the promise).
   Drawn in code. For: pest control, cleaners, daycares, any trade with a process to explain.
 Use at most one of these per sample, named in `design`. The heavy ones in that reel (particle morph,
