@@ -4233,3 +4233,8 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Baseline, last 30 days: 49 visitors, 88 sessions, 189 pageviews, avg visit ~9 min, bounce 31%; only 2 of 49 visitors opened the request form (/book), 0 sent (goal events only exist from 13 Dec). Organic search rose to 7 visitors the week of 6 Dec (trade pages live 12 Dec).
 - Friday report: PostHog subscription 298191 "Friday website report", the 4 charts emailed to otis@meridianinterface.com every Friday 14:00 UTC (8 a.m. Central), first 18 Dec; test copy sent 13 Dec; written AI summary turned on 13 Dec at his request (guide: plain words, requests and form opens first, sources and change vs last week, one suggestion). Still open in step 1: Search Console (his part).
 - 13 Dec: Google Search Console verified for the domain meridianinterface.com (TXT google-site-verification on @ in Squarespace, checked live; SPF untouched). Sitemap (33 URLs) and robots.txt checked live; Otis to submit sitemap.xml in Search Console. Step 1 (Measure) complete apart from that click.
+
+## 13 Dec: marketing step 2 drafted (preview only, waiting for Otis's yes)
+- Website repo branch claude/sales-site-preview, commit 5cd07fa: new trade pages /for/pool-and-spa-service/ and /for/painters/, new question /answers/how-much-does-a-video-ad-cost/ (ranges from public pricing guides found Dec 2026; no Meridian prices). build-trade-pages.py now takes a per-entry "date" so older pages keep 12 Dec; sitemap lastmod follows it.
+- QA: static 0 FAIL / 5 known WARN, browser 0 FAIL / 0 WARN, no sideways scroll at 390 and 1280.
+- Preview page for Otis: https://claude.ai/artifact/LNkxHqvJieYLc6H65x7Cpx. Not on main; goes live only on his yes.
