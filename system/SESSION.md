@@ -4214,3 +4214,8 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - channels.ts now uses email.ts too; the runner picks it up at its next deploy (it sent no email in the last 30 days).
 - Hourly step 5b (push safety net for website requests) removed from the daily-outreach runbook: the email alert works again.
 - 13 Dec: Otis deleted the 5 SendGrid CNAMEs in Squarespace (url1845, 114533649, em8387, s1._domainkey, s2._domainkey); checked gone. Google MX, SPF, DMARC, Resend (resend._domainkey, send) and the Vercel records checked still in place.
+
+### 13 Dec: previews for Otis (nothing live)
+- Website, preview branch only (claude/sales-site-preview d1986f6; main untouched at dfc0fe5): photo loading shimmer (ImageWithFallback + .img-loading) and play triangles nudged 1px right (centred by eye). Static QA 0 FAIL.
+- New effect: playbook effects/story.html, two-colour illustrated story (pest control demo).
+- Preview page: https://claude.ai/artifact/JyxeXAFPwjLzjJ75zmRWUX. Waiting on his yes or no for each of the three.

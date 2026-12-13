@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two-colour story</title>
+<!--
+  TWO-COLOUR ILLUSTRATED STORY (Meridian design playbook 12b, 13 Dec 2026)
+  Simple line drawings in two colours build a short story as you scroll:
+  the problem, what we do first, how we fix it, the promise. Four steps, one
+  drawing that changes, one sentence each.
+  Use for: cleaners, pest control, daycares, any trade that has a process to
+  explain. One per sample at most, named in `design`.
+
+  How to reuse in a sample:
+  1. Copy <section class="story">, the CSS between the STORY markers and the
+     script at the bottom.
+  2. Redraw the scene for the trade in the same style: a few strokes in --ink,
+     the moving parts in --accent (pathLength="1" on anything that draws in).
+  3. Rewrite the four captions for that business (specific, their words).
+  Light by design: SVG strokes, opacity and transform only. With reduced motion
+  the finished drawing and all four steps show at once.
+  Everything here is drawn in code; no one else's artwork.
+-->
+<style>
+:root{--ground:#f3ecdc;--ink:#1f3a2e;--accent:#d9572b;--mut:#4d5f55}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.015em;text-wrap:balance;margin:0}
+p{text-wrap:pretty}
+.intro{padding:56px max(5vw,16px) 8px;max-width:1100px;margin:0 auto}
+.intro h1{font-size:clamp(30px,5vw,48px);line-height:1.05;max-width:16ch}
+.intro p{color:var(--mut);margin:10px 0 0;max-width:44ch}
+/* STORY start */
+.story{position:relative;height:420vh}
+.story-stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:32px;padding:0 max(5vw,16px);max-width:1180px;margin:0 auto}
+.story-text{position:relative;min-height:15em}
+.step{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.step.on{opacity:1;transform:none}
+.step h2{font-size:clamp(28px,4.2vw,46px);line-height:1.06;max-width:15ch}
+.step p{color:var(--mut);font-size:17px;margin:12px 0 0;max-width:34ch}
+.dots{display:flex;gap:8px;margin-top:22px;position:absolute;bottom:-3.2em;left:0}
+.dots i{width:28px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.dots i.on{background:var(--ink)}
+.btn{display:inline-flex;align-items:center;margin-top:20px;background:var(--accent);color:#fff;font-weight:700;padding:14px 22px;border-radius:12px;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.story svg{width:100%;height:auto;max-height:78svh;overflow:visible}
+.story .k{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.story .a{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.story .draw{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d,0))}
+.story .ant{fill:var(--accent)}
+.story .win{fill:var(--accent);fill-opacity:calc(var(--s3,0)*.9)}
+@media (max-width:760px){
+  .story-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:18px}
+  .story-art{order:-1}
+  .story svg{max-height:44svh}
+  .story-text{min-height:13em}
+  .dots{bottom:-2.6em}
+}
+@media (prefers-reduced-motion:reduce){
+  .story{height:auto}
+  .story-stage{position:relative;height:auto;padding-block:32px}
+  .story-text{min-height:0}
+  .step{position:relative;opacity:1;transform:none;margin-bottom:28px}
+  .dots{display:none}
+}
+/* STORY end */
+.after{padding:72px max(5vw,16px) 96px;max-width:900px;margin:0 auto}
+.after h2{font-size:clamp(24px,3.6vw,36px)}
+.after p{color:var(--mut);max-width:60ch}
+</style>
+</head>
+<body>
+<header class="intro">
+  <h1>How we keep pests out of your home</h1>
+  <p>Scroll to see the four steps.</p>
+</header>
+
+<section class="story" aria-label="How our pest control works, in four steps">
+  <div class="story-stage">
+    <div class="story-text">
+      <div class="step on"><h2>You see one ant. There are hundreds you don't.</h2><p>Most of the colony lives outside: in the walls, the yard and under the slab.</p></div>
+      <div class="step"><h2>We inspect inside and out first.</h2><p>The foundation, the yard and every way in, checked before anything is sprayed.</p></div>
+      <div class="step"><h2>Then we treat the barrier, not just the kitchen.</h2><p>A ring around your home stops them before they get inside.</p></div>
+      <div class="step"><h2>Pest-free, or we come back free.</h2><p>Quarterly plans with a guarantee. Book an inspection in two minutes.</p><a class="btn" href="#book">Book an inspection</a></div>
+      <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="story-art" aria-hidden="true">
+      <svg viewBox="0 0 400 300" role="presentation">
+        <!-- the scene, always there -->
+        <path class="k" d="M14 252 H386"/>
+        <path class="k" d="M58 252 V206"/><circle class="k" cx="58" cy="188" r="24"/>
+        <path class="k" d="M122 252 V152 H278 V252"/>
+        <path class="k" d="M110 158 L200 92 L290 158"/>
+        <path class="k" d="M186 252 V206 H214 V252"/>
+        <rect class="k win" x="140" y="176" width="28" height="24" rx="2"/>
+        <rect class="k win" x="232" y="176" width="28" height="24" rx="2"/>
+        <!-- step 1: the ant trail, in from the yard -->
+        <g id="ants"></g>
+        <!-- step 2: inspection -->
+        <path class="a draw" id="inspect" pathLength="1" d="M112 262 H288"/>
+        <g id="lens"><circle class="a" cx="0" cy="0" r="16"/><path class="a" d="M11 11 L24 24"/></g>
+        <!-- step 3: the barrier -->
+        <path class="a draw" id="barrier" pathLength="1" d="M92 256 V150 Q92 70 200 66 Q308 70 308 150 V256"/>
+        <!-- step 4: the promise -->
+        <g id="sun"><circle class="k" cx="338" cy="58" r="16"/><path class="k draw" pathLength="1" d="M338 28 V18 M338 98 V88 M308 58 H298 M378 58 H368 M317 37 L310 30 M359 79 L366 86 M359 37 L366 30 M317 79 L310 86"/></g>
+        <g id="badge"><circle class="a" cx="62" cy="88" r="22"/><path class="a draw" pathLength="1" d="M51 88 L59 96 L74 80"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="after">
+  <h2>Book an inspection</h2>
+  <p>The rest of the page continues here. The drawing stays simple on purpose: a few lines in two colours read faster on a phone than a photo of a spray tank.</p>
+</section>
+
+<script>
+(() => {
+  const story = document.querySelector('.story');
+  if (!story) return;
+  const stage = story.querySelector('.story-stage');
+  const steps = [...story.querySelectorAll('.step')];
+  const dots = [...story.querySelectorAll('.dots i')];
+  const svg = story.querySelector('svg');
+  const ants = svg.querySelector('#ants');
+  const NS = 'http://www.w3.org/2000/svg';
+  const N = 14;
+  // The trail: from the yard on the right, along the ground, to the door.
+  const trail = (i) => { const f = i / (N - 1); return [372 - f * 168, 248 - Math.sin(f * 9) * 1.5]; };
+  const antEls = [];
+  for (let i = 0; i < N; i++) {
+    const [x, y] = trail(i);
+    const e = document.createElementNS(NS, 'ellipse');
+    e.setAttribute('class', 'ant'); e.setAttribute('cx', x); e.setAttribute('cy', y);
+    e.setAttribute('rx', 3.4); e.setAttribute('ry', 2.2);
+    ants.appendChild(e); antEls.push(e);
+  }
+  const lens = svg.querySelector('#lens'), inspect = svg.querySelector('#inspect');
+  const barrier = svg.querySelector('#barrier'), sun = svg.querySelector('#sun'), badge = svg.querySelector('#badge');
+  const sunRays = sun.querySelector('.draw'), tick = badge.querySelector('.draw');
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const ease = (x) => 1 - Math.pow(1 - cl(x), 3);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function paint(p) {
+    const seg = p * 4;
+    const s = [0, 1, 2, 3].map((i) => cl(seg - i));
+    stage.style.setProperty('--s3', reduce ? 1 : s[3]);
+    // step 1: ants appear one by one; step 3: they leave
+    antEls.forEach((e, i) => {
+      const show = reduce ? 0 : cl(s[0] * (N + 2) - i);
+      const away = ease(s[2]);
+      e.style.opacity = String(show * (1 - cl(away * 1.6)));
+      e.style.transform = `translateX(${away * 40}px)`;
+    });
+    // step 2: the lens sweeps the house, the inspection lines draw
+    const sweep = ease(s[1]);
+    lens.style.opacity = String(reduce ? 0 : cl(s[1] * 5) * (1 - cl(s[2] * 3)));
+    lens.style.transform = `translate(${120 + sweep * 160}px, ${200 - Math.sin(sweep * Math.PI) * 40}px)`;
+    inspect.style.setProperty('--d', reduce ? 0 : sweep);
+    // An undrawn path still paints its round end cap as a dot: hide it until it starts.
+    inspect.style.opacity = String(reduce || sweep < .01 ? 0 : 1 - cl(s[2] * 3));
+    // step 3: the barrier draws round the house
+    barrier.style.setProperty('--d', reduce ? 1 : ease(s[2]));
+    barrier.style.opacity = String(reduce || s[2] > .01 ? 1 : 0);
+    // step 4: sun up, guarantee ticked
+    sun.style.opacity = String(reduce ? 1 : cl(s[3] * 3));
+    sunRays.style.setProperty('--d', reduce ? 1 : ease(s[3]));
+    badge.style.opacity = String(reduce ? 1 : cl(s[3] * 3 - .4));
+    tick.style.setProperty('--d', reduce ? 1 : ease(s[3] * 1.4 - .3));
+    const on = Math.min(3, Math.floor(seg));
+    steps.forEach((el, i) => el.classList.toggle('on', reduce || i === on));
+    dots.forEach((el, i) => el.classList.toggle('on', i === on));
+  }
+
+  if (reduce) { paint(1); return; }
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const r = story.getBoundingClientRect();
+    const span = r.height - innerHeight;
+    paint(span > 0 ? cl(-r.top / span) : 0);
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
