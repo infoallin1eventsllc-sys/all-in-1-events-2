@@ -4206,3 +4206,11 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Otis: "That needs to go next to home, service, package, work... next to work at the top of the landing page."
 - Website commit dfc0fe5 (main): top menu now reads Home, Services, Packages, Work, Trades we serve (links to /for/); tablet widths show "Trades" so the Get free samples button stays on screen; phone menu has the same item (storefront icon). Footer link kept.
 - Checks before going live: static 0 FAIL (known WARNs only), browser 0 FAIL 0 WARN.
+
+### 13 Dec: email switched from SendGrid to Resend (working)
+- Otis made a Resend key and saved it as the Edge Function secret RESEND_API_KEY in the project "infoallin1eventsllc-sys's Project" (glzodwhyavexpuusbqjy). First tries failed: the key was typed into both Name and Value (he replaced that key), then saved in the wrong project (his other projects are meridian-hire and halcyon-care-demo). Supabase's secure key box (create_edge_function_secret) showed "Storing keys is paused" on 13 Dec; the dashboard Secrets page works.
+- _shared/email.ts sends through Resend (From "Meridian Interface <otis@meridianinterface.com>", reply-to the same) when RESEND_API_KEY is set; SendGrid kept as fallback. Deployed: intake v43, notify-owner v5.
+- Test 13 Dec 15:17 UTC: the free-samples reply to otis+sitetest@ was sent by Resend and arrived in his inbox; the owner alerts arrived too (3, one per test try). Test records deleted.
+- channels.ts now uses email.ts too; the runner picks it up at its next deploy (it sent no email in the last 30 days).
+- Hourly step 5b (push safety net for website requests) removed from the daily-outreach runbook: the email alert works again.
+- Later, his call: delete the old SendGrid DNS records in Squarespace.

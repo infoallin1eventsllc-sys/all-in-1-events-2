@@ -500,7 +500,7 @@ async function sendEmailTask(sb: SupabaseClient, task: Task) {
   // The owner approved the draft as written; the signature adds his card
   // underneath it (skipped if the draft already carries the card link).
   const res = await sendEmail({ to: msg.to_addr, subject: msg.subject ?? "", body: withSignature(msg.body ?? "") });
-  const notConnected = res.mocked ? "no email provider connected — set SENDGRID_API_KEY and SENDGRID_FROM_EMAIL" : null;
+  const notConnected = res.mocked ? "no email provider connected — set RESEND_API_KEY" : null;
   const sent = res.ok && !res.mocked;
   await sb.from("messages").update({
     status: sent ? "sent" : "failed",

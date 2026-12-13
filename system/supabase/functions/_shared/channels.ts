@@ -17,7 +17,12 @@ export type SendResult = {
   pending?: { ref: string; note: string };
 };
 
-// ---- Email via SendGrid -----------------------------------------------------
+// ---- Email ----------------------------------------------------------------
+// One sender for the whole system (13 Dec 2026): _shared/email.ts, which uses
+// Resend when RESEND_API_KEY is set and SendGrid otherwise. The runner picks
+// this up on its next deploy (it had sent no email in the 30 days before).
+import { sendEmail as sendOneEmail } from "./email.ts";
+
 export async function sendEmail(args: {
   to: string;
   subject: string;
@@ -25,24 +30,7 @@ export async function sendEmail(args: {
   fromEmail?: string;
   fromName?: string;
 }): Promise<SendResult> {
-  const key = Deno.env.get("SENDGRID_API_KEY");
-  const from = args.fromEmail || Deno.env.get("SENDGRID_FROM_EMAIL") || "";
-  if (!key || !from) return { ok: true, mocked: true, provider: "sendgrid" };
-
-  const resp = await fetch("https://api.sendgrid.com/v3/mail/send", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      personalizations: [{ to: [{ email: args.to }] }],
-      from: { email: from, name: args.fromName || Deno.env.get("SENDGRID_FROM_NAME") || undefined },
-      subject: args.subject,
-      content: [{ type: "text/plain", value: args.body }],
-    }),
-  });
-  if (resp.status >= 200 && resp.status < 300) {
-    return { ok: true, mocked: false, provider: "sendgrid", providerId: resp.headers.get("x-message-id") || undefined };
-  }
-  return { ok: false, mocked: false, provider: "sendgrid", error: `${resp.status}: ${await resp.text()}` };
+  return await sendOneEmail(args);
 }
 
 // ---- SMS via Twilio ---------------------------------------------------------
