@@ -453,7 +453,7 @@ Deno.serve(async (req) => {
               mocked: res.mocked,
               automatic: true,
               ...(res.mocked
-                ? { not_connected: "no email provider connected — set SENDGRID_API_KEY and SENDGRID_FROM_EMAIL" }
+                ? { not_connected: "no email provider connected — set RESEND_API_KEY" }
                 : {}),
               ...(res.error ? { error: res.error } : {}),
             },
