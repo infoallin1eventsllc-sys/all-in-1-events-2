@@ -4224,3 +4224,8 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Page: https://claude.ai/artifact/FXwZrA6u486TXXQN1XVHVf (copy in system/marketing-roadmap/). 10 skills: have 2, 3, 4; partly 6, 7, 8, 9, 10; not yet 1 (ads agent, needs Meta ad account) and 5 (influencers, later).
 - Plan: 1 Measure (link tags, PostHog goals, Search Console, Friday report email), 2 Get found, 3 Paid ads (Meta account + pixel, matched pages, ads agent), 4 Follow-up (behavior triggers, Twilio texting), influencers later.
 - Waiting on Otis to start phase 1: sign in to the PostHog connector; say go for the Search Console record.
+
+### 13 Dec: roadmap step 1 (measure) started
+- Website main 2026-12-13 (analytics step 1): PostHog goals `samples_request` and `call_request` (props: service, delivered, form; no personal data), first pageview keeps utm_*/fbclid/gclid tags, card links tagged utm_source=card. Tested by catching the PostHog batch in a browser (PostHog drops headless browsers as bots; the test hides webdriver and userAgentData). QA static 0 FAIL, browser 0 FAIL.
+- Client email builder: the site link carries utm_source=email&utm_medium=outreach&utm_campaign=samples.
+- Still to do in step 1: PostHog connector sign-in by Otis (claude.ai Settings > Connectors > PostHog; signing in on posthog.com is not enough), then a "Meridian goals" dashboard in PostHog; Google Search Console (needs his Google sign-in and a TXT record in Squarespace); the Friday report email.

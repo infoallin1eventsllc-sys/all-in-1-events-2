@@ -16,6 +16,8 @@ KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INK='#0f172a'; BODY='#191c1f'; MUTED='#475569'; LINE='#e2e8f0'; SURF='#f7f9fd'; ACC='#2563eb'
 F="font-family:Arial,Helvetica,sans-serif"
 PHONE='281-882-9198'; EMAIL='otis@meridianinterface.com'; SITE='https://meridianinterface.com'
+# The site link in every email carries tags so PostHog can count visits from emails (13 Dec 2026).
+SITE_LINK=SITE+'/?utm_source=email&utm_medium=outreach&utm_campaign=samples'
 # Postal mailing address for the footer (US CAN-SPAM). One line in postal-address.txt next to SKILL.md;
 # empty until Otis gives one. diagnose.py holds every business send (HOLD) while it is empty.
 _ap=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'postal-address.txt')
@@ -115,7 +117,7 @@ def main():
         o.append(f'<tr><td style="padding:0 28px 24px 28px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
           f'<td valign="top" style="padding:0 14px 0 0"><img src="{I(k)}" width="56" height="56" alt="Otis Williams" style="display:block;border:0;border-radius:28px"></td>'
           f'<td valign="top" style="{F};font-size:14px;line-height:21px;color:{BODY}">Thank you for your time,<br><b style="color:{INK};font-size:15px">Otis Williams</b><br>Meridian Interface<br>'
-          f'{nowrap(PHONE)}<br><a href="mailto:{EMAIL}" style="color:{ACC}">{EMAIL}</a><br><a href="{SITE}" style="color:{ACC}">meridianinterface.com</a></td></tr></table></td></tr>')
+          f'{nowrap(PHONE)}<br><a href="mailto:{EMAIL}" style="color:{ACC}">{EMAIL}</a><br><a href="{SITE_LINK}" style="color:{ACC}">meridianinterface.com</a></td></tr></table></td></tr>')
         wm='Each sample carries a SAMPLE watermark, which comes off in the final version.<br><br>' if c.get('watermark_note',True) else ''
         foot=c.get('footer_note','These samples were made by Meridian Interface using photos and information from your public website. If you would rather not hear from me again, reply "no thanks" and I will not email you again.')
         o.append(f'<tr><td bgcolor="{SURF}" style="background:{SURF};border-top:1px solid {LINE};border-radius:0 0 10px 10px;padding:16px 28px;{F};font-size:12px;line-height:18px;color:#64748b">{wm}'

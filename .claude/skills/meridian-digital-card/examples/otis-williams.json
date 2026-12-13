@@ -9,9 +9,9 @@
   "phone": "+12818829198",
   "phone_display": "281-882-9198",
   "email": "otis@meridianinterface.com",
-  "website": "/",
+  "website": "/?utm_source=card&utm_medium=digital-card",
   "website_display": "meridianinterface.com",
-  "booking_url": "/?book=web_design",
+  "booking_url": "/?book=web_design&utm_source=card&utm_medium=digital-card",
   "vcard_url": "/card/otis-williams.vcf",
   "qr": "/card/qr.svg",
   "logo": {
