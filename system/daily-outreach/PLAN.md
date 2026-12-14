@@ -21,7 +21,7 @@ No prospect data in this file or anywhere in git (the repository is public).
 4. Day 7 with no reply: a short follow-up email waits on the page for his Send. 7 more quiet
    days: the business goes on the Facebook and Instagram list with a message ready to copy;
    he sends it from his Meridian Interface page. No phone calls (14 Dec). No reply within 5
-   days of the follow-up: the business comes off the list for good (14 Dec).
+   days of that Facebook or Instagram message: the business comes off the list for good (14 Dec).
 5. Friday: the five numbers (samples sent, replies, social messages, deals won, monthly recurring
    income) on the same page.
 

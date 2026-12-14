@@ -120,7 +120,7 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Order for every prospect: samples by email, one follow-up by email, then one short message on their Facebook or Instagram. No phone calls.
 - The daily page's "Message them on Facebook or Instagram" list replaces the call list: their page links and a message ready to copy. Otis sends it himself from the Meridian Interface page (Meta does not let an app start a chat), then taps "Messaged".
 - Use only pages that clearly belong to that business; say so when the match is uncertain. A business that said no thanks is never messaged.
-- "If we have no response in the next 5 days, take them off the list." (14 Dec, about the follow-up list): no reply by email, Instagram or Facebook within 5 days of the follow-up means the business comes off the list (stage `closed`) and is not contacted again. Hourly runs check his Instagram DMs and Facebook Page messages for replies as well as Gmail.
+- "If no one responds back from the Facebook and Instagram follow-ups ... in 5 days we can take them off the follow-up list." (14 Dec): the 5 days count from his Facebook or Instagram message only, not from an email follow-up. No reply by then (email, Instagram or Facebook) means the business comes off the list (stage `closed`) and is not contacted again. Hourly runs check his Instagram DMs and Facebook Page messages for replies as well as Gmail.
 
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.

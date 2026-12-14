@@ -31,10 +31,11 @@ Plan and checklist: `system/daily-outreach/PLAN.md`. Standing rules: `CLAUDE.md`
 `building` (found, samples in progress) -> `waiting` (copy in Otis's inbox, buttons on the page) -> his tap sets `decision`:
 `send` -> `sent` | `fix` -> rebuilt, new copy, back to `waiting` with `decision` removed | `skip`.
 After `sent`: `replied` | `optout` (said no thanks: never contact again) | 7 days quiet ->
-follow-up built, `followup_ready` -> his Send -> `followup_sent` (Otis also sends the short Facebook or Instagram
-message then; never a phone call) -> 5 quiet days -> `closed` (off the list, never contacted again; Otis, 14 Dec:
-"If we have no response in the next 5 days, take them off the list"). `social` and old `call` leads close the same way
-5 days after `social_sent_at`. Each lead carries `drop_after`.
+follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet days -> `social` (a short Facebook or
+Instagram message he sends himself; never a phone call) -> no reply within 5 days of that message -> `closed` (off the
+list, never contacted again; Otis, 14 Dec, about the Facebook and Instagram follow-ups only: "If no one responds back ...
+in 5 days we can take them off the follow-up list"). The 5 days count only from the social message (`social_sent_at`,
+`drop_after`), never from an email follow-up. Old leads at `call` count as `social`.
 `hold`: blocked (say why in `note`). Otis marks `won`/`lost` by telling Claude.
 
 ## Hard rules (from CLAUDE.md, never relaxed by a run)
@@ -189,9 +190,9 @@ g. Write `system_check: {result: pass|fail, at, summary}` on the lead (summary: 
 5. 7 days after `sent` with no reply: build the follow-up with meridian-client-email (same
    samples, short intro "I sent these last week...", subject "Following up: <first subject>"),
    diagnostic, copy to Otis, package, `stage: followup_ready`. 7 days after `followup_sent`
-   with no reply: `stage: social` only if Otis has not already messaged them (check the DM lists in 4b).
-   After `drop_after` (5 days after the follow-up or the social message) with no reply by email or DM:
-   `stage: closed`, and say so in `meta/status.message`. No phone calls (Otis, 14 Dec: "Most people don't like to be
+   with no reply: `stage: social`. When Otis taps "Messaged" or says he sent it, set `social_sent_at` and
+   `drop_after` = 5 days later. After `drop_after` with no reply by email or DM: `stage: closed`, and say
+   so in `meta/status.message`. No phone calls (Otis, 14 Dec: "Most people don't like to be
    bothered by phones"). Find their Facebook page and Instagram: first the links on their own
    website, else one Firecrawl search "<name>" <city> facebook OR instagram (credits counted).
    Keep only pages that match the business's name and town; when the match is not certain, say
