@@ -4238,3 +4238,10 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Website repo branch claude/sales-site-preview, commit 5cd07fa: new trade pages /for/pool-and-spa-service/ and /for/painters/, new question /answers/how-much-does-a-video-ad-cost/ (ranges from public pricing guides found Dec 2026; no Meridian prices). build-trade-pages.py now takes a per-entry "date" so older pages keep 12 Dec; sitemap lastmod follows it.
 - QA: static 0 FAIL / 5 known WARN, browser 0 FAIL / 0 WARN, no sideways scroll at 390 and 1280.
 - Preview page for Otis: https://claude.ai/artifact/LNkxHqvJieYLc6H65x7Cpx. Not on main; goes live only on his yes.
+
+## 14 Dec: step 2 pages live, store demo city removed
+- Otis: "Yes, finish up with Meridian". Website main 8b68038 (fast-forward from claude/sales-site-preview): /for/pool-and-spa-service/, /for/painters/, /answers/how-much-does-a-video-ad-cost/, plus the Modern Street demo checkout now pre-fills "Your City" / 12345 instead of Houston 77002 (bundle and storefront/ source).
+- Frame Shop demo left as is: "Spring, TX" is the real shop's own address; the "Houston" lines are only in the older frame-shop/ source, not in the live build.
+- QA before push: static 0 FAIL / 5 known WARN; browser 0 FAIL / 0 WARN, full run with all 12 demos.
+- Still his call: prices (site says "Price on your quote"), deleting the orchestra demo. His phone tasks: submit sitemap.xml in Search Console; tag Instagram/Facebook bio links.
+- Outreach status (details on the private daily page, not here): the 7 a.m. batch send was held by a safety check after every pre-send check passed; today's morning run is part done.
