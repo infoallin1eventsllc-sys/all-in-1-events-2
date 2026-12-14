@@ -110,3 +110,12 @@ each in all four shapes: eight files. Before writing the hooks, run the ad resea
 note which long-running hook idea each version borrows. Headlines in the video break by hand so no
 single word sits alone on a line (playbook 12a).
 
+
+## More endings and colour logos (14 Dec 2026)
+
+Otis asked for new endings and a logo with more colour for the Agent CRM ad, and kept every one: "I like all of them.
+Let's keep them all. I'll use them for marketing purposes for Meridian Interface on all my social media platforms."
+So the navy light-up above is no longer the only ending. Four more (glass, daylight, swarm, 3D reveal) and four colour
+versions of the M (same shape, recoloured from his file) are in `system/promo-ad/product-ads/ending/` with a README.
+Show him the choices for each new ad rather than picking one by default. They are saved, not posted: he posts when he
+has made his tweaks.
