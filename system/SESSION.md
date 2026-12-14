@@ -4245,3 +4245,8 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - QA before push: static 0 FAIL / 5 known WARN; browser 0 FAIL / 0 WARN, full run with all 12 demos.
 - Still his call: prices (site says "Price on your quote"), deleting the orchestra demo. His phone tasks: submit sitemap.xml in Search Console; tag Instagram/Facebook bio links.
 - Outreach status (details on the private daily page, not here): the 7 a.m. batch send was held by a safety check after every pre-send check passed; today's morning run is part done.
+
+### 14 Dec: Monday batch built
+- 5 new businesses (plumbing, HVAC, electrical), all with an email address. 2 got a website sample, ad and card; 3 had good sites and got two ads and two cards.
+- 18 watermarked videos in Drive (all play, 206, byte match); 5 emails built, diagnostic 0 FAIL / 0 HOLD, copies in Otis's inbox; daily page updated; work files in his private Drive folder.
+- Waiting on his Send/Fix/Skip taps. Friday's batch still waits for his "send them".
