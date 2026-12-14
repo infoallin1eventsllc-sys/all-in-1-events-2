@@ -5,6 +5,7 @@
   The mark and lockup are Otis's own files (never redrawn); the cursors are the ad's own five agents.
   glass:    dark fluid light, the five agent cursors fly in and click the mark into a frosted glass tile, light sweep,
             wordmark scrambles in, "Agent CRM", the You cursor taps the website button.
+  swarm, ident: the two big endings (6.6 s), described above their code.
   daylight: bright paper ground (a hard cut away from the dark ad), split type AGENT / CRM, the lockup on a white card,
             the meridian line draws through it, the website button.
 -->
@@ -127,6 +128,127 @@ if(STYLE==='daylight'){
  };
  window.CUES=[[.15,'whoosh'],[.6,'hit'],[.9,'shine'],[2.5,'pop'],[3.45,'pop']];
 }
+
+// ---- shared by the two big endings: the text block under the logo, and the You cursor tapping the button ----
+const textBlock=(y0,t0)=>{   // y0 = top of the wordmark line, t0 = when the wordmark starts
+ const WORD='MERIDIAN INTERFACE';
+ const wm=el('div',{left:0,width:W+'px',textAlign:'center',top:y0+'px',font:`700 ${Math.round(34*U)}px/1 I,sans-serif`,color:'#e2e8f0',whiteSpace:'nowrap'});
+ const ls=[...WORD].map(ch=>{const s=document.createElement('span');s.textContent=ch===' '?' ':ch;s.style.display='inline-block';wm.appendChild(s);return s});
+ const h1=el('div',{left:0,width:W+'px',textAlign:'center',top:(y0+62*U)+'px',font:`800 ${Math.round(128*U)}px/1 H,sans-serif`,letterSpacing:'-.02em',color:'#fff',overflow:'hidden',height:Math.round(152*U)+'px'});
+ const h1i=el('div',{left:0,width:'100%',top:0},'Agent <span style="background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;color:transparent">CRM</span>',h1);
+ const sub=el('div',{left:0,width:W+'px',textAlign:'center',top:(y0+232*U)+'px',font:`500 ${Math.round(32*U)}px/1.45 I,sans-serif`,color:'#cbd5e1'},LINE1+'<br>'+LINE2);
+ const pill=el('div',{left:'50%',top:(y0+354*U)+'px',background:'#2563eb',color:'#fff',font:`700 ${Math.round(34*U)}px/1 I,sans-serif`,padding:`${Math.round(22*U)}px ${Math.round(42*U)}px`,borderRadius:'999px',whiteSpace:'nowrap',boxShadow:'0 14px 40px rgba(37,99,235,.6)'},'meridianinterface.com');
+ const ring=el('div',{left:0,top:0,width:'120px',height:'120px',borderRadius:'50%',border:'3px solid #93c5fd',opacity:0});
+ const you=cursor('You','#111827');
+ return e=>{const t=e-t0;
+  // wordmark: letters rise one by one while the tracking opens (film-title feel)
+  wm.style.letterSpacing=lerp(.16,.36,ez(t/1.6))+'em';wm.style.textIndent=lerp(.16,.36,ez(t/1.6))+'em';
+  ls.forEach((s,j)=>{const k=ez((t-j*.028)/.4);s.style.opacity=k;s.style.transform=`translateY(${(1-k)*26*U}px)`});
+  h1i.style.transform=`translateY(${(1-ez((t-.5)/.55))*110}%)`;
+  sub.style.opacity=cl((t-.95)/.35);sub.style.transform=`translateY(${(1-ez((t-.95)/.5))*24}px)`;
+  const tap=t>2.3&&t<2.48;const pp=back((t-1.35)/.45);pill.style.opacity=cl((t-1.35)/.15);pill.style.transform=`translateX(-50%) scale(${(.6+.4*pp)*(tap?.94:1)})`;
+  const pr=pill.getBoundingClientRect(),px=pr.left+pr.width*.72,py=pr.top+pr.height*.55,k=ez((t-1.6)/.7);
+  you.style.opacity=cl((t-1.6)/.2);you.style.transform=`translate(${lerp(W*.92,px,k)}px,${lerp(H*.98,py,k)}px) scale(${tap?.85:1})`;
+  ring.style.opacity=t>2.33?cl(1-(t-2.33)/.6):0;ring.style.transform=`translate(${px-60}px,${py-60}px) scale(${.2+ez((t-2.33)/.6)})`}};
+const rnd=(s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(20261214);
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+
+// ===== swarm: thousands of tiny agent cursors pour in, spiral, and build the logo out of themselves; a flash turns them
+// into the real mark, and the ones left over become a ring orbiting it =====
+if(STYLE==='swarm'){
+ window.DUR=6.6;S.style.background='#02030a';
+ const LW=Math.round(440*U),LH=Math.round(LW*333/342),GT=stackTop(LH+500*U),cx=W/2,cy=GT+LH/2,TB=1.72;
+ const glow=el('div',{inset:0,background:`radial-gradient(${W*.9}px ${W*.9}px at ${cx}px ${cy}px,#12307e 0%,#081238 34%,transparent 70%)`});
+ const cv=el('canvas',{left:0,top:0});cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ const txt=textBlock(GT+LH+52*U,2.05);
+ const img=new Image();let P=[],stars=[];
+ window.INIT=async()=>{img.src='logo/meridian-mark.png';await img.decode();
+  const SW=92,SH=Math.round(SW*333/342),oc=new OffscreenCanvas(SW,SH),og=oc.getContext('2d');og.drawImage(img,0,0,SW,SH);const d=og.getImageData(0,0,SW,SH).data,pitch=LW/SW;
+  for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){const o=(y*SW+x)*4;if(d[o+3]<150)continue;
+   const tx=(x+.5)*pitch-LW/2,ty=(y+.5)*pitch-LH/2,af=(Math.atan2(ty,tx)+Math.PI)/(2*Math.PI);
+   P.push({tx,ty,c:[d[o],d[o+1],d[o+2]],a:hex(COL[P.length%5]),r0:(260+rnd()*1250)*U,a0:rnd()*6.283,z0:(rnd()-.5)*1700,w:1.5+rnd()*2.2,
+    d:.22+.55*af+.2*rnd(),sz:(6.5+rnd()*4)*U,ring:rnd()<.085,ra:rnd()*6.283,rr:.9+rnd()*.18,ry:(rnd()-.5)*10*U,rw:.55+rnd()*.35,j:rnd()*6.283})}
+  for(let i=0;i<170;i++)stars.push([rnd()*W,rnd()*H,.6+rnd()*1.6,rnd()*6.283])};
+ const F=1150,Q=.24,ROLL=-.26;      // camera distance; ring flattening and roll
+ const pos=(p,e,o)=>{                 // position before the flash: the vortex easing into the logo
+  const k=io((e-p.d)/.78),ang=p.a0+p.w*e,rad=p.r0*(1+2.4*(1-ez(e/.75)))*(1-.12*e);
+  o.x=lerp(Math.cos(ang)*rad,p.tx,k);o.y=lerp(Math.sin(ang)*rad*.6,p.ty,k);o.z=lerp(p.z0+Math.sin(ang)*rad*.55,0,k);o.k=k};
+ const ringPos=(p,e,o)=>{const a=p.ra+p.rw*(e-TB),R=LW*p.rr,x=Math.cos(a)*R,z=Math.sin(a)*R,y=z*Q+p.ry;
+  o.x=x*Math.cos(ROLL)-y*Math.sin(ROLL);o.y=x*Math.sin(ROLL)+y*Math.cos(ROLL);o.z=z};
+ const A={},B={},R0={};
+ const arrow=(x,y,s,rot,col,al)=>{g.globalAlpha=al;g.fillStyle=col;const c=Math.cos(rot)*s,n=Math.sin(rot)*s;
+  g.beginPath();const pt=(u,v)=>[x+u*c-v*n,y+u*n+v*c];let q=pt(0,0);g.moveTo(q[0],q[1]);for(const [u,v] of [[0,1.18],[.31,.9],[.52,1.36],[.7,1.28],[.5,.83],[.93,.83]]){q=pt(u,v);g.lineTo(q[0],q[1])}g.closePath();g.fill()};
+ render=e=>{
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+  const sh=Math.max(0,1-(e-TB)/.4)*(e>=TB?1:0),zoom=1+.05*ez(e/DUR)+.03*sh;
+  g.translate(cx+Math.sin(e*95)*11*sh,cy+Math.cos(e*71)*8*sh);g.scale(zoom,zoom);g.translate(-cx,-cy);
+  glow.style.opacity=.35+.65*ez((e-TB+.3)/.5);
+  for(const s of stars){g.globalAlpha=.25+.35*Math.sin(e*1.7+s[3])**2;g.fillStyle='#bcd2ff';g.fillRect(s[0],s[1],s[2],s[2])}
+  const post=e>=TB,back=[],front=[];
+  // the logo built from cursors (before the flash) and the swarm in flight
+  if(e<TB+.3){g.lineCap='round';
+   for(const p of P){pos(p,e,A);const s=F/(F+Math.max(A.z,-F+160)),x=cx+A.x*s,y=cy+A.y*s;if(x<-60||x>W+60||y<-60||y>H+60)continue;
+    const k=A.k,fade=post?(p.ring?1:cl(1-(e-TB)/.22)):1;if(post&&p.ring)continue;
+    const col=`rgb(${Math.round(lerp(p.a[0],Math.min(255,p.c[0]*1.18),k))},${Math.round(lerp(p.a[1],Math.min(255,p.c[1]*1.18),k))},${Math.round(lerp(p.a[2],Math.min(255,p.c[2]*1.22),k))})`;
+    if(k<.98){pos(p,e-.05,B);const s2=F/(F+Math.max(B.z,-F+160));g.globalAlpha=.34*(1-k)*cl(e/.25);g.strokeStyle=col;g.lineWidth=Math.max(1,p.sz*s*.28);g.beginPath();g.moveTo(cx+B.x*s2,cy+B.y*s2);g.lineTo(x,y);g.stroke();
+     var rot=Math.atan2(y-(cy+B.y*s2),x-(cx+B.x*s2))+2.2}else rot=0;
+    const shim=k>=.98?(.82+.18*Math.sin(e*9+p.j)):1;
+    arrow(x-(k>=.98?p.sz*.4:0),y-(k>=.98?p.sz*.6:0),p.sz*s*(1+.5*(1-k)),rot*(1-k),col,cl(e/.25)*cl(.3+.7*s)*fade*shim)}}
+  // after the flash: the left-over cursors spring out into a tilted ring that orbits the mark
+  if(post){for(const p of P){if(!p.ring)continue;const k=ez((e-TB)/.95);ringPos(p,e,R0);
+    const x3=lerp(p.tx,R0.x,k),y3=lerp(p.ty,R0.y,k),z3=R0.z*k,s=F/(F+z3);(z3>0?back:front).push([cx+x3*s,cy+y3*s,p.sz*s*1.05,0,p,s])}
+   const draw=(arr,dim)=>{for(const a of arr){const p=a[4];arrow(a[0],a[1],a[2],0,`rgb(${p.a[0]},${p.a[1]},${p.a[2]})`,dim*cl(.25+.75*a[5]))}};
+   draw(back,.5);
+   const la=cl((e-TB+.06)/.2),pulse=1+.05*Math.max(0,1-(e-TB)/.5);g.globalAlpha=la;g.shadowColor='rgba(96,150,255,.85)';g.shadowBlur=70*U;
+   g.drawImage(img,cx-LW*pulse/2,cy-LH*pulse/2,LW*pulse,LH*pulse);g.shadowBlur=0;
+   draw(front,1);
+   // flash, shockwave and a wide streak of light
+   const f=Math.max(0,1-(e-TB)/.38);if(f>0){const gr=g.createRadialGradient(cx,cy,0,cx,cy,W*.8);gr.addColorStop(0,`rgba(255,255,255,${.95*f})`);gr.addColorStop(.35,`rgba(150,190,255,${.5*f})`);gr.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=1;g.fillStyle=gr;g.fillRect(0,0,W,H)}
+   const w=(e-TB)/.8;if(w<1){g.globalAlpha=(1-w)*.8;g.strokeStyle='#bcd4ff';g.lineWidth=5*(1-w)+1;g.beginPath();g.ellipse(cx,cy,lerp(LW*.4,W*1.05,ez(w)),lerp(LW*.4,W*1.05,ez(w))*.42,ROLL,0,6.283);g.stroke()}
+   const st=Math.max(0,1-(e-TB)/1.3);if(st>0){const gr=g.createLinearGradient(0,0,W,0);gr.addColorStop(0,'rgba(120,170,255,0)');gr.addColorStop(.5,`rgba(235,243,255,${.9*st})`);gr.addColorStop(1,'rgba(120,170,255,0)');g.globalAlpha=1;g.fillStyle=gr;const hh=(3+10*st)*U;g.fillRect(0,cy-hh/2,W,hh);g.globalAlpha=.35;g.fillRect(0,cy-hh*3,W,hh*6)}}
+  g.globalAlpha=1;txt(e)};
+ window.CUES=[[.1,'whoosh'],[.3,'riser'],[TB,'hit'],[TB+.08,'shine'],[2.55,'whoosh'],[3.4,'pop'],[4.38,'pop']];
+}
+
+// ===== ident: the mark as a solid block (his own file stacked into depth, never redrawn) swings round on a mirror floor
+// under moving searchlights and lands facing the camera with a flare, like a film-studio opening =====
+if(STYLE==='ident'){
+ window.DUR=6.6;S.style.background='#020308';document.body.style.background='#020308';
+ const LW=Math.round(440*U),LH=Math.round(LW*333/342),GT=stackTop(LH+500*U),cx=W/2,cy=GT+LH/2,FY=GT+LH+22*U,TR=1.55,DEP=Math.round(64*U);
+ const haze=el('div',{inset:0,background:`radial-gradient(${W*.85}px ${W*.6}px at ${cx}px ${FY}px,rgba(40,84,210,.55) 0%,rgba(18,36,110,.28) 40%,transparent 72%)`});
+ // searchlights, rooted on the horizon behind the logo
+ const BX=[-.36,-.17,.17,.36,0],FAN=[-34,-15,15,34,0];
+ const beams=BX.map((b,i)=>{const bw=(i===4?300:230)*U,bh=H*1.05;return el('div',{left:(cx+b*W-bw/2)+'px',top:(FY-bh)+'px',width:bw+'px',height:bh+'px',transformOrigin:'50% 100%',clipPath:'polygon(44% 100%,56% 100%,100% 0,0 0)',
+  background:`linear-gradient(to top,rgba(${i===4?'255,255,255':'170,205,255'},.75),rgba(110,160,255,.12) 55%,rgba(110,160,255,0) 92%)`,filter:`blur(${16*U}px)`,mixBlendMode:'screen'})});
+ const dust=el('canvas',{left:0,top:0});dust.width=W;dust.height=H;const dg=dust.getContext('2d');const DU=[];for(let i=0;i<90;i++)DU.push([rnd()*W,rnd()*H,2+rnd()*7,rnd()*6.283,.4+rnd()]);
+ // mirror floor
+ el('div',{left:0,top:FY+'px',width:W+'px',height:(H-FY)+'px',background:'linear-gradient(to bottom,rgba(38,70,170,.30),rgba(10,18,50,.12) 30%,transparent 62%)'});
+ const hz=el('div',{left:W*.06+'px',top:(FY-1.5)+'px',width:W*.88+'px',height:'3px',background:'linear-gradient(90deg,transparent,#8fb6ff 30%,#fff 50%,#8fb6ff 70%,transparent)',boxShadow:'0 0 34px 6px rgba(96,150,255,.6)'});
+ const rig=(parent,x,y)=>{const Pp=el('div',{left:x+'px',top:y+'px',width:LW+'px',height:LH+'px',perspective:'1500px'},null,parent),R=el('div',{inset:0,transformStyle:'preserve-3d',transformOrigin:`50% 50% ${-DEP/2}px`},null,Pp);
+  for(let k=DEP;k>=0;k--){const im=el('img',{left:0,top:0,width:LW+'px',height:LH+'px',transform:`translateZ(${-k}px)`,filter:k===0?'none':k<=2?'brightness(1.7) saturate(1.3)':`brightness(${(.30+.22*(1-k/DEP)).toFixed(2)}) saturate(1.6)`},null,R);im.src='logo/meridian-mark.png'}
+  const gl=el('div',{inset:0,transform:'translateZ(.6px)',WebkitMaskImage:'url(logo/meridian-mark.png)',WebkitMaskSize:'100% 100%',background:'linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%)',backgroundSize:'300% 100%',backgroundRepeat:'no-repeat'},null,R);return {R,gl,Pp}};
+ const halo=el('div',{left:(cx-LW)+'px',top:(cy-LH)+'px',width:LW*2+'px',height:LH*2+'px',background:'radial-gradient(closest-side,rgba(70,125,255,.75),rgba(40,84,210,.3) 55%,transparent 100%)',filter:`blur(${24*U}px)`,opacity:0});
+ const refl=el('div',{left:0,top:FY+'px',width:W+'px',height:(LH+60*U)+'px',filter:`blur(${5*U}px)`,WebkitMaskImage:'linear-gradient(to bottom,#000 0%,rgba(0,0,0,.25) 45%,transparent 80%)'});
+ const flip=el('div',{left:0,top:0,width:W+'px',height:(LH+44*U)+'px',transform:'scaleY(-1)'},null,refl);
+ const r2=rig(flip,cx-LW/2,22*U),r1=rig(S,cx-LW/2,cy-LH/2);
+ const flare=el('div',{left:0,top:(cy-200*U)+'px',width:W+'px',height:400*U+'px',background:`radial-gradient(${W*.75}px ${14*U}px at 50% 50%,rgba(255,255,255,.95),rgba(150,190,255,.55) 40%,transparent 100%),radial-gradient(${W*.42}px ${190*U}px at 50% 50%,rgba(150,190,255,.6),transparent 100%)`,mixBlendMode:'screen',opacity:0});
+ const txt=textBlock(FY+52*U,1.95);
+ render=e=>{
+  const sh=e>=TR?Math.max(0,1-(e-TR)/.4):0;S.style.transform=`translate(${Math.sin(e*95)*10*sh}px,${Math.cos(e*71)*7*sh}px) scale(${1.02+.025*ez(e/DUR)})`;
+  // the block: flies up from deep in the room turned almost edge-on, swings round, overshoots, settles, then keeps drifting
+  const sw=back((e-.3)/(TR-.3)),al=Math.max(0,e-TR-.15);
+  const ry=-84*(1-sw)+7*Math.sin(al*.85)*cl(al/1.2),rx=9*(1-ez((e-.3)/1.2))-2.5*Math.sin(al*.6)*cl(al/1.2),tz=-1500*(1-ez((e-.05)/1.45));
+  for(const r of [r1,r2]){r.R.style.transform=`translateZ(${tz}px) rotateX(${rx}deg) rotateY(${ry}deg)`;r.gl.style.backgroundPosition=`${lerp(150,-50,io((e-TR-.25)/.9))}% 0`;r.Pp.style.opacity=cl((e-.08)/.3)}
+  refl.style.opacity=.42*cl((e-.4)/.5)*(1-.6*cl((e-2)/.6));
+  beams.forEach((b,i)=>{const sweep=38*Math.sin(e*2.3+i*1.7)+(i<2?-10:10),k=io((e-1.05)/.6),sway=3.5*Math.sin(e*.9+i*2.1);
+   b.style.transform=`rotate(${lerp(sweep,FAN[i],k)+sway*k}deg)`;b.style.opacity=(i===4?cl((e-TR)/.2)*.5:cl((e-.15)/.5)*(.55+.2*Math.sin(e*3+i)))*(1-.35*cl((e-2.4)/1))});
+  haze.style.opacity=.45+.55*ez((e-TR+.2)/.5);hz.style.opacity=cl((e-.2)/.6);
+  flare.style.opacity=e>=TR?Math.max(.0,1-(e-TR)/1.5):0;flare.style.transform=`scaleX(${lerp(.3,1.25,ez((e-TR)/.5))})`;
+  halo.style.opacity=cl((e-TR+.1)/.3)*(.75+.25*Math.max(0,1-(e-TR)/.6));
+  dg.clearRect(0,0,W,H);for(const d of DU){const y=((d[1]-e*22*d[4])%H+H)%H,x=d[0]+Math.sin(e*.5+d[3])*26;dg.globalAlpha=(.05+.13*Math.sin(e*1.3+d[3])**2)*cl(e/.6);dg.fillStyle='#cfe0ff';dg.beginPath();dg.arc(x,y,d[2]*U,0,6.283);dg.fill()}
+  txt(e)};
+ window.CUES=[[.3,'whoosh'],[.2,'riser'],[TR,'hit'],[TR+.3,'shine'],[2.45,'whoosh'],[3.3,'pop'],[4.28,'pop']];
+}
 window.render=render;
-document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{render(0);window.READY=1});
+document.fonts.ready.then(()=>window.INIT?window.INIT():0).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{render(0);window.READY=1});
 </script></body></html>

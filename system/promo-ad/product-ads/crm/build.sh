@@ -3,7 +3,7 @@
 # use: build.sh <frames root> <name> <mix.wav> <ending style: glass|daylight> <out dir>
 set -e
 FR=$1;NAME=$2;MIX=$3;ST=$4;OUT=$5
-CUT=20.8; XF=0.4; TOT=26.6
+CUT=20.8; XF=0.4; TOT=$(python3 -c "print(20.8+${END:-5.8})")
 TR=fade; [ "$ST" = daylight ] && TR=circleopen      # the bright ending opens out of the dark ad
 mk(){ ffmpeg -nostdin -v error -y -framerate 30 -i $FR/fr-$NAME-$1/f%04d.jpg -framerate 30 -i $FR/end-$ST-$NAME-$1/f%04d.jpg -i $MIX -filter_complex "
 [0:v]trim=0:21.2,setpts=PTS-STARTPTS,setsar=1,format=yuv420p,settb=AVTB[f];
