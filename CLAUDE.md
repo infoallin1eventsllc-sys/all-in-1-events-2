@@ -102,6 +102,7 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Choose each ad's song for that business's trade and brand feel (for example calm and clean for a skin care studio, a hip hop beat for a barbershop, a smooth groove for a hair salon). Never put a general upbeat track on a sample only because it is already on hand.
 - Use licensed music only (his free Adobe Stock audio collection first). Write the song's name and why it fits in the lead's `design` line on the daily page.
 - Claude's reading, not his words: when the fit is in doubt, give him two or three options to listen to before the copy goes to his inbox.
+- No default score, ever (14 Dec 2026): "every time you design a ad, you use that music... I already have a bunch of them with that music. Don't want to use it anymore." The synthesized Meridian score (`system/promo-ad/how-agents-work-v2/music.py` and the `music.wav` files built from it) is retired for every ad, Meridian's own included. Each ad starts from a licensed song chosen for its niche; let him hear the options first.
 
 ## Every quote carries the "How to pay" box (11 Dec 2026)
 "So when a client needs a quote and a way to pay, we will send this information with the quote."
