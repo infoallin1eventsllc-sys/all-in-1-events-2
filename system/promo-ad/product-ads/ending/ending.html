@@ -1,0 +1,132 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Meridian ending</title>
+<!--
+  New Meridian ending (14 Dec 2026, Otis: "I want to come up with a different ending ... do something different with the logo").
+  Two styles, #style=glass | daylight, each in the four shapes #fmt=9x16|4x5|1x1|16x9. window.render(e), e = 0..DUR seconds.
+  The mark and lockup are Otis's own files (never redrawn); the cursors are the ad's own five agents.
+  glass:    dark fluid light, the five agent cursors fly in and click the mark into a frosted glass tile, light sweep,
+            wordmark scrambles in, "Agent CRM", the You cursor taps the website button.
+  daylight: bright paper ground (a hard cut away from the dark ad), split type AGENT / CRM, the lockup on a white card,
+            the meridian line draws through it, the website button.
+-->
+<style>
+@font-face{font-family:H;src:url(fonts/hanken-grotesk-var-latin.woff2)}
+@font-face{font-family:I;src:url(fonts/inter-var-latin.woff2)}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-wght-normal.woff2)}
+html,body{margin:0;overflow:hidden}
+#s{position:relative;overflow:hidden}
+.a{position:absolute}
+</style></head><body><div id="s"></div>
+<script>
+const q=new URLSearchParams(location.hash.slice(1));const STYLE=q.get('style')||'glass',FMT=q.get('fmt')||'9x16',PRESET=q.get('preset')||'realestate';
+const [W,H]={'9x16':[1080,1920],'4x5':[1080,1350],'1x1':[1080,1080],'16x9':[1920,1080]}[FMT];
+window.DUR=5.8;
+const S=document.getElementById('s');S.style.width=W+'px';S.style.height=H+'px';document.body.style.width=W+'px';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},
+ back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},lerp=(a,b,x)=>a+(b-a)*x;
+const el=(tag,css,html,parent=S)=>{const e=document.createElement(tag);e.className='a';Object.assign(e.style,css);if(html!=null)e.innerHTML=html;parent.appendChild(e);return e};
+// layout: centre column; in 9x16 everything sits in the safe area (y 270..1250), centred around CY
+const V=FMT==='16x9';const U={'9x16':1,'4x5':.9,'1x1':.8,'16x9':.74}[FMT];   // type scale
+const stackTop=h=>FMT==='9x16'?285:Math.round((H-h)/2);   // 9x16: start under the app's top bar, end above its caption area (y 1250)
+const CY={'9x16':760,'4x5':640,'1x1':540,'16x9':540}[FMT];
+const LINE1='Agents score leads and draft follow-ups.',LINE2='You approve. Nothing sends without you.';
+const AGN={realestate:['Lead Responder','Buyer Matchmaker','Showing Scheduler','Offer Watch','Past-client Nurturer'],remodel:['Lead Responder','Inspection Scheduler','Quote Follow-up','Job Schedule Watch','Review Collector']}[PRESET];
+const COL=['#5b8def','#9b7bf0','#3ecf8e','#f08a4b','#ec6aa8'];
+const CUR='<svg width="30" height="40" viewBox="0 0 15 21"><path d="M1 1 L1 17.5 L5.4 13.6 L8.3 20 L10.8 18.9 L8 12.6 L14 12.6 Z" fill="FILL" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+const cursor=(name,col)=>{const g=el('div',{left:0,top:0,willChange:'transform'},CUR.replace('FILL',col));
+ el('span',{left:'22px',top:'30px',background:col,color:'#fff',font:'600 19px/1 I,sans-serif',padding:'6px 11px',borderRadius:'5px 12px 12px 12px',whiteSpace:'nowrap',boxShadow:'0 4px 14px rgba(0,0,0,.35)'},name,g);return g};
+let render;
+
+if(STYLE==='glass'){
+ S.style.background='#03050b';
+ // fluid light: three soft blobs drifting slowly (the song is "Fluid Data")
+ const blobs=[['#2563eb',.9],['#7c3aed',.55],['#0ea5a4',.38]].map(([c,o])=>el('div',{width:W*1.1+'px',height:W*1.1+'px',borderRadius:'50%',background:`radial-gradient(circle, ${c} 0%, transparent 62%)`,opacity:o,filter:'blur(40px)',mixBlendMode:'screen'}));
+ const grain=el('div',{inset:0,background:'radial-gradient(120% 80% at 50% 45%,transparent 40%,rgba(0,0,0,.65) 100%)'});
+ // glass tile with the mark
+ const T=Math.round(330*U);
+ const GT=stackTop(T+500*U);
+ const tile=el('div',{width:T+'px',height:T+'px',left:(W-T)/2+'px',top:GT+'px',borderRadius:Math.round(T*.24)+'px',
+  background:'linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.04))',backdropFilter:'blur(18px)',boxShadow:'inset 0 0 0 1.5px rgba(255,255,255,.22),0 40px 90px rgba(0,0,0,.55),0 0 120px rgba(59,130,246,.35)',overflow:'hidden'});
+ const mark=el('img',{width:Math.round(T*.66)+'px',left:Math.round(T*.17)+'px',top:Math.round(T*.18)+'px'},null,tile);mark.src='logo/meridian-mark.png';
+ const sweep=el('div',{top:'-20%',height:'140%',width:'38%',background:'linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)',transform:'skewX(-20deg)'},null,tile);
+ // burst lines when the tile lands
+ const NB=14,burst=[];for(let i=0;i<NB;i++)burst.push(el('div',{height:'3px',borderRadius:'2px',background:i%2?'#93c5fd':'#fff',transformOrigin:'0 50%'}));
+ const tcx=W/2,tcy=parseFloat(tile.style.top)+T/2;
+ // wordmark: live text (the lockup file's words are near-black and vanish on dark)
+ const wm=el('div',{left:0,width:W+'px',textAlign:'center',top:(tcy+T/2+46*U)+'px',font:`700 ${Math.round(34*U)}px/1 I,sans-serif`,letterSpacing:'.34em',color:'#e2e8f0',textIndent:'.34em'});
+ const WORD='MERIDIAN INTERFACE',GL='#/<>_=+*01';
+ const h1=el('div',{left:0,width:W+'px',textAlign:'center',top:(tcy+T/2+120*U)+'px',font:`800 ${Math.round(128*U)}px/1 H,sans-serif`,letterSpacing:'-.02em',color:'#fff',overflow:'hidden',height:Math.round(150*U)+'px'});
+ const h1i=el('div',{left:0,width:'100%',top:0},'Agent <span style="background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;color:transparent">CRM</span>',h1);
+ const sub=el('div',{left:0,width:W+'px',textAlign:'center',top:(tcy+T/2+290*U)+'px',font:`500 ${Math.round(32*U)}px/1.45 I,sans-serif`,color:'#cbd5e1'},LINE1+'<br>'+LINE2);
+ const pill=el('div',{left:'50%',top:(tcy+T/2+420*U)+'px',background:'#2563eb',color:'#fff',font:`700 ${Math.round(34*U)}px/1 I,sans-serif`,padding:`${Math.round(22*U)}px ${Math.round(42*U)}px`,borderRadius:'999px',whiteSpace:'nowrap',boxShadow:'0 14px 40px rgba(37,99,235,.55)'},'meridianinterface.com');
+ // cursors: five agents fly in and click the tile into place, then rest around it; You taps the button
+ const C=AGN.map((n,i)=>cursor(n,COL[i]));const you=cursor('You','#111827');
+ const ang=[-150,-30,200,-90,20].map(a=>a*Math.PI/180);           // where each comes from
+ const rest=[[-.92,-.62],[.70,-.78],[-1.12,.18],[.88,.12],[-.10,-1.05]]; // resting spots around the tile, in tile radii
+ render=e=>{
+  // blobs drift
+  blobs.forEach((b,i)=>{const r=W*.28,ph=i*2.1+e*.35*(i%2?-1:1);b.style.transform=`translate(${W/2-W*.55+Math.cos(ph)*r}px,${tcy-W*.55+Math.sin(ph*1.3)*r*.8}px) scale(${1+.08*Math.sin(e*.8+i)})`});
+  // tile pops in at 0.62 (overshoot), cursors converge first
+  const tp=back((e-.62)/.42);tile.style.opacity=cl((e-.6)/.12);tile.style.transform=`scale(${.4+.6*tp})`;
+  mark.style.transform=`scale(${.85+.15*ez((e-.7)/.5)})`;
+  sweep.style.left=lerp(-60,140,io((e-1.15)/.75))+'%';sweep.style.opacity=e>1.1&&e<2?1:0;
+  burst.forEach((b,i)=>{const a=i/NB*Math.PI*2,k=ez((e-.62)/.45),len=lerp(20,130,k)*U,d=T*.55+lerp(0,90,k)*U;
+   b.style.width=len*(1-k*.6)+'px';b.style.opacity=e<.62?0:cl(1-(e-.62)/.45);b.style.transform=`translate(${tcx+Math.cos(a)*d}px,${tcy+Math.sin(a)*d}px) rotate(${a}rad)`});
+  C.forEach((c,i)=>{const R=W*.75,fx=tcx+Math.cos(ang[i])*R,fy=tcy+Math.sin(ang[i])*R;
+   const k=ez((e-.05-i*.06)/.55);                       // fly to the tile centre
+   const r=back((e-.72-i*.05)/.6);                      // spring out to the resting spot
+   let x=lerp(fx,tcx-6,k),y=lerp(fy,tcy-8,k);
+   x=lerp(x,tcx+rest[i][0]*T*.95,r);y=lerp(y,tcy+rest[i][1]*T*.95,r);
+   x+=Math.sin(e*1.6+i)*5*cl(e-1.3);y+=Math.cos(e*1.3+i*2)*5*cl(e-1.3);
+   const click=e>.5&&e<.64?.82:1;c.style.transform=`translate(${x}px,${y}px) scale(${click})`;c.style.opacity=cl(e/.2)*(1-.35*cl((e-2.3)/.6))});
+  // wordmark scramble 1.0..1.7
+  const n=Math.floor(WORD.length*cl((e-1.0)/.7));wm.textContent=e<1?'':WORD.split('').map((ch,j)=>j<n||ch===' '?ch:GL[(j*7+Math.floor(e*30))%GL.length]).join('');
+  wm.style.opacity=cl((e-.95)/.2);
+  // Agent CRM rises through its line 1.9..2.4
+  h1i.style.transform=`translateY(${(1-ez((e-1.9)/.5))*110}%)`;
+  sub.style.opacity=cl((e-2.35)/.35);sub.style.transform=`translateY(${(1-ez((e-2.35)/.5))*24}px)`;
+  const pp=back((e-2.8)/.45),press=e>3.72&&e<3.9?.94:1;pill.style.opacity=cl((e-2.8)/.15);pill.style.transform=`translateX(-50%) scale(${(.6+.4*pp)*press})`;
+  // You arrives from the bottom right and taps the button at 3.75
+  const pr=pill.getBoundingClientRect();const yx=lerp(W*.92,pr.left+pr.width*.72,ez((e-3.0)/.7)),yy=lerp(H*.98,pr.top+pr.height*.55,ez((e-3.0)/.7));
+  you.style.opacity=cl((e-3.0)/.2);you.style.transform=`translate(${yx}px,${yy}px) scale(${e>3.72&&e<3.9?.85:1})`;
+  // ring on the tap
+  ring.style.opacity=e>3.75?cl(1-(e-3.75)/.6):0;const rk=ez((e-3.75)/.6);ring.style.transform=`translate(${pr.left+pr.width*.72-60}px,${pr.top+pr.height*.55-60}px) scale(${.2+rk})`;
+ };
+ var ring=el('div',{left:0,top:0,width:'120px',height:'120px',borderRadius:'50%',border:'3px solid #93c5fd'});
+ window.CUES=[[.62,'pop'],[1.15,'shine'],[1.0,'type'],[1.9,'whoosh'],[2.8,'pop'],[3.75,'pop']];
+}
+
+if(STYLE==='daylight'){
+ S.style.background='#f7f9fd';
+ // hairline grid
+ el('div',{inset:0,backgroundImage:'linear-gradient(#e2e8f0 1px,transparent 1px),linear-gradient(90deg,#e2e8f0 1px,transparent 1px)',backgroundSize:`${W/12}px ${W/12}px`,opacity:.55});
+ const BIG=Math.round(230*U),BH=Math.round(BIG*.82),CWd=Math.round(520*U),CHt=Math.round(CWd*.62),G=Math.round(20*U),SH=Math.round(31*U*1.45*2),PH=Math.round(78*U);
+ const tot=BH+G+CHt+G+BH+G*1.3+SH+G+PH;let y=stackTop(tot);
+ // the meridian line: draws top to bottom through the middle, behind everything
+ const ml=el('div',{left:(W/2-1.5)+'px',width:'3px',top:0,height:H+'px',background:'#2563eb',transformOrigin:'50% 0',opacity:.9});
+ const word=(t,yy)=>el('div',{left:0,width:W+'px',textAlign:'center',top:yy+'px',height:BH+'px',font:`900 ${BIG}px/${BH}px H,sans-serif`,letterSpacing:'-.045em',color:'#0f172a',whiteSpace:'nowrap'},t);
+ const top=word('AGENT',y);y+=BH+G;
+ const card=el('div',{left:(W-CWd)/2+'px',top:y+'px',width:CWd+'px',height:CHt+'px',background:'#fff',borderRadius:Math.round(30*U)+'px',boxShadow:'0 0 0 1px #e2e8f0,0 30px 70px rgba(15,23,42,.14)',overflow:'hidden'});y+=CHt+G;
+ const lk=el('img',{width:Math.round(CWd*.76)+'px',left:Math.round(CWd*.12)+'px',top:Math.round(CHt*.5-CWd*.76*550/885/2)+'px'},null,card);lk.src='logo/meridian-lockup.png';
+ const bot=word('CRM',y);y+=BH+G*1.3;
+ ml.style.height=(y-G*.6)+'px';   // the line stops above the small text so it never cuts through words
+ const sub=el('div',{left:0,width:W+'px',textAlign:'center',top:y+'px',font:`500 ${Math.round(31*U)}px/1.45 I,sans-serif`,color:'#475569'},LINE1+'<br>'+LINE2);y+=SH+G;
+ const pill=el('div',{left:'50%',top:y+'px',background:'#2563eb',color:'#fff',font:`700 ${Math.round(34*U)}px/1 I,sans-serif`,padding:`${Math.round(22*U)}px ${Math.round(42*U)}px`,borderRadius:'999px',whiteSpace:'nowrap',boxShadow:'0 14px 34px rgba(37,99,235,.35)'},'meridianinterface.com');
+ const you=cursor('You','#111827');
+ render=e=>{
+  const k1=ez((e-.15)/.7),k2=ez((e-.25)/.7);
+  top.style.transform=`translateX(${(1-k1)*-W}px)`;bot.style.transform=`translateX(${(1-k2)*W}px)`;
+  ml.style.transform=`scaleY(${io((e-.1)/.9)})`;
+  const c=back((e-.55)/.5);card.style.opacity=cl((e-.5)/.15);card.style.transform=`translateY(${(1-c)*60}px) scale(${.9+.1*c})`;
+  lk.style.clipPath=`inset(0 ${100-100*io((e-.85)/.6)}% 0 0)`;
+  sub.style.opacity=cl((e-1.9)/.35);sub.style.transform=`translateY(${(1-ez((e-1.9)/.5))*20}px)`;
+  const pp=back((e-2.5)/.45),press=e>3.42&&e<3.6?.94:1;pill.style.opacity=cl((e-2.5)/.15);pill.style.transform=`translateX(-50%) scale(${(.6+.4*pp)*press})`;
+  const pr=pill.getBoundingClientRect();const yx=lerp(W*.92,pr.left+pr.width*.72,ez((e-2.7)/.7)),yy=lerp(H*.98,pr.top+pr.height*.55,ez((e-2.7)/.7));
+  you.style.opacity=cl((e-2.7)/.2);you.style.transform=`translate(${yx}px,${yy}px) scale(${e>3.42&&e<3.6?.85:1})`;
+  // gentle drift on the big words so the hold is never frozen
+  top.style.letterSpacing=(-.045+.006*cl((e-1)/4))+'em';bot.style.letterSpacing=(-.045+.006*cl((e-1)/4))+'em';
+ };
+ window.CUES=[[.15,'whoosh'],[.6,'hit'],[.9,'shine'],[2.5,'pop'],[3.45,'pop']];
+}
+window.render=render;
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{render(0);window.READY=1});
+</script></body></html>
