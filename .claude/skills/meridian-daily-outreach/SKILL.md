@@ -1,6 +1,6 @@
 ---
 name: meridian-daily-outreach
-description: Run Meridian Interface's daily outreach machine. Use when a scheduled task says "morning run", "hourly run" or "Friday numbers", or when Otis asks to run, check, fix or change the daily outreach, the daily page, today's businesses, Send/Fix/Skip, the call list or replies. Finds 5 new local businesses with an email address each workday, builds their watermarked samples, puts the approved email in Otis's inbox, and sends to a business only after his Send tap on the daily page.
+description: Run Meridian Interface's daily outreach machine. Use when a scheduled task says "morning run", "hourly run" or "Friday numbers", or when Otis asks to run, check, fix or change the daily outreach, the daily page, today's businesses, Send/Fix/Skip, the Facebook and Instagram list (it replaced the call list) or replies. Finds 5 new local businesses with an email address each workday, builds their watermarked samples, puts the approved email in Otis's inbox, and sends to a business only after his Send tap on the daily page.
 ---
 
 # Daily outreach run
@@ -31,7 +31,8 @@ Plan and checklist: `system/daily-outreach/PLAN.md`. Standing rules: `CLAUDE.md`
 `building` (found, samples in progress) -> `waiting` (copy in Otis's inbox, buttons on the page) -> his tap sets `decision`:
 `send` -> `sent` | `fix` -> rebuilt, new copy, back to `waiting` with `decision` removed | `skip`.
 After `sent`: `replied` | `optout` (said no thanks: never contact again) | 7 days quiet ->
-follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet days -> `call`.
+follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet days -> `social`
+(a message on their Facebook or Instagram, never a phone call; Otis, 14 Dec). Old leads at `call` count as `social`.
 `hold`: blocked (say why in `note`). Otis marks `won`/`lost` by telling Claude.
 
 ## Hard rules (from CLAUDE.md, never relaxed by a run)
@@ -181,7 +182,18 @@ g. Write `system_check: {result: pass|fail, at, summary}` on the lead (summary: 
 5. 7 days after `sent` with no reply: build the follow-up with meridian-client-email (same
    samples, short intro "I sent these last week...", subject "Following up: <first subject>"),
    diagnostic, copy to Otis, package, `stage: followup_ready`. 7 days after `followup_sent`
-   with no reply: `stage: call` (his phone list).
+   with no reply: `stage: social`. No phone calls (Otis, 14 Dec: "Most people don't like to be
+   bothered by phones"). Find their Facebook page and Instagram: first the links on their own
+   website, else one Firecrawl search "<name>" <city> facebook OR instagram (credits counted).
+   Keep only pages that match the business's name and town; when the match is not certain, say
+   so in `social.note`. Write `social: {facebook, instagram, message, note}`: one short message
+   from Otis ("Hi <name or team>, this is Otis Williams with Meridian Interface. I emailed you
+   <the samples> I made for you, and I wanted to make sure you saw it. Here's the video ad:
+   <their Drive ad link>. It's free with no obligation. If you like it, reply here and I'll send
+   you a quote. Thank you!"). No prices, no em dashes. Otis sends it himself from the Meridian
+   Interface Facebook page or Instagram (Meta does not let an app start a chat with a business);
+   his "Messaged" tap sets `social_sent_at`. No page found: say so in `social.note`.
+   That message is the last contact: no more follow-ups after it unless they answer.
    Leads emailed before 3 Dec (old layout): their videos sat on other storage, so download them,
    re-encode any above H.264 level 4.2 to 4.1, store them in Drive "Meridian Samples", and set
    `videos` and `thumbs` so the page shows the follow-up card. Leave out a card sample that was only
@@ -193,7 +205,7 @@ g. Write `system_check: {result: pass|fail, at, summary}` on the lead (summary: 
 6. Nothing to do: change nothing and end quietly.
 
 ## Friday numbers (last hourly run on Friday)
-Count from `leads`: samples sent this week, replies, follow-ups, on the call list, won.
+Count from `leads`: samples sent this week, replies, follow-ups, on the Facebook and Instagram list (messaged or not), won.
 Put one line in `meta/status.message` and end with a short summary.
 
 ## Ending every run

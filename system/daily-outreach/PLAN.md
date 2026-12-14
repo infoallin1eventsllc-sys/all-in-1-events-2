@@ -18,9 +18,10 @@ No prospect data in this file or anywhere in git (the repository is public).
 3. Every hour on workdays: businesses he marked Send go out (links re-checked first);
    Fix notes are rebuilt and come back as a new copy; replies from businesses are
    flagged to him with a drafted answer (he writes every quote himself).
-4. Day 7 with no reply: a short follow-up email waits on the page for his Send, and the
-   business goes on his call list.
-5. Friday: the five numbers (samples sent, replies, calls, deals won, monthly recurring
+4. Day 7 with no reply: a short follow-up email waits on the page for his Send. 7 more quiet
+   days: the business goes on the Facebook and Instagram list with a message ready to copy;
+   he sends it from his Meridian Interface page. No phone calls (14 Dec).
+5. Friday: the five numbers (samples sent, replies, social messages, deals won, monthly recurring
    income) on the same page.
 
 ## Build list (this section is done when every box is ticked)

@@ -115,6 +115,12 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Nothing on meridianinterface.com (the website repo, its main branch, Vercel, Photo Control) is changed, merged or deployed without his yes to that exact change. Reading it and building drafts on a separate branch for him to preview is fine; going live is his call every time.
 - The sales review of the site (11 Dec) is at https://claude.ai/artifact/UsFny5e2BFetTpTKAXfF2T; it waits for his decisions.
 
+## Callbacks by Facebook and Instagram, never by phone (14 Dec 2026)
+"Instead of having clients on the call list, let's just check their Instagram or Facebook account and let them know that way. Most people don't like to be bothered by phones because they get calls every day from businesses. So we'll just do the samples through the email, follow up through the email, and then we'll do our callbacks through Facebook and Instagram."
+- Order for every prospect: samples by email, one follow-up by email, then one short message on their Facebook or Instagram. No phone calls.
+- The daily page's "Message them on Facebook or Instagram" list replaces the call list: their page links and a message ready to copy. Otis sends it himself from the Meridian Interface page (Meta does not let an app start a chat), then taps "Messaged".
+- Use only pages that clearly belong to that business; say so when the match is uncertain. A business that said no thanks is never messaged.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.
