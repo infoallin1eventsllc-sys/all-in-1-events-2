@@ -31,8 +31,10 @@ Plan and checklist: `system/daily-outreach/PLAN.md`. Standing rules: `CLAUDE.md`
 `building` (found, samples in progress) -> `waiting` (copy in Otis's inbox, buttons on the page) -> his tap sets `decision`:
 `send` -> `sent` | `fix` -> rebuilt, new copy, back to `waiting` with `decision` removed | `skip`.
 After `sent`: `replied` | `optout` (said no thanks: never contact again) | 7 days quiet ->
-follow-up built, `followup_ready` -> his Send -> `followup_sent` -> 7 more quiet days -> `social`
-(a message on their Facebook or Instagram, never a phone call; Otis, 14 Dec). Old leads at `call` count as `social`.
+follow-up built, `followup_ready` -> his Send -> `followup_sent` (Otis also sends the short Facebook or Instagram
+message then; never a phone call) -> 5 quiet days -> `closed` (off the list, never contacted again; Otis, 14 Dec:
+"If we have no response in the next 5 days, take them off the list"). `social` and old `call` leads close the same way
+5 days after `social_sent_at`. Each lead carries `drop_after`.
 `hold`: blocked (say why in `note`). Otis marks `won`/`lost` by telling Claude.
 
 ## Hard rules (from CLAUDE.md, never relaxed by a run)
@@ -179,10 +181,17 @@ g. Write `system_check: {result: pass|fail, at, summary}` on the lead (summary: 
 4. Replies: for each `sent`/`followup_sent` lead, `get_thread` on `thread_id`. A message from
    them: "no thanks" or similar -> `optout`. Otherwise `replied`, a one-line `reply_summary`,
    and a Gmail draft answer in that thread for Otis (no prices; he writes every quote).
+4b. Replies also arrive as Instagram and Facebook messages. Each hourly run lists the Instagram DMs of
+   @meridianinterface (Composio INSTAGRAM_LIST_ALL_CONVERSATIONS / INSTAGRAM_LIST_ALL_MESSAGES, account
+   instagram_tidal-steady) and the Meridian Facebook Page's conversations (FACEBOOK_GET_PAGE_CONVERSATIONS,
+   page 1483203828202922). A message from a lead's account that is not an automatic reply counts as a reply
+   (same handling as an email reply). Read only; never send a DM from here.
 5. 7 days after `sent` with no reply: build the follow-up with meridian-client-email (same
    samples, short intro "I sent these last week...", subject "Following up: <first subject>"),
    diagnostic, copy to Otis, package, `stage: followup_ready`. 7 days after `followup_sent`
-   with no reply: `stage: social`. No phone calls (Otis, 14 Dec: "Most people don't like to be
+   with no reply: `stage: social` only if Otis has not already messaged them (check the DM lists in 4b).
+   After `drop_after` (5 days after the follow-up or the social message) with no reply by email or DM:
+   `stage: closed`, and say so in `meta/status.message`. No phone calls (Otis, 14 Dec: "Most people don't like to be
    bothered by phones"). Find their Facebook page and Instagram: first the links on their own
    website, else one Firecrawl search "<name>" <city> facebook OR instagram (credits counted).
    Keep only pages that match the business's name and town; when the match is not certain, say
