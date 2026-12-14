@@ -21,6 +21,7 @@ html,body{margin:0;overflow:hidden}
 const q=new URLSearchParams(location.hash.slice(1));const STYLE=q.get('style')||'glass',FMT=q.get('fmt')||'9x16',PRESET=q.get('preset')||'realestate';
 const [W,H]={'9x16':[1080,1920],'4x5':[1080,1350],'1x1':[1080,1080],'16x9':[1920,1080]}[FMT];
 window.DUR=5.8;
+const MARK=q.get('mark')?`logo/mark-${q.get('mark')}.png`:'logo/meridian-mark.png';   // colour versions from recolor_mark.py; default is his original file
 const S=document.getElementById('s');S.style.width=W+'px';S.style.height=H+'px';document.body.style.width=W+'px';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},
  back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},lerp=(a,b,x)=>a+(b-a)*x;
@@ -47,7 +48,7 @@ if(STYLE==='glass'){
  const GT=stackTop(T+500*U);
  const tile=el('div',{width:T+'px',height:T+'px',left:(W-T)/2+'px',top:GT+'px',borderRadius:Math.round(T*.24)+'px',
   background:'linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.04))',backdropFilter:'blur(18px)',boxShadow:'inset 0 0 0 1.5px rgba(255,255,255,.22),0 40px 90px rgba(0,0,0,.55),0 0 120px rgba(59,130,246,.35)',overflow:'hidden'});
- const mark=el('img',{width:Math.round(T*.66)+'px',left:Math.round(T*.17)+'px',top:Math.round(T*.18)+'px'},null,tile);mark.src='logo/meridian-mark.png';
+ const mark=el('img',{width:Math.round(T*.66)+'px',left:Math.round(T*.17)+'px',top:Math.round(T*.18)+'px'},null,tile);mark.src=MARK;
  const sweep=el('div',{top:'-20%',height:'140%',width:'38%',background:'linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)',transform:'skewX(-20deg)'},null,tile);
  // burst lines when the tile lands
  const NB=14,burst=[];for(let i=0;i<NB;i++)burst.push(el('div',{height:'3px',borderRadius:'2px',background:i%2?'#93c5fd':'#fff',transformOrigin:'0 50%'}));
@@ -162,7 +163,7 @@ if(STYLE==='swarm'){
  const cv=el('canvas',{left:0,top:0});cv.width=W;cv.height=H;const g=cv.getContext('2d');
  const txt=textBlock(GT+LH+52*U,2.05);
  const img=new Image();let P=[],stars=[];
- window.INIT=async()=>{img.src='logo/meridian-mark.png';await img.decode();
+ window.INIT=async()=>{img.src=MARK;await img.decode();
   const SW=92,SH=Math.round(SW*333/342),oc=new OffscreenCanvas(SW,SH),og=oc.getContext('2d');og.drawImage(img,0,0,SW,SH);const d=og.getImageData(0,0,SW,SH).data,pitch=LW/SW;
   for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){const o=(y*SW+x)*4;if(d[o+3]<150)continue;
    const tx=(x+.5)*pitch-LW/2,ty=(y+.5)*pitch-LH/2,af=(Math.atan2(ty,tx)+Math.PI)/(2*Math.PI);
@@ -225,8 +226,8 @@ if(STYLE==='ident'){
  el('div',{left:0,top:FY+'px',width:W+'px',height:(H-FY)+'px',background:'linear-gradient(to bottom,rgba(38,70,170,.30),rgba(10,18,50,.12) 30%,transparent 62%)'});
  const hz=el('div',{left:W*.06+'px',top:(FY-1.5)+'px',width:W*.88+'px',height:'3px',background:'linear-gradient(90deg,transparent,#8fb6ff 30%,#fff 50%,#8fb6ff 70%,transparent)',boxShadow:'0 0 34px 6px rgba(96,150,255,.6)'});
  const rig=(parent,x,y)=>{const Pp=el('div',{left:x+'px',top:y+'px',width:LW+'px',height:LH+'px',perspective:'1500px'},null,parent),R=el('div',{inset:0,transformStyle:'preserve-3d',transformOrigin:`50% 50% ${-DEP/2}px`},null,Pp);
-  for(let k=DEP;k>=0;k--){const im=el('img',{left:0,top:0,width:LW+'px',height:LH+'px',transform:`translateZ(${-k}px)`,filter:k===0?'none':k<=2?'brightness(1.7) saturate(1.3)':`brightness(${(.30+.22*(1-k/DEP)).toFixed(2)}) saturate(1.6)`},null,R);im.src='logo/meridian-mark.png'}
-  const gl=el('div',{inset:0,transform:'translateZ(.6px)',WebkitMaskImage:'url(logo/meridian-mark.png)',WebkitMaskSize:'100% 100%',background:'linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%)',backgroundSize:'300% 100%',backgroundRepeat:'no-repeat'},null,R);return {R,gl,Pp}};
+  for(let k=DEP;k>=0;k--){const im=el('img',{left:0,top:0,width:LW+'px',height:LH+'px',transform:`translateZ(${-k}px)`,filter:k===0?'none':k<=2?'brightness(1.7) saturate(1.3)':`brightness(${(.30+.22*(1-k/DEP)).toFixed(2)}) saturate(1.6)`},null,R);im.src=MARK}
+  const gl=el('div',{inset:0,transform:'translateZ(.6px)',WebkitMaskImage:`url(${MARK})`,WebkitMaskSize:'100% 100%',background:'linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%)',backgroundSize:'300% 100%',backgroundRepeat:'no-repeat'},null,R);return {R,gl,Pp}};
  const halo=el('div',{left:(cx-LW)+'px',top:(cy-LH)+'px',width:LW*2+'px',height:LH*2+'px',background:'radial-gradient(closest-side,rgba(70,125,255,.75),rgba(40,84,210,.3) 55%,transparent 100%)',filter:`blur(${24*U}px)`,opacity:0});
  const refl=el('div',{left:0,top:FY+'px',width:W+'px',height:(LH+60*U)+'px',filter:`blur(${5*U}px)`,WebkitMaskImage:'linear-gradient(to bottom,#000 0%,rgba(0,0,0,.25) 45%,transparent 80%)'});
  const flip=el('div',{left:0,top:0,width:W+'px',height:(LH+44*U)+'px',transform:'scaleY(-1)'},null,refl);

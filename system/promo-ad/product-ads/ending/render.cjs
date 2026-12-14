@@ -6,7 +6,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
 (async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const S={'9x16':[1080,1920],'4x5':[1080,1350],'1x1':[1080,1080],'16x9':[1920,1080]}[fmt];
  fs.mkdirSync(out,{recursive:true});const b=await chromium.launch({args:['--force-color-profile=srgb']});const p=await b.newPage({viewport:{width:S[0],height:S[1]}});
  p.on('pageerror',e=>console.log('PAGEERR',String(e)));
- await p.goto(`http://127.0.0.1:${srv.address().port}/ending.html#style=${style}&fmt=${fmt}&preset=${preset||'realestate'}`);
+ await p.goto(`http://127.0.0.1:${srv.address().port}/ending.html#style=${style}&fmt=${fmt}&preset=${preset||'realestate'}${process.env.MARK?'&mark='+process.env.MARK:''}`);
  await p.waitForFunction('window.READY',null,{timeout:30000});
  fs.writeFileSync(path.join(out,'cues.json'),JSON.stringify(await p.evaluate('window.CUES')));
  const dur=await p.evaluate('window.DUR');let ts;if(!which||which==='all'){ts=[];for(let i=0;i<Math.round(dur*30);i++)ts.push(i/30)}else ts=which.split(',').map(Number);
