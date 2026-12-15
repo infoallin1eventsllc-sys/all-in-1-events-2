@@ -64,4 +64,7 @@ MOFF=13.4 CUT=22.6 END=6.6 python3 hire/mix.py VOICE.mp3 SONG.wav SFX FRAMES/fr-
 CUT=22.6 END=6.6 crm/build.sh FRAMES hire mix.wav swarm OUT
 ```
 - Open: his song and ending choice, then the four social shapes. Home care version (Sarah's `hire_body_homecare`) not built.
+- Merging the 6 Dec swarm film (Agent CRM) with this hiring ad: Otis asked if it could be done (15 Dec), then put it on hold:
+  "Maybe that's too long for an ad. People don't watch that long. Let's hold off on it. I'll come back to it later."
+  Do not build it until he asks. Frames of all four shapes of the hiring ad are rendered; song and ending still his to pick.
 
