@@ -16,6 +16,20 @@ media platforms. I'm not going to post anything today because I still might need
 | `swarm` (C) | 6.6 s | About 3,500 tiny cursors pour in and build the mark; a flash makes it solid; the rest orbit it as a ring. |
 | `ident` (D) | 6.6 s | The mark as a solid 3D block swings round under searchlights on a mirror floor and lands with a flare. |
 
+## Ending D, version 2: the red carpet premiere (15 Dec 2026, `#style=premiere`, 7.4 s)
+Otis on D: "It needs to be more Hollywood, more dynamic, more red carpet, spectacular ending. Like triumph, more
+lighting, more applaud, more fun. I want the client or customer to be like, wow, that was amazing."
+A red carpet rolls out between gold posts and velvet ropes with chase lights on its edges, a crowd stands behind the
+ropes, the five agents walk the carpet under camera flashes, six crossing searchlights sweep the sky, the 3D M lands in
+a white flash with a gold sunburst behind it, then fireworks, two confetti cannons and the crowd jumping with hands up.
+"MERIDIAN INTERFACE" is gold here. The first `ident` is kept as it was (he said keep them all).
+Sounds, all licensed from his free Adobe Stock collection: "Crowd Cheer and Applause 02" (601797488) layered with
+"Crowd Applause Constant Whistling Clapping" (1925623699), "Firework Explosion" (1925572303), "Camera Pentax 35mm
+Mechanical Shutter Clicks Shooting" (1925585985). `crm/mix.py` knows the cue names `crowd`, `shutter`, `firework`, `flash`;
+put `crowd.wav`, `shutter.wav` and `firework.wav` in the SFX folder (copies in his Drive subfolder).
+Build with `END=7.4` and style `premiere`. Only the Reels shape is built; check 4x5, 1x1 and 16x9 before building them.
+Page: https://claude.ai/artifact/VKM3GtmKkP2ojQj24r3oup. Status: shown to him, waiting for his word. Not posted.
+
 ## The four logo colours (`&mark=...`, made by `recolor_mark.py`)
 `aurora` (blue to violet, Claude's pick), `electric` (blue), `spectrum` (blue, violet, pink, orange), `chrome`.
 The shape, folds and centre line come from his own `meridian-mark.png`; only the colours are remapped, with a rim light

@@ -250,6 +250,133 @@ if(STYLE==='ident'){
   txt(e)};
  window.CUES=[[.3,'whoosh'],[.2,'riser'],[TR,'hit'],[TR+.3,'shine'],[2.45,'whoosh'],[3.3,'pop'],[4.28,'pop']];
 }
+// ===== premiere (D, version 2, 15 Dec 2026): Otis on ident, "more Hollywood, more dynamic, more red carpet, spectacular
+// ending ... triumph, more lighting, more applaud, more fun ... wow". A red carpet rolls out to the stage between gold
+// posts and velvet ropes, the five agents walk it under paparazzi flashes, crossing searchlights sweep the night, the 3D
+// mark swings in and lands with a white flash, then fireworks, confetti cannons and a cheering crowd. 7.4 s. =====
+if(STYLE==='premiere'){
+ window.DUR=7.4;S.style.background='#04030a';document.body.style.background='#04030a';
+ const LW=Math.round(420*U),LH=Math.round(LW*333/342),GT=stackTop(LH+500*U),cx=W/2,cy=GT+LH/2,FY=GT+LH+22*U,TR=1.55,DEP=Math.round(64*U);
+ // night sky with a warm premiere glow on the horizon
+ el('div',{inset:0,background:`linear-gradient(to bottom,#05040d 0%,#0b0718 ${(FY/H*100*.55).toFixed(0)}%,#2a0e22 ${(FY/H*100).toFixed(0)}%,#08050c ${(FY/H*100+1).toFixed(0)}%,#030208 100%)`});
+ const warm=el('div',{inset:0,background:`radial-gradient(${W*.95}px ${W*.5}px at ${cx}px ${FY}px,rgba(255,150,70,.42) 0%,rgba(190,40,90,.22) 38%,transparent 72%)`});
+ const sky=el('canvas',{left:0,top:0});sky.width=W;sky.height=H;const sg=sky.getContext('2d');
+ // six klieg lights rooted below the horizon, crossing and sweeping
+ const KX=[-.44,-.27,-.1,.1,.27,.44],KP=[0,2.1,4.0,1.0,3.1,5.2];
+ const beams=KX.map((b,i)=>{const bw=(200)*U,bh=H*1.15;return el('div',{left:(cx+b*W-bw/2)+'px',top:(FY+30*U-bh)+'px',width:bw+'px',height:bh+'px',transformOrigin:'50% 100%',clipPath:'polygon(45% 100%,55% 100%,100% 0,0 0)',
+  background:'linear-gradient(to top,rgba(255,236,190,.95),rgba(255,210,140,.22) 45%,rgba(255,205,130,0) 90%)',filter:`blur(${12*U}px)`,mixBlendMode:'screen'})});
+ // spotlights from the top onto the stage: one straight down, two crossing from the corners
+ const spot=(x0,ang,wide)=>el('div',{left:(x0-wide/2)+'px',top:(-80*U)+'px',width:wide+'px',height:(cy+LH*.62+80*U)+'px',transformOrigin:'50% 0',transform:`rotate(${ang}deg)`,clipPath:'polygon(42% 0,58% 0,100% 100%,0 100%)',
+  background:'linear-gradient(to bottom,rgba(255,250,235,.0),rgba(255,246,225,.55) 70%,rgba(255,240,210,.15))',filter:`blur(${14*U}px)`,mixBlendMode:'screen',opacity:0});
+ const spots=[spot(cx,0,LW*1.25),spot(W*.08,-24,LW*1.15),spot(W*.92,24,LW*1.15)];
+ // the red carpet, posts and ropes, agents walking it, paparazzi flashes: all on one canvas (perspective by hand)
+ const cv=el('canvas',{left:0,top:0});cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ const HWN=W*.62,HWF=LW*.36;const S_=s=>({y:FY+(H+120*U-FY)*s,hw:HWF+(HWN-HWF)*s,k:(HWF+(HWN-HWF)*s)/HWN});
+ const sOf=d=>(1/d-1/9)/(1-1/9);const POSTS=[1,1.45,2.05,2.9,4.1,5.8,8.2].map(sOf);
+ // the 3D mark (his own file stacked into depth) and its reflection
+ const RS=LW*2.5;const rays=el('div',{left:(cx-RS/2)+'px',top:(cy-RS/2)+'px',width:RS+'px',height:RS+'px',borderRadius:'50%',background:'repeating-conic-gradient(from 0deg,rgba(255,214,130,.5) 0deg 5deg,rgba(255,214,130,0) 5deg 15deg)',WebkitMaskImage:'radial-gradient(closest-side,transparent 22%,#000 34%,transparent 100%)',mixBlendMode:'screen',opacity:0});
+ const halo=el('div',{left:(cx-LW)+'px',top:(cy-LH)+'px',width:LW*2+'px',height:LH*2+'px',background:'radial-gradient(closest-side,rgba(255,214,140,.55),rgba(120,90,255,.28) 55%,transparent 100%)',filter:`blur(${24*U}px)`,opacity:0});
+ const rig=(parent,x,y)=>{const Pp=el('div',{left:x+'px',top:y+'px',width:LW+'px',height:LH+'px',perspective:'1500px'},null,parent),R=el('div',{inset:0,transformStyle:'preserve-3d',transformOrigin:`50% 50% ${-DEP/2}px`},null,Pp);
+  for(let k=DEP;k>=0;k--){const im=el('img',{left:0,top:0,width:LW+'px',height:LH+'px',transform:`translateZ(${-k}px)`,filter:k===0?'none':k<=2?'brightness(1.8) saturate(1.3)':`brightness(${(.30+.22*(1-k/DEP)).toFixed(2)}) saturate(1.6)`},null,R);im.src=MARK}
+  const gl=el('div',{inset:0,transform:'translateZ(.6px)',WebkitMaskImage:`url(${MARK})`,WebkitMaskSize:'100% 100%',background:'linear-gradient(105deg,transparent 40%,rgba(255,250,235,.9) 50%,transparent 60%)',backgroundSize:'300% 100%',backgroundRepeat:'no-repeat'},null,R);return {R,gl,Pp}};
+ const refl=el('div',{left:0,top:FY+'px',width:W+'px',height:(LH+60*U)+'px',filter:`blur(${6*U}px)`,WebkitMaskImage:'linear-gradient(to bottom,#000 0%,rgba(0,0,0,.2) 40%,transparent 75%)'});
+ const flip=el('div',{left:0,top:0,width:W+'px',height:(LH+44*U)+'px',transform:'scaleY(-1)'},null,refl);
+ const r2=rig(flip,cx-LW/2,22*U),r1=rig(S,cx-LW/2,cy-LH/2);
+ const flare=el('div',{left:0,top:(cy-200*U)+'px',width:W+'px',height:400*U+'px',background:`radial-gradient(${W*.8}px ${16*U}px at 50% 50%,rgba(255,255,255,.98),rgba(255,214,150,.6) 40%,transparent 100%),radial-gradient(${W*.45}px ${200*U}px at 50% 50%,rgba(255,200,140,.55),transparent 100%)`,mixBlendMode:'screen',opacity:0});
+ const fx=el('canvas',{left:0,top:0});fx.width=W;fx.height=H;const fg=fx.getContext('2d');   // confetti and flashes in front
+ const white=el('div',{inset:0,background:'#fff',opacity:0});
+ // dark scrim so the words stay easy to read over the carpet and the lights
+ const ty=FY+52*U;const scrim=el('div',{opacity:0,left:0,top:(ty-60*U)+'px',width:W+'px',height:(470*U)+'px',background:`radial-gradient(${W*.62}px ${235*U}px at 50% 50%,rgba(4,3,10,.78),rgba(4,3,10,.45) 60%,transparent 100%)`});
+ const txt=textBlock(ty,1.95);
+ const wmEl=[...S.querySelectorAll('div')].find(d=>d.textContent.replace(/\s/g,'')==='MERIDIANINTERFACE');
+ if(wmEl){wmEl.style.color='#f6d58a';wmEl.style.textShadow='0 0 18px rgba(255,196,90,.55)'}
+ // the five agents walk the carpet like stars arriving
+ const C=AGN.map((n,i)=>cursor(n,COL[i]));const LANE=[-.42,.38,-.12,.15,-.3];
+ // precomputed, deterministic: stars, paparazzi flashes, fireworks, confetti
+ const CROWD=[];for(let n=0;n<34;n++){const s=sOf(1.05+n*.19+rnd()*.05);for(const side of [-1,1])for(let row=0;row<2;row++)CROWD.push({s,side,row,off:row*85+rnd()*40,h:(150+row*26+rnd()*30),ph:rnd()*6.283,phone:rnd()<.3})}CROWD.sort((a,b)=>a.s-b.s||b.off-a.off);
+ const STAR=[];for(let i=0;i<120;i++)STAR.push([rnd()*W,rnd()*FY*.95,.5+rnd()*1.5,rnd()*6.283]);
+ const FL=[];{let t=.3;while(t<DUR){const rate=t<TR-.1?6:t<TR+.6?22:t<TR+2?9:5;t+=(.4+rnd()*1.2)/rate;
+  const s=.04+rnd()*.96,side=rnd()<.5?-1:1,o=S_(s);FL.push({t,x:cx+side*(o.hw+(50+rnd()*150)*o.k*U),y:o.y-(70+rnd()*90)*o.k*U,r:(34+rnd()*40)*U*(.45+.55*o.k)})}}
+ const FW=[[TR+.12,.2,.30,'#ffd36b'],[TR+.42,.8,.26,'#7fb0ff'],[TR+.9,.5,.13,'#ff7bc8'],[TR+1.45,.16,.22,'#ffffff'],[TR+1.95,.84,.2,'#ffcf5a'],[TR+2.7,.3,.16,'#a98bff'],[TR+3.3,.72,.24,'#ff8a5a'],[TR+4.0,.5,.12,'#ffe08a']]
+  .map(([t,xf,yf,c])=>{const P=[];for(let i=0;i<120;i++){const a=i/120*6.283+rnd()*.06,v=(i%3?1:.55)*(620+rnd()*330)*U;P.push([Math.cos(a)*v,Math.sin(a)*v,rnd()])}return {t,x:W*xf,y:H*yf*(FMT==='9x16'?.82:1)+(FMT==='9x16'?60:0),c,P}});
+ const CC=['#f5c542','#ffe08a','#ffffff','#5b8def','#9b7bf0','#e0283d','#3ecf8e'];
+ const CF=[];for(let i=0;i<560;i++){const kind=i<400?'cannon':'rain',side=i%2?1:-1;
+  CF.push({kind,t0:kind==='cannon'?TR+.03+(i<200?0:1.35)+rnd()*.12:TR+.5+rnd()*3.6,x0:kind==='cannon'?(side<0?30*U:W-30*U):rnd()*W,y0:kind==='cannon'?H-90*U:-30*U,
+   vx:kind==='cannon'?-side*(250+rnd()*1050)*U:(rnd()-.5)*60*U,vy:kind==='cannon'?-(3300+rnd()*1700)*U:(90+rnd()*120)*U,c:CC[Math.floor(rnd()*CC.length)],
+   w:(10+rnd()*10)*U,h:(5+rnd()*5)*U,sp:4+rnd()*9,ph:rnd()*6.283,sw:(14+rnd()*30)*U,strm:rnd()<.12})}
+ const drag=(v,k,t)=>v*(1-Math.exp(-k*t))/k;
+ render=e=>{
+  const sh=e>=TR?Math.max(0,1-(e-TR)/.45):0;S.style.transform=`translate(${Math.sin(e*95)*14*sh}px,${Math.cos(e*71)*10*sh}px) scale(${1.0+.04*ez(e/DUR)})`;
+  // sky: stars and fireworks
+  sg.clearRect(0,0,W,H);for(const s of STAR){sg.globalAlpha=(.2+.5*Math.sin(e*1.9+s[3])**2)*cl(e/.4);sg.fillStyle='#ffe9c8';sg.fillRect(s[0],s[1],s[2],s[2])}
+  sg.globalCompositeOperation='lighter';
+  for(const f of FW){const t=e-f.t;if(t<-.4||t>1.9)continue;
+   if(t<0){const k=ez((t+.4)/.4),rx=f.x,ry=lerp(FY,f.y,k);sg.globalAlpha=.9;sg.strokeStyle='#ffe2a8';sg.lineWidth=3*U;sg.beginPath();sg.moveTo(rx,ry+40*U);sg.lineTo(rx,ry);sg.stroke();continue}
+   const a=Math.max(0,1-t/1.8)**1.4;
+   if(t<.12){sg.globalAlpha=(1-t/.12)*.9;const gr=sg.createRadialGradient(f.x,f.y,0,f.x,f.y,170*U);gr.addColorStop(0,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');sg.fillStyle=gr;sg.fillRect(f.x-170*U,f.y-170*U,340*U,340*U)}
+   for(const p of f.P){const X=f.x+drag(p[0],1.6,t),Y=f.y+drag(p[1],1.6,t)+40*U*t*t,X2=f.x+drag(p[0],1.6,Math.max(0,t-.09)),Y2=f.y+drag(p[1],1.6,Math.max(0,t-.09))+40*U*(t-.09)**2;
+    const tw=p[2]<.3?(.5+.5*Math.sin(e*40+p[2]*50)):1;sg.globalAlpha=a*tw;sg.strokeStyle=f.c;sg.lineWidth=4.5*U;sg.beginPath();sg.moveTo(X2,Y2);sg.lineTo(X,Y);sg.stroke();sg.fillStyle='#fff';sg.fillRect(X-2.4*U,Y-2.4*U,4.8*U,4.8*U)}}
+  sg.globalCompositeOperation='source-over';sg.globalAlpha=1;
+  warm.style.opacity=.6+.4*ez((e-TR+.2)/.5)+.08*Math.sin(e*3);
+  beams.forEach((b,i)=>{const sp=e<TR?1.5:2.1,amp=e<TR?26:34,a=amp*Math.sin(e*sp+KP[i])+(i<3?12:-12);
+   b.style.transform=`rotate(${a}deg)`;b.style.opacity=cl((e-.05)/.4)*(.42+.2*Math.sin(e*4+i)**2+(e>=TR&&e<TR+.5?.4*(1-(e-TR)/.5):0))});
+  spots.forEach((s,i)=>s.style.opacity=(i===0?cl((e-TR+.05)/.25)*.85:cl((e-TR-.15)/.35)*.6)*(1+.12*Math.sin(e*5+i)));
+  // carpet rolls out from the stage toward the viewer
+  g.clearRect(0,0,W,H);const sf=ez((e-.02)/.95);
+  if(sf>0){const a=S_(0),b=S_(sf);
+   const gr=g.createLinearGradient(0,a.y,0,b.y);gr.addColorStop(0,'#5c0812');gr.addColorStop(.5,'#9d0f22');gr.addColorStop(1,'#c4142c');
+   g.fillStyle=gr;g.beginPath();g.moveTo(cx-a.hw,a.y);g.lineTo(cx+a.hw,a.y);g.lineTo(cx+b.hw,b.y);g.lineTo(cx-b.hw,b.y);g.closePath();g.fill();
+   g.save();g.clip();   // pile lines and a moving sheen from the searchlights
+   g.globalAlpha=.12;g.strokeStyle='#000';g.lineWidth=2;for(let j=-6;j<=6;j++){g.beginPath();g.moveTo(cx+a.hw*j/7,a.y);g.lineTo(cx+b.hw*j/7,b.y);g.stroke()}
+   const shx=cx+Math.sin(e*1.3)*W*.35,sgr=g.createRadialGradient(shx,lerp(a.y,b.y,.55),0,shx,lerp(a.y,b.y,.55),W*.45);sgr.addColorStop(0,'rgba(255,170,150,.35)');sgr.addColorStop(1,'rgba(255,170,150,0)');g.globalAlpha=1;g.fillStyle=sgr;g.fillRect(0,a.y,W,b.y-a.y);g.restore();
+   g.strokeStyle='#e8b64c';g.globalAlpha=.9;g.lineWidth=4*U;g.beginPath();g.moveTo(cx-a.hw,a.y);g.lineTo(cx-b.hw,b.y);g.moveTo(cx+a.hw,a.y);g.lineTo(cx+b.hw,b.y);g.stroke();
+   // gold posts and red velvet ropes, back to front, appearing as the carpet reaches them
+   const vis=POSTS.filter(s=>s<=sf).sort((p,q)=>p-q);
+   for(const side of [-1,1]){let prev=null;for(const s of vis){const o=S_(s),x=cx+side*(o.hw+40*o.k*U),ph=150*o.k*U,top=o.y-ph,pw=12*o.k*U;
+     if(prev){const mx=(prev[0]+x)/2,my=(prev[1]+top)/2+60*o.k*U;g.globalAlpha=1;g.lineCap='round';g.strokeStyle='#6e0716';g.lineWidth=13*o.k*U;g.beginPath();g.moveTo(prev[0],prev[1]+8*o.k*U);g.quadraticCurveTo(mx,my,x,top+8*o.k*U);g.stroke();
+      g.strokeStyle='rgba(255,120,130,.45)';g.lineWidth=4*o.k*U;g.beginPath();g.moveTo(prev[0],prev[1]+4*o.k*U);g.quadraticCurveTo(mx,my-5*o.k*U,x,top+4*o.k*U);g.stroke()}
+     const pg=g.createLinearGradient(x-pw,0,x+pw,0);pg.addColorStop(0,'#7a5212');pg.addColorStop(.45,'#ffe39a');pg.addColorStop(1,'#a8741c');g.fillStyle=pg;g.fillRect(x-pw/2,top,pw,ph);
+     g.beginPath();g.ellipse(x,o.y,pw*2.2,pw*.7,0,0,6.283);g.fill();g.beginPath();g.arc(x,top,pw*1.05,0,6.283);g.fill();prev=[x,top]}}
+  }
+  if(sf>0){   // crowd, far rows first
+   for(const c of CROWD){if(c.s>sf+.02)continue;const o=S_(c.s),hype=e>=TR?1:0,j=hype*Math.abs(Math.sin(e*7+c.ph))*26*o.k*U+Math.sin(e*2.2+c.ph)*4*o.k*U;
+    const x=cx+c.side*(o.hw+(95+c.off)*o.k*U),y=o.y-c.h*o.k*U-j,r=26*o.k*U;
+    g.globalAlpha=1;g.fillStyle=c.row?'#150d1f':'#21142c';g.beginPath();g.ellipse(x,y+r*2.5,r*1.7,r*2.2,0,0,6.283);g.fill();g.beginPath();g.arc(x,y,r,0,6.283);g.fill();
+    g.strokeStyle='rgba(255,206,150,.85)';g.lineWidth=3.2*o.k*U;g.beginPath();g.arc(x,y,r,Math.PI*(c.side<0?1.55:1.05),Math.PI*(c.side<0?1.95:1.45));g.stroke();
+    if(hype||c.phone){const up=hype?1:.7,ax=x-c.side*r*.4;g.strokeStyle=c.row?'#150d1f':'#21142c';g.lineWidth=9*o.k*U;g.lineCap='round';
+     g.beginPath();g.moveTo(x-r*1.2,y+r*1.6);g.lineTo(ax-r*1.5+Math.sin(e*9+c.ph)*r*.5*hype,y-r*1.9*up);g.moveTo(x+r*1.2,y+r*1.6);g.lineTo(ax+r*1.5-Math.sin(e*9+c.ph)*r*.5*hype,y-r*1.9*up);g.stroke();
+     if(c.phone){g.fillStyle='#dfe9ff';g.globalAlpha=.9;g.fillRect(ax+r*1.5-5*o.k*U,y-r*2.3*up,10*o.k*U,16*o.k*U)}}}
+   // chase lights along both carpet edges, running toward the stage
+   for(let n=0;n<26;n++){const s=sOf(1+n*.3);if(s>sf||s<0)continue;const o=S_(s),on=((n-Math.floor(e*9))%4+4)%4===0;
+    for(const side of [-1,1]){const x=cx+side*(o.hw+8*o.k*U);g.globalAlpha=on?1:.35;g.fillStyle=on?'#fff3c4':'#c8922e';g.shadowColor='#ffd87a';g.shadowBlur=on?26*o.k*U:0;g.beginPath();g.arc(x,o.y,7*o.k*U,0,6.283);g.fill()}}g.shadowBlur=0;g.globalAlpha=1}
+  // the agents: walk from the camera up the carpet to the stage, then go in
+  C.forEach((c,i)=>{const t0=.12+i*.13,k=io((e-t0)/1.25),s=lerp(1.08,.03,k),o=S_(s),x=cx+LANE[i]*o.hw,y=o.y-60*o.k*U,sc=.5+1.05*o.k;
+   c.style.transform=`translate(${x}px,${y}px) scale(${sc})`;c.style.opacity=cl((e-t0)/.12)*cl((s-.03)/.12)});
+  // the mark: flies in edge-on from deep in the room, swings round, lands at TR
+  const sw=back((e-.3)/(TR-.3)),al=Math.max(0,e-TR-.15);
+  const ry=-84*(1-sw)+6*Math.sin(al*.85)*cl(al/1.2),rx=9*(1-ez((e-.3)/1.2))-2.5*Math.sin(al*.6)*cl(al/1.2),tz=-1500*(1-ez((e-.05)/1.45));
+  for(const r of [r1,r2]){r.R.style.transform=`translateZ(${tz}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${1+.04*Math.max(0,1-(e-TR)/.3)*(e>=TR?1:0)})`;r.gl.style.backgroundPosition=`${lerp(150,-50,io(((e-TR-.25)%2.2)/.9))}% 0`;r.Pp.style.opacity=cl((e-.08)/.3)}
+  refl.style.opacity=.3*cl((e-.4)/.5);
+  rays.style.opacity=cl((e-TR)/.3)*(.55+.25*Math.max(0,1-(e-TR)/.8));rays.style.transform=`rotate(${e*14}deg) scale(${.6+.4*back((e-TR)/.5)})`;
+  halo.style.opacity=cl((e-TR+.1)/.3)*(.75+.25*Math.max(0,1-(e-TR)/.6))*(1+.1*Math.sin(e*3));
+  flare.style.opacity=e>=TR?Math.max(0,1-(e-TR)/1.5):0;flare.style.transform=`scaleX(${lerp(.3,1.3,ez((e-TR)/.5))})`;
+  white.style.opacity=e>=TR?.75*Math.max(0,1-(e-TR)/.32):0;
+  // front layer: paparazzi flashes and confetti
+  fg.clearRect(0,0,W,H);fg.globalCompositeOperation='lighter';
+  for(const f of FL){const t=e-f.t;if(t<0||t>.2)continue;const a=(1-t/.2)**2;
+   const gr=fg.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*2.2);gr.addColorStop(0,`rgba(255,255,255,${a})`);gr.addColorStop(.25,`rgba(235,240,255,${.7*a})`);gr.addColorStop(1,'rgba(200,215,255,0)');fg.fillStyle=gr;fg.fillRect(f.x-f.r*2.2,f.y-f.r*2.2,f.r*4.4,f.r*4.4);
+   fg.globalAlpha=a;fg.strokeStyle='#fff';fg.lineWidth=2.5*U;fg.beginPath();fg.moveTo(f.x-f.r*2.6,f.y);fg.lineTo(f.x+f.r*2.6,f.y);fg.moveTo(f.x,f.y-f.r*1.6);fg.lineTo(f.x,f.y+f.r*1.6);fg.stroke();fg.globalAlpha=1}
+  fg.globalCompositeOperation='source-over';
+  for(const p of CF){const t=e-p.t0;if(t<0)continue;let x,y;
+   if(p.kind==='cannon'){const k=3.1,gv=780*U;x=p.x0+drag(p.vx,k,t);y=p.y0+drag(p.vy+gv/k,k,t)-gv*t/k}else{x=p.x0;y=p.y0+p.vy*t}
+   x+=Math.sin(t*2.4+p.ph)*p.sw*cl(t/.6);if(y>H+40||y<-60)continue;
+   const flipv=Math.cos(t*p.sp+p.ph);fg.save();fg.translate(x,y);fg.rotate(t*p.sp*.6+p.ph);fg.globalAlpha=cl(t/.05)*(.85+.15*Math.abs(flipv));fg.fillStyle=p.c;
+   if(p.strm){fg.fillRect(-p.w*1.8,-p.h*.35,p.w*3.6,p.h*.7)}else fg.fillRect(-p.w/2,-p.h/2*Math.abs(flipv),p.w,p.h*Math.abs(flipv)+.5);fg.restore()}
+  scrim.style.opacity=cl((e-1.85)/.5);
+  txt(e)};
+ window.CUES=[[.05,'whoosh'],[.2,'riser'],...FL.filter(f=>f.t<TR-.1).filter((f,i)=>i%2===0).map(f=>[f.t,'shutter']),[TR,'hit'],[TR,'crowd'],[TR+.02,'flash'],[TR+.3,'shine'],
+  ...FW.map(f=>[f.t,'firework']),[TR+.12,'shutter'],[TR+.5,'shutter'],[2.45,'whoosh'],[3.3,'pop'],[4.28,'pop']];
+}
 window.render=render;
 document.fonts.ready.then(()=>window.INIT?window.INIT():0).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{render(0);window.READY=1});
 </script></body></html>
