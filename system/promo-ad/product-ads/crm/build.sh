@@ -1,6 +1,7 @@
 #!/bin/bash
 # ad frames (fr-<name>-<fmt>/f%04d.jpg) + the new Meridian ending frames (end-<style>-<name>-<fmt>/, ending/render.cjs) + mix -> four shapes.
 # use: build.sh <frames root> <name> <mix.wav> <ending style: glass|daylight> <out dir>
+# env: END (ending seconds), FMTS, CRF, MAXRATE (for example 3800k: keeps each file under the 15 MB a published page allows)
 set -e
 FR=$1;NAME=$2;MIX=$3;ST=$4;OUT=$5
 CUT=20.8; XF=0.4; TOT=$(python3 -c "print(20.8+${END:-5.8})")
@@ -9,7 +10,7 @@ mk(){ ffmpeg -nostdin -v error -y -framerate 30 -i $FR/fr-$NAME-$1/f%04d.jpg -fr
 [0:v]trim=0:21.2,setpts=PTS-STARTPTS,setsar=1,format=yuv420p,settb=AVTB[f];
 [1:v]setpts=PTS-STARTPTS,setsar=1,format=yuv420p,settb=AVTB[e];
 [f][e]xfade=transition=$TR:duration=$XF:offset=$CUT,format=yuv420p[v]" \
- -map [v] -map 2:a -t $TOT -c:v libx264 -profile:v high -level 4.1 -preset slow -crf ${CRF:-21} -pix_fmt yuv420p \
+ -map [v] -map 2:a -t $TOT -c:v libx264 -profile:v high -level 4.1 -preset slow -crf ${CRF:-21} ${MAXRATE:+-maxrate $MAXRATE -bufsize 7600k} -pix_fmt yuv420p \
  -color_primaries bt709 -color_trc bt709 -colorspace bt709 -r 30 -c:a aac -b:a 192k -ar 48000 -movflags +faststart $OUT/meridian-$NAME-$ST-$2.mp4
 echo built $NAME $ST $1; }
 mkdir -p $OUT

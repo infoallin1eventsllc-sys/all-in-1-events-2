@@ -76,3 +76,15 @@ Otis, about endings A and B: "the logo needs to lay flat on the ad, not in a fra
 - Rule for any new ending: his logo sits straight on the ad. No tile, card, border or box around it.
 - Checked in all four shapes (stills) and as full 9:16 videos of the real estate ad. Shown to him at
   https://claude.ai/artifact/BrGRnraf9zzjaFsEvMXgsf. Not posted anywhere.
+
+## A, B and C ready for social media (15 Dec 2026)
+Otis: "Make both of them ready for social media platform", then "Also make the swarm new, ready for social media platform."
+- The real estate ad with endings A (`glass`, `MARK=aurora`), B (`daylight`) and C (`swarm`, `MARK=aurora`), each in the four
+  shapes (9x16, 4x5, 1x1, 16x9): twelve files, H.264 High 4.1, 30 fps, about -16.6 LUFS, 26.6 s (A, B) and 27.4 s (C).
+- Built in one encode with `MAXRATE=3800k` so every file stays under 15 MB.
+- Page with the videos, Save buttons, where each shape goes and the captions: https://claude.ai/artifact/CdkUd6AXpDUFL6yJ2vkakm
+  (the red carpet ad, ending D, is on https://claude.ai/artifact/3GugNhzQFur1hSVr1SVk5r).
+- Status: ready, NOT posted. Nothing is posted or scheduled without his word on which platforms and when.
+- Not in Drive: the full-size files are over the Drive connector's upload limit. The page holds them; they can be rebuilt
+  from this folder. The remodeling and hook B versions are not built with these endings.
+
