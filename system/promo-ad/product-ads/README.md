@@ -26,3 +26,42 @@ Otis: two ads in the swarm cursor style, "someone talking over it, showing how t
 - First cut, real estate 9:16: https://claude.ai/artifact/GngStEGidhA5yLA9dZ9ps1
 - Hiring ad: the hiring API's `npm run dev:local` runs the real API, database and board locally (needed `chmod 777 .local`
   as root); film the real board.
+
+## Hiring portal ad build (15 Dec 2026, `hire/`)
+Otis, asked whether a swarm ad exists for the hiring pipeline API: there was none. "Yes, begin now."
+- `hire/room-hire.html`: the same dark room, monitor and keyboard as the CRM ad, filming the REAL Meridian Hire board
+  (repo `meridian-hiring-api`, `npm run dev:local`, port 8787). 23.0 s of body, Sarah's `hire_hook_a` + `hire_body_staffing` + `hire_end`.
+  1. Hook (0 to 4.7 s): a plain mail client fills with 80 unread job applications. This inbox is the only illustration.
+  2. Build (4.75 to 6.95 s): the swarm arrives; every email flies off and becomes a card on the board. The five lead cursors
+     are named after the parts of the portal (Careers page, Applications, Pipeline board, Stage history, Webhooks), not AI agents:
+     the hiring product has no agents and the ad does not claim any.
+  3. A candidate applies on a phone (6.95 to 9.9 s): the real apply page of one job, a real submit with a tiny PDF résumé.
+  4. The new card lands on the board (10.35 s), then "You" drags it Applied to Interview (13.2 s) and an offer to Hired (14.3 s):
+     both are the board's own `moveStage` calls, and its own message is shown after each.
+  5. "What the API recorded" (15 to 19 s): the real audit log and the three delivered webhooks, with three chips
+     ("Your CRM", "Your HR system", "Your team chat") showing where a firm would point them. The chips are labels of ours.
+  6. Wide on the whole board (19 to 23 s), then the ending.
+- Hidden for filming: the two-minute guide, the "sandbox · deleted in 24 h" note, Source and Start over, the footer, the
+  job's city line on the apply page (no city in Meridian's own ads). The "Sample data" pill stays.
+- `hire/render.cjs`: serves the room and passes every other request to the hiring API on the same origin (it drops the
+  board's frame and content-security headers, and serves Geist from `roomfonts/` instead of Google Fonts).
+  `renderAd(t)` returns a promise, so each real API call finishes before its frame is taken. Frames must be rendered in order.
+- `hire/reset-local-limits.sh`: the demo allows 5 practice companies an hour per network; this clears that counter in the
+  LOCAL dev database only, once before each render.
+- `hire/mix.py`: Sarah + a licensed song + effects taken from the room's own cue list. `crm/build.sh` now takes `CUT`
+  (22.6 for this ad; the logo lands as Sarah says "Meridian Interface").
+- Endings: `ending.html` takes `preset=hiring` ("Hiring Portal", its two lines, the five part names). All four styles checked.
+- Songs licensed for this ad (Adobe Stock, free): "Positive Corporate Uplift (loop) 1" 526743447 (MOFF 13.4),
+  "Great Business Day 18sloop" 675781781 (MOFF 0), "The Signs Of Progress" 511566807 (MOFF 7.4). Otis picks; none is final.
+- First cut, Reels shape, with the three songs and ending C: https://claude.ai/artifact/4PhRbReWeg2D9hLqozyfxU
+- Build:
+```
+(in the hiring repo) npm run dev:local
+hire/reset-local-limits.sh HIRING_REPO
+SITE=SITE node hire/render.cjs 9x16 FRAMES/fr-hire-9x16 all            # SITE holds room-hire.html and roomfonts/
+MARK=aurora node ending/render.cjs ENDSITE swarm 9x16 FRAMES/end-swarm-hire-9x16 all hiring
+MOFF=13.4 CUT=22.6 END=6.6 python3 hire/mix.py VOICE.mp3 SONG.wav SFX FRAMES/fr-hire-9x16/cues.json FRAMES/end-swarm-hire-9x16/cues.json mix.wav
+CUT=22.6 END=6.6 crm/build.sh FRAMES hire mix.wav swarm OUT
+```
+- Open: his song and ending choice, then the four social shapes. Home care version (Sarah's `hire_body_homecare`) not built.
+

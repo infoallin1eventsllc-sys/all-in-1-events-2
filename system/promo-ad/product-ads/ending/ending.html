@@ -31,8 +31,9 @@ const el=(tag,css,html,parent=S)=>{const e=document.createElement(tag);e.classNa
 const V=FMT==='16x9';const U={'9x16':1,'4x5':.9,'1x1':.8,'16x9':.74}[FMT];   // type scale
 const stackTop=h=>FMT==='9x16'?285:Math.round((H-h)/2);   // 9x16: start under the app's top bar, end above its caption area (y 1250)
 const CY={'9x16':760,'4x5':640,'1x1':540,'16x9':540}[FMT];
-const LINE1='Agents score leads and draft follow-ups.',LINE2='You approve. Nothing sends without you.';
-const AGN={realestate:['Lead Responder','Buyer Matchmaker','Showing Scheduler','Offer Watch','Past-client Nurturer'],remodel:['Lead Responder','Inspection Scheduler','Quote Follow-up','Job Schedule Watch','Review Collector']}[PRESET];
+const PROD={hiring:['Hiring','Portal']}[PRESET]||['Agent','CRM'];   // the product named at the end
+const [LINE1,LINE2]={hiring:['Every applicant, every step, in one place.','Each step is sent to the software you use.']}[PRESET]||['Agents score leads and draft follow-ups.','You approve. Nothing sends without you.'];
+const AGN={realestate:['Lead Responder','Buyer Matchmaker','Showing Scheduler','Offer Watch','Past-client Nurturer'],remodel:['Lead Responder','Inspection Scheduler','Quote Follow-up','Job Schedule Watch','Review Collector'],hiring:['Careers page','Applications','Pipeline board','Stage history','Webhooks']}[PRESET];
 const COL=['#5b8def','#9b7bf0','#3ecf8e','#f08a4b','#ec6aa8'];
 const CUR='<svg width="30" height="40" viewBox="0 0 15 21"><path d="M1 1 L1 17.5 L5.4 13.6 L8.3 20 L10.8 18.9 L8 12.6 L14 12.6 Z" fill="FILL" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const cursor=(name,col)=>{const g=el('div',{left:0,top:0,willChange:'transform'},CUR.replace('FILL',col));
@@ -57,7 +58,7 @@ if(STYLE==='glass'){
  const wm=el('div',{left:0,width:W+'px',textAlign:'center',top:(tcy+T/2+46*U)+'px',font:`700 ${Math.round(34*U)}px/1 I,sans-serif`,letterSpacing:'.34em',color:'#e2e8f0',textIndent:'.34em'});
  const WORD='MERIDIAN INTERFACE',GL='#/<>_=+*01';
  const h1=el('div',{left:0,width:W+'px',textAlign:'center',top:(tcy+T/2+120*U)+'px',font:`800 ${Math.round(128*U)}px/1 H,sans-serif`,letterSpacing:'-.02em',color:'#fff',overflow:'hidden',height:Math.round(150*U)+'px'});
- const h1i=el('div',{left:0,width:'100%',top:0},'Agent <span style="background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;color:transparent">CRM</span>',h1);
+ const h1i=el('div',{left:0,width:'100%',top:0},PROD[0]+' <span style="background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;color:transparent">'+PROD[1]+'</span>',h1);
  const sub=el('div',{left:0,width:W+'px',textAlign:'center',top:(tcy+T/2+290*U)+'px',font:`500 ${Math.round(32*U)}px/1.45 I,sans-serif`,color:'#cbd5e1'},LINE1+'<br>'+LINE2);
  const pill=el('div',{left:'50%',top:(tcy+T/2+420*U)+'px',background:'#2563eb',color:'#fff',font:`700 ${Math.round(34*U)}px/1 I,sans-serif`,padding:`${Math.round(22*U)}px ${Math.round(42*U)}px`,borderRadius:'999px',whiteSpace:'nowrap',boxShadow:'0 14px 40px rgba(37,99,235,.55)'},'meridianinterface.com');
  // cursors: five agents fly in and click the tile into place, then rest around it; You taps the button
@@ -106,10 +107,10 @@ if(STYLE==='daylight'){
  // the meridian line: draws top to bottom through the middle, behind everything
  const ml=el('div',{left:(W/2-1.5)+'px',width:'3px',top:0,height:H+'px',background:'#2563eb',transformOrigin:'50% 0',opacity:.9});
  const word=(t,yy)=>el('div',{left:0,width:W+'px',textAlign:'center',top:yy+'px',height:BH+'px',font:`900 ${BIG}px/${BH}px H,sans-serif`,letterSpacing:'-.045em',color:'#0f172a',whiteSpace:'nowrap'},t);
- const top=word('AGENT',y);y+=BH+G;
+ const top=word(PROD[0].toUpperCase(),y);y+=BH+G;
  const card=el('div',{left:(W-CWd)/2+'px',top:y+'px',width:CWd+'px',height:CHt+'px',});const cardTop=y;y+=CHt+G;   // a positioning box only: no card (Otis, 15 Dec)
  const lk=el('img',{width:CWd+'px',left:0,top:Math.round(CHt*.5-CWd*550/885/2)+'px'},null,card);lk.src='logo/meridian-lockup.png';
- const bot=word('CRM',y);y+=BH+G*1.3;
+ const bot=word(PROD[1].toUpperCase(),y);y+=BH+G*1.3;
  ml.style.height=(cardTop-G*.3)+'px';const ml2=el('div',{left:(W/2-1.5)+'px',width:'3px',top:(cardTop+CHt+G*.3)+'px',height:(y-G*.6-cardTop-CHt-G*.3)+'px',background:'#2563eb',transformOrigin:'50% 0',opacity:.9});S.insertBefore(ml2,ml.nextSibling);   // the line stops above the small text so it never cuts through words
  const sub=el('div',{left:0,width:W+'px',textAlign:'center',top:y+'px',font:`500 ${Math.round(31*U)}px/1.45 I,sans-serif`,color:'#475569'},LINE1+'<br>'+LINE2);y+=SH+G;
  const pill=el('div',{left:'50%',top:y+'px',background:'#2563eb',color:'#fff',font:`700 ${Math.round(34*U)}px/1 I,sans-serif`,padding:`${Math.round(22*U)}px ${Math.round(42*U)}px`,borderRadius:'999px',whiteSpace:'nowrap',boxShadow:'0 14px 34px rgba(37,99,235,.35)'},'meridianinterface.com');
@@ -136,7 +137,7 @@ const textBlock=(y0,t0)=>{   // y0 = top of the wordmark line, t0 = when the wor
  const wm=el('div',{left:0,width:W+'px',textAlign:'center',top:y0+'px',font:`700 ${Math.round(34*U)}px/1 I,sans-serif`,color:'#e2e8f0',whiteSpace:'nowrap'});
  const ls=[...WORD].map(ch=>{const s=document.createElement('span');s.textContent=ch===' '?' ':ch;s.style.display='inline-block';wm.appendChild(s);return s});
  const h1=el('div',{left:0,width:W+'px',textAlign:'center',top:(y0+62*U)+'px',font:`800 ${Math.round(128*U)}px/1 H,sans-serif`,letterSpacing:'-.02em',color:'#fff',overflow:'hidden',height:Math.round(152*U)+'px'});
- const h1i=el('div',{left:0,width:'100%',top:0},'Agent <span style="background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;color:transparent">CRM</span>',h1);
+ const h1i=el('div',{left:0,width:'100%',top:0},PROD[0]+' <span style="background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;color:transparent">'+PROD[1]+'</span>',h1);
  const sub=el('div',{left:0,width:W+'px',textAlign:'center',top:(y0+232*U)+'px',font:`500 ${Math.round(32*U)}px/1.45 I,sans-serif`,color:'#cbd5e1'},LINE1+'<br>'+LINE2);
  const pill=el('div',{left:'50%',top:(y0+354*U)+'px',background:'#2563eb',color:'#fff',font:`700 ${Math.round(34*U)}px/1 I,sans-serif`,padding:`${Math.round(22*U)}px ${Math.round(42*U)}px`,borderRadius:'999px',whiteSpace:'nowrap',boxShadow:'0 14px 40px rgba(37,99,235,.6)'},'meridianinterface.com');
  const ring=el('div',{left:0,top:0,width:'120px',height:'120px',borderRadius:'50%',border:'3px solid #93c5fd',opacity:0});

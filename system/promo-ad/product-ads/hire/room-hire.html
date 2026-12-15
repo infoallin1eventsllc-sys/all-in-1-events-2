@@ -1,0 +1,334 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Meridian hiring portal ad</title>
+<style>
+/* IDEA  a phone filming a monitor in a dark room: an inbox drowns in applications, the swarm turns every email into a card
+         on the real Meridian Hire board, a candidate applies on a phone and lands on it, You move two cards, every step is recorded
+   COLOUR near-black room, the board's own light theme, Meridian blue #2563eb as the one accent; builder colours only on cursors
+   TYPE  JetBrains Mono for the terminal line (the genre), the board keeps its own type (Geist)
+   MOTION typewriter captions, pop-in parts, count-up numbers, line-draw to the receiving software (four, each with a job)
+   Everything on the monitor after the inbox is the real product: the apply, both stage moves and the record are real API calls. */
+@font-face{font-family:"Mono";src:url(/roomfonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;overflow:hidden;background:#030509}
+#panel{position:absolute;left:0;top:0;overflow:hidden;perspective:1500px;background:radial-gradient(120% 90% at 50% 45%,#0a1020 0%,#04060c 55%,#010204 100%)}
+#spill{position:absolute;left:50%;top:50%;width:1500px;height:1000px;margin:-500px 0 0 -750px;background:radial-gradient(closest-side,rgba(59,110,246,.22),rgba(59,110,246,0) 70%);pointer-events:none}
+#mon{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
+#bezel{position:absolute;inset:-16px;border-radius:16px;background:#07080b;box-shadow:0 0 0 1px #1b1e26,0 0 140px 30px rgba(110,150,255,.30),0 60px 120px rgba(0,0,0,.8)}
+#app{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;background:#f4f5f7;border-radius:3px}
+#glass{position:absolute;inset:0;border-radius:3px;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.085) 0%,rgba(255,255,255,0) 34%),repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,rgba(0,0,0,0) 1px 3px)}
+#off{position:absolute;inset:0;background:#020306;border-radius:3px;pointer-events:none}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(110% 85% at 50% 48%,rgba(0,0,0,0) 52%,rgba(0,0,0,.72) 100%)}
+#dim{position:absolute;inset:0;pointer-events:none;background:#02040a;opacity:0}
+#phone{position:absolute;left:0;top:0;width:390px;height:800px;transform-origin:50% 50%;opacity:0}
+#pbez{position:absolute;inset:-13px;border-radius:56px;background:#0b0d12;box-shadow:0 0 0 1.5px #2a2f3c,0 0 0 3px #05060a,0 40px 90px rgba(0,0,0,.75),0 0 90px 10px rgba(110,150,255,.22)}
+#apply{position:absolute;left:0;top:0;width:390px;height:800px;border:0;background:#f4f5f7;border-radius:44px}
+#notch{position:absolute;left:50%;top:9px;width:104px;height:26px;margin-left:-52px;border-radius:14px;background:#05060a}
+#pglass{position:absolute;inset:0;border-radius:44px;pointer-events:none;background:linear-gradient(122deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 30%)}
+#tap{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(37,99,235,.28);box-shadow:0 0 0 2px rgba(37,99,235,.7);opacity:0}
+#kbd{position:absolute;left:0;overflow:hidden;background:#020305;perspective:1100px}
+#keys{position:absolute;left:50%;top:0;transform-origin:50% 0}
+.kr{display:flex;gap:9px;margin-bottom:9px}
+.k{height:74px;width:74px;flex:none;border-radius:9px;background:linear-gradient(180deg,#14161c,#090a0e);display:grid;place-items:center;font:600 21px/1 "Mono",monospace;color:#fff;position:relative}
+#kshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,3,5,.8) 0%,rgba(2,3,5,.12) 26%,rgba(2,3,5,0) 70%,rgba(2,3,5,.45) 100%)}
+#term{position:absolute;border-radius:14px;background:rgba(7,11,22,.94);box-shadow:0 0 0 1px #1c2740,0 24px 60px rgba(0,0,0,.6);font-family:"Mono",monospace}
+#term .bar{position:absolute;left:0;right:0;top:0;height:30px;border-bottom:1px solid #152038}
+#term .bar i{position:absolute;top:10px;width:10px;height:10px;border-radius:5px}
+#term .bar span{position:absolute;left:0;right:0;top:7px;text-align:center;font:500 14px/16px "Mono",monospace;color:#5d6f93;letter-spacing:.04em}
+#line{position:absolute;left:26px;right:22px;top:46px;font-weight:700;color:#e8efff;letter-spacing:.01em;text-transform:uppercase;white-space:pre-wrap}
+#line b{color:#5aa2ff;font-weight:700}
+#line u{text-decoration:none;display:inline-block;background:#5aa2ff;vertical-align:-0.12em;margin-left:.18em}
+#grain{position:absolute;inset:-60px;pointer-events:none;opacity:.075;mix-blend-mode:screen}
+</style></head><body>
+<div id="stage">
+ <div id="panel"><div id="spill"></div>
+  <div id="mon"><div id="bezel"></div><iframe id="app" src="/index.html" scrolling="no"></iframe><div id="glass"></div><div id="off"></div></div>
+  <div id="vig"></div><div id="dim"></div>
+  <div id="phone"><div id="pbez"></div><iframe id="apply" scrolling="no"></iframe><div id="notch"></div><div id="pglass"></div><div id="tap"></div></div>
+ </div>
+ <div id="kbd"><div id="keys"></div><div id="kshade"></div></div>
+ <div id="term"><div class="bar"><i style="left:14px;background:#ff5f57"></i><i style="left:30px;background:#febc2e"></i><i style="left:46px;background:#28c840"></i><span>meridian://hiring-portal</span></div><div id="line"></div></div>
+ <div id="grain"></div>
+</div>
+<script>
+const FMT=(location.hash.match(/fmt=([\w]+)/)||[])[1]||'9x16';const INK='#2563eb';
+const F={'9x16':{W:1080,H:1920,PH:1012,term:[56,1046,968,186,40],kb:[1250,670,1.5],zf:1,zm:1},
+         '4x5':{W:1080,H:1350,PH:852,term:[56,872,968,168,38],kb:[1054,296,1.0],zf:.87,zm:1},
+         '1x1':{W:1080,H:1080,PH:694,term:[50,708,980,150,35],kb:[870,210,.9],zf:.72,zm:1},
+         '16x9':{W:1920,H:1080,PH:806,term:[380,826,1160,150,37],kb:[806,274,1.5],zf:1.02,zm:.82}}[FMT];
+const $=id=>document.getElementById(id);
+const stage=$('stage'),panel=$('panel'),mon=$('mon'),term=$('term'),kbd=$('kbd'),line=$('line'),phone=$('phone');
+stage.style.width=F.W+'px';stage.style.height=F.H+'px';panel.style.width=F.W+'px';panel.style.height=F.PH+'px';
+term.style.left=F.term[0]+'px';term.style.top=F.term[1]+'px';term.style.width=F.term[2]+'px';term.style.height=F.term[3]+'px';
+line.style.fontSize=F.term[4]+'px';line.style.lineHeight=Math.round(F.term[4]*1.28)+'px';
+kbd.style.top=F.kb[0]+'px';kbd.style.width=F.W+'px';kbd.style.height=F.kb[1]+'px';
+$('grain').style.backgroundImage="url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>\")";
+
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+let seed=11;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
+const nz=(t,a,b,c)=>Math.sin(t*a+b)*.6+Math.sin(t*a*2.3+c)*.4;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const until=async(fn,ms=15000)=>{const t0=Date.now();while(Date.now()-t0<ms){try{if(fn())return true}catch(e){}await sleep(60)}return false};
+
+/* ---------------- script: Sarah's lines (hiring-staffing.mp3), typed as captions ---------------- */
+const CAPS=[[0.12,1.5,'You posted the job.'],[1.6,4.85,'Now 80 applications are sitting in your inbox.'],[5.5,7.05,'Meet your hiring portal.'],
+ [7.38,9.88,'Candidates apply from your own careers page,'],[9.97,12.35,'and every one lands on one board,'],[12.46,14.75,'from applied to interview to hired.'],
+ [15.06,16.4,'Each step is saved'],[16.4,18.95,'and sent to the software you already use.'],[19.54,23.2,'Every applicant, every step, in one place.']];
+const CUES=[];const cue=(t,n,g)=>CUES.push([+t.toFixed(3),n,g]);
+CAPS.forEach(c=>{c.dur=Math.min(c[1]-c[0]-.4,c[2].length*.042);for(let s=0;s<c.dur-.15;s+=1)cue(c[0]+s,'type',-15)});
+/* the moments of the story, in ad seconds */
+const T={build:4.75,built:6.95,phoneIn:6.95,type:7.55,file:8.5,scroll:8.62,consent:9.02,submit:9.27,phoneOut:9.88,land:10.35,
+ grab1:12.4,drop1:13.2,grab2:13.62,drop2:14.3,feed:15.0,rows:15.3,chips:16.75,wide:19.0};
+const WHO={first:'Dana',last:'Whitaker',email:'dana.whitaker@example.com',job:/Recruiting Coordinator/};
+
+/* ---------------- keyboard ---------------- */
+const ROWS=['`1234567890-=','QWERTYUIOP[]','ASDFGHJKL;\'','ZXCVBNM,./'];const KEY={};const KALL=[];
+{const keys=$('keys');const mk=(row,ch,w)=>{const d=document.createElement('div');d.className='k';d.textContent=ch;if(w)d.style.width=w+'px';row.appendChild(d);KALL.push(d);if(ch.length===1)KEY[ch]=d;return d};
+ ROWS.forEach((r,i)=>{const row=document.createElement('div');row.className='kr';keys.appendChild(row);
+  mk(row,['','tab','caps','shift'][i],[0,112,136,176][i]||74).style.fontSize='15px';[...r].forEach(ch=>mk(row,ch));mk(row,['del','\\','enter','shift'][i],[150,112,171,214][i]).style.fontSize='15px'});
+ const row=document.createElement('div');row.className='kr';keys.appendChild(row);['ctrl','opt','cmd'].forEach(x=>mk(row,x,96).style.fontSize='15px');KEY[' ']=mk(row,'',520);['cmd','opt'].forEach(x=>mk(row,x,96).style.fontSize='15px');mk(row,'‹',74);mk(row,'›',74);
+ KALL.forEach(k=>{const r=k.getBoundingClientRect();k._x=r.left+r.width/2});
+ const kw=keys.getBoundingClientRect().width;keys.style.marginLeft=(-kw/2)+'px';
+ keys.style.transform=`translateY(${F.kb[1]*.05}px) scale(${F.kb[2]}) rotateX(36deg) rotateZ(-5deg)`;}
+const PRESS=[];CAPS.forEach(c=>{[...c[2].toUpperCase()].forEach((ch,i)=>{const k=KEY[ch];if(k)PRESS.push([c[0]+c.dur*(i/c[2].length),k])})});
+
+/* ---------------- camera: [t, cx, cy, zoom, rotY, rotX, rotZ] in monitor pixels; close shots are filled in by setup ---------------- */
+let CAM=[[0,640,400,.95,-15,6,-1.2],[30,640,400,.95,-15,6,-1.2]];
+function cam(t){let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const a=CAM[i],b=CAM[i+1],k=io((t-a[0])/(b[0]-a[0]));return a.map((v,j)=>lerp(v,b[j],k))}
+let SCR=[[0,0],[30,0]];
+function scr(t){let i=0;while(i<SCR.length-2&&t>SCR[i+1][0])i++;const a=SCR[i],b=SCR[i+1];return Math.round(lerp(a[1],b[1],io((t-a[0])/(b[0]-a[0]))))}
+
+/* ---------------- the board (real product) and what the swarm builds ---------------- */
+const BUILD=['Careers page','Applications','Pipeline board','Stage history','Webhooks'];   // the parts of the portal, one lead cursor each
+const AG=BUILD.map((n,i)=>['',n,['#5b8def','#9b7bf0','#3ecf8e','#f08a4b','#ec6aa8'][i]]);
+const NC=38;let YOU,GRID,D,WN,AD,AW,ST,OV,EV=[],CUR=[],HUD,HUDT,TOTAL=0,INB={},GH=null,CHIP={},RING,SY1=0,SY2=0,P={};
+const NS='http://www.w3.org/2000/svg';
+const mk=(tag,css,txt,parent)=>{const e=D.createElement(tag);Object.assign(e.style,css||{});if(txt!=null)e.textContent=txt;(parent||OV).appendChild(e);return e};
+function pointer(col,w,h,tagText,dark){const g=mk('div',{position:'absolute',left:0,top:0,willChange:'transform',opacity:0});
+ const s=D.createElementNS(NS,'svg');s.setAttribute('width',w);s.setAttribute('height',h);s.setAttribute('viewBox','0 0 15 21');const p=D.createElementNS(NS,'path');p.setAttribute('d','M1 1 L1 17.5 L5.4 13.6 L8.3 20 L10.8 18.9 L8 12.6 L14 12.6 Z');p.setAttribute('fill',col);p.setAttribute('stroke','#fff');p.setAttribute('stroke-width','1.3');p.setAttribute('stroke-linejoin','round');s.appendChild(p);g.appendChild(s);
+ let tag=null;if(tagText)tag=mk('span',{position:'absolute',left:(w-4)+'px',top:(h-6)+'px',background:col,color:'#fff',font:'600 11px/1 Geist,system-ui,sans-serif',padding:'4px 7px',borderRadius:'4px 9px 9px 9px',whiteSpace:'nowrap',boxShadow:'0 2px 8px rgba(0,0,0,.35)'},tagText,g);return {g,tag}}
+
+async function setup(){
+ const fr=$('app');D=fr.contentDocument;WN=fr.contentWindow;const q=s=>D.querySelector(s),qa=s=>[...D.querySelectorAll(s)];
+ // open a private demo company with sample data if this browser has none, and wait for the board
+ await until(()=>!q('#welcome').hidden||!q('#board-view').hidden);
+ if(!q('#welcome').hidden)q('#start').click();
+ if(!await until(()=>qa('#board .card').length>5&&q('#feed li'),25000))throw new Error('the board did not load');
+ ST=WN.eval('state');await until(()=>!q('#board').classList.contains('loading'));
+ const ss=new WN.CSSStyleSheet();ss.replaceSync('*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}html{scrollbar-width:none}::-webkit-scrollbar{display:none}'+
+  '#guide,#guide-show,#expires,#restart,footer,.topbar a.hide-phone{display:none!important}.toast{z-index:999999!important}.layout > aside .feed{columns:auto!important}');D.adoptedStyleSheets=[...D.adoptedStyleSheets,ss];
+ // the candidate's side: the real apply page of one job, on a phone
+ const job=ST.jobs.find(j=>WHO.job.test(j.title))||ST.jobs[0];P.job=job;
+ const af=$('apply');await new Promise(r=>{af.addEventListener('load',r,{once:true});af.src='/apply/'+job.id});AD=af.contentDocument;AW=af.contentWindow;
+ if(!await until(()=>!AD.getElementById('apply-form').hidden,15000))throw new Error('the apply page did not load');
+ const s2=new AW.CSSStyleSheet();s2.replaceSync('*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}html{scrollbar-width:none}::-webkit-scrollbar{display:none}#demo-note,#done-demo,#job-meta{display:none!important}.topbar{padding-top:44px!important}');AD.adoptedStyleSheets=[...AD.adoptedStyleSheets,s2];
+ await sleep(300);WN.scrollTo(0,0);
+ const top=el=>el.getBoundingClientRect().top+WN.scrollY,mx=Math.max(0,D.documentElement.scrollHeight-800);
+ SY1=Math.min(mx,Math.round(top(q('#kpis'))-74));   // the summary numbers sit just under the board's own top bar
+ SCR=[[0,0],[9.55,0],[10.1,SY1],[14.75,SY1],[15.35,SY1],[30,SY1]];   // the record scene sets its own scroll once the page has grown
+ OV=D.createElement('div');Object.assign(OV.style,{position:'fixed',left:0,top:0,width:'1280px',height:'800px',zIndex:99999,pointerEvents:'none',overflow:'hidden',fontFamily:'Geist,system-ui,sans-serif'});D.body.appendChild(OV);
+ GRID=mk('div',{position:'absolute',inset:0,backgroundImage:'radial-gradient(rgba(15,30,70,.22) 1.1px,transparent 1.4px)',backgroundSize:'24px 24px'});
+ const add=(el,t,o={})=>{if(!el)return;const r=el.getBoundingClientRect();if(r.width<2||r.height<2)return;el.style.visibility='hidden';EV.push(Object.assign({el,t,x:r.left,y:r.top+WN.scrollY,w:r.width,h:r.height,box:false},o))};
+ const spread=(els,a,b,o)=>els.forEach((el,i)=>add(el,lerp(a,b,els.length>1?i/(els.length-1):0)+(rnd()-.5)*.04,o));
+ const B=T.build;
+ add(q('.topbar'),B+.02,{box:true});add(q('.summary'),B+.1,{box:true,quiet:true});add(q('.filters'),B+.16,{box:true});
+ spread([q('.brand img'),q('.brand-name'),q('.brand-product'),q('#sample-pill'),q('.topbar a.btn')],B+.2,B+.6);
+ add(q('#company-name'),B+.4);
+ spread([q('#add'),q('#apply-links'),q('#job-filter'),q('#search'),q('#clear'),q('#export'),q('#readout')],B+.35,B+.85);
+ add(q('#kpis'),B+.5,{box:true});
+ qa('#kpis .kpi').forEach((k,i)=>{add(k.querySelector('.label'),B+.7+i*.1);add(k.querySelector('.value'),B+.82+i*.1,{count:1});add(k.querySelector('.note'),B+1.05+i*.08)});
+ cue(B+.85,'count',-10);
+ add(q('.board-wrap'),B+.62,{box:true});
+ qa('#board .col').forEach((c,i)=>{add(c.querySelector('.col-head span'),B+.82+i*.05);add(c.querySelector('.count'),B+1.9+i*.03,{tiny:true})});
+ // every seeded card arrives as an email from the inbox: card k is inbox row 79-k
+ const cards=qa('#board .card');P.cards0=cards.length;
+ cards.forEach((c,k)=>add(c,B+.95+k*.055+(rnd()-.5)*.03,{fly:79-k}));
+ for(let k=0;k<cards.length;k+=3)cue(B+.95+k*.055,'pop',-13);
+ EV.sort((a,b)=>a.t-b.t);TOTAL=EV.length;
+ EV.filter(e=>e.count).forEach(e=>{e.txt=e.el.textContent;e.num=parseFloat(e.txt)||0});
+ /* ---- the inbox of the hook (an illustration: a plain mail client, no real brand) ---- */
+ const FN=['Avery','Jordan','Riley','Casey','Morgan','Quinn','Harper','Rowan','Emery','Skyler','Devon','Reese','Tatum','Sawyer','Blake','Kendall','Marlow','Lennox','Arden','Sloane'],LN=['Hale','Brooks','Nguyen','Okafor','Lindqvist','Moreno','Tanaka','Abbott','Rivera','Castell','Ward','Ibarra','Fenn','Mercer','Quaye','Soto','Vance','Larkin','Dube','Yoon'];
+ const JT=ST.jobs.map(j=>j.title);
+ INB.bg=mk('div',{position:'absolute',inset:0,background:'#fff'});
+ INB.side=mk('div',{position:'absolute',left:0,top:0,width:'232px',height:'800px',background:'#f3f5f9',borderRight:'1px solid #e3e7ee'});
+ mk('div',{position:'absolute',left:'26px',top:'28px',font:'700 22px/1 Geist,sans-serif',color:'#0f172a',letterSpacing:'-.01em'},'Mail',INB.side);
+ ['Inbox','Starred','Sent','Drafts','Archive'].forEach((n,i)=>{const it=mk('div',{position:'absolute',left:'14px',top:(84+i*46)+'px',width:'204px',height:'38px',borderRadius:'9px',background:i?'transparent':'#dbe6ff',font:(i?'500':'650')+' 15px/38px Geist,sans-serif',color:i?'#475569':'#0f172a',paddingLeft:'14px',boxSizing:'border-box'},n,INB.side);
+  if(!i)INB.badge=mk('span',{position:'absolute',right:'10px',top:'8px',minWidth:'30px',height:'22px',borderRadius:'11px',background:INK,color:'#fff',font:'700 13px/22px Geist,sans-serif',textAlign:'center',padding:'0 6px',boxSizing:'border-box',fontVariantNumeric:'tabular-nums'},'0',it)});
+ INB.head=mk('div',{position:'absolute',left:'232px',top:0,width:'1048px',height:'96px',background:'#fff',borderBottom:'1px solid #e3e7ee'});
+ INB.big=mk('div',{position:'absolute',left:'26px',top:'17px',width:'96px',font:'700 60px/1 Geist,sans-serif',color:INK,letterSpacing:'-.03em',fontVariantNumeric:'tabular-nums',textAlign:'right'},'0',INB.head);
+ mk('div',{position:'absolute',left:'140px',top:'22px',font:'700 26px/1 Geist,sans-serif',color:'#0f172a',letterSpacing:'-.015em'},'unread in your inbox',INB.head);
+ INB.sub=mk('div',{position:'absolute',left:'140px',top:'58px',font:'500 15px/1 Geist,sans-serif',color:'#64748b'},'Every one of them is a job application.',INB.head);
+ INB.list=mk('div',{position:'absolute',left:'232px',top:'97px',width:'1048px',height:'703px',overflow:'hidden'});
+ const rowIn=(name,jobT,when,par,css)=>{const r=mk('div',Object.assign({position:'absolute',left:0,top:0,width:'1048px',height:'58px',background:'#fff',borderBottom:'1px solid #eef1f5',boxSizing:'border-box',willChange:'transform'},css||{}),null,par);
+  mk('i',{position:'absolute',left:'24px',top:'24px',width:'9px',height:'9px',borderRadius:'5px',background:INK},null,r);
+  mk('b',{position:'absolute',left:'46px',top:'19px',width:'200px',font:'650 15.5px/20px Geist,sans-serif',color:'#0f172a',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'},name,r);
+  const s=mk('span',{position:'absolute',left:'262px',top:'19px',width:'660px',font:'600 15.5px/20px Geist,sans-serif',color:'#0f172a',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'},'Application: '+jobT,r);
+  mk('em',{font:'400 15px/20px Geist,sans-serif',color:'#64748b',fontStyle:'normal'},'  ·  Résumé attached. I would love to talk about this role.',s);
+  mk('time',{position:'absolute',right:'28px',top:'20px',font:'500 13px/18px Geist,sans-serif',color:'#64748b'},when,r);return r};
+ INB.rows=[];const seeded=cards.map(c=>[c.querySelector('.name').textContent,c.querySelector('.job').textContent]);
+ for(let i=0;i<80;i++){const k=79-i;const nm=k<seeded.length?seeded[k]:[FN[(i*7+3)%20]+' '+LN[(i*11+5)%20],JT[i%JT.length]];
+  INB.rows.push({el:rowIn(nm[0],nm[1],i>76?'now':Math.max(1,Math.round((79-i)*.7))+' min',INB.list),nm,at:.22+4.2*Math.pow((i+1)/80,1/1.7)})}
+ for(let i=0;i<80;i+=5)cue(INB.rows[i].at,'pop',-16);cue(1.7,'count',-12);cue(3.0,'count',-11);
+ // ghosts: the email that becomes a card
+ EV.filter(e=>e.fly!=null).forEach(e=>{const r=INB.rows[e.fly];e.ghost=rowIn(r.nm[0],r.nm[1],'',OV,{display:'none',borderRadius:'10px',border:'1px solid #dfe4ec',boxShadow:'0 10px 26px rgba(15,23,42,.16)',transformOrigin:'0 0',overflow:'hidden'})});
+ // selection outlines
+ EV.forEach(e=>{const s=mk('div',{position:'absolute',boxSizing:'border-box',border:(e.box?'1.5px dashed ':'1.5px solid ')+INK,borderRadius:e.box?'10px':'3px',display:'none'});
+  if(!e.tiny&&e.fly==null){[[0,0],[1,0],[0,1],[1,1]].forEach(([hx,hy])=>{mk('i',{position:'absolute',width:'6px',height:'6px',background:'#fff',border:'1.5px solid '+INK,boxSizing:'border-box',left:hx?'calc(100% - 3px)':'-4px',top:hy?'calc(100% - 3px)':'-4px'},null,s)})}
+  if(e.box&&!e.quiet)mk('b',{position:'absolute',left:'50%',top:'100%',transform:'translate(-50%,6px)',background:'#3b82f6',color:'#fff',font:'600 10px/1 ui-monospace,monospace',padding:'3px 6px',borderRadius:'3px',whiteSpace:'nowrap'},Math.round(e.w)+' × '+Math.round(e.h),s);
+  e.sel=s});
+ // the swarm: five lead cursors (one per part of the portal) and helpers
+ for(let i=0;i<NC;i++){const a=AG[i%5],lead=i<5;const {g,tag}=pointer(a[2],lead?20:15,lead?26:20,lead?a[1]:null);
+  const born=lead?3.55+i*.2:T.build-.12+rnd()*.3;const hx=lead?[150,1060,300,930,640][i]:120+rnd()*1040,hy=lead?[150,170,610,640,90][i]:120+rnd()*600;
+  CUR.push({g,tag,lead,i,kf:[[born,hx,hy]],free:T.build-.1,ph:rnd()*6,born,hx,hy})}
+ for(let i=0;i<5;i++)cue(3.55+i*.2,'pop',-9);cue(T.build-.05,'whoosh',-10);cue(T.build+1.0,'whoosh',-13);
+ EV.forEach(e=>{const vy=e.y;const tx=Math.min(1262,e.x+e.w+1),ty=Math.min(782,vy+e.h+1);let best=null,bs=1e9;
+  CUR.forEach(c=>{const last=c.kf[c.kf.length-1];const dist=Math.hypot(last[1]-tx,last[2]-ty);const s=Math.max(0,c.free-(e.t-.3))*900+dist+rnd()*60+(e.fly!=null&&c.lead?400:0);if(s<bs){bs=s;best=c}});
+  if(e.fly!=null){const ry=97+(79-e.fly)*58+30;best.kf.push([e.t-.42,Math.min(1240,300+rnd()*500),Math.min(790,ry)])}
+  best.kf.push([e.t,tx,ty]);best.free=e.t+.06;e.c=best});
+ CUR.forEach(c=>{const last=c.kf[c.kf.length-1];c.kf.push([Math.max(last[0]+.15,T.built-.05),last[1],last[2]],[T.built+.55,last[1]+(rnd()-.5)*500,last[2]+(rnd()<.5?-560:560)])});
+ // You
+ {const {g}=pointer('#111827',22,29,'You');g.lastChild.style.font='600 12px/1 Geist,system-ui,sans-serif';YOU={g,pos:[700,372]}}
+ // the card you drag, the ring that marks a card that just arrived, the receiving software
+ RING=mk('div',{position:'absolute',border:'2px solid '+INK,borderRadius:'12px',boxShadow:'0 0 0 5px rgba(37,99,235,.18)',display:'none'});
+ CHIP.wrap=mk('div',{position:'absolute',inset:0,display:'none'});CHIP.svg=D.createElementNS(NS,'svg');CHIP.svg.setAttribute('width',1280);CHIP.svg.setAttribute('height',800);Object.assign(CHIP.svg.style,{position:'absolute',left:0,top:0});CHIP.wrap.appendChild(CHIP.svg);
+ CHIP.items=['Your CRM','Your HR system','Your team chat'].map(n=>{const c=mk('div',{position:'absolute',height:'34px',padding:'0 13px 0 34px',borderRadius:'17px',background:'#fff',border:'1.5px solid '+INK,font:'600 13.5px/31px Geist,sans-serif',color:'#0f172a',whiteSpace:'nowrap',boxShadow:'0 6px 18px rgba(37,99,235,.18)',boxSizing:'border-box'},n,CHIP.wrap);
+  const tick=mk('i',{position:'absolute',left:'9px',top:'7px',width:'17px',height:'17px',borderRadius:'9px',background:'#15803d',color:'#fff',font:'700 11px/17px Geist,sans-serif',textAlign:'center',fontStyle:'normal'},'✓',c);
+  const p=D.createElementNS(NS,'path');p.setAttribute('fill','none');p.setAttribute('stroke',INK);p.setAttribute('stroke-width','2');p.setAttribute('stroke-linecap','round');CHIP.svg.appendChild(p);return {c,tick,p}});
+ CHIP.cap=mk('div',{position:'absolute',font:'600 11px/1 Geist,sans-serif',color:'#64748b',letterSpacing:'.09em',textTransform:'uppercase',whiteSpace:'nowrap'},'Sent, signed, to',CHIP.wrap);
+ // HUD
+ HUD=mk('div',{position:'absolute',left:'50%',bottom:'22px',transform:'translateX(-50%)',background:'rgba(10,16,34,.94)',color:'#fff',font:'600 13px/1 Geist,system-ui,sans-serif',padding:'10px 16px',borderRadius:'10px',boxShadow:'0 10px 30px rgba(0,0,0,.45)',display:'flex',gap:'10px',alignItems:'center',whiteSpace:'nowrap',opacity:0});
+ const dots=mk('span',{display:'flex'},null,HUD);AG.forEach((a,i)=>mk('i',{width:'11px',height:'11px',borderRadius:'6px',background:a[2],marginLeft:i?'-3px':0,border:'1.5px solid #fff'},null,dots));HUDT=mk('span',{},'',HUD);
+ // camera: wide on the inbox, the build, back for the phone, then close shots found from the real layout
+ const r0=q('#board .col').getBoundingClientRect();const cy1=r0.top+WN.scrollY-SY1+120;P.cy1=cy1;
+ const Z=F.zm;
+ CAM=[[0,590,400,.96,-15,6,-1.2],[1.5,596,340,1.05,-12,5,-.9],[4.5,604,360,1.02,-12,5,-.8],[5.6,640,400,.96,-13,6,-1],[6.9,640,408,1.0,-12,5,-.9],
+  [7.5,640,400,.9,-9,4,-.5],[9.7,640,400,.9,-9,4,-.5],[10.3,300,cy1,1.5*Z,-7,4,.2],[12.0,315,cy1+8,1.58*Z,-7,4,.2],[12.4,380,cy1+4,1.42*Z,-7,4,.1],[13.3,400,cy1+4,1.46*Z,-7,4,.1],
+  [13.65,800,cy1+4,1.46*Z,-9,4,.3],[14.7,820,cy1+4,1.52*Z,-9,4,.3],[15.3,330,400,1.6*Z,-6,4,.2],[18.85,348,410,1.68*Z,-6,4,.2],[19.6,575,400,.95,-12,5,-.8],[23.4,575,404,1.02,-10,5,-.6]];
+ [5.55,7.0,10.2,12.35,13.55,15.1,19.1].forEach(t=>cue(t,'whoosh',-12));
+ cue(T.submit,'pop',-8);cue(T.land,'hit',-12);cue(T.land+.05,'shine',-12);cue(T.drop1,'pop',-7);cue(T.drop2,'pop',-7);cue(T.drop2+.05,'shine',-11);
+ for(let i=0;i<6;i++)cue(T.rows+i*.14,'pop',-13);for(let i=0;i<3;i++)cue(T.chips+.35+i*.28,'shine',-13);
+ window.CUES=CUES;window.DUR=23.0;window.READY=true;
+}
+function cpos(c,t){const k=c.kf;if(t<=k[0][0])return [k[0][1],k[0][2]];let i=0;while(i<k.length-2&&t>k[i+1][0])i++;const a=k[i],b=k[i+1];if(t>=b[0])return [b[1],b[2]];
+ const start=Math.max(a[0]+.04,b[0]-.42);const u=io((t-start)/(b[0]-start));const mx=(a[1]+b[1])/2+(b[2]-a[2])*.12,my=(a[2]+b[2])/2-(b[1]-a[1])*.12;
+ return [(1-u)*(1-u)*a[1]+2*(1-u)*u*mx+u*u*b[1],(1-u)*(1-u)*a[2]+2*(1-u)*u*my+u*u*b[2]]}
+const rc=el=>{const r=el.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height,cx:r.left+r.width/2,cy:r.top+r.height/2}};
+const cardOf=name=>[...D.querySelectorAll('#board .card')].find(c=>c.querySelector('.name').textContent===name);
+const colOf=stage=>D.querySelector('#board .col[data-stage="'+stage+'"]');
+
+/* ---------------- the real actions (each runs once, in order, and is finished before its frame is taken) ---------------- */
+async function act(t){
+ const g=id=>AD.getElementById(id),form=g('apply-form');
+ if(t>=T.submit&&!P.sub){P.sub=1;form.elements.first_name.value=WHO.first;form.elements.last_name.value=WHO.last;form.elements.email.value=WHO.email;form.elements.consent.checked=true;attach(form);
+  form.requestSubmit();if(!await until(()=>!g('done').hidden,20000))throw new Error('the application was not accepted: '+(g('errors')?g('errors').textContent:''));
+  P.done=g('done-title').textContent}
+ if(t>=T.land&&!P.land){P.land=1;await WN.loadApps();await until(()=>cardOf(WHO.first+' '+WHO.last),8000);P.app1=ST.apps.find(a=>a.candidate.first_name===WHO.first&&a.candidate.last_name===WHO.last);
+  if(!P.app1)throw new Error('the new application is not on the board');P.offer=ST.apps.filter(a=>a.stage==='offer').sort((a,b)=>new Date(b.stage_changed_at)-new Date(a.stage_changed_at))[0];P.name2=P.offer.candidate.first_name+' '+P.offer.candidate.last_name}
+ if(t>=T.drop1&&!P.d1){P.d1=1;if(!await WN.moveStage(P.app1,'interview'))throw new Error('move 1 was refused');P.toast1=D.getElementById('toast').textContent}
+ if(t>=T.drop2&&!P.d2){P.d2=1;if(!await WN.moveStage(P.offer,'hired'))throw new Error('move 2 was refused');P.toast2=D.getElementById('toast').textContent}
+ if(t>=T.feed&&!P.feed){P.feed=1;const feed=D.getElementById('feed');await sleep(1100);   // let the board's own delayed refreshes finish first
+  // the webhooks are sent in the background: wait until the record shows all three delivered
+  for(let i=0;i<40;i++){await WN.loadActivity();if((feed.textContent.match(/delivered/g)||[]).length>=3&&/to Hired/.test(feed.textContent))break;await sleep(500)}
+  WN.loadActivity=async()=>{};   // the record is now fixed for the rest of the film
+  P.li=[...feed.children];P.li.forEach(li=>li.style.visibility='hidden');
+  const top=el=>el.getBoundingClientRect().top+WN.scrollY;SY2=Math.max(0,Math.min(D.documentElement.scrollHeight-800,Math.round(top(D.getElementById('activity-title'))-120)));
+  SCR=[[0,0],[9.55,0],[10.1,SY1],[14.75,SY1],[15.35,SY2],[18.95,SY2],[19.65,0],[30,0]];
+  WN.scrollTo(0,SY2);const a=rc(D.getElementById('activity-title')),l0=rc(P.li[0]),lN=rc(P.li[Math.min(P.li.length-1,8)]);
+  const cyF=(a.y+lN.y+lN.h)/2,cxF=l0.x+310;const hv=Math.min(400,F.PH/(1.6*F.zm*F.zf)/2);const cyc=Math.max(hv,Math.min(800-hv,cyF));CAM.forEach(k=>{if(k[0]===15.3){k[1]=cxF;k[2]=cyc}if(k[0]===18.85){k[1]=cxF+16;k[2]=cyc+8}});
+  // where the three webhook lines are, and the chips beside them
+  P.hooks=P.li.filter(li=>/Webhook sent/.test(li.textContent)).slice(0,3);
+  P.chipX=l0.x+470;CHIP.items.forEach((it,i)=>{const h=P.hooks[i]||P.li[i*2];const r=rc(h.querySelector('.what')||h);it.y=r.cy;it.x0=Math.min(r.x+r.w+12,P.chipX-60);it.c.style.left=P.chipX+'px';it.c.style.top=(r.cy-17)+'px';
+   it.p.setAttribute('d',`M${it.x0} ${r.cy} L${P.chipX-6} ${r.cy}`);it.L=P.chipX-6-it.x0;it.p.style.strokeDasharray=it.L;});
+  CHIP.cap.style.left=P.chipX+'px';CHIP.cap.style.top=(Math.min(...CHIP.items.map(i=>i.y))-44)+'px'}
+}
+function attach(form){if(P.file)return;P.file=1;const pdf='%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n';
+ const f=new AW.File([pdf],'Dana-Whitaker-resume.pdf',{type:'application/pdf'});const dt=new AW.DataTransfer();dt.items.add(f);form.elements.resume.files=dt.files}
+
+window.renderAd=async function(t){try{await act(t);draw(t)}catch(e){window.ERR=String(e.stack||e)}};
+function draw(t){
+ const q=s=>D.querySelector(s);
+ /* ---- board scroll, swarm build ---- */
+ const sy=scr(t);WN.scrollTo(0,sy);let placed=0;
+ for(const e of EV){const d=t-e.t;if(d>=0)placed++;if(P.land){e.sel.style.display='none';if(e.ghost)e.ghost.style.display='none';continue}
+  if(e.ghost){const g=e.ghost,k=(d+.42)/.42;if(k>0&&k<1){const u=io(k),fy=97+(79-e.fly)*58;
+    Object.assign(g.style,{display:'block',opacity:1-ez((k-.78)/.22),width:lerp(1048,e.w,u).toFixed(1)+'px',height:lerp(58,e.h,u).toFixed(1)+'px',transform:`translate(${lerp(232,e.x,u).toFixed(1)}px,${lerp(fy,e.y-sy,u).toFixed(1)}px)`})}else g.style.display='none'}
+  if(d<-.3){if(e.on){e.el.style.visibility='hidden';e.on=0}e.sel.style.display='none';continue}
+  if(d>=0&&!e.on){e.el.style.visibility='visible';e.on=1}if(d<0&&e.on){e.el.style.visibility='hidden';e.on=0}
+  if(d>=0&&d<.3){e.el.style.opacity=ez(d/.16);if(!e.box&&!e.tiny)e.el.style.scale=lerp(.9,1,back(d/.26));e.fin=0}else if(d>=.3&&!e.fin){e.el.style.opacity='';e.el.style.scale='';e.fin=1}
+  if(e.count){const k=ez(d/.7);e.el.textContent=d>=.7?e.txt:String(Math.round(e.num*k))}
+  const life=e.box?.5:.3;if(d<life&&e.fly==null){const r=e.el.getBoundingClientRect();const g=e.box?ez((d+.3)/.3):1;Object.assign(e.sel.style,{display:'block',left:r.left+'px',top:r.top+'px',width:Math.max(4,r.width*g)+'px',height:Math.max(4,r.height*g)+'px',opacity:d<0?ez((d+.3)/.12):1-ez((d-(life-.2))/.2),background:d>=0&&d<.12?'rgba(37,99,235,'+(.2*(1-d/.12)).toFixed(3)+')':'transparent'})}else e.sel.style.display='none'}
+ /* ---- inbox ---- */
+ {const out=ez((t-T.build)/.75);const n=80*Math.pow(cl((t-.22)/4.2),1.7);const N=Math.min(80,Math.floor(n+.0001));
+  const vis=t<T.build+2.2;INB.bg.style.display=INB.side.style.display=INB.head.style.display=INB.list.style.display=vis?'block':'none';
+  if(vis){INB.bg.style.opacity=INB.side.style.opacity=INB.head.style.opacity=1-out;INB.badge.textContent=N;INB.big.textContent=N;
+   INB.rows.forEach((r,i)=>{const y=(n-1-i)*58;const ev=EV.find(e=>e.fly===i);const gone=ev?t>=ev.t-.42:t>=T.build+.1+(79-i)*.012;
+    if(i>=n||y>720||gone){r.el.style.display='none';return}r.el.style.display='block';r.el.style.transform=`translateY(${y.toFixed(1)}px)`;r.el.style.opacity=Math.min(1,(n-i)/.6)*(ev?1:1-out)})}}
+ /* ---- swarm cursors and HUD ---- */
+ for(const c of CUR){const a=t-c.born;if(a<0||t>T.built+.7){c.g.style.opacity=0;continue}const [x,y]=cpos(c,t);const jx=nz(t,1.3,c.ph,c.ph*2)*5,jy=nz(t,1.1,c.ph*3,c.ph)*5;
+  c.g.style.opacity=Math.min(1,a/.1)*(1-ez((t-T.built-.1)/.5));c.g.style.transform=`translate(${(x+jx).toFixed(1)}px,${(y+jy).toFixed(1)}px) scale(${back(a/.3).toFixed(3)})`;if(c.tag)c.tag.style.opacity=1-ez((t-T.build-1.5)/.3)}
+ GRID.style.opacity=(1-ez((t-T.built+.3)/.5));HUD.style.opacity=ez((t-T.build)/.3)*(1-ez((t-T.built-.35)/.35));HUDT.textContent=t<T.built-.1?`Hiring portal · ${placed} / ${TOTAL} parts placed`:'Hiring portal · live';
+ /* ---- the phone: a candidate applies on the real apply page ---- */
+ {const form=AD.getElementById('apply-form'),inn=cl((t-T.phoneIn)/.5),outp=cl((t-T.phoneOut)/.45);const ps=F.PH*.9/826;const yIn=lerp(F.PH+460*ps,F.PH/2,back(inn)*.0+ez(inn)),y=lerp(yIn,F.PH+470*ps,io(outp));
+  phone.style.opacity=t>=T.phoneIn&&t<T.phoneOut+.5?1:0;phone.style.transform=`translate(${F.W/2-195+nz(t,.9,2,4)*3}px,${y-400+nz(t,.8,5,1)*3}px) scale(${ps.toFixed(4)}) rotateZ(${(-2.2+nz(t,.5,1,3)*.5).toFixed(2)}deg)`;
+  $('dim').style.opacity=.55*Math.min(ez(inn),1-io(outp));
+  const typed=(s,a,d)=>s.slice(0,Math.round(s.length*cl((t-a)/d)));
+  const E=form?form.elements:null;if(!P.sub&&form){E.first_name.value=typed(WHO.first,T.type,.22);E.last_name.value=typed(WHO.last,T.type+.26,.28);E.email.value=typed(WHO.email,T.type+.58,.36);E.consent.checked=t>=T.consent;if(t>=T.file)attach(form)}
+  let tapAt=null,tapK=0;
+  if(!P.sub&&form){const fr=form.getBoundingClientRect().top+AW.scrollY;const sub=AD.getElementById('submit')||form.querySelector('button[type=submit],button:not([type])');
+   const mxs=Math.max(0,AD.documentElement.scrollHeight-800);const s0=Math.min(mxs,Math.max(0,fr-170)),rs=form.elements.resume.getBoundingClientRect().top+AW.scrollY,s1=Math.min(mxs,Math.max(s0,rs-430));
+   const sEnd=sub?Math.min(mxs,sub.getBoundingClientRect().top+AW.scrollY-600):mxs;
+   const sc=t<T.type-.05?lerp(0,s0,io((t-T.phoneIn-.3)/.3)):t<T.scroll?lerp(s0,s1,io((t-T.type-.5)/.4)):lerp(s1,sEnd,io((t-T.scroll)/.36));AW.scrollTo(0,Math.round(sc));
+   const at=(el)=>{const r=el.getBoundingClientRect();return [r.left+Math.min(r.width-30,r.width*.5),r.top+r.height/2]};
+   if(t>=T.type-.12&&t<T.type+.22){tapAt=at(E_(form,'first_name'));tapK=(t-T.type+.12)/.3}
+   else if(t>=T.file-.1&&t<T.file+.2){tapAt=at(form.elements.resume);tapK=(t-T.file+.1)/.3}
+   else if(t>=T.consent-.1&&t<T.consent+.13){const r=form.elements.consent.getBoundingClientRect();tapAt=[r.left+r.width/2,r.top+r.height/2];tapK=(t-T.consent+.1)/.23}
+   else if(sub&&t>=T.submit-.13){tapAt=at(sub);tapK=(t-T.submit+.13)/.25}}
+  else if(P.sub){AW.scrollTo(0,0)}
+  const tp=$('tap');if(tapAt){tp.style.opacity=Math.sin(cl(tapK)*Math.PI);tp.style.transform=`translate(${tapAt[0]}px,${tapAt[1]}px) scale(${lerp(1.25,.8,cl(tapK))})`}else tp.style.opacity=0}
+ /* ---- the new card lands, then You move two cards ---- */
+ RING.style.display='none';const tst=D.getElementById('toast');let toastTxt=null;
+ if(P.land){const c=cardOf(WHO.first+' '+WHO.last);const d=t-T.land;
+  if(c&&!P.d1){c.style.opacity=ez(d/.14);c.style.transform=d<.5?`translateY(${lerp(-20,0,back(d/.42)).toFixed(1)}px) scale(${lerp(1.08,1,ez(d/.4)).toFixed(3)})`:'';
+   const sib=[...c.parentNode.children].filter(x=>x!==c);const hh=c.getBoundingClientRect().height+8;sib.forEach(s=>{s.style.transform=d<.36?`translateY(${(-hh*(1-ez(d/.36))).toFixed(1)}px)`:''});
+   if(d<1.5){const r=rc(c);Object.assign(RING.style,{display:'block',left:(r.x-4)+'px',top:(r.y-4)+'px',width:(r.w+8)+'px',height:(r.h+8)+'px',opacity:Math.min(ez(d/.2),1-ez((d-1.1)/.4))})}}}
+ const drag=(g0,d0,name,stage,done,key)=>{   // grab at g0, drop at d0
+  if(t<g0-.45||t>d0+1.1)return false;const card=cardOf(name),col=colOf(stage);if(!card||!col)return false;
+  if(!done){const r=rc(card);if(!P[key])P[key]=[r.cx,r.cy,r.w,r.h];const tgt=rc(col.querySelector('.cards')||col);const tx=tgt.x+tgt.w/2,ty=tgt.y+44;
+   const k=io((t-g0-.05)/(d0-g0-.1));const x=lerp(r.cx,tx,k),y=lerp(r.cy,ty,k)-Math.sin(k*Math.PI)*26;
+   if(t>=g0){card.style.opacity=.35;if(!GH||GH._n!==name){if(GH)GH.remove();GH=card.cloneNode(true);GH._n=name;Object.assign(GH.style,{position:'absolute',left:0,top:0,width:r.w+'px',margin:0,opacity:1,boxShadow:'0 18px 40px rgba(15,23,42,.28)',transformOrigin:'50% 50%'});OV.insertBefore(GH,YOU.g)}
+    GH.style.display='block';GH.style.transform=`translate(${(x-r.w/2).toFixed(1)}px,${(y-r.h/2).toFixed(1)}px) rotate(${(3.5*Math.sin(k*Math.PI)+1.2).toFixed(2)}deg) scale(1.04)`;col.classList.toggle('drop',k>.55)}
+   YOU.pos=t<g0?[lerp(YOU.from[0],r.cx+10,io((t-g0+.42)/.38)),lerp(YOU.from[1],r.cy+6,io((t-g0+.42)/.38))]:[x+10,y+6];YOU.dip=t>=g0-.04&&t<g0+.1?.84:1}
+  else{if(GH){GH.remove();GH=null}col.classList.remove('drop');const d=t-d0;card.style.scale=d<.3?lerp(1.06,1,back(d/.28)):'';const r=rc(card);YOU.pos=[r.cx+10+d*14,r.cy+6+d*18];YOU.dip=d<.12?.84:1;YOU.from=YOU.pos;
+   if(d<1.0)Object.assign(RING.style,{display:'block',left:(r.x-4)+'px',top:(r.y-4)+'px',width:(r.w+8)+'px',height:(r.h+8)+'px',opacity:Math.min(ez(d/.15),1-ez((d-.6)/.4))})}
+  return true};
+ YOU.dip=1;if(t<T.build-.1)YOU.pos=[700+nz(t,.7,1,2)*26,372+nz(t,.6,3,4)*20];else if(t<T.grab1-.45){const k=io((t-T.build+.1)/.5);YOU.pos=[lerp(700,1150,k),lerp(372,640,k)];YOU.from=YOU.pos}
+ if(P.land&&P.app1){if(!drag(T.grab1,T.drop1,WHO.first+' '+WHO.last,'interview',!!P.d1,'r1')){}
+  if(t>=T.drop1+.32)drag(T.grab2,T.drop2,P.name2,'hired',!!P.d2,'r2')}
+ if(P.d1&&t>=T.drop1+.08&&t<T.drop1+(T.grab2-T.drop1)+.2)toastTxt=P.toast1;if(P.d2&&t>=T.drop2+.08&&t<T.drop2+.85)toastTxt=P.toast2;
+ {const j=4*cl(t-T.build);const a=t<.12?0:Math.min(1,(t-.12)/.2)*(1-ez((t-T.drop2-.7)/.4));YOU.g.style.opacity=t>=T.phoneIn-.1&&t<T.phoneOut+.4?a*.0:a;
+  YOU.g.style.transform=`translate(${(YOU.pos[0]+nz(t,1.2,1.7,3)*j).toFixed(1)}px,${(YOU.pos[1]+nz(t,1.0,5,2)*j).toFixed(1)}px) scale(${YOU.dip})`}
+ /* ---- the record and the receiving software ---- */
+ if(P.li){P.li.forEach((li,i)=>{const d=t-(T.rows+i*.13);li.style.visibility=d>=0?'visible':'hidden';li.style.opacity=d>=0&&d<.3?ez(d/.2):'';li.style.transform=d>=0&&d<.3?`translateX(${(-14*(1-ez(d/.28))).toFixed(1)}px)`:''});
+  const show=t>=T.chips-.1&&t<T.wide+.5;CHIP.wrap.style.display=show?'block':'none';
+  if(show){const off=SY2-scr(t);CHIP.wrap.style.transform=`translateY(${off}px)`;CHIP.wrap.style.opacity=1-ez((t-T.wide)/.4);CHIP.cap.style.opacity=ez((t-T.chips)/.3);
+   CHIP.items.forEach((it,i)=>{const d=t-(T.chips+.12+i*.28);it.p.style.strokeDashoffset=it.L*(1-io(d/.3));it.p.style.opacity=d>0?1:0;it.c.style.opacity=ez((d-.2)/.15);it.c.style.transform=`scale(${lerp(.7,1,back((d-.2)/.3)).toFixed(3)})`;it.tick.style.transform=`scale(${back((d-.42)/.3).toFixed(3)})`})}}
+ /* ---- the board's own message after each move ---- */
+ if(tst){if(toastTxt){const [,cx,cy,z]=cam(t);tst.hidden=false;tst.className='toast';tst.textContent=toastTxt;Object.assign(tst.style,{left:cx+'px',bottom:'auto',top:Math.min(740,cy+F.PH/(z*F.zf)/2-74)+'px',display:'block'})}else{tst.hidden=true;tst.style.display='none'}}
+ /* ---- monitor power-on and camera ---- */
+ $('off').style.opacity=1-ez((t-.1)/.25);
+ const [,cx,cy,z,ry,rx,rz]=cam(t);const zx=z*F.zf*(t<.45?lerp(1.03,1,ez(t/.45)):1);
+ const hx=nz(t,.9,1,2)*7+nz(t,2.7,3,1)*2,hy=nz(t,.8,4,5)*6+nz(t,3.1,2,6)*2;
+ mon.style.transform=`translate(${F.W/2+hx}px,${F.PH/2+hy}px) scale(${zx.toFixed(4)}) rotateZ(${(rz+nz(t,.6,7,3)*.35).toFixed(3)}deg) rotateY(${(ry+nz(t,.7,2,8)*.7).toFixed(3)}deg) rotateX(${(rx+nz(t,.65,5,1)*.5).toFixed(3)}deg) translate(${-cx}px,${-cy}px)`;
+ $('spill').style.opacity=ez((t-.12)/.4)*(.8+.2*Math.sin(t*1.7));
+ /* ---- caption and keyboard ---- */
+ let cur=null;for(const c of CAPS)if(t>=c[0]&&t<c[1]+.1)cur=c;
+ if(cur){const n=Math.floor(cur[2].length*cl((t-cur[0])/cur.dur));const s=cur[2].slice(0,n);const k=s.lastIndexOf(' ');const done=n>=cur[2].length;
+  const head=k<0?'':s.slice(0,k+1),tail=k<0?s:s.slice(k+1);const blink=done?Math.floor(t*2.6)%2:1;
+  line.innerHTML='<span style="color:#5d6f93">&gt; </span>'+head+'<b>'+tail+'</b><u style="width:.55em;height:1em;opacity:'+blink+'"></u>'}else line.innerHTML='<span style="color:#5d6f93">&gt; </span><u style="width:.55em;height:1em;opacity:'+(Math.floor(t*2.6)%2)+'"></u>';
+ const lit=new Map();for(const p of PRESS){const d=t-p[0];if(d>=0&&d<.16)lit.set(p[1],1-d/.16)}
+ for(const k of KALL){const h=(k._x*.22+t*70)%360;const p=lit.get(k)||0;const L=60+p*38;k.style.color=`hsl(${h} 100% ${L+20}%)`;k.style.boxShadow=`0 0 ${16+p*28}px 1px hsl(${h} 100% ${L}% / ${.7+p*.3}),inset 0 0 0 2px hsl(${h} 100% ${L}% / .95),inset 0 0 14px hsl(${h} 100% ${L}% / .25)`;k.style.background=p?`hsl(${h} 60% ${20+p*40}%)`:'';k.style.transform=p?`translateY(${3*p}px)`:''}
+ $('grain').style.backgroundPosition=`${Math.floor((t*30)%7)*37}px ${Math.floor((t*30)%5)*53}px`;
+}
+const E_=(form,n)=>form.elements[n];
+$('app').addEventListener('load',()=>setTimeout(()=>setup().catch(e=>{window.ERR=String(e.stack||e)}),500),{once:true});
+</script></body></html>
