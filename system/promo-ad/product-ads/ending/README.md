@@ -11,8 +11,8 @@ media platforms. I'm not going to post anything today because I still might need
 ## The four endings (`ending.html#style=...`)
 | Style | Length | What happens |
 |---|---|---|
-| `glass` (A) | 5.8 s | Dark. The five agent cursors click the mark onto a frosted glass tile, light sweep, "You" taps the button. |
-| `daylight` (B) | 5.8 s | Bright page. Big AGENT / CRM slide in, the lockup on a white card, a blue meridian line. |
+| `glass` (A) | 5.8 s | Dark. The five agent cursors click the mark into place, flat on the ad (no tile), a shine across the mark, "You" taps the button. |
+| `daylight` (B) | 5.8 s | Bright page. Big AGENT / CRM slide in, the lockup flat on the page (no card), a blue meridian line above and below it. |
 | `swarm` (C) | 6.6 s | About 3,500 tiny cursors pour in and build the mark; a flash makes it solid; the rest orbit it as a ring. |
 | `ident` (D) | 6.6 s | The mark as a solid 3D block swings round under searchlights on a mirror floor and lands with a flare. |
 
@@ -65,3 +65,14 @@ Innovation Corporate Beat 506618463.
   remodeling version and the hook B versions wait for his go. The layouts were checked in all four shapes for A and B
   only; check C and D in 4x5, 1x1 and 16x9 before building them.
 - The Hiring portal ad (film the local board) and the company samples are not started.
+
+## A and B: the logo lies flat, no frame (15 Dec 2026)
+Otis, about endings A and B: "the logo needs to lay flat on the ad, not in a frame".
+- `glass`: the frosted tile, its border and shadow are gone. The mark is the full width the tile had, with a blue glow under it;
+  the shine is masked to the mark's own shape. The two left-side agent name tags rest further out so they clear the mark.
+  Built with `MARK=aurora` (the colour he liked on 14 Dec); leave `MARK` out for his original grey mark.
+- `daylight`: the white card is gone. The lockup is the full width the card had; the meridian line stops above it and
+  continues below it.
+- Rule for any new ending: his logo sits straight on the ad. No tile, card, border or box around it.
+- Checked in all four shapes (stills) and as full 9:16 videos of the real estate ad. Shown to him at
+  https://claude.ai/artifact/BrGRnraf9zzjaFsEvMXgsf. Not posted anywhere.
