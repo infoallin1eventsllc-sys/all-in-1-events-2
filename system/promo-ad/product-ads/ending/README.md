@@ -28,7 +28,12 @@ Sounds, all licensed from his free Adobe Stock collection: "Crowd Cheer and Appl
 Mechanical Shutter Clicks Shooting" (1925585985). `crm/mix.py` knows the cue names `crowd`, `shutter`, `firework`, `flash`;
 put `crowd.wav`, `shutter.wav` and `firework.wav` in the SFX folder (copies in his Drive subfolder).
 Build with `END=7.4` and style `premiere`. Only the Reels shape is built; check 4x5, 1x1 and 16x9 before building them.
-Page: https://claude.ai/artifact/VKM3GtmKkP2ojQj24r3oup. Status: shown to him, waiting for his word. Not posted.
+Page: https://claude.ai/artifact/VKM3GtmKkP2ojQj24r3oup.
+Otis, 15 Dec: "It looks amazing. I love it. Let's get it queued up for social media platforms."
+All four shapes of the real estate ad are built with this ending (checked side by side, 28.2 s each, -16 LUFS) and sit
+with a caption per platform on https://claude.ai/artifact/3GugNhzQFur1hSVr1SVk5r (post-ready copies, capped near
+3.8 Mbit/s so each file stays under the page's 15 MB limit). Status: ready, NOT posted. Posting waits for his word on
+which platforms and when. The remodeling version and the hook B versions are not built with this ending yet.
 
 ## The four logo colours (`&mark=...`, made by `recolor_mark.py`)
 `aurora` (blue to violet, Claude's pick), `electric` (blue), `spectrum` (blue, violet, pink, orange), `chrome`.
