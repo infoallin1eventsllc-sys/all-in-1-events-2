@@ -1,6 +1,6 @@
 // node render.cjs <site dir> <fmt> <outdir> [t,t,t | all] [hook a|b]    frames at 30 fps as JPEG (the site dir holds ad.html and fonts/)
 const http=require('http'),fs=require('fs'),path=require('path');let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}
-const [ROOT,fmt,out,which,hook]=process.argv.slice(2);const MIME={html:'text/html',woff2:'font/woff2',png:'image/png'};
+const [ROOT,fmt,out,which,hook]=process.argv.slice(2);const MIME={html:'text/html',woff2:'font/woff2',png:'image/png',jpg:'image/jpeg',webp:'image/webp'};
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':MIME[f.split('.').pop()]||'application/octet-stream'});r.end(b)})});
 (async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const S={'9x16':[1080,1920],'4x5':[1080,1350],'1x1':[1080,1080],'16x9':[1920,1080]}[fmt];
  fs.mkdirSync(out,{recursive:true});const b=await pw.chromium.launch({args:['--force-color-profile=srgb']});const p=await b.newPage({viewport:{width:S[0],height:S[1]}});

@@ -677,6 +677,26 @@ site; most need WebGL or canvas, so they are heavier than our client samples nee
   carousel); agentic build (the site builds itself in front of you).
 Use for prospects only where they fit the trade and still load fast on a phone; always honour reduced motion.
 
+### 10n. Poster upgrade in five steps, and the party look (16 Dec upload, one Charles Liu reel)
+He takes a flat poster (small photo, thin title, black type) and upgrades it in five moves. Otis sent it when he
+asked to restyle the event planner ad: "I want to upgrade the style and color pattern... It needs to look beautiful,
+eye-appealing, draw customers and clients in", then "it needs to be fun... the blue and yellow just doesn't, it's too
+dark. It needs to be more party planning, event, fun style."
+1. **Make the photo way bigger.** One photo carries the piece; it takes a third to half of the page.
+2. **Set the title in a heavy serif** (Abril Fatface, Playfair Black, Bodoni Moda Black), very large, tight leading.
+3. **Reuse colours from the photo.** Sample the title colour and the paper tint from the picture itself.
+4. **Tuck the title behind the subject.** Cut the subject out and lay it over the end of the title, so the word sits
+   in the scene. The word must still read: cover half a letter, never a whole one.
+5. **Halftone fade.** The photo's edge breaks into dots that shrink into the paper (rows of paper-coloured circles
+   over the photo's edge, largest at the paper side). Repeat the same recipe and a series looks like one family.
+How we build it, free: a licensed photo (Unsplash or his Adobe Stock), the subject cut out here with OpenCV when the
+ground is plain (the balloon in `system/promo-ad/event-package-ad/img/` was cut that way; Adobe's cutout tool needs a
+network host this session does not have), CSS `cqw` units so one poster scales to every size, an SVG dot band for
+the fade. Recolour a cutout with `filter: hue-rotate()` to get a second and third colour from one picture.
+**Events and parties are bright, never dark** (Otis, 16 Dec): hot pink, coral, tangerine and cream, confetti that
+moves, balloons that bob; no navy, no night sky, no blue with yellow. Keep confetti off the words (fade it out
+inside the caption area). Ideas only: never his poster, words or photo.
+
 ### 10g. Still to read (some now read: the UX laws and design terms are in 10h)
 His full lists are in videos Otis has not uploaded yet (10 more design rules for every interface, 20 small
 animations with settings, ten standout website features, his unslop habits, 20 layout and colour tips). Charles

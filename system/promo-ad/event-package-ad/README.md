@@ -4,7 +4,16 @@ Otis: "An event planner would need a website, ads, digital cards, flyers to prom
 that showcases that." (He first asked what products help event planners; a live event page was built by mistake, see
 `system/products/live-events/`. This ad is what he meant.)
 
-- **What it shows:** one made-up event ("Moonlight Market", planner "Luna Events") promoted four ways in one look:
+- **Restyled 16 Dec, same day** (Otis: "I don't like the color... It needs to look beautiful, eye-appealing, draw
+  customers and clients in", then "it needs to be fun... the blue and yellow just doesn't, it's too dark. It needs to
+  be more party planning, event, fun style", and "the information is good"). The night-sky navy and yellow are gone.
+  New look: hot pink backdrop with moving confetti; the sample event is now "Sunset Social" by "Poppy Events" on cream
+  paper with one big balloon photo, a heavy serif title (Abril Fatface) in the photo's own pink, balloons cut from the
+  photo bobbing in front of the title, and a halftone fade (playbook 10n, from the poster reel he uploaded). Words,
+  order, timing, songs and the ending are unchanged.
+  Photo: Jason Leung on Unsplash (id FAsrFrWSIqA, free licence), `img/balloons.jpg`; the balloon cutout
+  `img/balloon.webp` was made here with `cut-balloon.py` (no outside service, no Higgsfield).
+- **What it shows:** one made-up event ("Sunset Social", planner "Poppy Events") promoted four ways in one look:
   a website, video ads, a live digital card, flyers. Four empty outlines fill one by one, then all four sit together
   with the ad as Reels, Feed and Square posts. Ends on the red carpet premiere ending (`ending.html#preset=events`,
   "Event Package"). 24.8 s (17.4 s body + 7.4 s ending). No voice; built in code; no Higgsfield.
@@ -18,7 +27,8 @@ that showcases that." (He first asked what products help event planners; a live 
 - **Flyers are new for Meridian.** `flyer.html` is the first sample flyer (letter size, 2550 x 3300 px); the code on it is
   a drawn stand-in, not a working code.
 - Files: `ad.html#fmt=9x16|4x5|1x1|16x9&hook=a|b` (each shape has its own layout; 9:16 keeps words inside the safe area),
-  `render.cjs`, `mix.py`. Fonts (hanken5, hanken7, playfair8) go in `fonts/` beside ad.html in the render site.
+  `render.cjs`, `mix.py`. Fonts (hanken5, hanken7, abril) go in `fonts/` and `img/` goes beside ad.html in the render site.
+  `ad.html` also takes `&bg=cream` (cream backdrop instead of pink; not used).
 - Build:
 ```
 node render.cjs SITE 9x16 FRAMES/fr-ev-9x16 all a          # and 4x5, 1x1, 16x9; hook b: fr-evb-9x16

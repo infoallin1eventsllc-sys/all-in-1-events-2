@@ -2,31 +2,39 @@
 <style>
 @font-face{font-family:H;src:url(fonts/hanken7.woff2) format("woff2");font-weight:700}
 @font-face{font-family:H;src:url(fonts/hanken5.woff2) format("woff2");font-weight:500}
-@font-face{font-family:P;src:url(fonts/playfair8.woff2) format("woff2");font-weight:800}
+@font-face{font-family:A;src:url(fonts/abril.woff2) format("woff2")}
 html,body{margin:0}
-#f{position:relative;width:850px;height:1100px;overflow:hidden;background:linear-gradient(#070a1a,#0b1026 55%,#1b2356);color:#f6f1e4;font-family:H,Arial,sans-serif}
-svg.sky{position:absolute;left:0;top:0;width:100%}
-.da{position:absolute;left:70px;top:330px;font:700 34px/1 H;letter-spacing:.06em;color:#ffc94a}
-h1{position:absolute;left:66px;top:376px;margin:0;font:800 150px/.94 P,Georgia,serif;letter-spacing:-.01em}
-.sm{position:absolute;left:70px;top:690px;width:560px;font:500 30px/1.35 H;color:#d5daf0}
-.row{position:absolute;left:70px;right:70px;top:812px;display:flex;justify-content:space-between;align-items:flex-end}
-.row b{display:block;font:700 40px/1.1 H}.row span{display:block;font:500 26px/1.3 H;color:#aab2d3}
-.scan{font:700 28px/1.2 H;color:#ffc94a;margin-top:18px}
-.qr{width:190px;height:190px;background:#fff;border-radius:16px;padding:14px;box-sizing:border-box}
-.ft{position:absolute;left:70px;right:70px;bottom:36px;font:500 20px/1 H;color:#8f98bd;display:flex;justify-content:space-between}
-</style></head><body><div id="f"><svg class="sky" id="sky" viewBox="0 0 600 200" preserveAspectRatio="xMidYMin slice"></svg>
-<div class="da">SATURDAY, JANUARY 16 &middot; 6 TO 10 P.M.</div><h1>Moonlight<br>Market</h1>
-<div class="sm">Forty local makers, six food trucks and live music under the lights. Free entry.</div>
-<div class="row"><div><b>Riverside Lot</b><span>Hosted by Luna Events</span><div class="scan">Scan to save your spot</div></div><div class="qr" id="qr"></div></div>
+/* cream paper, one big photo, a heavy serif title in the photo's pink, balloons cut from the photo in front of the title,
+   the photo fading into the paper in halftone dots (same look as ad.html) */
+#f{position:relative;width:850px;height:1100px;overflow:hidden;background:#fff4e6;color:#3a0b24;font-family:H,Arial,sans-serif}
+.da{position:absolute;left:64px;top:64px;font:700 30px/1 H;letter-spacing:.1em}
+h1{position:absolute;left:58px;top:112px;margin:0;font:400 208px/.88 A,Georgia,serif;color:#f5184f;letter-spacing:-.012em;white-space:nowrap}
+.bl{position:absolute;transform-origin:50% 96%;filter:drop-shadow(0 10px 14px rgba(140,0,50,.22))}
+.bl.o{filter:hue-rotate(56deg) saturate(1.25) brightness(1.16) drop-shadow(0 10px 14px rgba(140,0,50,.22))}
+.bl.v{filter:hue-rotate(-58deg) saturate(.62) brightness(1.22) drop-shadow(0 10px 14px rgba(140,0,50,.22))}
+.sm{position:absolute;left:64px;top:520px;width:440px;font:500 35px/1.3 H}
+.pho{position:absolute;left:0;right:0;bottom:0;height:400px;background:#fe93a2 url(img/balloons.jpg) 50% 100%/cover}
+.pho svg{position:absolute;left:0;top:-1px;width:100%;display:block}
+.row{position:absolute;left:64px;right:64px;bottom:74px;display:flex;justify-content:space-between;align-items:flex-end}
+.row b{display:block;font:700 42px/1.1 H}.row span{display:block;font:500 27px/1.3 H}
+.scan{font:700 30px/1.2 H;margin-top:16px}
+.qr{width:196px;height:196px;background:#fff;border-radius:16px;padding:14px;box-sizing:border-box;box-shadow:0 10px 24px rgba(110,0,40,.25)}
+.ft{position:absolute;left:64px;right:64px;bottom:26px;font:500 19px/1 H;color:rgba(58,11,36,.78);display:flex;justify-content:space-between}
+</style></head><body><div id="f">
+<div class="da">SATURDAY, JANUARY 16 &middot; 5 TO 9 P.M.</div><h1>Sunset<br>Social</h1>
+<img class="bl" src="img/balloon.webp" style="left:646px;top:92px;width:255px;transform:rotate(7deg)">
+<img class="bl o" src="img/balloon.webp" style="left:518px;top:452px;width:170px;transform:rotate(-8deg)">
+<img class="bl v" src="img/balloon.webp" style="left:697px;top:428px;width:145px;transform:rotate(10deg)">
+<div class="sm">A live DJ, six food trucks and a rooftop dance floor. Free entry.</div>
+<div class="pho"><svg id="hf"></svg></div>
+<div class="row"><div><b>Skyline Rooftop</b><span>Hosted by Poppy Events</span><div class="scan">Scan to save your spot</div></div><div class="qr" id="qr"></div></div>
 <div class="ft"><span>Sample flyer: made-up event, stand-in code</span><span>Design by Meridian Interface</span></div></div>
 <script>
-let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};let s='';
-for(let i=0;i<60;i++)s+=`<circle cx="${(rnd()*600).toFixed(0)}" cy="${(rnd()*200).toFixed(0)}" r="${(.5+rnd()*.9).toFixed(1)}" fill="#fff" opacity="${(.25+rnd()*.5).toFixed(2)}"/>`;
-[[-20,18,620,40,70],[-20,56,620,22,90]].forEach(([x0,y0,x1,y1,sag],r)=>{const mx=(x0+x1)/2,my=(y0+y1)/2+sag;s+=`<path d="M${x0} ${y0} Q${mx} ${my} ${x1} ${y1}" fill="none" stroke="#3a4680" stroke-width="1.4"/>`;
- for(let i=1;i<13;i++){const t=i/13,x=(1-t)*(1-t)*x0+2*(1-t)*t*mx+t*t*x1,y=(1-t)*(1-t)*y0+2*(1-t)*t*my+t*t*y1;s+=`<circle cx="${x.toFixed(0)}" cy="${(y+8).toFixed(0)}" r="12" fill="#ffc94a" opacity=".16"/><circle cx="${x.toFixed(0)}" cy="${(y+8).toFixed(0)}" r="4.2" fill="#ffd978"/>`}});
-document.getElementById('sky').innerHTML=s;
-const n=21;let q='';const f=(x,y)=>(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);seed=9;
+let seed=9;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+{const n=7,sp=14,L=600,st=sp*.86;let c='';for(let r=0;r<n;r++){const rad=(sp*.8*(1-r/n)).toFixed(1);for(let i=-1;i<=L/sp+1;i++)c+=`<circle cx="${i*sp+(r%2?sp/2:0)}" cy="${(r*st).toFixed(1)}" r="${rad}"/>`}
+ const h=document.getElementById('hf');h.setAttribute('viewBox',`0 ${-sp*.5} ${L} ${n*st}`);h.setAttribute('fill','#fff4e6');h.innerHTML=c}
+const n=21;let q='';const f=(x,y)=>(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
 for(let y=0;y<n;y++)for(let x=0;x<n;x++){let on;if(f(x,y)){const a=x>13?x-14:x,b=y>13?y-14:y;on=a===0||a===6||b===0||b===6||(a>1&&a<5&&b>1&&b<5)}else on=rnd()>.52;if(on)q+=`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`}
-document.getElementById('qr').innerHTML=`<svg viewBox="0 0 ${n} ${n}" style="display:block;width:100%;height:100%" fill="#0f172a">${q}</svg>`;
-document.fonts.ready.then(()=>{window.READY=true});
+document.getElementById('qr').innerHTML=`<svg viewBox="0 0 ${n} ${n}" style="display:block;width:100%;height:100%" fill="#3a0b24">${q}</svg>`;
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{})),new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='img/balloons.jpg'})]).then(()=>{window.READY=true});
 </script></body></html>

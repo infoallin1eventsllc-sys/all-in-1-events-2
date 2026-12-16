@@ -2,60 +2,68 @@
 <style>
 @font-face{font-family:H;src:url(fonts/hanken7.woff2) format("woff2");font-weight:700}
 @font-face{font-family:H;src:url(fonts/hanken5.woff2) format("woff2");font-weight:500}
-@font-face{font-family:P;src:url(fonts/playfair8.woff2) format("woff2");font-weight:800}
-html,body{margin:0;background:#050814;overflow:hidden}
-#s{position:relative;overflow:hidden;background:#050814;font-family:H,Arial,sans-serif;color:#fff}
+@font-face{font-family:A;src:url(fonts/abril.woff2) format("woff2")}
+:root{--paper:#fff4e6;--pink:#f5184f;--rose:#fe93a2;--ink:#3a0b24;--tang:#ff8a1f;--lilac:#b9a3ff;--mint:#19c3a6}
+html,body{margin:0;background:var(--bg);overflow:hidden}
+#s{position:relative;overflow:hidden;background:var(--bg);font-family:H,Arial,sans-serif;color:var(--word)}
 .a{position:absolute}
+.cf{position:absolute;left:0;top:0;will-change:transform}
 #board{position:absolute;left:0;top:0;width:960px;height:720px;transform-origin:0 0}
-.slot{position:absolute;border:3px dashed rgba(203,213,225,.42);border-radius:22px;display:grid;place-items:center;color:rgba(203,213,225,.7);font:700 26px/1 H;transform-origin:50% 50%}
+.slot{position:absolute;border:3px dashed var(--slot);border-radius:22px;display:grid;place-items:center;color:var(--slot);font:700 26px/1 H;transform-origin:50% 50%}
 .piece{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
-/* the sample event's own look: night sky, string lights, warm yellow */
-.art{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#070a1a,#0b1026 55%,#1b2356);color:#f6f1e4}
-.art svg{position:absolute;left:0;top:0;width:100%}
-.art .ti{position:absolute;left:8%;right:6%;font:800 1em/.98 P,Georgia,serif;letter-spacing:-.01em}
-.art .da{position:absolute;left:8%;font:700 .36em/1.2 H;color:#ffc94a}
-.art .sm{position:absolute;left:8%;right:8%;font:500 .3em/1.35 H;color:#d5daf0}
-.pill{position:absolute;background:#ffc94a;color:#1a1304;font:700 .3em/1 H;border-radius:99px;padding:.55em 1.1em;white-space:nowrap}
+/* the sample event's own look (made up: "Sunset Social"): cream paper, one big photo, a heavy serif title in the photo's pink,
+   balloons cut from the photo in front of the title, the photo fading into the paper in halftone dots */
+.art{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);container-type:inline-size}
+.art .pho{position:absolute;background:var(--rose) url(img/balloons.jpg) 62% 50%/cover}
+.art .hf{position:absolute;display:block}
+.art .hf.t{left:0;top:-1px;width:100%}.art .hf.l{left:-1px;top:0;height:100%}
+.art .ti{position:absolute;left:7%;font:400 24.5cqw/.88 A,Georgia,serif;color:var(--pink);letter-spacing:-.012em;white-space:nowrap}
+.art .da{position:absolute;left:7.5%;font:700 4.3cqw/1 H;letter-spacing:.1em;color:var(--ink)}
+.art .sm{position:absolute;left:7.5%;right:7.5%;font:500 4.5cqw/1.3 H;color:var(--ink)}
+.art .bl{position:absolute;height:auto;transform-origin:50% 96%;filter:drop-shadow(0 1.2cqw 1.6cqw rgba(140,0,50,.22))}
+.art .bl.o{filter:hue-rotate(56deg) saturate(1.25) brightness(1.16) drop-shadow(0 1.2cqw 1.6cqw rgba(140,0,50,.22))}
+.art .bl.v{filter:hue-rotate(-58deg) saturate(.62) brightness(1.22) drop-shadow(0 1.2cqw 1.6cqw rgba(140,0,50,.22))}
+.pill{position:absolute;background:var(--pink);color:#fff;font:700 4.4cqw/1 H;border-radius:99px;padding:.6em 1.15em;white-space:nowrap}
 /* browser */
-.win{width:900px;height:560px;border-radius:18px;background:#0b1026;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1.5px rgba(255,255,255,.14);overflow:hidden}
-.win .bar{position:absolute;left:0;right:0;top:0;height:44px;background:#e8ecf5;display:flex;align-items:center;gap:8px;padding:0 16px;z-index:2}
-.win .bar i{width:12px;height:12px;border-radius:50%;background:#c3cad9}
-.win .bar b{margin-left:18px;flex:1;height:26px;border-radius:13px;background:#fff;font:500 14px/26px H;color:#475569;padding:0 14px}
+.win{width:900px;height:560px;border-radius:18px;background:var(--paper);box-shadow:0 40px 90px var(--sh),0 0 0 1.5px rgba(255,255,255,.5);overflow:hidden}
+.win .bar{position:absolute;left:0;right:0;top:0;height:44px;background:#f1e4d6;display:flex;align-items:center;gap:8px;padding:0 16px;z-index:2}
+.win .bar i{width:12px;height:12px;border-radius:50%;background:#d9c3b4}
+.win .bar b{margin-left:18px;flex:1;height:26px;border-radius:13px;background:#fff;font:500 14px/26px H;color:#6b4a58;padding:0 14px}
 .win .body{position:absolute;left:0;right:0;top:44px;bottom:0;overflow:hidden}
-.win .page{position:absolute;left:0;right:0;top:0;height:900px}
-.row{position:absolute;left:8%;right:8%;display:flex;gap:14px}
-.tile{flex:1;height:88px;border-radius:14px;background:#141b3c;border:1.5px solid #2a3463;padding:14px 16px;font:700 30px/1 P;color:#f6f1e4}
-.tile span{display:block;font:500 14px/1 H;color:#aab2d3;margin-top:8px}
-.sch{position:absolute;left:8%;right:8%;border-top:1.5px solid #2a3463;padding:16px 0;font:700 20px/1 H;color:#f6f1e4;display:flex;gap:26px}
-.sch em{font-style:normal;color:#ffc94a;width:70px}
+.win .page{position:absolute;left:0;right:0;top:0;height:900px;background:var(--paper)}
+.win .art .ti{font-size:104px}.win .art .da{font-size:18px}.win .art .sm{font-size:22px;right:52%}.win .art .pill{font-size:20px}.win .row{position:absolute;left:7.5%;right:7.5%;display:flex;gap:14px}
+.tile{flex:1;height:88px;border-radius:14px;background:#fff;border:1.5px solid #f6d6c4;padding:12px 16px;font:400 34px/1 A;color:var(--pink)}
+.tile span{display:block;font:500 14px/1 H;color:#6b4a58;margin-top:8px}
+.sch{position:absolute;left:7.5%;right:7.5%;border-top:1.5px solid #f1d3c2;padding:16px 0;font:700 20px/1 H;color:var(--ink);display:flex;gap:26px}
+.sch em{font-style:normal;color:var(--pink);width:70px}
 /* phone */
-.ph{width:340px;height:700px;border-radius:52px;background:#0a0d18;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.16),inset 0 0 0 9px #05070d;overflow:hidden}
-.ph .scr{position:absolute;left:12px;top:12px;right:12px;bottom:12px;border-radius:40px;overflow:hidden;background:#0b1026}
+.ph{width:340px;height:700px;border-radius:52px;background:#1d0a16;box-shadow:0 40px 90px var(--sh),0 0 0 2px rgba(255,255,255,.35),inset 0 0 0 9px #12060e;overflow:hidden}
+.ph .scr{position:absolute;left:12px;top:12px;right:12px;bottom:12px;border-radius:40px;overflow:hidden;background:var(--paper)}
 .ph .isl{position:absolute;left:50%;top:22px;width:96px;height:26px;margin-left:-48px;border-radius:14px;background:#000;z-index:5}
-.prog{position:absolute;left:7%;right:7%;bottom:5%;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}
-.prog i{display:block;height:100%;border-radius:3px;background:#fff;width:0}
+.prog{position:absolute;left:7%;right:7%;bottom:4%;height:5px;border-radius:3px;background:rgba(58,11,36,.22)}
+.prog i{display:block;height:100%;border-radius:3px;background:var(--ink);width:0}
 /* card */
 .cardv{position:absolute;left:0;right:0;top:0;height:42%}
-.cb{position:absolute;left:0;right:0;top:42%;bottom:0;background:#f7f9fd;color:#0f172a;text-align:center}
-.cb .mono{width:84px;height:84px;border-radius:50%;background:#0f172a;color:#ffc94a;font:800 34px/84px P;margin:-42px auto 0;position:relative;box-shadow:0 0 0 5px #f7f9fd}
+.cb{position:absolute;left:0;right:0;top:42%;bottom:0;background:#fff;color:var(--ink);text-align:center}
+.cb .mono{width:84px;height:84px;border-radius:50%;background:var(--pink);color:#fff;font:400 34px/84px A;margin:-42px auto 0;position:relative;box-shadow:0 0 0 5px #fff}
 .cb h4{font:700 27px/1.1 H;margin:12px 0 4px}
-.cb p{font:500 16px/1.2 H;color:#475569;margin:0 0 16px}
+.cb p{font:500 16px/1.2 H;color:#6b4a58;margin:0 0 16px}
 .cb .bt{display:flex;justify-content:center;gap:10px;margin-bottom:14px}
-.cb .bt span{font:700 15px/1 H;padding:12px 16px;border-radius:99px;background:#0f172a;color:#fff}
-.cb .bt span.y{background:#ffc94a;color:#1a1304}
-.qrb{width:92px;height:92px;margin:0 auto;border-radius:10px;background:#fff;box-shadow:0 0 0 1.5px #e2e8f0;padding:7px}
+.cb .bt span{font:700 15px/1 H;padding:12px 16px;border-radius:99px;background:var(--ink);color:#fff}
+.cb .bt span.y{background:var(--pink)}
+.qrb{width:92px;height:92px;margin:0 auto;border-radius:10px;background:#fff;box-shadow:0 0 0 1.5px #f1d3c2;padding:7px}
 /* flyer */
-.fly{width:420px;height:560px;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-.fly .qrw{position:absolute;right:8%;bottom:6%;width:24%;aspect-ratio:1;background:#fff;border-radius:8px;padding:2%}
-.tape{position:absolute;left:50%;top:-14px;width:110px;height:34px;margin-left:-55px;background:rgba(255,236,170,.82);transform:rotate(-3deg);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.fly{width:420px;height:560px;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px var(--sh)}
+.fly .qrw{position:absolute;right:7%;bottom:5%;width:23%;aspect-ratio:1;background:#fff;border-radius:8px;padding:2%}
+.tape{position:absolute;left:50%;top:-14px;width:110px;height:34px;margin-left:-55px;background:rgba(255,255,255,.72);transform:rotate(-3deg);box-shadow:0 2px 6px rgba(60,0,30,.22)}
 /* small posts for the last scene */
-.post{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.5),0 0 0 1.5px rgba(255,255,255,.16);transform-origin:50% 50%}
-.post small{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font:700 19px/1 H;color:#cbd5e1}
+.post{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 20px 44px var(--sh),0 0 0 1.5px rgba(255,255,255,.5);transform-origin:50% 50%}
+.post small{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font:700 19px/1 H;color:var(--word)}
 /* words */
 #cap{position:absolute}
-#cap .n{display:inline-block;font:700 1em/1 H;font-size:.3em;letter-spacing:.06em;color:#fff;background:#2563eb;border-radius:99px;padding:.5em .9em;margin-bottom:.7em}
+#cap .n{display:inline-block;font:700 1em/1 H;font-size:.3em;letter-spacing:.06em;color:var(--chipw);background:var(--chip);border-radius:99px;padding:.5em .9em;margin-bottom:.7em}
 #cap h1{font:700 1em/1.02 H;letter-spacing:-.03em;margin:0}
-#cap p{font:500 .4em/1.25 H;color:#cbd5e1;margin:.5em 0 0}
+#cap p{font:500 .4em/1.25 H;color:var(--sub);margin:.5em 0 0}
 #cap span.w{display:inline-block;transform-origin:50% 85%}
 </style></head><body><div id="s">
  <div class="a" id="glow1"></div><div class="a" id="glow2"></div>
@@ -74,18 +82,27 @@ const L={'9x16':{cap:[70,290,940,108],board:[60,640,1.0]},'4x5':{cap:[70,70,940,
  '1x1':{cap:[60,48,960,84],board:[110,338,.9]},'16x9':{cap:[90,330,620,104],board:[700,48,1.22]}}[FMT];
 const cap=$('cap');Object.assign(cap.style,{left:L.cap[0]+'px',top:L.cap[1]+'px',width:L.cap[2]+'px',fontSize:L.cap[3]+'px'});
 const board=$('board');board.style.transform=`translate(${L.board[0]}px,${L.board[1]}px) scale(${L.board[2]})`;
-[['glow1','#2563eb',.5,-.2,-.1],['glow2','#7c3aed',.34,.45,.55]].forEach(([id,c,o,x,y])=>Object.assign($(id).style,{width:W*1.2+'px',height:W*1.2+'px',left:W*x+'px',top:H*y+'px',borderRadius:'50%',background:`radial-gradient(circle,${c} 0%,transparent 62%)`,opacity:o,filter:'blur(50px)'}));
+const BG=q.get('bg')||'pink';
+const TH={pink:{bg:'#ee2460',word:'#fff',sub:'#ffe3ea',slot:'rgba(255,255,255,.72)',chip:'#fff',chipw:'#e01a55',sh:'rgba(110,0,40,.42)',g1:'#f5407a',g2:'#ff6a4a',o1:.8,o2:.55},
+ cream:{bg:'#fff4e6',word:'#3a0b24',sub:'#6b4a58',slot:'rgba(58,11,36,.45)',chip:'#f5184f',chipw:'#fff',sh:'rgba(110,30,40,.3)',g1:'#ffd3dc',g2:'#ffe0bf',o1:.9,o2:.9}}[BG];
+for(const k of ['bg','word','sub','slot','chip','chipw','sh'])document.documentElement.style.setProperty('--'+k,TH[k]);
+[['glow1',TH.g1,TH.o1,-.25,-.12,1.15],['glow2',TH.g2,TH.o2,.5,.62,.95]].forEach(([id,c,o,x,y,k])=>Object.assign($(id).style,{width:W*k+'px',height:W*k+'px',left:W*x+'px',top:H*y+'px',borderRadius:'50%',background:c,opacity:o}));
+// confetti behind everything: slow, sparse, in the party colours
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const CFC=BG==='pink'?['#fff4e6','#ffd23f','#ff8a1f','#b9a3ff','#19c3a6','#ffb3c4']:['#f5184f','#ff8a1f','#b9a3ff','#19c3a6','#fe93a2','#ffd23f'];
+const CB=[L.cap[0]-40,L.cap[1]-40,L.cap[0]+L.cap[2]*.9,L.cap[1]+L.cap[3]*3.5];
+const CF=[];for(let i=0;i<44;i++){const e=document.createElement('div');e.className='cf';const k=rnd(),sz=10+rnd()*16;
+ Object.assign(e.style,{width:(k<.4?sz*.45:sz)+'px',height:(k<.4?sz*1.5:sz)+'px',borderRadius:k>.72?'50%':'3px',background:CFC[i%CFC.length],opacity:.9});
+ S.insertBefore(e,$('board'));CF.push({e,x:rnd()*W,y:rnd()*(H+80),v:26+rnd()*44,sw:14+rnd()*30,ph:rnd()*6.3,rv:40+rnd()*120})}
 
-// ---- the sample event's art (made up: "Moonlight Market") ----
-let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-function lights(k=0){let s='';for(let i=0;i<40;i++)s+=`<circle cx="${(rnd()*600).toFixed(0)}" cy="${(rnd()*200).toFixed(0)}" r="${(.7+rnd()*1.1).toFixed(1)}" fill="#fff" opacity="${(.25+rnd()*.5).toFixed(2)}"/>`;
- [[-20,18,620,40,70],[-20,56,620,22,90]].forEach(([x0,y0,x1,y1,sag],r)=>{const mx=(x0+x1)/2,my=(y0+y1)/2+sag;s+=`<path d="M${x0} ${y0} Q${mx} ${my} ${x1} ${y1}" fill="none" stroke="#3a4680" stroke-width="1.6"/>`;
-  for(let i=1;i<11;i++){const t=i/11,x=(1-t)*(1-t)*x0+2*(1-t)*t*mx+t*t*x1,y=(1-t)*(1-t)*y0+2*(1-t)*t*my+t*t*y1;s+=`<g class="bulb" data-p="${(i*7+r*3+k)%10}"><circle cx="${x.toFixed(0)}" cy="${(y+8).toFixed(0)}" r="13" fill="#ffc94a" opacity=".16"/><circle cx="${x.toFixed(0)}" cy="${(y+8).toFixed(0)}" r="4.6" fill="#ffd978"/></g>`}});
- return `<svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMin slice">${s}</svg>`}
+// ---- the sample event's art (made up: "Sunset Social" by "Poppy Events") ----
+function half(dir,n=7,sp=14,L=600){let c='';const st=sp*.86;for(let r=0;r<n;r++){const rad=(sp*.8*(1-r/n)).toFixed(1);for(let i=-1;i<=L/sp+1;i++){const u=i*sp+(r%2?sp/2:0),v=(r*st).toFixed(1);c+=dir==='t'?`<circle cx="${u}" cy="${v}" r="${rad}"/>`:`<circle cx="${v}" cy="${u}" r="${rad}"/>`}}
+ return dir==='t'?`<svg class="hf t" viewBox="0 ${-sp*.5} ${L} ${n*st}" fill="#fff4e6">${c}</svg>`:`<svg class="hf l" viewBox="${-sp*.5} 0 ${n*st} ${L}" preserveAspectRatio="xMinYMin slice" fill="#fff4e6">${c}</svg>`}
+let blN=0;const bl=(x,y,w,r,k='')=>`<img class="bl ${k}" data-p="${(blN++*1.7)%6.3}" data-r="${r}" src="img/balloon.webp" style="left:${x}%;top:${y};width:${w}cqw">`;
 const QR=(()=>{ // a drawn code pattern (stand-in art, not a working code)
- const n=21;let s='';const f=(x,y)=>(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);seed=9;
- for(let y=0;y<n;y++)for(let x=0;x<n;x++){let on;if(f(x,y)){const a=x>13?x-14:x,b=y>13?y-14:y;on=a===0||a===6||b===0||b===6||(a>1&&a<5&&b>1&&b<5)}else on=rnd()>.52;if(on)s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`}
- return `<svg viewBox="0 0 ${n} ${n}" style="display:block;width:100%;height:100%" fill="#0f172a">${s}</svg>`})();
+ const n=21;let c='';const f=(x,y)=>(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);seed=9;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){let on;if(f(x,y)){const a=x>13?x-14:x,b=y>13?y-14:y;on=a===0||a===6||b===0||b===6||(a>1&&a<5&&b>1&&b<5)}else on=rnd()>.52;if(on)c+=`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`}
+ return `<svg viewBox="0 0 ${n} ${n}" style="display:block;width:100%;height:100%" fill="#3a0b24">${c}</svg>`})();
 const mk=(cls,html,parent=board)=>{const e=document.createElement('div');e.className=cls;e.innerHTML=html;parent.appendChild(e);return e};
 
 // final places on the 960x720 board: [centre x, centre y, scale, turn]
@@ -98,23 +115,35 @@ const NAME={web:'Website',ad:'Video ads',card:'Live card',fly:'Flyers'};
 const slots={},P={};
 for(const k of ['web','fly','ad','card']){const [x,y,s,r]=FIN[k],[w,h]=SIZE[k];slots[k]=mk('slot',NAME[k]);Object.assign(slots[k].style,{width:w*s+'px',height:h*s+'px',left:x-w*s/2+'px',top:y-h*s/2+'px',transform:`rotate(${r}deg)`,borderRadius:k==='web'?'14px':k==='fly'?'6px':'26px'})}
 // website
-P.web=mk('piece win',`<div class="bar"><i></i><i></i><i></i><b>Moonlight Market &middot; Save your spot</b></div><div class="body"><div class="page" id="wpage">
- <div class="art" style="height:420px;font-size:74px">${lights(1)}<div class="ti" style="top:128px">Moonlight Market</div><div class="da" style="top:214px">Saturday, January 16 &middot; 6 to 10 p.m.</div><div class="sm" style="top:258px">Forty local makers, six food trucks and live music under the lights.</div><div class="pill" id="wbtn" style="left:8%;top:330px">Save my spot</div></div>
- <div class="row" style="top:452px"><div class="tile">30<span>days to go</span></div><div class="tile">40<span>local makers</span></div><div class="tile">6<span>food trucks</span></div></div>
- <div class="sch" style="top:580px"><em>6:00</em>Gates open</div><div class="sch" style="top:640px"><em>7:00</em>Live band on the river stage</div><div class="sch" style="top:700px"><em>8:30</em>Lantern walk</div></div></div>`);
+P.web=mk('piece win',`<div class="bar"><i></i><i></i><i></i><b>Sunset Social &middot; Save your spot</b></div><div class="body"><div class="page" id="wpage">
+ <div class="art" style="height:420px;inset:auto;left:0;right:0;top:0"><div class="pho" style="left:57%;right:0;top:0;bottom:0">${half('l',7,14,420)}</div>
+ <div class="da" style="top:50px">SAT, JAN 16 &middot; 5 TO 9 P.M.</div><div class="ti" style="top:82px">Sunset<br>Social</div>
+ ${bl(43.6,'11%',16.5,-6)}${bl(57.5,'-9%',12,9,'o')}${bl(50,'47%',10,5,'v')}
+ <div class="sm" style="top:286px">A live DJ, six food trucks and a rooftop dance floor.</div><div class="pill" id="wbtn" style="left:7.5%;top:352px">Save my spot</div></div>
+ <div class="row" style="top:452px"><div class="tile">30<span>days to go</span></div><div class="tile">2<span>live DJs</span></div><div class="tile">6<span>food trucks</span></div></div>
+ <div class="sch" style="top:580px"><em>5:00</em>Doors open</div><div class="sch" style="top:640px"><em>6:30</em>Live DJ set</div><div class="sch" style="top:700px"><em>8:00</em>Rooftop dance floor opens</div></div></div>`);
+// the upright poster: used for the video ad, the flyer and the three post shapes
+const poster=(id,o={})=>{const T=o.top||6,y=c=>`calc(${T}% + ${c}cqw)`;return `<div class="art"><div class="da" id="${id}d" style="top:${T}%">${o.date||'SAT &middot; JAN 16 &middot; 5 PM'}</div><div class="ti" id="${id}t" style="top:${y(7)}">Sunset<br>Social</div>
+ <div class="pho" style="left:0;right:0;bottom:0;height:${o.ph||42}%">${half('t')}</div>
+ ${bl(76,y(7),30,7)}${bl(61,y(46),20,-8,'o')}${o.few?'':bl(82,y(43),17,10,'v')}
+ ${o.sm?`<div class="sm" id="${id}s" style="top:${y(54)};right:43%">${o.sm}</div>`:''}${o.pill?`<div class="pill" id="${id}p" style="left:7.5%;top:${y(o.pillAt||72)}">${o.pill}</div>`:''}${o.extra||''}</div>`};
 // video ad on a phone
-const adArt=(id)=>`<div class="art" style="font-size:58px">${lights(2)}<div class="da" id="${id}d" style="top:34%">SAT &middot; JAN 16</div><div class="ti" id="${id}t" style="top:40%">Moonlight<br>Market</div><div class="sm" id="${id}s" style="top:63%">Makers. Food trucks. Live music.</div><div class="pill" id="${id}p" style="left:8%;top:73%">Free entry</div><div class="prog"><i id="${id}g"></i></div></div>`;
+const adArt=(id)=>poster(id,{top:11,ph:44,sm:'Live DJ. Food trucks. Rooftop dance floor.',pill:'Free entry',pillAt:76,extra:`<div class="prog"><i id="${id}g"></i></div>`});
 P.ad=mk('piece ph',`<div class="isl"></div><div class="scr">${adArt('a')}</div>`);
-// live card on a phone
-P.card=mk('piece ph',`<div class="isl"></div><div class="scr"><div class="cardv">${adArt('c').replace('font-size:58px','font-size:38px')}</div><div class="cb"><div class="mono">LE</div><h4>Luna Events</h4><p>Event planning and design</p><div class="bt" id="cbt"><span>Call</span><span>Email</span><span class="y">Book</span></div><div class="qrb">${QR}</div></div></div>`);
+// live card on a phone: the ad plays in the top part
+P.card=mk('piece ph',`<div class="isl"></div><div class="scr"><div class="cardv"><div class="art"><div class="da" id="cd" style="top:21%">SAT &middot; JAN 16</div><div class="ti" id="ct" style="top:28%;font-size:21cqw">Sunset<br>Social</div>
+ ${bl(69.5,'17%',30,7)}${bl(80,'58%',17,-8,'o')}<i id="cs"></i><i id="cp"></i><div class="prog" style="bottom:20%"><i id="cg"></i></div></div></div>
+ <div class="cb"><div class="mono">PE</div><h4>Poppy Events</h4><p>Event planning and design</p><div class="bt" id="cbt"><span>Call</span><span>Email</span><span class="y">Book</span></div><div class="qrb">${QR}</div></div></div>`);
 // flyer (two more copies fan out behind it)
-const flyHtml=`<div class="art" style="font-size:62px">${lights(3)}<div class="da" style="top:30%">SATURDAY, JANUARY 16</div><div class="ti" style="top:36%">Moonlight<br>Market</div><div class="sm" style="top:61%">Forty local makers, six food trucks and live music under the lights. Free entry, 6 to 10 p.m.</div><div class="sm" style="top:84%;right:40%;font-weight:700;color:#ffc94a">Scan to save your spot</div><div class="qrw">${QR}</div></div>`;
+const flyHtml=poster('f',{top:6,ph:34,date:'SATURDAY, JANUARY 16 &middot; 5 TO 9 P.M.',sm:'A live DJ, six food trucks and a rooftop dance floor. Free entry.',
+ extra:`<div class="sm" style="top:auto;bottom:7%;right:36%;font-weight:700;font-size:5cqw;line-height:1.15">Scan to save<br>your spot</div><div class="qrw">${QR}</div>`});
 const F2=mk('piece fly',flyHtml),F3=mk('piece fly',flyHtml);P.fly=mk('piece fly',flyHtml);const tape=mk('tape','',P.fly);P.fly.style.overflow='visible';P.fly.firstChild.style.borderRadius='6px';
 for(const k in P){const [w,h]=SIZE[k];Object.assign(P[k].style,{width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-h/2+'px'})}
 [F2,F3].forEach(f=>Object.assign(f.style,{width:'420px',height:'560px',marginLeft:'-210px',marginTop:'-280px'}));
 // the same ad as three post shapes, for the last scene
-const POSTS=(TALL?[['Reels',150,267,640,650],['Feed',176,220,836,622],['Square',124,124,836,860]]:[['Reels',118,210,596,500],['Feed',168,210,768,500],['Square',130,130,900,540]]).map(([n,w,h,x,y],i)=>{const e=mk('post',`<div class="art" style="font-size:${w*.2}px">${lights(4+i)}<div class="da" style="top:36%">SAT &middot; JAN 16</div><div class="ti" style="top:46%">Moonlight<br>Market</div></div><small>${n}</small>`);Object.assign(e.style,{width:w+'px',height:h+'px',left:x-w/2+'px',top:y-h/2+'px',overflow:'visible'});e.firstChild.style.borderRadius='14px';return e});
-const bulbs=[...document.querySelectorAll('.bulb')];
+const POSTS=(TALL?[['Reels',150,267,640,650],['Feed',176,220,836,622],['Square',124,124,836,860]]:[['Reels',118,210,590,500],['Feed',160,200,752,505],['Square',124,124,912,543]]).map(([n,w,h,x,y],i)=>{const sq=h/w<1.1;
+ const e=mk('post',poster('p'+i,{top:sq?7:9,ph:sq?28:h/w>1.4?40:30,few:sq})+`<small>${n}</small>`);Object.assign(e.style,{width:w+'px',height:h+'px',left:x-w/2+'px',top:y-h/2+'px',overflow:'visible'});e.firstChild.style.borderRadius='14px';return e});
+const bls=[...document.querySelectorAll('.bl')];
 
 // ---- timeline ----
 const T={web:2.7,ad:5.5,card:8.3,fly:11.1},ORDER=['web','ad','card','fly'],ALL=13.9,DUR=18.0;
@@ -135,8 +164,10 @@ const mix=(A,B,f)=>A.map((v,i)=>lerp(v,B[i],f));
 function adInner(id,u){const g=n=>document.getElementById(id+n);if(!g('t'))return;const p=(el,a)=>{const v=back(seg(u,a,.4));el.style.transform=`translateY(${(1-v)*30}px)`;el.style.opacity=seg(u,a,.18)};
  p(g('d'),.55);p(g('t'),.7);p(g('s'),.95);p(g('p'),1.15);g('g').style.width=cl((u-.4)/8)*100+'%'}
 window.render=(t)=>{
- $('glow1').style.transform=`translate(${Math.sin(t*.35)*60}px,${Math.cos(t*.3)*50}px)`;$('glow2').style.transform=`translate(${Math.cos(t*.28)*70}px,${Math.sin(t*.33)*40}px)`;
- bulbs.forEach(b=>{b.style.opacity=.62+.38*Math.sin(t*2.1+(+b.dataset.p)*.63)});
+ $('glow1').style.transform=`translate(${Math.sin(t*.35)*40}px,${Math.cos(t*.3)*34}px)`;$('glow2').style.transform=`translate(${Math.cos(t*.28)*46}px,${Math.sin(t*.33)*30}px)`;
+ CF.forEach(c=>{const y=(c.y+c.v*t)%(H+80)-40,x=c.x+Math.sin(t*.8+c.ph)*c.sw;c.e.style.transform=`translate(${x}px,${y}px) rotate(${c.rv*t+c.ph*57}deg)`;
+  const dx=Math.max(CB[0]-x,0,x-CB[2]),dy=Math.max(CB[1]-y,0,y-CB[3]);c.e.style.opacity=.9*cl(Math.hypot(dx,dy)/70)});   // confetti stays off the words
+ bls.forEach(b=>{const p=+b.dataset.p;b.style.transform=`translateY(${Math.sin(t*1.25+p)*2.6}%) rotate(${+b.dataset.r+Math.sin(t*.9+p*2)*3}deg)`});
  for(const k of ORDER){const u=t-T[k],p=P[k];
   const inn=back(seg(u,0,.5)),out=io(seg(u,2.2,.6));
   const from=[SOLO[k][0],SOLO[k][1]+760,SOLO[k][2]*.9,SOLO[k][3]+(k==='fly'?-14:0)];
@@ -147,7 +178,7 @@ window.render=(t)=>{
   slots[k].style.transform=`rotate(${FIN[k][3]}deg) scale(${.9+.1*back(seg(t,.25+ORDER.indexOf(k)*.16,.4))})`;
  }
  // website: the page scrolls, the button gets pressed
- {const u=t-T.web;$('wpage').style.transform=`translateY(${-io(seg(u,.9,1.0))*250+io(seg(u,2.2,.6))*250}px)`;const pr=seg(u,.62,.14)*(1-seg(u,.76,.2));$('wbtn').style.transform=`scale(${1-.08*pr})`;$('wbtn').style.boxShadow=`0 0 0 ${pr*12}px rgba(255,201,74,.35)`}
+ {const u=t-T.web;$('wpage').style.transform=`translateY(${-io(seg(u,.9,1.0))*250+io(seg(u,2.2,.6))*250}px)`;const pr=seg(u,.62,.14)*(1-seg(u,.76,.2));$('wbtn').style.transform=`scale(${1-.08*pr})`;$('wbtn').style.boxShadow=`0 0 0 ${pr*12}px rgba(245,24,79,.28)`}
  adInner('a',t-T.ad);adInner('c',t-T.card);
  {const u=t-T.card;[...$('cbt').children].forEach((b,i)=>{const v=back(seg(u,.7+i*.12,.35));b.style.transform=`scale(${v})`})}
  // flyers: two copies fan out behind the first, then tuck back as it takes its place
@@ -162,5 +193,5 @@ window.render=(t)=>{
  CAPS.forEach(([a,b],i)=>{const d=capEls[i];d.style.opacity=seg(t,a,.16)*(1-seg(t,b,.2));d.style.transform=`translateY(${(1-ez(seg(t,a,.3)))*14}px)`;
   [...d.querySelectorAll('.w')].forEach((w,n)=>{const v=back(seg(t,a+.04+n*.07,.34));w.style.transform=`scale(${.7+.3*v}) translateY(${(1-v)*24}px)`;w.style.opacity=seg(t,a+.04+n*.07,.12)})});
 };
-document.fonts.ready.then(()=>{window.render(0);window.READY=true});
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{})),new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='img/balloons.jpg'})]).then(()=>{window.render(0);window.READY=true});
 </script></body></html>
