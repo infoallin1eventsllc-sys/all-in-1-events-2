@@ -69,3 +69,19 @@ CUT=<tl.cut> END=7.4 MAXRATE=2500k ../product-ads/crm/build.sh FRAMES TH mix/TH.
 ```
 - Lengths: nye 29.8 s, game 29.7 s, love 30.6 s; 12 files, H.264 High 4.1, about -16.7 LUFS. Review page: https://claude.ai/artifact/F1ZPfp2kXn5sH9owQBX7d7
 - Disk note: the scratch disk filled during these renders (frames stopped being written, with no error). Delete each set's frames once its videos are built.
+
+## Voiceover on the first ad too (16 Dec 2026, late)
+Otis: "Event planner ad needs voiceover." The Sunset Social ad now has the same voice treatment as the holiday three:
+`theme=sunset&vo=1`, Sarah's lines, light effects, no music (his words for the holiday set: "I'll put my own music on it").
+- New lines (ElevenLabs, same voice, about 370 credits): "Planning an event? Here is everything it needs to get seen."
+  (`h_any`), "Great event. Empty seats? Here is how it gets seen." (`h_anyb`, second opening, 9:16 only), and a spoken
+  close with the address: "Meridian Interface. Get your event package at meridianinterface.com." (`brand_1`). The holiday
+  three still end on the short "Meridian Interface." cut from her hiring line; rebuilding them now picks up `brand_1`.
+- **Everything the ad needs now lives in this folder**, after a container change wiped the scratch disk mid-session:
+  `fonts/` (Hanken Grotesk 500 and 700, Abril Fatface, open licence, from the @fontsource packages), `img/`, `vo/` (the
+  voice lines). So `SITE` is this folder itself: `node render.cjs . 9x16 FRAMES/fr-sun-9x16 all a "theme=sunset&vo=1"`.
+- Not in the repo (licensed stock audio, public repo): `crowd.wav`, `firework.wav`, `shutter.wav` for the ending. License
+  again from Adobe Stock (ids in `../product-ads/ending/README.md`) or copy from his Drive; the kit's other effects are in
+  `.claude/skills/meridian-prospect-samples/assets/sfx/`. The ending site is `ending.html` + `../how-agents-work-v2/fonts/`
+  + `ending/logo/` + `meridian-mark.png` and `meridian-lockup.png` from the meridian-brand skill.
+- Length 29.1 s (21.7 s body + 7.4 s ending).

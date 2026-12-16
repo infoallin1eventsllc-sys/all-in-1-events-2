@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # Voice version of the event package ad: Sarah's lines + our own effects, NO music (Otis, 16 Dec: "With no music, I'll put my own music on it").
-# use: mixvo.py <vo dir> <theme: nye|game|love> <tl.json> <body cues.json> <ending cues.json> <sfx dir> <out.wav>
+# use: mixvo.py <vo dir> <theme: sunset|sunsetb|nye|game|love> <tl.json>   (sunsetb = the second opening, "Great event. Empty seats?") <body cues.json> <ending cues.json> <sfx dir> <out.wav>
 # Each line starts just after its scene starts (scene times come from the ad itself, tl.json). "Meridian Interface." lands on the logo.
 import subprocess,sys,json,os
 VO,TH,TLF,BCUES,ECUES,SFX,out=sys.argv[1:8]
 tl=json.load(open(TLF));CUT=tl['cut'];TOT=CUT+float(os.environ.get('END','7.4'))
-TAKE={'nye':'h_nye_1','game':'h_game_1','love':'h_love_2'}[TH]
-lines=[(0.2,TAKE+'.mp3'),(tl['web']+.15,'web_1.mp3'),(tl['ad']+.15,'ad_1.mp3'),(tl['card']+.15,'card_1.mp3'),(tl['fly']+.15,'fly_1.mp3'),(tl['all']+.15,'all_1.mp3'),(CUT+1.0,'brand.wav')]
+TAKE={'sunset':'h_any_1','sunsetb':'h_anyb_1','nye':'h_nye_1','game':'h_game_1','love':'h_love_2'}[TH]
+BRAND='brand_1.mp3' if os.path.exists(f'{VO}/brand_1.mp3') else 'brand.wav'   # brand_1: "Meridian Interface. Get your event package at meridianinterface.com."
+lines=[(0.2,TAKE+'.mp3'),(tl['web']+.15,'web_1.mp3'),(tl['ad']+.15,'ad_1.mp3'),(tl['card']+.15,'card_1.mp3'),(tl['fly']+.15,'fly_1.mp3'),(tl['all']+.15,'all_1.mp3'),(CUT+0.9,BRAND)]
 inp=[];parts=[];lab=[]
 for t,f in lines:
     i=len(lab);inp+=['-i',f'{VO}/{f}'];ms=int(t*1000)
