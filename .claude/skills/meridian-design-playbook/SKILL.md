@@ -803,6 +803,91 @@ A photo-real AI hero (like Rashad's portrait) is a Higgsfield job: tell Otis the
 yes every time; he approves the result before it is used. The code version is the default. The same object is the
 opening shot of the video ad and can play on the live card, so a lead's three samples match.
 
+**13f. What his reels show (the 12 latest on @rashad.ashur, watched frame by frame 16 Dec 2026)**
+Otis: "Go through his account and watch all the videos and add those type of skills to the design taste stack." Every
+reel is one website concept for one trade, 10 to 19 seconds, the site playing on a laptop. Sound was not listened to.
+Ideas only: none of his pictures, characters, brand names or wording are ours to use.
+
+| Trade | What scrolling does | How it ends |
+|---|---|---|
+| Home renovation | An old house lifts apart into its pieces and comes back together as a modern home; a Before / After slider at the bottom fills as you scroll | Services list with small line drawings beside a photo |
+| Barbershop (his most watched) | A scruffy man walks in and sits; the barber works; the chair drops through the floor and the same man lands sharp in a suit | "Book a chair" with cuts, beard, full reset |
+| Pet grooming (second most watched) | A shaggy dog spins into a ball of fluff, hands come in from every side with scissors and brush, the tidy dog trots off with a bow tie | Booking box: service, date, Book |
+| Curated outfit store | One model stands still while the clothes on her change and clothing racks slide in behind her | A row of finished looks to flick through |
+| Pet store | A kitten chases a butterfly down the whole page, out of one section and into the next, past the products | Product shelf, then "A little extra care" |
+| Moving company | A man mimes lifting; the truck drives in behind him; he jumps and lands in the finished living room | Pack, Move, Settle in, and an estimate form |
+| Sushi bar | A ninja slices flying ingredients, rolls and cuts at the counter, and throws the finished pieces at the screen | Menu of four dishes with order buttons |
+| Winery | Vineyard, one grape filling the screen like a planet, the press, a tunnel of wine, the barrel, a glass filling | Pick red, white or rosé |
+| Tattoo artist | The camera moves in on an arm, the torso, a thigh; each stop is one tattoo style | A configurator: artwork, placement, side, size, then book a consultation |
+| Interior design | A walk through a room that restyles itself (warm, green, dark, light) with a small floor plan in the corner | The same room in a headset, changed with a hand swipe |
+| Custom surfboards | One board slot; every scroll step swaps the board, the headline, the person and the beach behind them | Colour dots and "Customise this board" |
+| Perfume shop, Christmas | Santa climbs out of a product picture and pulls the page aside to show a prize wheel | Spin, fireworks, claim the offer |
+
+**13g. The patterns under them (use these on our builds)**
+1. **One subject that acts.** A person, pet, product or building, cut out on a plain ground, stays in the same place on
+   screen for the whole story and does the service in front of you. Scrolling is the remote control.
+2. **Before, process, after.** Nearly every story is a change the visitor can see. Pick the change that business sells.
+3. **Headlines that answer each other.** The first and last headline are a pair: "A little off. A lot more you." opens,
+   "Same you. Sharper." closes. "A little overdue?" opens, "Looking good." closes. Write the pair first, then the middle.
+4. **Two short lines per scene.** First line plain and bold, second line in italic serif. Two to four words a line, one
+   headline per scene, one small sentence under it.
+5. **Light, dark, light.** The opening and closing are a plain studio ground (white, or near-black for a moody trade);
+   the middle scenes are inside the place (the shop, the cellar, the counter). The change of ground marks the chapters.
+6. **The world arrives around the subject.** The subject holds still while the truck, the clothing racks or the room
+   slide in behind. Cheaper to build than moving the subject, and it reads better.
+7. **One joke.** One playful beat per site (the chair through the floor, the fluff ball, the ninja). One, not three.
+   His two most watched reels are the two funniest; that is why people share them.
+8. **Something crosses the borders.** A small guide (kitten, butterfly, Santa) walks out of one section into the next
+   and leads the eye to the products or the button.
+9. **Progress the visitor can read.** A Before / After slider, or the steps named along the bottom (Vineyard, Craft,
+   Cellar, Wines) with the current one underlined. Ours already has the "02 / 05" counter: name the steps too.
+10. **The scroll hint says what will happen.** "Scroll to renovate", "Scroll for the transformation", "Scroll to
+    discover", never just "Scroll". In the kit: `"hint"` in site.json.
+11. **It always lands on something to do.** After the show comes the practical part, and it is small and specific: a
+    booking box, an estimate form with four questions, a menu with order buttons, a configurator, three named steps, two
+    short reviews, then one closing band with the action again.
+12. **The accent comes from the trade and sits on the subject.** Brick red for the builder, the orange of the truck's
+    stripe for the mover, the red of the dog's bow tie for the groomer, wasabi green for sushi, wine for the winery,
+    cobalt for surf. Same rule as section 1 and 10a: found in their own product, used once.
+13. **Header:** name on the left, three links, one action button on the right that says the real action ("Book a
+    chair", "Plan a renovation", "Get an estimate", "Book a tasting").
+14. **How he shows it.** The site plays on a laptop that sits in a warm, dim room of that trade (the barbershop, the
+    cellar, the surf shack at sunset). The room sells the niche before the site moves. No words over the video.
+
+**13h. Which story for which trade (our rotation)**
+| Trades | Story | Built from |
+|---|---|---|
+| Barbers, salons, nails, detailing, cleaning, landscaping, roofing, remodelers | Before, process, after | Their own before and after photos; the change wipes across as you scroll |
+| Auto repair, tires, plumbing, HVAC, electricians | The thing they fix comes apart, each part is a service, it goes back together | A coded model (13d) |
+| Restaurants, BBQ, bakeries, food trucks, caterers | From raw to plate: ingredients, fire or oven, the dish, then the menu | Their own food photos in order |
+| Movers, cleaners, caterers, event rentals | "We carry it": the empty room fills, three named steps, an estimate form | Their photos and a coded room |
+| Boutiques, florists, cake makers, custom shops | One slot, many versions; then a small builder (size, flavour, colour) | Their product photos |
+| Fitness, personal training, spas, tattoo | A tour of the body or the studio, one stop per service | Their photos, zoom and pan |
+| Pest control, lawn care | Follow the trail: a line or a small drawn guide leads down the page to the fix | Drawn in code |
+| Any trade, in season | A holiday take-over with a game (wheel, scratch card) | Only with the owner's own real offer; never invent a discount |
+
+**13i. What is free and what needs his yes**
+- **Free, in code, from their own photos and facts:** the story order, the answering headlines, light-dark-light, the
+  world sliding in, the named steps and sliders, the scroll hint, the endings (booking box, estimate form, menu, builder),
+  a wheel for a real offer, a drawn guide crossing sections, coded models coming apart, a before and after wipe.
+- **Higgsfield (his yes to the exact job and cost, and his approval of every result):** a photo-real person or animal
+  acting out the service, a photo-real room behind the laptop, a close-up like the grape. These are generated clips played
+  frame by frame as the visitor scrolls. The code version is always the default.
+- **People (Claude's reading, not his words):** never generate a picture of a real owner or staff member, and never show
+  an invented person as that business's barber, customer or review. An invented figure is an illustration only.
+- **Our rules still win on a sample:** watermark on every frame, no prices (his concepts show prices; ours do not),
+  only facts from their own site, Call always in reach, motion off for visitors who ask for it.
+
+**13j. Showing a website sample (from 13g.14)**
+The walk-through video and the email picture look better when the site sits on a laptop in a room of that trade than
+as a bare screen recording. Free version: a licensed photo of such a room (Unsplash or his Adobe Stock free collection),
+dimmed and slightly blurred, a laptop frame drawn in code, our recording on its screen, watermark kept. Not built into
+`record.cjs` yet: build it once, then use it for every lead.
+
+**13k. Not in the kit yet (build once, when first needed)**
+The kit has two scenes today: `wheel` and `photos`. Still to build as models: the before and after wipe, the one-slot
+product swap, the raw-to-plate photo journey, the named-steps bar, and the laptop-in-a-room presenter (13j).
+
 ## Finding more: references for every build, and where new upgrades come from
 **Every build starts from references** (the first "unslop" fix): before designing a lead, pull two or three
 references for that trade and match or combine their styling, never their artwork or words.
@@ -833,6 +918,8 @@ MERIDIAN INTERFACE watermark; no prices anywhere.
 - Layout chosen on purpose (editorial or modern pattern), not a default stack of boxes.
 - Websites and landing pages: built as a scroll-scene site (section 13), every scene tied to a real service or promise,
   stills checked at laptop and phone size, Call always in reach.
+- Scroll-scene story (13g, 13h): the story fits the trade, the first and last headlines answer each other, there is one
+  subject and at most one joke, the scroll hint says what will happen, and it ends on one small thing to do.
 - Ads: each key motion has its sound, all owned or licensed.
 - The sample upgrade pass (10a) was done and written in `design`: accent found in their own product, placed on
   the first thing to look at, used once.

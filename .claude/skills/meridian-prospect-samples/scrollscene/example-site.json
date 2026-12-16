@@ -17,6 +17,7 @@
  "lede": "One or two sentences: what they do and where.",
  "proof": [["12 / 12K", "what the number means"], ["24/7", "what the number means"]],
  "cue": "See what we check",
+ "hint": "Scroll to see the repair",
  "cta1": "Call (XXX) XXX-XXXX",
  "cta2": "Schedule service",
  "nav": [["services", "Services"], ["why", "Why us"], ["reviews", "Reviews"], ["contact", "Contact"]],

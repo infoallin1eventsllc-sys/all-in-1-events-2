@@ -141,7 +141,7 @@ const h1 = C.h1.map((l, i) => i === C.h1.length - 1 ? `<span class="g">${esc(l)}
 let views = `<div class="view hero"><div class="eyebrow mono"><b></b>${esc(C.eyebrow)}</div><h1>${h1}</h1>
 <p class="lede">${esc(C.lede)}</p>
 <div class="proof">${(C.proof || []).map(([n, t]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>
-<a class="cue" href="#stage"><i>&#8595;</i><span>${esc(C.cue || 'See how we work')}<small class="mono">Scroll to enter</small></span></a></div>`;
+<a class="cue" href="#stage"><i>&#8595;</i><span>${esc(C.cue || 'See how we work')}<small class="mono">${esc(C.hint || 'Scroll to enter')}</small></span></a></div>`;
 C.scenes.slice(1).forEach((s, k) => {
   const i = k + 1, last = i === N - 1;
   views += `<div class="view cap"><div class="idx mono">${String(i + 1).padStart(2, '0')} &middot; ${esc(s.label)}</div>

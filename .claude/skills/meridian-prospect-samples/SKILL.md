@@ -69,6 +69,8 @@ three.js: free, no Higgsfield, no third-party artwork. The kit is `scrollscene/`
   exploded view with part labels and a scan ring, back together). `photos`: any business, from 3 to 6 of its own photos
   floating in depth, the camera gliding to one per scene. Use `photos` until a niche has its own model.
 - `example-site.json` shows every field. Write the lead's `site.json` in the scratch work folder, never in this repo.
+- Choose the story before the scenes: design playbook 13g (the patterns) and 13h (which story for which trade). The first
+  and last headlines answer each other; `"hint"` is the scroll hint and says what scrolling does ("Scroll to see the repair").
 Rules that come with it:
 - Only facts from their own site in the words; scene titles name real services. Watermark is built in (`.wm`).
 - Check stills before recording: `stills` at laptop and phone size (see the 16 Dec session notes: render each scene,
