@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Sample event flyer</title>
+<style>
+@font-face{font-family:H;src:url(fonts/hanken7.woff2) format("woff2");font-weight:700}
+@font-face{font-family:H;src:url(fonts/hanken5.woff2) format("woff2");font-weight:500}
+@font-face{font-family:P;src:url(fonts/playfair8.woff2) format("woff2");font-weight:800}
+html,body{margin:0}
+#f{position:relative;width:850px;height:1100px;overflow:hidden;background:linear-gradient(#070a1a,#0b1026 55%,#1b2356);color:#f6f1e4;font-family:H,Arial,sans-serif}
+svg.sky{position:absolute;left:0;top:0;width:100%}
+.da{position:absolute;left:70px;top:330px;font:700 34px/1 H;letter-spacing:.06em;color:#ffc94a}
+h1{position:absolute;left:66px;top:376px;margin:0;font:800 150px/.94 P,Georgia,serif;letter-spacing:-.01em}
+.sm{position:absolute;left:70px;top:690px;width:560px;font:500 30px/1.35 H;color:#d5daf0}
+.row{position:absolute;left:70px;right:70px;top:812px;display:flex;justify-content:space-between;align-items:flex-end}
+.row b{display:block;font:700 40px/1.1 H}.row span{display:block;font:500 26px/1.3 H;color:#aab2d3}
+.scan{font:700 28px/1.2 H;color:#ffc94a;margin-top:18px}
+.qr{width:190px;height:190px;background:#fff;border-radius:16px;padding:14px;box-sizing:border-box}
+.ft{position:absolute;left:70px;right:70px;bottom:36px;font:500 20px/1 H;color:#8f98bd;display:flex;justify-content:space-between}
+</style></head><body><div id="f"><svg class="sky" id="sky" viewBox="0 0 600 200" preserveAspectRatio="xMidYMin slice"></svg>
+<div class="da">SATURDAY, JANUARY 16 &middot; 6 TO 10 P.M.</div><h1>Moonlight<br>Market</h1>
+<div class="sm">Forty local makers, six food trucks and live music under the lights. Free entry.</div>
+<div class="row"><div><b>Riverside Lot</b><span>Hosted by Luna Events</span><div class="scan">Scan to save your spot</div></div><div class="qr" id="qr"></div></div>
+<div class="ft"><span>Sample flyer: made-up event, stand-in code</span><span>Design by Meridian Interface</span></div></div>
+<script>
+let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};let s='';
+for(let i=0;i<60;i++)s+=`<circle cx="${(rnd()*600).toFixed(0)}" cy="${(rnd()*200).toFixed(0)}" r="${(.5+rnd()*.9).toFixed(1)}" fill="#fff" opacity="${(.25+rnd()*.5).toFixed(2)}"/>`;
+[[-20,18,620,40,70],[-20,56,620,22,90]].forEach(([x0,y0,x1,y1,sag],r)=>{const mx=(x0+x1)/2,my=(y0+y1)/2+sag;s+=`<path d="M${x0} ${y0} Q${mx} ${my} ${x1} ${y1}" fill="none" stroke="#3a4680" stroke-width="1.4"/>`;
+ for(let i=1;i<13;i++){const t=i/13,x=(1-t)*(1-t)*x0+2*(1-t)*t*mx+t*t*x1,y=(1-t)*(1-t)*y0+2*(1-t)*t*my+t*t*y1;s+=`<circle cx="${x.toFixed(0)}" cy="${(y+8).toFixed(0)}" r="12" fill="#ffc94a" opacity=".16"/><circle cx="${x.toFixed(0)}" cy="${(y+8).toFixed(0)}" r="4.2" fill="#ffd978"/>`}});
+document.getElementById('sky').innerHTML=s;
+const n=21;let q='';const f=(x,y)=>(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);seed=9;
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){let on;if(f(x,y)){const a=x>13?x-14:x,b=y>13?y-14:y;on=a===0||a===6||b===0||b===6||(a>1&&a<5&&b>1&&b<5)}else on=rnd()>.52;if(on)q+=`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`}
+document.getElementById('qr').innerHTML=`<svg viewBox="0 0 ${n} ${n}" style="display:block;width:100%;height:100%" fill="#0f172a">${q}</svg>`;
+document.fonts.ready.then(()=>{window.READY=true});
+</script></body></html>

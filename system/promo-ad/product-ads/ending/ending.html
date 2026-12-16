@@ -31,9 +31,9 @@ const el=(tag,css,html,parent=S)=>{const e=document.createElement(tag);e.classNa
 const V=FMT==='16x9';const U={'9x16':1,'4x5':.9,'1x1':.8,'16x9':.74}[FMT];   // type scale
 const stackTop=h=>FMT==='9x16'?285:Math.round((H-h)/2);   // 9x16: start under the app's top bar, end above its caption area (y 1250)
 const CY={'9x16':760,'4x5':640,'1x1':540,'16x9':540}[FMT];
-const PROD={hiring:['Hiring','Portal']}[PRESET]||['Agent','CRM'];   // the product named at the end
-const [LINE1,LINE2]={hiring:['Every applicant, every step, in one place.','Each step is sent to the software you use.']}[PRESET]||['Agents score leads and draft follow-ups.','You approve. Nothing sends without you.'];
-const AGN={realestate:['Lead Responder','Buyer Matchmaker','Showing Scheduler','Offer Watch','Past-client Nurturer'],remodel:['Lead Responder','Inspection Scheduler','Quote Follow-up','Job Schedule Watch','Review Collector'],hiring:['Careers page','Applications','Pipeline board','Stage history','Webhooks']}[PRESET];
+const PROD={hiring:['Hiring','Portal'],events:['Event','Package']}[PRESET]||['Agent','CRM'];   // the product named at the end
+const [LINE1,LINE2]={hiring:['Every applicant, every step, in one place.','Each step is sent to the software you use.'],events:['A website, video ads, a live card and flyers.','One look, everywhere your guests are.']}[PRESET]||['Agents score leads and draft follow-ups.','You approve. Nothing sends without you.'];
+const AGN={realestate:['Lead Responder','Buyer Matchmaker','Showing Scheduler','Offer Watch','Past-client Nurturer'],remodel:['Lead Responder','Inspection Scheduler','Quote Follow-up','Job Schedule Watch','Review Collector'],hiring:['Careers page','Applications','Pipeline board','Stage history','Webhooks'],events:['Website','Video ads','Live card','Flyers','Social posts']}[PRESET];
 const COL=['#5b8def','#9b7bf0','#3ecf8e','#f08a4b','#ec6aa8'];
 const CUR='<svg width="30" height="40" viewBox="0 0 15 21"><path d="M1 1 L1 17.5 L5.4 13.6 L8.3 20 L10.8 18.9 L8 12.6 L14 12.6 Z" fill="FILL" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const cursor=(name,col)=>{const g=el('div',{left:0,top:0,willChange:'transform'},CUR.replace('FILL',col));

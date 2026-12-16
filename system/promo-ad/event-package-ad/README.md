@@ -1,0 +1,32 @@
+# Event planner ad (16 Dec 2026)
+
+Otis: "An event planner would need a website, ads, digital cards, flyers to promote on their platforms. I need an ad
+that showcases that." (He first asked what products help event planners; a live event page was built by mistake, see
+`system/products/live-events/`. This ad is what he meant.)
+
+- **What it shows:** one made-up event ("Moonlight Market", planner "Luna Events") promoted four ways in one look:
+  a website, video ads, a live digital card, flyers. Four empty outlines fill one by one, then all four sit together
+  with the ad as Reels, Feed and Square posts. Ends on the red carpet premiere ending (`ending.html#preset=events`,
+  "Event Package"). 24.8 s (17.4 s body + 7.4 s ending). No voice; built in code; no Higgsfield.
+- **Ad research (playbook 12c, 0 credits):** Meta Ad Library, "event planner" and "event flyer design". Longest runners
+  show the finished event as proof (Mariella Santoni Wedding & Events, 982 days, video) and a design shop lists
+  everything it makes in one ad (Red Stick Designs, 1,322 days). Idea taken: show all four pieces as one visible list.
+- **Two openings (12d):** A "Planning an event? Here is everything it needs to get seen." B "Great event. Empty seats?
+  Here is how it gets seen." B is built in 9:16 only.
+- **Songs licensed (Adobe Stock, free), his to pick:** "Let's Go Party" 1536841701, "Nu Disco Dance (Loop A)" 1536842481,
+  "Energetic Summer Pop Party" 625494438.
+- **Flyers are new for Meridian.** `flyer.html` is the first sample flyer (letter size, 2550 x 3300 px); the code on it is
+  a drawn stand-in, not a working code.
+- Files: `ad.html#fmt=9x16|4x5|1x1|16x9&hook=a|b` (each shape has its own layout; 9:16 keeps words inside the safe area),
+  `render.cjs`, `mix.py`. Fonts (hanken5, hanken7, playfair8) go in `fonts/` beside ad.html in the render site.
+- Build:
+```
+node render.cjs SITE 9x16 FRAMES/fr-ev-9x16 all a          # and 4x5, 1x1, 16x9; hook b: fr-evb-9x16
+MARK=aurora node ../product-ads/ending/render.cjs ENDSITE premiere 9x16 FRAMES/end-premiere-ev-9x16 all events
+CUT=17.4 END=7.4 python3 mix.py SONG.wav SFX FRAMES/fr-ev-9x16/cues.json FRAMES/end-premiere-ev-9x16/cues.json mix.wav
+CUT=17.4 END=7.4 MAXRATE=2500k ../product-ads/crm/build.sh FRAMES ev mix.wav premiere OUT
+```
+- Checked: stills of every scene in all four shapes, the hand-over to the ending, 15 files at 24.8 s, H.264 High 4.1,
+  -14.7 to -15.1 LUFS (the crowd in the ending lifts it about one unit above the usual -16).
+- Review page: https://claude.ai/artifact/MKD124dPQrU8XgHearr3UX
+- Open: his song and opening line, a voice if he wants one (vidIQ has 14 credits until 6 Jan), posting (nothing posted).
