@@ -106,3 +106,12 @@ caption, sound and ad button (bottom 380 px). Words were already clear. Checked 
 Render: `node render.cjs . 9x16 FRAMES/fr-tt-9x16 all a "theme=sunset&vo=1&clip=1&safe=tiktok"`, same voice mix.
 Files: 1080 x 1920, H.264 High, 30 fps, AAC, 29.1 s, about 9 MB, voice and effects only (he adds the music).
 Told him: a TikTok commercial ad can only carry songs from TikTok's Commercial Music Library or music he holds rights to.
+
+## TikTok descriptions (16 Dec 2026)
+Otis added his own song in TikTok and asked for a description. No city, no prices.
+- Ad text for TikTok Ads Manager (100 characters at most), first opening: "Planning an event? We build the website, video ads, live card and flyers that get it seen."
+- Ad text, second opening: "Great event, empty seats? Get a website, video ads, a live card and flyers in one matching look."
+- Longer caption for a regular post: "Planning an event? Here is everything it needs to get seen. One matching look across a website
+  where guests save their spot, video ads sized for every feed, a live digital card that plays your ad, and flyers with a
+  code that opens it all. Tell us about your event at meridianinterface.com" plus
+  #eventplanner #eventplanning #partyplanner #eventmarketing #smallbusiness
