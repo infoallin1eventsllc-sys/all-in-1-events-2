@@ -4263,3 +4263,13 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - CRM ad frames rendered for real estate and remodeling in all four shapes (scratchpad only, re-renderable). Dashboard templates branch `claude/realestate-remodel-templates` pushed, not merged.
 - Open: his ending and colour pick, other shapes and versions, the Hiring portal ad, samples for Jones Team Realty, Clayton Services, Angels Over Us, and the fourth company (unanswered).
 - Hourly run 22:13Z: no taps, no replies.
+
+### 16 Dec 2026: Wednesday batch built (morning run, finished late, about 9:20 a.m. Central)
+- 5 new auto businesses plus Aunt Bill's Soul Food Cafe (added by Otis 15 Dec): Greatwood Automotive Center, Dane's Auto Repair, Richmond Tire & Automotive (each: website, ad, card), Blackout Auto Spa, Katy Texas Coatings, Aunt Bill's (each: two ads, two live cards, no website). 21 watermarked videos in Drive "Meridian Samples", each shared by link and checked (206, bytes match).
+- All six emails passed the diagnostic (0 FAIL, 0 HOLD); copies are in Otis's inbox; records, posters and email packages are on the daily page at stage waiting with system_check pass. Nothing sent to a business.
+- Their websites today (six phone screens): https://claude.ai/artifact/1uB8tMMABaDGFeGsqriT4o
+- Findings were re-checked on the live pages before the emails were written; four unconfirmed points were dropped (see each lead's findings on the daily page). Dane's email address comes from their contact form's code, not printed on the site: flagged in its note for Otis to decide.
+- Songs (Adobe Stock free, licensed): Energy Rock, loop_country rock, The Cadillac king, Stormy (loop), Through Neon Fog, Stylish Future Bass (loop 30), Night Rides loop, Soul Power (loop), loop_soul. Saved as "Sample songs C" in the private Drive work folder with each lead's work files and the shared build files.
+- Firecrawl: 426 / 1,200 (8 this run; the four Ad Library reads cost 0). Higgsfield: free sandbox and storage only, listed on the daily page.
+- Tuesday's 5 (salons and barbers) still wait for his taps; their Drive videos were re-checked (all play). 11 businesses wait in all.
+- Open: 9 Dec beauty batch follow-ups are due this afternoon (7 days); the five startups wait for his pick; Instagram and Facebook reply checks still stall on an approval prompt.
