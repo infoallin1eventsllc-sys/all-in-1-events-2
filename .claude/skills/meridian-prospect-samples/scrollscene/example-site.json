@@ -7,6 +7,7 @@
  "accent": "#f2c200",
  "paper": "#f5f4f0",
  "ink": "#121212",
+ "watermark": true,
  "model": "wheel",
  "photos": [],
  "shift": 0.24,

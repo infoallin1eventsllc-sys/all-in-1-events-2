@@ -1,6 +1,6 @@
 ---
 name: meridian-design-playbook
-description: Otis's design playbook for every Meridian Interface visual (client websites, mockups, video ads, live digital cards, social graphics, his own site). Carries the accent-colour rule, 20 named graphic styles matched to niches with how to build each without copying anyone's artwork, a brand identity system (logo, mark, colour, pattern, type, signage, stationery, mockups), typography and font pairs, editorial and modern layouts, sound effects for ads, 20 social post formats, an unslop list, 40 named motion effects with what each is for and ready easing code, and the rules on artwork rights and Higgsfield. Use whenever designing, styling, animating or reviewing anything visual for Otis or a client, when he names a style ("make it graffiti", "Swiss", "Y2K", "clay"), a motion effect ("count-up", "light sweep", "impact shake"), says "upgrade the design", "make it less flat", "different style for this niche", asks which style or animation fits a business, or asks for sound effects, a layout, a carousel or social post format, or a brand identity, brand kit, brand board, logo and logo mark, colour system, brand pattern, typography, signage, stationery or brand mockups. Also carries the sample upgrade pass every prospect or client sample starts with (accent found in their own product, chroma check for clashing colours, nested corners, 20 more niche graphic references), so use it whenever a sample is created, rebuilt or upgraded. Works with the Impeccable skill (vocabulary and anti-slop) and meridian-brand (his own logo and colours).
+description: Otis's design playbook for every Meridian Interface visual (client websites, mockups, video ads, live digital cards, social graphics, his own site). Carries the accent-colour rule, 20 named graphic styles matched to niches with how to build each without copying anyone's artwork, a brand identity system (logo, mark, colour, pattern, type, signage, stationery, mockups), typography and font pairs, editorial and modern layouts, sound effects for ads, 20 social post formats, an unslop list, 40 named motion effects with what each is for and ready easing code, and the rules on artwork rights and Higgsfield. Use whenever designing, styling, animating or reviewing anything visual for Otis or a client, when he names a style ("make it graffiti", "Swiss", "Y2K", "clay"), a motion effect ("count-up", "light sweep", "impact shake"), says "upgrade the design", "make it less flat", "different style for this niche", asks which style or animation fits a business, or asks for sound effects, a layout, a carousel or social post format, or a brand identity, brand kit, brand board, logo and logo mark, colour system, brand pattern, typography, signage, stationery or brand mockups. Also carries the sample upgrade pass every prospect or client sample starts with (accent found in their own product, chroma check for clashing colours, nested corners, 20 more niche graphic references), so use it whenever a sample is created, rebuilt or upgraded. Also carries the scroll-scene website style and its build kit (3D scroll websites: one 3D object or scene that changes as the visitor scrolls, numbered scenes, built free in code with three.js), so use it whenever a website, landing page or website sample is designed or built, or when he says "3D website", "scroll website", "scroll scene", "like Rashad's site" or "upgrade the website graphics". Works with the Impeccable skill (vocabulary and anti-slop) and meridian-brand (his own logo and colours).
 ---
 
 # Meridian design playbook
@@ -755,23 +755,53 @@ found in Dec 2026, so refresh them yearly. Once a month: ask ChatGPT (and Google
 "web design for <trade> near me", note which answers cite meridianinterface.com, and add a page for any
 question owners keep asking. New trades and questions are added only with Otis's yes (his website rule).
 
-## 13. Scroll-scene websites (Otis, 16 Dec 2026: "I want to do things like this for websites when it comes to graphics")
-Reference he likes: rashadashur.com (Rashad Ashur), and his reel "20 styles for 3D scroll websites". Take the idea, never his
-artwork or words. What makes it work, read from his home page:
-- One striking, photo-real hero picture that comes alive as you scroll ("Scroll to enter"), told as numbered scenes
-  (a small "01 / 06" counter with the scene's name at the bottom of the screen).
-- Near-white page, dark ink, one accent used once (a thin cyan light line); the last word of the headline in grey.
-- Huge, tight headline on the left, the picture on the right; proof numbers right under the headline (30+, 1,000+).
-- Small monospace labels for scene names and captions; a "Motion off" switch for visitors who do not want movement.
-How we build it for a local business: their own product or work is the hero (an exploded water heater, a car turning in
-the bay, a cake building layer by layer, a fade forming). Two ways: (a) free, drawn in code from their photos (depth layers,
-exploded parts, camera push) and scrubbed by scroll; (b) a short AI clip made from their photo, which needs Otis's yes to the
-exact Higgsfield job and cost every time. The clip is reused as the ad's opening shot and the card's background.
-Keep our rules: phone number and Call/Book visible on the first screen and sticky; it must load fast on a phone; the
-walk-through video shows the scroll scenes; no more than 3 to 6 scenes. Monospace labels and scene numbers are on the unslop
-list: use them only in this style, where the scene count is the point.
-The kit that builds it (free, three.js, presets `wheel` and `photos`, walk-through recorder) is
-`meridian-prospect-samples/scrollscene/`; it is the default for every website sample from 16 Dec 2026.
+## 13. Scroll-scene websites: part of the design stack (Otis, 16 Dec 2026)
+"I want to do things like this for websites when it comes to graphics" (about rashadashur.com and Rashad Ashur's reel
+"20 styles for 3D scroll websites"), then "make that part of the design skill for my tech stack." This is the house style
+for websites and landing pages: prospect samples, paid client sites, and Meridian's own pages (his own site still changes
+only with his approval). Take the idea, never Rashad's artwork, words or layout details.
+
+**13a. What the style is**
+- One striking object or scene from the business's own work, on the right, that changes as the visitor scrolls. It is
+  told in 3 to 6 numbered scenes; a small counter at the bottom shows "02 / 05" and the scene's name.
+- Near-white page, dark ink, ONE accent used on one thing (section 1): the part of the object you want remembered, and
+  the Call button.
+- Huge, tight headline on the left with the last line in grey; two proof numbers right under it; "Scroll to enter".
+- Small monospace labels for scene names and part labels. They are on the unslop list (section 8): use them only here,
+  where the scene count is the point.
+- A "Motion off" switch, and the visitor's reduced-motion setting is honoured.
+- Call and the second action (book, schedule, quote) stay in a sticky header on every scene; the last scene repeats them.
+- After the scenes: ordinary sections (services, why us, reviews, contact), as finished as the top.
+
+**13b. The scenes are a sales argument, not decoration**
+Scene 1 is the promise (headline and proof). Scenes 2 to 4 are real services or their promise, each with one title and one
+sentence from their own site, while the object shows that service (the tire comes off for "Tires and alignment", the view
+moves to the rotor for "Brakes", everything spreads out and gets labels for "Diagnostics"). The last scene is the
+guarantee or offer with the buttons. Only facts from their site. A scene with nothing true to say is cut.
+
+**13c. Build it (free, in code; kit at `meridian-prospect-samples/scrollscene/`)**
+1. Copy `example-site.json` to the job's scratch folder as `site.json` and fill it (never commit a lead's file).
+2. Pick the model: `wheel` (auto repair, tires, brakes, detailing) or `photos` (any business: 3 to 6 of its own photos
+   floating in depth, one per scene; photos at full resolution, section 10 rules).
+3. `python3 build.py site.json OUT`, then `node stills.cjs OUT OUT/st` and `node stills.cjs OUT OUT/ph phone`. Look at
+   every still: words and object never overlap, labels readable, watermark present, phone layout has the object on the
+   top half.
+4. `node record.cjs OUT OUT/sample-website.mp4` for the walk-through (about 35 s; add `--phone` for a phone recording).
+5. A prospect sample keeps the watermark (default). A paid client build sets `"watermark": false` in site.json; the
+   page in OUT is a complete static site (three.js, fonts and pictures are inside it) that can be hosted as it is.
+
+**13d. A new trade gets its own model, once**
+Add a builder to `scrollscene/models.js` and reuse it for every lead in that trade: the object as a few simple shapes
+(lathe for round parts, boxes with rounded corners, cylinders), realistic materials (metal, rubber, glass, paint), one part
+in the accent colour, a pose for the parts and camera in every scene (`keys`), labels for the exploded scene, and a small
+idle motion (`tick`). Ideas: water heater coming apart (plumbing), outdoor AC unit with the fan and coil (HVAC), breaker
+panel (electricians), layered cake (bakery), clippers and guard (barber), nail polish bottle (nails), shingle layers
+(roofing). Check the model alone at laptop and phone size before using it on a lead.
+
+**13e. What needs his yes**
+A photo-real AI hero (like Rashad's portrait) is a Higgsfield job: tell Otis the job and the exact cost and wait for his
+yes every time; he approves the result before it is used. The code version is the default. The same object is the
+opening shot of the video ad and can play on the live card, so a lead's three samples match.
 
 ## Finding more: references for every build, and where new upgrades come from
 **Every build starts from references** (the first "unslop" fix): before designing a lead, pull two or three
@@ -801,6 +831,8 @@ MERIDIAN INTERFACE watermark; no prices anywhere.
 - Nothing copied from anyone else's artwork; any Higgsfield picture approved by Otis.
 - Two typefaces at most, chosen for the job, open licence.
 - Layout chosen on purpose (editorial or modern pattern), not a default stack of boxes.
+- Websites and landing pages: built as a scroll-scene site (section 13), every scene tied to a real service or promise,
+  stills checked at laptop and phone size, Call always in reach.
 - Ads: each key motion has its sound, all owned or licensed.
 - The sample upgrade pass (10a) was done and written in `design`: accent found in their own product, placed on
   the first thing to look at, used once.

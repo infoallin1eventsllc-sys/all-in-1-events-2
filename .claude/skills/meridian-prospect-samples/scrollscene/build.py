@@ -48,7 +48,7 @@ def main(cfg_path, out):
     page = open(os.path.join(KIT, 'template.html')).read()
     data = json.dumps(cfg, ensure_ascii=False).replace('<', '\\u003c')
     rep = {
-        '__TITLE__': f"{cfg['name']} | Sample website by Meridian Interface",
+        '__TITLE__': cfg['name'] + (' | Sample website by Meridian Interface' if cfg.get('watermark', True) else ''),
         '__PAPER__': cfg.get('paper', '#f5f4f0'),
         '__INK__': cfg.get('ink', '#121212'),
         '__ACCENT__': cfg['accent'],

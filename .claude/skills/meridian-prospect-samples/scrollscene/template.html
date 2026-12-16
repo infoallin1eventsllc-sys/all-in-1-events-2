@@ -159,9 +159,10 @@ for (const s of C.sections || []) {
   if (s.type === 'reviews') rest += `<section class="sec" id="${esc(s.id)}">${head}<div class="quotes">${s.items.map((q) => `<div class="q"><p>&ldquo;${esc(q.text)}&rdquo;</p><span>${esc(q.by)}</span></div>`).join('')}</div></section>`;
   if (s.type === 'contact') rest += `<section class="sec" id="${esc(s.id)}"><div class="contact"><div>${head}<div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn call" href="tel:${esc(C.tel)}">${esc(C.cta1)}</a>${s.email ? `<a class="btn ghost" href="mailto:${esc(s.email)}">Email us</a>` : ''}</div></div><div class="rows">${s.rows.map(([a, b]) => `<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}</div></div></section>`;
 }
-rest += `<footer>${esc(C.name)} &middot; ${esc(C.city)} &middot; Sample website by Meridian Interface</footer>`;
+const sample = C.watermark !== false; // prospect samples carry the watermark; a paid client build sets "watermark": false
+rest += `<footer>${esc(C.name)} &middot; ${esc(C.city)}${sample ? ' &middot; Sample website by Meridian Interface' : ''}</footer>`;
 $('rest').innerHTML = rest;
-$('wm').innerHTML = Array.from({ length: 60 }, () => '<span>SAMPLE &middot; MERIDIAN INTERFACE</span>').join('');
+if (sample) $('wm').innerHTML = Array.from({ length: 60 }, () => '<span>SAMPLE &middot; MERIDIAN INTERFACE</span>').join(''); else $('wm').remove();
 
 // ---- 3D ----
 const canvas = $('gl');
