@@ -85,3 +85,16 @@ Otis: "Event planner ad needs voiceover." The Sunset Social ad now has the same 
   `.claude/skills/meridian-prospect-samples/assets/sfx/`. The ending site is `ending.html` + `../how-agents-work-v2/fonts/`
   + `ending/logo/` + `meridian-mark.png` and `meridian-lockup.png` from the meridian-brand skill.
 - Length 29.1 s (21.7 s body + 7.4 s ending).
+
+## A real balloon clip behind the opening and the last scene (16 Dec 2026, evening)
+Otis asked for a Higgsfield price check on this ad, weighed a whole-ad AI pass (112 to 600 credits a shape) against one
+real clip, and chose the clip: "Run the 35 credit clip", then "Approve the clip" after watching it.
+- Higgsfield job 14f25684-c673-4873-a9ac-c04d7fd81336: Seedance 2.5, text to video, 5 s, 9:16, 720p, no sound, one try,
+  35 credits. Kept as `img/balloons-clip.mp4`. Approved for THIS ad only; any other use needs his yes again.
+- `ad.html` takes `clip=1`: the clip plays at 0.8 speed (frames blended) behind the opening line and again behind "One
+  look. Everywhere.", with a soft pink shade under the words; the code confetti and backdrop circles step aside while it
+  shows. Vertical clip, so 9:16, 4:5 and 1:1 only. 16:9 keeps the plain backdrop until he buys a wide clip.
+- Frames are not in git. Make them before rendering:
+  `mkdir -p clip && ffmpeg -i img/balloons-clip.mp4 -vf "scale=1080:1920:flags=lanczos,eq=saturation=1.28:contrast=1.04,unsharp=5:5:0.5" -q:v 3 clip/c%03d.jpg`
+  (the colour lift brings the clip's pink up to the ad's own).
+- Render: `node render.cjs . 9x16 FRAMES/fr-sun-9x16 all a "theme=sunset&vo=1&clip=1"`. Same voice mix as before (timing unchanged).
