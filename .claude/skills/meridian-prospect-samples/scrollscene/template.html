@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+@font-face{font-family:Hanken;src:url(fonts/hanken-grotesk-var-latin.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:Inter;src:url(fonts/inter-var-latin.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:JBM;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:JBM;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:block}
+:root{--paper:__PAPER__;--ink:__INK__;--soft:#6a6965;--line:#e2e0da;--acc:__ACCENT__;--acc-ink:__ACC_INK__;--display:Hanken,Arial,sans-serif;--mono:JBM,ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+/* header: name, links, and Call always in reach */
+.bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:28px;padding:18px clamp(16px,4.5vw,64px);background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(10px)}
+.brand{font:700 15px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-left:8px;vertical-align:2px}
+.links{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px/1 Inter,Arial,sans-serif;text-decoration:none;white-space:nowrap;transition:transform .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.call{background:var(--acc);color:var(--acc-ink)}
+.btn.ghost{border:1.5px solid var(--ink)}
+.bar .btn{min-height:42px}
+/* the pinned 3D stage */
+#stage{position:relative;height:calc(var(--n) * 100vh + 40vh)}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.copy{position:absolute;left:clamp(16px,8.5vw,160px);top:84px;bottom:66px;width:min(560px,42vw);z-index:5}
+.veil{position:absolute;inset:0 auto 0 0;width:min(56vw,860px);background:linear-gradient(90deg,var(--paper) 55%,color-mix(in srgb,var(--paper) 0%,transparent));z-index:3;pointer-events:none}
+.view{--base:-50%;--dy:14px;position:absolute;left:0;top:50%;width:100%;opacity:0;transform:translateY(calc(var(--base) + var(--dy)));transition:none;pointer-events:none}
+.view.on{pointer-events:auto}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--soft);margin-bottom:22px}
+.eyebrow b{width:6px;height:6px;border-radius:50%;background:var(--acc);display:inline-block}
+h1{font:600 clamp(40px,min(5.6vw,9.6vh),92px)/.98 var(--display);letter-spacing:-.045em;margin:0 0 20px}
+@media (max-height:760px){.cue{display:none}.lede{margin-bottom:20px}.proof{margin-bottom:0}.eyebrow{margin-bottom:16px}}
+h1 .g{color:#8a8983}
+.lede{font-size:18px;color:#45443f;max-width:30em;margin:0 0 26px}
+.proof{display:flex;gap:44px;margin-bottom:26px}
+.proof b{display:block;font:500 40px/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.proof span{display:block;font-size:13px;color:var(--soft);margin-top:8px;max-width:13em}
+.cue{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none}
+.cue i{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal}
+.cue small{display:block;color:var(--soft)}
+.cap .idx{color:var(--soft);margin-bottom:18px}
+.cap h2{font:600 clamp(36px,4.2vw,64px)/1.02 var(--display);letter-spacing:-.04em;margin:0 0 18px}
+.cap p{font-size:18px;color:#45443f;margin:0 0 26px;max-width:28em}
+.cap .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.tags{position:absolute;inset:0;pointer-events:none;z-index:4}
+.tag{position:absolute;display:flex;align-items:center;gap:8px;color:var(--ink);white-space:nowrap;opacity:0;transform:translate(-50%,-100%)}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.foot{position:absolute;left:clamp(16px,4.5vw,64px);right:clamp(16px,4.5vw,64px);bottom:26px;display:flex;align-items:center;gap:22px;color:var(--soft);z-index:6}
+.foot .num{color:var(--ink)}
+.foot .track{flex:0 0 220px;height:1px;background:var(--line);position:relative}
+.foot .track i{position:absolute;left:0;top:0;height:1px;background:var(--ink);width:0}
+.foot button{margin-left:auto;background:none;border:0;color:var(--soft);cursor:pointer;display:flex;align-items:center;gap:8px;font:inherit;letter-spacing:inherit;text-transform:inherit}
+/* ordinary sections after the stage */
+.sec{padding:110px clamp(16px,8.5vw,160px);border-top:1px solid var(--line)}
+.sec .mono{color:var(--soft);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.sec .mono b{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.sec h2{font:600 clamp(34px,3.8vw,58px)/1.04 var(--display);letter-spacing:-.04em;margin:0 0 14px;max-width:16em}
+.sec .sub{color:#45443f;max-width:36em;margin:0 0 44px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.col h3{font:600 22px/1.2 var(--display);margin:0 0 14px;letter-spacing:-.02em}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{padding:12px 0;border-top:1px solid var(--line)}
+.why{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.why img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.q{border:1px solid var(--line);border-radius:14px;padding:28px;background:#fff}
+.q p{font:500 20px/1.4 var(--display);letter-spacing:-.015em;margin:0 0 18px}
+.q span{color:var(--soft);font-size:14px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.rows div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.rows div span:first-child{color:var(--soft)}
+footer{padding:40px clamp(16px,8.5vw,160px);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+/* SAMPLE watermark (every prospect sample carries it) */
+.wm{position:fixed;inset:-40%;z-index:50;pointer-events:none;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:120px 90px;transform:rotate(-24deg);opacity:.10}
+.wm span{font:800 32px/1 var(--display);letter-spacing:.2em;color:#000;white-space:nowrap}
+@media (max-width:860px){
+ .links{display:none}.bar{gap:12px}.bar .ghost{display:none}
+ .copy{left:16px;right:16px;width:auto;top:57%;bottom:62px}.view{--base:0px;top:0}.foot #lab,.foot .track{display:none}.foot button{font-size:11px}
+ #gl{height:56%}.veil{display:none}
+ h1{font-size:36px;margin-bottom:12px}.eyebrow{margin-bottom:12px}.lede{font-size:15px;line-height:1.5;margin-bottom:14px}.proof{gap:26px;margin-bottom:0}.proof b{font-size:26px}.proof span{font-size:12px;margin-top:4px}.cue{display:none}
+ .cap h2{font-size:30px;margin-bottom:10px}.cap p{font-size:15px;margin-bottom:14px}.cap .idx{margin-bottom:10px}
+ .foot .track{flex-basis:80px}
+ .cols,.quotes,.why,.contact{grid-template-columns:1fr}.sec{padding:72px 16px}
+ .wm{gap:90px 50px}.wm span{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head>
+<body>
+<script id="cfg" type="application/json">__CONFIG_JSON__</script>
+<header class="bar">
+  <a class="brand" href="#top" id="brand"></a>
+  <nav class="links" id="links"></nav>
+  <a class="btn ghost" id="bar2" href="#contact"></a>
+  <a class="btn call" id="bar1"></a>
+</header>
+<main id="top">
+  <section id="stage">
+    <div class="pin">
+      <canvas id="gl"></canvas>
+      <div class="veil"></div>
+      <div class="tags" id="tags"></div>
+      <div class="copy" id="copy"></div>
+      <div class="foot mono">
+        <span><span class="num" id="num">01</span> / <span id="tot"></span></span>
+        <span class="track"><i id="bar"></i></span>
+        <span id="lab"></span>
+        <button id="motion" type="button" aria-pressed="false">&#10074;&#10074; Motion off</button>
+      </div>
+    </div>
+  </section>
+  <div id="rest"></div>
+</main>
+<div class="wm" aria-hidden="true" id="wm"></div>
+<script type="module">
+import * as THREE from './three.module.min.js';
+import { RoomEnvironment } from './RoomEnvironment.js';
+import { MODELS } from './models.js';
+
+const C = JSON.parse(document.getElementById('cfg').textContent);
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const N = C.scenes.length;
+document.documentElement.style.setProperty('--n', N);
+
+// ---- page text ----
+$('brand').innerHTML = esc(C.brand) + '<i></i>';
+$('links').innerHTML = (C.nav || []).map(([id, t]) => `<a href="#${esc(id)}">${esc(t)}</a>`).join('');
+$('bar1').textContent = C.cta1; $('bar1').href = 'tel:' + C.tel;
+$('bar2').textContent = C.cta2;
+$('tot').textContent = String(N).padStart(2, '0');
+const h1 = C.h1.map((l, i) => i === C.h1.length - 1 ? `<span class="g">${esc(l)}</span>` : esc(l)).join('<br>');
+let views = `<div class="view hero"><div class="eyebrow mono"><b></b>${esc(C.eyebrow)}</div><h1>${h1}</h1>
+<p class="lede">${esc(C.lede)}</p>
+<div class="proof">${(C.proof || []).map(([n, t]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>
+<a class="cue" href="#stage"><i>&#8595;</i><span>${esc(C.cue || 'See how we work')}<small class="mono">Scroll to enter</small></span></a></div>`;
+C.scenes.slice(1).forEach((s, k) => {
+  const i = k + 1, last = i === N - 1;
+  views += `<div class="view cap"><div class="idx mono">${String(i + 1).padStart(2, '0')} &middot; ${esc(s.label)}</div>
+  <h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${last ? `<div class="ctas"><a class="btn call" href="tel:${esc(C.tel)}">${esc(C.cta1)}</a><a class="btn ghost" href="#contact">${esc(C.cta2)}</a></div>` : ''}</div>`;
+});
+$('copy').innerHTML = views;
+const V = [...document.querySelectorAll('.view')];
+
+// ---- sections after the stage ----
+let rest = '';
+for (const s of C.sections || []) {
+  const head = `<div class="mono"><b></b>${esc(s.eyebrow)}</div><h2>${esc(s.h2)}</h2>${s.sub ? `<p class="sub">${esc(s.sub)}</p>` : ''}`;
+  if (s.type === 'services') rest += `<section class="sec" id="${esc(s.id)}">${head}<div class="cols">${s.cols.map((c) => `<div class="col"><h3>${esc(c.title)}</h3><ul>${c.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></section>`;
+  if (s.type === 'why') rest += `<section class="sec" id="${esc(s.id)}"><div class="why"><div>${head}</div><img src="${esc(s.img)}" alt="${esc(s.alt)}"></div></section>`;
+  if (s.type === 'reviews') rest += `<section class="sec" id="${esc(s.id)}">${head}<div class="quotes">${s.items.map((q) => `<div class="q"><p>&ldquo;${esc(q.text)}&rdquo;</p><span>${esc(q.by)}</span></div>`).join('')}</div></section>`;
+  if (s.type === 'contact') rest += `<section class="sec" id="${esc(s.id)}"><div class="contact"><div>${head}<div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn call" href="tel:${esc(C.tel)}">${esc(C.cta1)}</a>${s.email ? `<a class="btn ghost" href="mailto:${esc(s.email)}">Email us</a>` : ''}</div></div><div class="rows">${s.rows.map(([a, b]) => `<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}</div></div></section>`;
+}
+rest += `<footer>${esc(C.name)} &middot; ${esc(C.city)} &middot; Sample website by Meridian Interface</footer>`;
+$('rest').innerHTML = rest;
+$('wm').innerHTML = Array.from({ length: 60 }, () => '<span>SAMPLE &middot; MERIDIAN INTERFACE</span>').join('');
+
+// ---- 3D ----
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 5); scene.add(key);
+scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
+
+let textures = [];
+if (C.model === 'photos') {
+  const loader = new THREE.TextureLoader();
+  textures = await Promise.all((C.photos || []).map((u) => new Promise((ok) => loader.load(u, (t) => { t.colorSpace = THREE.SRGBColorSpace; ok(t); }))));
+}
+const M = MODELS[C.model](THREE, C, textures);
+scene.add(M.root);
+// soft contact shadow under the object
+{
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(0,0,0,.28)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  if (C.model !== 'photos') {
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 2.2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+    sh.rotation.x = -Math.PI / 2; sh.position.set(0, -1.12, 0.9); scene.add(sh);
+  }
+}
+const tags = {};
+for (const [k, t] of Object.entries(M.labels)) { const d = document.createElement('div'); d.className = 'tag mono'; d.textContent = t; $('tags').appendChild(d); tags[k] = d; }
+
+const lerp = (a, b, f) => a + (b - a) * f;
+const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const vA = new THREE.Vector3(), vB = new THREE.Vector3();
+let motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('motion').addEventListener('click', () => { motion = !motion; $('motion').setAttribute('aria-pressed', String(!motion)); $('motion').innerHTML = motion ? '&#10074;&#10074; Motion off' : '&#9654; Motion on'; });
+
+function resize() {
+  const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+function progress() { // scene progress 0..N-1 from scroll
+  const st = $('stage'); const span = st.offsetHeight - innerHeight;
+  const y = Math.min(Math.max(scrollY - st.offsetTop, 0), span);
+  return (y / span) * (N - 1);
+}
+const wide = () => innerWidth > 860;
+let lastT = 0;
+function frame(t) {
+  const s = progress(); const i = Math.min(N - 2, Math.floor(s)); const f = ease(Math.min(1, Math.max(0, s - i)));
+  const A = M.keys[i], B = M.keys[i + 1];
+  const r = canvas.getBoundingClientRect(); const W = r.width, H = r.height;
+  vA.fromArray(A.cam).lerp(vB.fromArray(B.cam), f);
+  camera.position.copy(vA);
+  const look = new THREE.Vector3().fromArray(A.look).lerp(new THREE.Vector3().fromArray(B.look), f);
+  if (!wide()) camera.position.sub(look).multiplyScalar(C.phoneZoom ?? 1.3).add(look);
+  camera.lookAt(look);
+  // keep the object to the right of the words on wide screens
+  camera.setViewOffset(W, H, wide() ? -W * (C.shift ?? 0.24) : 0, 0, W, H);
+  for (const [name, a] of Object.entries(A.parts)) {
+    const b = B.parts[name] || a; const o = M.parts[name]; if (!o) continue;
+    o.position.set(lerp(a.p[0], b.p[0], f), lerp(a.p[1], b.p[1], f), lerp(a.p[2], b.p[2], f));
+    o.rotation.set(lerp(a.r[0], b.r[0], f), lerp(a.r[1], b.r[1], f), lerp(a.r[2], b.r[2], f));
+  }
+  const dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t;
+  M.tick(t, s, { motion, dt, camera });
+  renderer.render(scene, camera);
+  // words: one view at a time, cross-fading near the middle of each step
+  V.forEach((v, k) => { const w = Math.max(0, 1 - Math.abs(s - k) / 0.42); v.style.opacity = w; v.style.setProperty('--dy', `${(1 - w) * (k < s ? -16 : 16)}px`); v.classList.toggle('on', w > 0.5); });
+  // part labels
+  const lw = M.labelsAt >= 0 ? Math.max(0, 1 - Math.abs(s - M.labelsAt) / 0.45) : 0;
+  for (const [k, d] of Object.entries(tags)) {
+    const o = M.parts[k]; const off = M.labelOffset[k] || [0, 0, 0];
+    o.updateWorldMatrix(true, false); const p = new THREE.Vector3(...off).applyMatrix4(o.matrixWorld).project(camera);
+    d.style.left = ((p.x + 1) / 2 * W) + 'px'; d.style.top = ((1 - p.y) / 2 * H) + 'px'; d.style.opacity = lw;
+  }
+  const n = Math.min(N, Math.round(s) + 1);
+  $('num').textContent = String(n).padStart(2, '0'); $('lab').textContent = C.scenes[n - 1].label;
+  $('bar').style.width = (s / (N - 1) * 100) + '%';
+}
+window.__frame = (t) => frame(t); // the walk-through recorder drives time itself
+window.__ready = true;
+if (!window.__RECORD) { const loop = (ms) => { frame(ms / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+</script>
+</body>
+</html>

@@ -37,7 +37,8 @@ He chose **3 leads a day** so he is not overwhelmed.
    (`feature`, `cards`, `services`, `reviews`, `gallery`, `quote`), contact rows, 4 ad
    scenes, card (face photo, 4 round buttons from `phone mail cal doc bag pin pic menu save web tag`),
    music (`file` from the licensed songs, `start` seconds). Only facts from their own site.
-4. **Build**: `python3 scripts/build.py lead/config.json lead/out` writes `out/site/index.html`,
+4. **Build**: the website sample is a scroll-scene site (section below, `scrollscene/`). The ad and card:
+   `python3 scripts/build.py lead/config.json lead/out` writes `out/site/index.html` (older flat site),
    `out/ad/ad.html`, `out/card/card.html`.
 5. **Check**: `node scripts/shots.cjs /abs/lead` (desktop, phone, card pictures; prints
    OVERFLOW if anything scrolls sideways). Look at every picture before showing him.
@@ -52,6 +53,33 @@ He chose **3 leads a day** so he is not overwhelmed.
    play links, make email pictures with a play button, send him a test copy, then a Gmail
    draft to the business. The email must say clearly near the top and again at the end:
    free samples, no obligation, reply with the ones you like and we will send a quote.
+
+## Scroll-scene websites: the default website sample (Otis, 16 Dec 2026)
+"Build a sample and make it part of my skill. I would like to use in all my sessions." Every website sample is now a
+scroll-scene site in the style he picked from rashadashur.com (design playbook section 13): one 3D object or scene on the
+right that changes as you scroll, told in 3 to 6 numbered scenes ("02 / 05 . Brakes"), a huge headline with the last
+line in grey, proof numbers under it, near-white page, one accent, a "Motion off" switch, Call and the second action in
+a sticky header at all times, then the ordinary sections (services, why us, reviews, contact). All drawn in code with
+three.js: free, no Higgsfield, no third-party artwork. The kit is `scrollscene/` in this skill folder:
+- `build.py site.json OUT` builds the page (copies three.js, fonts, models and the pictures named in site.json).
+- `record.cjs OUT OUT/sample-website.mp4` records the walk-through (about 35 s at 1280x720: a pause on every scene, then
+  every section) and encodes it iPhone-safe (H.264 High 4.1, yuv420p, faststart, silent). Add `--phone` for 390-wide.
+- `models.js` holds the 3D presets. `wheel`: auto repair, tires, brakes, detailing (tire, alloy wheel, drilled rotor and a
+  caliper in the accent colour; scenes: wheel, tires and alignment with a light beam, brakes seen from behind the wheel,
+  exploded view with part labels and a scan ring, back together). `photos`: any business, from 3 to 6 of its own photos
+  floating in depth, the camera gliding to one per scene. Use `photos` until a niche has its own model.
+- `example-site.json` shows every field. Write the lead's `site.json` in the scratch work folder, never in this repo.
+Rules that come with it:
+- Only facts from their own site in the words; scene titles name real services. Watermark is built in (`.wm`).
+- Check stills before recording: `stills` at laptop and phone size (see the 16 Dec session notes: render each scene,
+  look at every one). Words and object must never overlap; the object sits right of the words on wide screens and on the
+  top half on phones.
+- A niche model (a water heater coming apart for a plumber, an AC unit for HVAC, a layered cake for a bakery, clippers
+  for a barber) is a new builder in `models.js`: parts as simple shapes, one part in the accent colour, a pose per scene
+  (`keys`), part labels for the exploded scene. Add it once, reuse it for every lead in that trade.
+- A photo-real AI hero (like his portrait) needs a Higgsfield clip: tell Otis the job and the exact cost and wait for his
+  yes every time. The code version is the default.
+- The same object is the opening shot of the video ad and can play on the live card, so the three samples match.
 
 ## The card is always live (2 Dec 2026)
 Otis: every digital card carries a live video promoting that business. `videos.sh` now makes `sample-card-live.mp4`

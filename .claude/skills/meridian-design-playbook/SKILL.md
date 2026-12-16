@@ -770,6 +770,8 @@ exact Higgsfield job and cost every time. The clip is reused as the ad's opening
 Keep our rules: phone number and Call/Book visible on the first screen and sticky; it must load fast on a phone; the
 walk-through video shows the scroll scenes; no more than 3 to 6 scenes. Monospace labels and scene numbers are on the unslop
 list: use them only in this style, where the scene count is the point.
+The kit that builds it (free, three.js, presets `wheel` and `photos`, walk-through recorder) is
+`meridian-prospect-samples/scrollscene/`; it is the default for every website sample from 16 Dec 2026.
 
 ## Finding more: references for every build, and where new upgrades come from
 **Every build starts from references** (the first "unslop" fix): before designing a lead, pull two or three

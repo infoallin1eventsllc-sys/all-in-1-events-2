@@ -103,6 +103,9 @@ in 5 days we can take them off the follow-up list"). The 5 days count only from 
    layouts and colour schemes, each playing one of the ads): four samples (Otis, 3 Dec, Mama
    Bear Pest: "They need 2 different variations of video ads and 2 different variations of
    digital business cards"). Otherwise run `shots.cjs` and look at every picture, then `videos.sh`
+   (the website sample is a scroll-scene site from `meridian-prospect-samples/scrollscene`, Otis 16 Dec: build it with
+   `build.py`, check its stills, record it with `record.cjs` as `out/sample-website.mp4`, and run `videos.sh` with
+   `NO_SITE=1` so it does not overwrite it)
    (with `NO_SITE=1` when there is no website sample). A second card: build it in `out/card2/`,
    run `card-live.cjs` on a folder whose `card` points at it, and lay the second ad into it.
    Every card version carries a button with its logo for each social account the business links

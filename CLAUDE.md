@@ -123,6 +123,12 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Use only pages that clearly belong to that business; say so when the match is uncertain. A business that said no thanks is never messaged.
 - "If no one responds back from the Facebook and Instagram follow-ups ... in 5 days we can take them off the follow-up list." (14 Dec): the 5 days count from his Facebook or Instagram message only, not from an email follow-up. No reply by then (email, Instagram or Facebook) means the business comes off the list (stage `closed`) and is not contacted again. Hourly runs check his Instagram DMs and Facebook Page messages for replies as well as Gmail.
 
+## Scroll-scene websites in every session (16 Dec 2026)
+"I want to do things like this for websites when it comes to graphics" (about rashadashur.com), then: "Build a sample and make it part of my skill. I would like to use in all my sessions."
+- Every website sample is a scroll-scene site: one 3D object or scene that changes as the visitor scrolls, in 3 to 6 numbered scenes, clean light page, one accent, Call always in reach. Kit and rules: `meridian-prospect-samples` ("Scroll-scene websites"), style notes in `meridian-design-playbook` section 13.
+- Built in code from the business's own facts and photos: free. A photo-real AI version needs his yes to the Higgsfield job and cost, as always.
+- Take the idea only; never copy Rashad Ashur's pictures, words or layout details.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.
