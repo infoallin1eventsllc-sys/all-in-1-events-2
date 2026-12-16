@@ -755,6 +755,22 @@ found in Dec 2026, so refresh them yearly. Once a month: ask ChatGPT (and Google
 "web design for <trade> near me", note which answers cite meridianinterface.com, and add a page for any
 question owners keep asking. New trades and questions are added only with Otis's yes (his website rule).
 
+## 13. Scroll-scene websites (Otis, 16 Dec 2026: "I want to do things like this for websites when it comes to graphics")
+Reference he likes: rashadashur.com (Rashad Ashur), and his reel "20 styles for 3D scroll websites". Take the idea, never his
+artwork or words. What makes it work, read from his home page:
+- One striking, photo-real hero picture that comes alive as you scroll ("Scroll to enter"), told as numbered scenes
+  (a small "01 / 06" counter with the scene's name at the bottom of the screen).
+- Near-white page, dark ink, one accent used once (a thin cyan light line); the last word of the headline in grey.
+- Huge, tight headline on the left, the picture on the right; proof numbers right under the headline (30+, 1,000+).
+- Small monospace labels for scene names and captions; a "Motion off" switch for visitors who do not want movement.
+How we build it for a local business: their own product or work is the hero (an exploded water heater, a car turning in
+the bay, a cake building layer by layer, a fade forming). Two ways: (a) free, drawn in code from their photos (depth layers,
+exploded parts, camera push) and scrubbed by scroll; (b) a short AI clip made from their photo, which needs Otis's yes to the
+exact Higgsfield job and cost every time. The clip is reused as the ad's opening shot and the card's background.
+Keep our rules: phone number and Call/Book visible on the first screen and sticky; it must load fast on a phone; the
+walk-through video shows the scroll scenes; no more than 3 to 6 scenes. Monospace labels and scene numbers are on the unslop
+list: use them only in this style, where the scene count is the point.
+
 ## Finding more: references for every build, and where new upgrades come from
 **Every build starts from references** (the first "unslop" fix): before designing a lead, pull two or three
 references for that trade and match or combine their styling, never their artwork or words.
