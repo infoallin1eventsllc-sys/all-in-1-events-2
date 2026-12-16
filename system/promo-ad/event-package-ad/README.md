@@ -98,3 +98,11 @@ real clip, and chose the clip: "Run the 35 credit clip", then "Approve the clip"
   `mkdir -p clip && ffmpeg -i img/balloons-clip.mp4 -vf "scale=1080:1920:flags=lanczos,eq=saturation=1.28:contrast=1.04,unsharp=5:5:0.5" -q:v 3 clip/c%03d.jpg`
   (the colour lift brings the clip's pink up to the ad's own).
 - Render: `node render.cjs . 9x16 FRAMES/fr-sun-9x16 all a "theme=sunset&vo=1&clip=1"`. Same voice mix as before (timing unchanged).
+
+## TikTok commercial ad cut (16 Dec 2026, evening)
+Otis: "Can you make this video? Fit TikTok's format." then "Commercial ad." Added `safe=tiktok` (9:16 only): the board is
+drawn at 0.88 and moved left so every piece clears TikTok's right-hand buttons (right 150 px from mid-height down) and its
+caption, sound and ad button (bottom 380 px). Words were already clear. Checked by shading those areas over five moments.
+Render: `node render.cjs . 9x16 FRAMES/fr-tt-9x16 all a "theme=sunset&vo=1&clip=1&safe=tiktok"`, same voice mix.
+Files: 1080 x 1920, H.264 High, 30 fps, AAC, 29.1 s, about 9 MB, voice and effects only (he adds the music).
+Told him: a TikTok commercial ad can only carry songs from TikTok's Commercial Music Library or music he holds rights to.

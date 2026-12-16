@@ -78,6 +78,9 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=x=>1-Math.pow(1-cl(x),3),io=x
 // where the words and the board sit in each shape (9x16 keeps words inside y 270..1250, clear of the app's bars)
 const L={'9x16':{cap:[70,290,940,108],board:[60,640,1.0]},'4x5':{cap:[70,70,940,108],board:[60,450,1.0]},
  '1x1':{cap:[60,48,960,84],board:[110,338,.9]},'16x9':{cap:[90,330,620,104],board:[700,48,1.22]}}[FMT];
+// safe=tiktok (9:16 only): TikTok lays its buttons over the right 150 px from mid-height down and its caption, sound and ad button over the bottom 380 px,
+// so the whole board is drawn smaller and further left to sit clear of both.
+if(q.get('safe')==='tiktok'&&FMT==='9x16')L.board=[40,640,.88];
 const cap=$('cap');Object.assign(cap.style,{left:L.cap[0]+'px',top:L.cap[1]+'px',width:L.cap[2]+'px',fontSize:L.cap[3]+'px'});
 const board=$('board');board.style.transform=`translate(${L.board[0]}px,${L.board[1]}px) scale(${L.board[2]})`;
 // one made-up event per theme: its backdrop, its paper and title colour, its photo, the three cut-out things in front of the title, and its words
