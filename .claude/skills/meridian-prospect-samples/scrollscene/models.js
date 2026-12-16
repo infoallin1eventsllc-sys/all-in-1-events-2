@@ -1,5 +1,5 @@
 // Scroll-scene 3D models, all drawn in code (no AI, no third-party artwork).
-// Each builder returns { root, parts, keys, labels, labelsAt, tick }.
+// Each builder returns { root, parts, keys, labels, labelsAt, tick }. A builder that draws its own shadow adds shadow:false.
 //   keys[i]   = pose for scene i: { cam:[x,y,z], look:[x,y,z], parts:{ name:{p:[x,y,z], r:[x,y,z]} } }
 //   labels    = { partName: "TEXT" } shown as small mono labels next to the part
 //   labelsAt  = scene index where the labels are fully shown
@@ -169,4 +169,125 @@ export function photos(THREE, cfg, textures) {
   return { root, parts, keys, labels: {}, labelOffset: {}, labelsAt: -1, tick, needsPhotos: true };
 }
 
-export const MODELS = { wheel, photos };
+// ---------- BURGER: burger joints, diners, food trucks, grills ----------
+// Eight layers stacked on the Y axis. Scrolling lifts the bun, fans out the fresh layers, moves in on the beef and
+// cheese, spreads all eight with their names, then drops everything back together with a small bounce.
+// The cheese is the accent: the one thing in colour (cfg.accent).
+export function burger(THREE, cfg) {
+  const acc = new THREE.Color(cfg.accent || '#f5a300');
+  const root = new THREE.Group();
+  const mat = (color, rough = 0.6, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0, ...extra });
+  const crust = mat(0xc97a2b, 0.52), crumb = mat(0xf1dcae, 0.85), seedM = mat(0xf6ecd2, 0.5);
+  const beef = mat(0x4b2a17, 0.92), sear = mat(0x2c170c, 0.95);
+  const cheeseM = mat(acc.clone().offsetHSL(-0.012, 0.1, -0.15), 0.42, { emissive: acc, emissiveIntensity: 0.2 });
+  const leaf = mat(0x3f8f1c, 0.62, { side: THREE.DoubleSide }), leaf2 = mat(0x63ad2c, 0.62, { side: THREE.DoubleSide });
+  const tomM = mat(0xb8160c, 0.35), tomIn = mat(0xd63a26, 0.4), onionM = mat(0xf3e6ee, 0.4), onionEdge = mat(0x9c4f86, 0.45);
+  const pickM = mat(0x5f8a1f, 0.45), pickEdge = mat(0x3d5a14, 0.5);
+  const rnd = (() => { let a = 7; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; })();
+  const lat = (pts, seg = 96) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
+
+  // top bun: a dome with sesame seeds
+  const bunT = new THREE.Group();
+  const dome = [[0, 0.62]]; for (let i = 1; i <= 16; i++) { const a = (i / 16) * (PI / 2); dome.push([Math.sin(a) * 1.0, 0.1 + Math.cos(a) * 0.52]); }
+  dome.push([1.02, 0.04], [0.97, 0.0], [0, 0]);
+  bunT.add(new THREE.Mesh(lat(dome), crust));
+  const cutT = new THREE.Mesh(new THREE.CircleGeometry(0.955, 64), crumb); cutT.rotation.x = PI / 2; cutT.position.y = -0.002; bunT.add(cutT);
+  const seedG = new THREE.SphereGeometry(0.03, 10, 8);
+  for (let i = 0; i < 74; i++) {
+    const a = rnd() * PI * 2, t = 0.16 + Math.pow(rnd(), 0.75) * 1.1; // angle from the top
+    const r = Math.sin(t) * 1.0, y = 0.1 + Math.cos(t) * 0.52;
+    const sd = new THREE.Mesh(seedG, seedM); sd.scale.set(1, 1.9, 0.38); // thin along the surface normal
+    const px = Math.cos(a) * r, pz = Math.sin(a) * r; sd.position.set(px, y + 0.004, pz);
+    sd.lookAt(new THREE.Vector3(px + px, y + (y - 0.1) / (0.52 * 0.52), pz + pz)); sd.rotateZ(rnd() * PI); bunT.add(sd);
+  }
+  // lettuce: two wavy leaves
+  const lettuce = new THREE.Group();
+  [[1.16, leaf, 0], [1.02, leaf2, 0.9]].forEach(([R, m, ph], k) => {
+    const g = new THREE.RingGeometry(0.02, R, 144, 14); const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); const d = Math.hypot(x, y) / R, a = Math.atan2(y, x);
+      const k = 1 + Math.sin(a * 5 + ph) * 0.05 * d; p.setX(i, x * k); p.setY(i, y * k); // an uneven outline
+      p.setZ(i, Math.sin(a * 11 + ph + d * 3.2) * 0.07 * d * d * d + Math.sin(a * 27 + ph * 2 - d * 5) * 0.03 * d * d * d * d + Math.sin(a * 3 + d * 6 + ph) * 0.02 * d - d * d * d * 0.07); }
+    g.computeVertexNormals(); const me = new THREE.Mesh(g, m); me.rotation.x = -PI / 2; me.position.y = k * 0.03; me.rotation.z = k * 0.7; lettuce.add(me);
+  });
+  // tomato: three slices
+  const tomato = new THREE.Group();
+  [[-0.42, 0.18, 0], [0.4, 0.2, 0.012], [0.02, -0.42, 0.024]].forEach(([x, z, y]) => {
+    const sl = new THREE.Group();
+    sl.add(new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.07, 48), tomM));
+    const inner = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.074, 48), tomIn); sl.add(inner);
+    for (let i = 0; i < 5; i++) { const a = (i / 5) * PI * 2; const pk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.078, 20), tomM); pk.scale.set(1, 1, 0.6); pk.position.set(Math.cos(a) * 0.25, 0, Math.sin(a) * 0.25); pk.rotation.y = -a; sl.add(pk); }
+    sl.position.set(x, y, z); tomato.add(sl);
+  });
+  // onion: rings
+  const onion = new THREE.Group();
+  [[-0.35, -0.2, 0.42], [0.3, -0.28, 0.36], [0.05, 0.34, 0.46], [0.1, 0.0, 0.26]].forEach(([x, z, r], i) => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.038, 10, 64), i % 2 ? onionM : onionEdge); ring.rotation.x = PI / 2; ring.scale.z = 0.8; ring.position.set(x, i * 0.012, z); onion.add(ring);
+    const inner = new THREE.Mesh(new THREE.TorusGeometry(r - 0.07, 0.03, 10, 64), onionM); inner.rotation.x = PI / 2; inner.scale.z = 0.8; inner.position.set(x, i * 0.012, z); onion.add(inner);
+  });
+  // pickles: crinkle-cut chips
+  const pickles = new THREE.Group();
+  [[-0.48, -0.3], [0.46, -0.34], [0.5, 0.32], [-0.44, 0.38], [0.0, 0.02]].forEach(([x, z], i) => {
+    const chip = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.04, 28), pickM); chip.position.set(x, i * 0.006, z); pickles.add(chip);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.02, 8, 28), pickEdge); rim.rotation.x = PI / 2; rim.position.copy(chip.position); pickles.add(rim);
+  });
+  // cheese: a square slice that droops over the edge of the patty (the accent)
+  const cheese = new THREE.Group();
+  { const g = new THREE.BoxGeometry(1.86, 0.036, 1.86, 36, 1, 36); const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); const d = Math.hypot(x, z); if (d > 0.98) p.setY(i, p.getY(i) - Math.min(0.24, (d - 0.98) * 0.9)); }
+    g.computeVertexNormals(); const me = new THREE.Mesh(g, cheeseM); me.rotation.y = PI / 4; cheese.add(me); }
+  // patty: a hand-formed disc with a seared top
+  const patty = new THREE.Group();
+  { const g = lat([[0, -0.12], [0.96, -0.12], [1.04, -0.07], [1.06, 0], [1.04, 0.07], [0.96, 0.12], [0, 0.12]], 72); const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); const d = Math.hypot(x, z); if (d > 0.5) { const a = Math.atan2(z, x); const k = 1 + Math.sin(a * 7) * 0.012 + Math.sin(a * 17 + y * 30) * 0.01; p.setX(i, x * k); p.setZ(i, z * k); } }
+    g.computeVertexNormals(); patty.add(new THREE.Mesh(g, beef));
+    for (let i = -3; i <= 3; i++) { const w = Math.sqrt(Math.max(0.05, 0.9 * 0.9 - (i * 0.25) ** 2)) * 2; const bar = new THREE.Mesh(new THREE.BoxGeometry(w, 0.012, 0.05), sear); bar.position.set(0, 0.121, i * 0.25); bar.rotation.y = 0.5; patty.add(bar); }
+    patty.children.slice(1).forEach((b) => { const z = b.position.z; b.position.set(-Math.sin(0.5) * z * -1, 0.121, Math.cos(0.5) * z); }); }
+  // bottom bun
+  const bunB = new THREE.Group();
+  bunB.add(new THREE.Mesh(lat([[0, -0.14], [0.9, -0.14], [1.0, -0.08], [1.02, 0.02], [0.99, 0.11], [0.95, 0.14], [0, 0.14]]), crust));
+  const cutB = new THREE.Mesh(new THREE.CircleGeometry(0.945, 64), crumb); cutB.rotation.x = -PI / 2; cutB.position.y = 0.142; bunB.add(cutB);
+
+  // soft shadow that follows the bottom bun
+  const sc = document.createElement('canvas'); sc.width = sc.height = 256; const sg = sc.getContext('2d');
+  const gr = sg.createRadialGradient(128, 128, 8, 128, 128, 128); gr.addColorStop(0, 'rgba(40,20,5,.34)'); gr.addColorStop(1, 'rgba(40,20,5,0)'); sg.fillStyle = gr; sg.fillRect(0, 0, 256, 256);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -PI / 2;
+
+  const parts = { bunT, lettuce, tomato, onion, pickles, cheese, patty, bunB };
+  const turn = new THREE.Group(); turn.add(...Object.values(parts)); root.add(turn, shadow);
+  // resting height of every layer, bottom to top
+  const Y = { bunB: -0.56, patty: -0.30, cheese: -0.165, pickles: -0.12, onion: -0.07, tomato: 0.0, lettuce: 0.06, bunT: 0.10 };
+  const P = (p, r = [0, 0, 0]) => ({ p, r });
+  const pose = (o) => { const out = {}; for (const k of Object.keys(Y)) { const v = o[k] || {}; out[k] = P([v.x || 0, Y[k] + (v.y || 0), v.z || 0], v.r || [0, 0, 0]); } return out; };
+  const keys = [
+    { cam: [2.0, 1.55, 5.9], look: [0, 0.05, 0], parts: pose({}) },
+    { cam: [1.7, 3.1, 6.4], look: [0, 0.38, 0], parts: pose({ bunT: { y: 0.95, r: [0.22, 0, 0.1] } }) },
+    { cam: [3.0, 1.9, 6.6], look: [0, 0.75, 0], parts: pose({ bunT: { y: 3.6, r: [0.1, 0, 0.05] }, lettuce: { y: 1.5, x: -0.15, r: [0, 0, 0.06] }, tomato: { y: 1.02, x: 0.2 }, onion: { y: 0.6, x: -0.12 }, pickles: { y: 0.24, x: 0.1 } }) },
+    { cam: [2.9, 0.8, 5.0], look: [0, -0.2, 0], parts: pose({ bunT: { y: 4.3 }, lettuce: { y: 3.7 }, tomato: { y: 3.3 }, onion: { y: 2.9 }, pickles: { y: 2.5 }, cheese: { y: 0.3, r: [0.12, 0, -0.06] } }) },
+    { cam: [3.6, 1.6, 10.6], look: [0, 0.2, 0], parts: pose({ bunT: { y: 1.95 }, lettuce: { y: 1.52 }, tomato: { y: 1.08 }, onion: { y: 0.62 }, pickles: { y: 0.15 }, cheese: { y: -0.3 }, patty: { y: -0.78 }, bunB: { y: -1.28 } }) },
+    { cam: [1.3, 1.1, 5.6], look: [0, 0.05, 0], parts: pose({}) },
+  ];
+  const labels = { bunT: 'SESAME BUN', lettuce: 'LETTUCE', tomato: 'TOMATO', onion: 'ONION', pickles: 'PICKLES', cheese: 'CHEESE', patty: 'BEEF', bunB: 'BUN' };
+  const labelOffset = {}; for (const k of Object.keys(Y)) labelOffset[k] = [1.55, k === 'bunT' ? 0.42 : 0.12, 0];
+
+  const order = ['bunB', 'patty', 'cheese', 'pickles', 'onion', 'tomato', 'lettuce', 'bunT'];
+  function tick(t, s, api) {
+    const m = api.motion ? 1 : 0;
+    turn.userData.a = (turn.userData.a || 0) + m * api.dt * 0.32;
+    turn.rotation.y = turn.userData.a;
+    // layers float a little while they are apart
+    const apart = Math.max(0, Math.min(1, s)) * Math.max(0, Math.min(1, (keys.length - 1) - s));
+    order.forEach((k, i) => { parts[k].position.y += m * Math.sin(t * 1.3 + i * 0.9) * 0.018 * apart; });
+    // the landing: each layer arrives a beat after the one below it and bounces once
+    const last = keys.length - 1, f = Math.max(0, Math.min(1, s - (last - 1)));
+    if (f > 0.55) {
+      order.forEach((k, i) => { const u = Math.max(0, Math.min(1, (f - 0.55 - i * 0.012) / 0.4)); parts[k].position.y += Math.sin(u * PI * 2.2) * (1 - u) * (1 - u) * 0.1 * (0.4 + i * 0.12); });
+      const q = Math.max(0, Math.min(1, (f - 0.62) / 0.32)); const sq = Math.sin(q * PI) * 0.06; turn.scale.set(1 + sq * 0.6, 1 - sq, 1 + sq * 0.6);
+    } else turn.scale.set(1, 1, 1);
+    shadow.position.y = parts.bunB.position.y - 0.17;
+    shadow.material.opacity = 1;
+  }
+  return { root, parts, keys, labels, labelOffset, labelsAt: 4, tick, shadow: false };
+}
+
+export const MODELS = { wheel, photos, burger };
