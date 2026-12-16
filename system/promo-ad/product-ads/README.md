@@ -68,3 +68,14 @@ CUT=22.6 END=6.6 crm/build.sh FRAMES hire mix.wav swarm OUT
   "Maybe that's too long for an ad. People don't watch that long. Let's hold off on it. I'll come back to it later."
   Do not build it until he asks. Frames of all four shapes of the hiring ad are rendered; song and ending still his to pick.
 
+## Hiring ad in all four shapes (16 Dec 2026)
+Otis: "Let's fit the hiring portal ad for all social media platforms."
+- Body frames were already rendered per shape (each shape has its own room layout: no crop, no blurred sides). The swarm
+  ending (aurora M, `preset=hiring`) was rendered for 4:5, 1:1 and 16:9 to match the 9:16 one.
+- Built with `CUT=22.6 END=6.6 MAXRATE=3000k crm/build.sh` and the three existing mixes (same picture, three songs):
+  12 files, 29.2 s, H.264 High 4.1, about -16 LUFS, about 11.5 MB each (review size; a posting master is the same build
+  without MAXRATE).
+- Checked per shape: captions whole and inside the safe area, the hand-over to the ending, the ending's text and button.
+- Review page (shape and song switch): https://claude.ai/artifact/Mr5uCKdvaokMKgJeY8d2Ma
+- Open: his song pick (then four final files), ending and logo colour if he wants another, posting (nothing is posted).
+
