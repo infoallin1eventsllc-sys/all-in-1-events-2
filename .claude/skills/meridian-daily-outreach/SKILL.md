@@ -18,7 +18,7 @@ Plan and checklist: `system/daily-outreach/PLAN.md`. Standing rules: `CLAUDE.md`
     `Artifact read path=<id> out_dir=$W/assets`, then `ffmpeg -i <id>.mp4 -vn -c:a copy $W/music/<name>.m4a`.
     `videos.sh` takes `.m4a` (`MUSIC_DIR=$W/music`).
   - `leads/<slug>`: one per business. Fields: `name trade city email phone domain site
-    found_at stage findings[] videos{site,ad,card} thumbs{site,ad,card} email_pkg{...} copy_sent_at
+    found_at stage findings[] videos{site,ad,card} thumbs{site,ad,card} play{site,ad,card} email_pkg{...} copy_sent_at
     decision note decided_at sent_at thread_id reply_at reply_summary followup_at fix_count`.
     Follow-ups add: `followup_pkg{to,subject,html_asset,html_sha256,body_asset,body_sha256,
     inline_pictures_in_order,diagnostic}` (same shape as `email_pkg`), `followup_due_at`,
@@ -130,6 +130,10 @@ in 5 days we can take them off the follow-up list"). The 5 days count only from 
    samples), and the email package
    (`final.html` saved as `final.txt`, `body.txt`, `subject.txt`, every inline picture). Record
    ids and each file's sha256 in `email_pkg`, set `stage: waiting`, `copy_sent_at`.
+   Also upload every sample MP4 itself (the exact Drive bytes) and set `play{site,ad,ad2,card,card2}`
+   to each `/_blob/<id>`: the page plays these in its own player when Otis taps a picture. Its Drive
+   links opened in a new tab did nothing for him inside the Claude app (16 Dec: "When I click on the
+   videos, they're not playing"). `videos` keeps the Drive links, which stay what the email uses.
 8. `meta/status.message`: "5 new businesses are in your inbox and below." (or what went wrong).
 9. Run the System check (below) on every waiting lead, including yesterday's, and save the
    new batch's work files to the private Drive folder.
