@@ -1,0 +1,233 @@
+<title>Live event page</title>
+<meta name="claude:search" content="A working sample of a live event page for event planners: a night market invitation with a countdown, a schedule, and a form to save a spot that gives the guest a ticket with a QR code. A second view shows the planner the guest list, a head count, door check-in and a QR code for flyers. Dark night-sky look with warm string lights.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1026;--deep:#070a1a;--card:#141b3c;--ink:#f6f1e4;--soft:#aab2d3;--line:#2a3463;--acc:#ffc94a;--acc-ink:#1a1304;--ok:#7be0a4}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--deep) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+.top small{color:var(--soft);font-size:14px;flex:1 1 12em}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:none;color:var(--soft);font:600 15px/1 "Hanken Grotesk",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#0b1026}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1{font:700 clamp(40px,8vw,76px)/.98 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:700 clamp(26px,3.4vw,36px)/1.1 Fraunces,Georgia,serif;margin:0 0 14px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#070a1a,#0b1026 55%,#1a2150)}
+.hero svg{position:absolute;left:0;top:0;width:100%;height:230px}
+.hero .in{position:relative;padding-block:clamp(150px,20vw,200px) clamp(36px,6vw,64px)}
+.lede{font-size:19px;color:#dfe3f5;max-width:30em;margin:0 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 26px;padding:0;list-style:none;font-weight:600}
+.facts li span{display:block;color:var(--soft);font-weight:400;font-size:14px}
+.count{display:flex;gap:10px;margin:0 0 28px}
+.count div{background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px 6px 10px;width:76px;text-align:center}
+.count b{display:block;font:700 30px/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--acc);color:var(--acc-ink);font:700 17px/1 "Hanken Grotesk",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{min-height:44px;padding:0 18px;font-size:15px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.band{padding-block:clamp(36px,6vw,64px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
+.sched{margin:0;padding:0;list-style:none}
+.sched li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.sched time{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.sched span{display:block;color:var(--soft);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+label{display:block;font-weight:600;margin:0 0 6px}
+input[type=text],input[type=email],input[type=search]{width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--deep);color:var(--ink);font:16px/1.2 "Hanken Grotesk",sans-serif;padding:0 14px;margin:0 0 16px}
+.step{display:flex;align-items:center;gap:14px;margin:0 0 20px}
+.step button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--deep);color:var(--ink);font:700 22px/1 sans-serif;cursor:pointer}
+.step output{font:700 26px/1 Fraunces,Georgia,serif;min-width:1.4em;text-align:center;font-variant-numeric:tabular-nums}
+.err{color:#ffb3a8;margin:-8px 0 14px;font-size:15px}
+.ticket{text-align:center}
+.ticket .qr{background:#fff;border-radius:16px;padding:12px;width:min(220px,70%);margin:6px auto 14px}
+.ticket .qr svg{display:block;width:100%;height:auto}
+.code{font:700 24px/1 Fraunces,Georgia,serif;letter-spacing:.14em}
+.muted{color:var(--soft);font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.nums div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.nums b{display:block;font:700 clamp(32px,6vw,48px)/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
+.nums div:first-child b{color:var(--acc)}
+.nums span{color:var(--soft);font-size:15px}
+.bar{height:10px;border-radius:99px;background:var(--deep);overflow:hidden;margin:0 0 26px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.tools input{margin:0;flex:1 1 14em}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;color:var(--soft);font-weight:600;font-size:14px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td .in{color:var(--ok);font-weight:700}
+.flyer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+.flyer .qr{background:#fff;border-radius:14px;padding:10px}
+.flyer .qr svg{display:block;width:100%;height:auto}
+.link{font-weight:700;overflow-wrap:anywhere}
+footer{color:var(--soft);font-size:14px;padding-block:28px;border-top:1px solid var(--line)}
+.said{min-height:1.5em;color:var(--ok);font-size:15px;margin:10px 0 0}
+@keyframes tw{50%{opacity:.45}}
+.bulb{animation:tw 3.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.bulb{animation:none}}
+@media(max-width:760px){.two{grid-template-columns:1fr}.count div{width:auto;flex:1}.flyer{grid-template-columns:110px minmax(0,1fr)}
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:nth-child(2),.stack td:nth-child(3){grid-column:1;color:var(--soft)}.stack td:last-child{grid-column:2;grid-row:1/span 3;align-self:center}}
+</style>
+<div class="top pad"><div class="wrap">
+  <small>Sample event, made up to show the page.</small>
+  <div class="seg" role="group" aria-label="Which side to look at">
+    <button type="button" id="see-guest" aria-pressed="true">Guest page</button>
+    <button type="button" id="see-planner" aria-pressed="false">Planner view</button>
+  </div>
+</div></div>
+
+<main id="guest">
+  <section class="hero">
+    <svg id="sky" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+    <div class="in pad"><div class="wrap">
+      <h1>Moonlight Market</h1>
+      <p class="lede">Forty local makers, six food trucks and live music under the lights. Free to get in.</p>
+      <ul class="facts">
+        <li>Saturday, January 16<span>Date</span></li>
+        <li>6 to 10 p.m.<span>Time</span></li>
+        <li>Riverside Lot<span>Place</span></li>
+      </ul>
+      <div class="count" id="count" aria-label="Time until the event"></div>
+      <div class="acts"><a class="btn" href="#rsvp">Save my spot</a><button class="btn ghost" type="button" id="share">Copy the invite</button></div>
+      <p class="said" id="shared" role="status"></p>
+    </div></div>
+  </section>
+  <section class="band pad"><div class="wrap two">
+    <div>
+      <h2>What's on</h2>
+      <ul class="sched">
+        <li><time>6:00</time><div>Gates open<span>Makers' row and the food trucks</span></div></li>
+        <li><time>7:00</time><div>Live band<span>Two sets on the river stage</span></div></li>
+        <li><time>8:30</time><div>Lantern walk<span>Kids get a free paper lantern</span></div></li>
+        <li><time>10:00</time><div>Last call<span>Trucks serve until close</span></div></li>
+      </ul>
+    </div>
+    <div class="card" id="rsvp">
+      <form id="form" novalidate>
+        <h2>Save my spot</h2>
+        <label for="name">Your name</label><input id="name" type="text" autocomplete="name">
+        <label for="email">Email, for your ticket</label><input id="email" type="email" autocomplete="email" inputmode="email">
+        <label id="pl">How many people</label>
+        <div class="step" role="group" aria-labelledby="pl"><button type="button" id="less" aria-label="One fewer">&minus;</button><output id="party">2</output><button type="button" id="more" aria-label="One more">+</button></div>
+        <p class="err" id="err" role="alert" hidden></p>
+        <button class="btn" type="submit" id="go">Get my ticket</button>
+      </form>
+      <div class="ticket" id="ticket" hidden>
+        <h2 id="tk-h"></h2>
+        <div class="qr" id="tk-qr"></div>
+        <div class="code" id="tk-code"></div>
+        <p class="muted" id="tk-n"></p>
+        <div class="acts" style="justify-content:center"><a class="btn small" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a><button class="btn ghost small" type="button" id="again">Add another person</button></div>
+      </div>
+    </div>
+  </div></section>
+  <footer class="pad"><div class="wrap">Hosted by Luna Events (a made-up planner). Page by Meridian Interface.</div></footer>
+</main>
+
+<main id="planner" hidden>
+  <section class="band pad"><div class="wrap">
+    <h2>Moonlight Market, right now</h2>
+    <div class="nums"><div><b id="n-people">0</b><span>people coming</span></div><div><b id="n-in">0</b><span>checked in</span></div><div><b id="n-left">0</b><span>spots left of 300</span></div></div>
+    <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+    <div class="two">
+      <div>
+        <h2>At the door</h2>
+        <div class="tools"><input id="q" type="search" placeholder="Find a name or type a ticket code" aria-label="Find a name or type a ticket code"><button class="btn ghost small" type="button" id="copy">Copy the list</button></div>
+        <p class="said" id="copied" role="status"></p>
+        <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>People</th><th>Ticket</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+        <p class="muted" style="margin-top:12px">The first five names are samples. Anyone you add on the guest page shows up here.</p>
+      </div>
+      <div class="card">
+        <h2>For your flyers and posts</h2>
+        <div class="flyer"><div class="qr" id="fl-qr"></div><div><p class="muted" style="margin:0 0 4px">One link for everything</p><p class="link" id="fl-link">meridianinterface.com/e/moonlight-market</p><button class="btn ghost small" type="button" id="cplink">Copy the link</button><p class="said" id="linked" role="status"></p></div></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const EVENT = { start: new Date(2027, 0, 16, 18, 0), cap: 300, link: 'meridianinterface.com/e/moonlight-market' };
+  const KEY = 'live-event-demo-v1';
+  let guests = [
+    { name: 'Avery Stone', n: 4, code: 'MM-4K7Q', in: true }, { name: 'Jordan Reyes', n: 2, code: 'MM-9T2L', in: false },
+    { name: 'Priya Nair', n: 3, code: 'MM-6H8D', in: true }, { name: 'Sam Whitfield', n: 1, code: 'MM-2B5R', in: false },
+    { name: 'Dana Okafor', n: 5, code: 'MM-7V3C', in: false },
+  ];
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(s)) guests = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(guests)); } catch (e) {} };
+  const qr = (el, text) => { const q = qrcode(0, 'M'); q.addData(text); q.make(); el.innerHTML = q.createSvgTag(4, 2); const s = el.querySelector('svg'); s.setAttribute('viewBox', `0 0 ${s.getAttribute('width').replace('px', '')} ${s.getAttribute('height').replace('px', '')}`); s.removeAttribute('width'); s.removeAttribute('height'); };
+  const say = (id, text) => { $(id).textContent = text; setTimeout(() => { if ($(id).textContent === text) $(id).textContent = ''; }, 2600); };
+  const copy = (text, id, ok) => { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => say(id, ok), () => say(id, 'Copying is blocked here. Select the text and copy it.')); };
+
+  // the night sky: stars and two strings of lights
+  {
+    let s = '';
+    let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (let i = 0; i < 70; i++) s += `<circle cx="${(rnd() * 1200).toFixed(0)}" cy="${(rnd() * 300).toFixed(0)}" r="${(0.6 + rnd() * 1.2).toFixed(1)}" fill="#fff" opacity="${(0.25 + rnd() * 0.5).toFixed(2)}"/>`;
+    [[-40, 30, 1240, 70, 120], [-40, 96, 1240, 40, 150]].forEach(([x0, y0, x1, y1, sag], k) => {
+      const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + sag;
+      s += `<path d="M${x0} ${y0} Q${mx} ${my} ${x1} ${y1}" fill="none" stroke="#3a4680" stroke-width="2"/>`;
+      for (let i = 1; i < 16; i++) { const t = i / 16; const x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1, y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y1;
+        s += `<g class="bulb" style="animation-delay:${((i * 7 + k * 3) % 10) * -0.32}s"><circle cx="${x.toFixed(0)}" cy="${(y + 12).toFixed(0)}" r="20" fill="#ffc94a" opacity=".14"/><circle cx="${x.toFixed(0)}" cy="${(y + 12).toFixed(0)}" r="7" fill="#ffd978"/></g>`; }
+    });
+    $('sky').innerHTML = s;
+  }
+  // countdown
+  const tick = () => { let d = Math.max(0, EVENT.start - new Date()); const u = [['days', 864e5], ['hours', 36e5], ['min', 6e4], ['sec', 1e3]];
+    $('count').innerHTML = u.map(([n, ms]) => { const v = Math.floor(d / ms); d -= v * ms; return `<div><b>${String(v).padStart(2, '0')}</b><span>${n}</span></div>`; }).join(''); };
+  tick(); setInterval(tick, 1000);
+
+  // guest side
+  let party = 2;
+  $('less').onclick = () => { party = Math.max(1, party - 1); $('party').textContent = party; };
+  $('more').onclick = () => { party = Math.min(6, party + 1); $('party').textContent = party; };
+  $('share').onclick = () => copy(`Moonlight Market, Saturday January 16, 6 to 10 p.m. at Riverside Lot. Free. Save a spot: ${EVENT.link}`, 'shared', 'Invite copied. Paste it in a text or a post.');
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('name').value.trim(), email = $('email').value.trim();
+    const bad = !name ? 'Please add your name.' : !/^\S+@\S+\.\S+$/.test(email) ? 'Please add an email address for your ticket.' : '';
+    $('err').hidden = !bad; $('err').textContent = bad; if (bad) return;
+    const left = EVENT.cap - guests.reduce((a, g) => a + g.n, 0);
+    if (party > left) { $('err').hidden = false; $('err').textContent = left > 0 ? `Only ${left} spots are left.` : 'This event is full.'; return; }
+    const code = 'MM-' + Array.from({ length: 4 }, () => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 32)]).join('');
+    guests.unshift({ name, n: party, code, in: false }); save(); draw();
+    $('tk-h').textContent = `You're in, ${name.split(' ')[0]}.`; $('tk-code').textContent = code;
+    $('tk-n').textContent = `${party} ${party === 1 ? 'person' : 'people'}. Show this at the gate.`;
+    qr($('tk-qr'), code);
+    const z = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, ''), end = new Date(EVENT.start.getTime() + 4 * 36e5);
+    $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Moonlight Market') + '&dates=' + z(EVENT.start) + '/' + z(end) + '&location=' + encodeURIComponent('Riverside Lot') + '&details=' + encodeURIComponent('Your ticket code: ' + code);
+    $('form').hidden = true; $('ticket').hidden = false;
+  });
+  $('again').onclick = () => { $('form').reset(); party = 2; $('party').textContent = 2; $('ticket').hidden = true; $('form').hidden = false; $('name').focus(); };
+
+  // planner side
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function draw() {
+    const people = guests.reduce((a, g) => a + g.n, 0), inn = guests.reduce((a, g) => a + (g.in ? g.n : 0), 0);
+    $('n-people').textContent = people; $('n-in').textContent = inn; $('n-left').textContent = Math.max(0, EVENT.cap - people);
+    $('fill').style.width = (people ? inn / people * 100 : 0) + '%';
+    const f = $('q').value.trim().toLowerCase();
+    const list = guests.map((g, i) => [g, i]).filter(([g]) => !f || g.name.toLowerCase().includes(f) || g.code.toLowerCase().includes(f));
+    $('rows').innerHTML = list.length ? list.map(([g, i]) => `<tr><td><b>${esc(g.name)}</b></td><td>${g.n} ${g.n === 1 ? 'person' : 'people'}</td><td>${esc(g.code)}</td><td>${g.in ? `<span class="in">In</span> <button class="btn ghost small" type="button" data-i="${i}">Undo</button>` : `<button class="btn small" type="button" data-i="${i}">Check in</button>`}</td></tr>`).join('') : '<tr><td colspan="4" class="muted">No one by that name or code.</td></tr>';
+  }
+  $('rows').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const g = guests[+b.dataset.i]; g.in = !g.in; save(); draw(); });
+  $('q').addEventListener('input', draw);
+  $('copy').onclick = () => copy(['Name\tPeople\tTicket\tChecked in', ...guests.map((g) => `${g.name}\t${g.n}\t${g.code}\t${g.in ? 'yes' : 'no'}`)].join('\n'), 'copied', 'List copied. Paste it into a spreadsheet.');
+  $('cplink').onclick = () => copy('https://' + EVENT.link, 'linked', 'Link copied.');
+  qr($('fl-qr'), 'https://' + EVENT.link);
+  draw();
+
+  const show = (who) => { $('guest').hidden = who !== 'guest'; $('planner').hidden = who !== 'planner'; $('see-guest').setAttribute('aria-pressed', who === 'guest'); $('see-planner').setAttribute('aria-pressed', who === 'planner'); if (who === 'planner') draw(); scrollTo(0, 0); };
+  $('see-guest').onclick = () => show('guest'); $('see-planner').onclick = () => show('planner');
+}
+</script>
