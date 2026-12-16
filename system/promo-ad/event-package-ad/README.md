@@ -67,4 +67,5 @@ node render.cjs SITE F FRAMES/fr-TH-F all a "theme=TH&vo=1"        # writes cues
 python3 mixvo.py VO TH FRAMES/fr-TH-9x16/tl.json FRAMES/fr-TH-9x16/cues.json END/cues.json SFX mix/TH.wav
 CUT=<tl.cut> END=7.4 MAXRATE=2500k ../product-ads/crm/build.sh FRAMES TH mix/TH.wav premiere OUT
 ```
-- Lengths: nye 29.8 s, game 29.7 s, love 30.6 s. Review page: see `system/SESSION.md` (16 Dec).
+- Lengths: nye 29.8 s, game 29.7 s, love 30.6 s; 12 files, H.264 High 4.1, about -16.7 LUFS. Review page: https://claude.ai/artifact/F1ZPfp2kXn5sH9owQBX7d7
+- Disk note: the scratch disk filled during these renders (frames stopped being written, with no error). Delete each set's frames once its videos are built.
