@@ -118,6 +118,12 @@ in 5 days we can take them off the follow-up list"). The 5 days count only from 
    user agent and a Range header answers 206 video/mp4, and the bytes match the local file.
    (Google refuses headless browsers, so the browser playback test cannot run on Drive links;
    Otis's inbox copy is the playback test.)
+   Drive needs time to prepare a fresh upload for its player: on 16 Dec, videos uploaded at 8:47 a.m.
+   still did not play for Otis an hour later, while older ones did. Upload a batch's videos first, as
+   early as possible. If he reports a video that won't play, set that lead's `system_check` to
+   `{result: "wait", ...}` (the page shows "waiting on Google Drive" and keeps Send locked; keep the
+   old check in `system_check_before`) until he confirms it plays. If it still fails hours later, upload
+   a fresh copy, put the new link in the email, rebuild it and send him a new copy.
 5. Build the email (email.json like the last sent ones: Prepared for, findings, three samples,
    his two cards, "Want something different?", quote line twice, signature "Otis Williams" /
    "Meridian Interface", no Owner). `pictures.cjs`, `build_email.py`, `diagnose.py`.
