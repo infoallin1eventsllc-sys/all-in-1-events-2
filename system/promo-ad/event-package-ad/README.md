@@ -40,3 +40,31 @@ CUT=17.4 END=7.4 MAXRATE=2500k ../product-ads/crm/build.sh FRAMES ev mix.wav pre
   -14.7 to -15.1 LUFS (the crowd in the ending lifts it about one unit above the usual -16).
 - Review page: https://claude.ai/artifact/MKD124dPQrU8XgHearr3UX
 - Open: his song and opening line, a voice if he wants one (vidIQ has 14 credits until 6 Jan), posting (nothing posted).
+
+## Three holiday versions with a voiceover, no music (16 Dec 2026, evening)
+Otis: "New Year's event, Super Bowl event, Valentine's Day event", "need a voiceover explaining the products", "With no
+music, I'll put my own music on it", "and make it ready for social media platforms."
+- `ad.html` now takes `theme=sunset|nye|game|love` (one made-up event each: backdrop, paper and title colour, photo, the
+  three cut-out things in front of the title, all words) and `vo=1` (each scene lasts as long as its voice line).
+  - nye: "Cheers to 2027", violet and gold, disco ball. game: "Game Day" watch party, turf green, football.
+    love: "Date Night", blush pink and red, heart balloons and heart confetti.
+  - The football version says "big game" and "Game Day", never "Super Bowl" (Claude's reading: the name is an NFL trademark
+    and ads that use it get taken down; told Otis, his call to change). Date shown: Sunday, Feb 14 (the real date of the 2027 game).
+- Voice: Sarah (voice id EXAVITQu4vr4xnSDxMaL), eight lines made in ElevenLabs (two takes each for six lines, one take for
+  two; about 0.9 k credits, about 9 cents; the free plan's per-minute limit stopped the ninth). The closing "Meridian
+  Interface." is cut from her earlier `hire_end` line (`product-ads/scripts.json`), same voice. vidIQ was not used (the
+  one line would have taken all 14 credits). Lines:
+  "Planning a New Year's Eve party? / big game watch party? / Valentine's Day event? Here is everything it needs to get seen."
+  "A website, where guests see the details and save their spot." "Video ads, sized for Reels, Stories and every feed."
+  "A live digital card. Your ad plays right on it." "And flyers, with a code that opens it all."
+  "One look, everywhere your guests are." "Meridian Interface."
+- Sound: `mixvo.py` = voice + our effects about 9 dB quieter than the music cut, no music at all.
+- Photos, all Adobe Stock free licence: disco ball 535502614, football 363609274, heart balloon 217105403, gold balloons
+  382989710, game day snacks 580528520, rose on pink 313383258. Cut out here with `cut-on-white.py` (no outside service).
+- Build (per theme TH and shape F; END frames are the same red carpet ending as before):
+```
+node render.cjs SITE F FRAMES/fr-TH-F all a "theme=TH&vo=1"        # writes cues.json and tl.json beside the frames
+python3 mixvo.py VO TH FRAMES/fr-TH-9x16/tl.json FRAMES/fr-TH-9x16/cues.json END/cues.json SFX mix/TH.wav
+CUT=<tl.cut> END=7.4 MAXRATE=2500k ../product-ads/crm/build.sh FRAMES TH mix/TH.wav premiere OUT
+```
+- Lengths: nye 29.8 s, game 29.7 s, love 30.6 s. Review page: see `system/SESSION.md` (16 Dec).
