@@ -1,4 +1,4 @@
-const {chromium}=require('/home/user/meridian-interface-website/node_modules/playwright');const fs=require('fs');
+const {chromium}=(()=>{for(const m of ['playwright','/home/user/meridian-interface-website/node_modules/playwright',require('child_process').execSync('npm root -g').toString().trim()+'/playwright']){try{return require(m)}catch(e){}}throw new Error('playwright not found')})();const fs=require('fs');
 (async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium'});const d=process.argv[2];
 const p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
 await p.goto('file://'+d+'/index.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
