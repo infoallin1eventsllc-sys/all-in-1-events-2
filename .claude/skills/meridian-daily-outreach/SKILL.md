@@ -60,6 +60,10 @@ in 5 days we can take them off the follow-up list"). The 5 days count only from 
 1. Read the page and `meta`. If yesterday's leads still wait, still add today's 5. If
    `meta/status.batch_ready_for` is today's date, today's 5 were found early: do not search;
    finish any of them still at `stage: building` (steps 3 to 8) and report.
+   If today's date is in `meta/status.no_new_leads_on`, Otis asked for no new samples that day
+   (17 Dec 2026: "Don't start any new samples tomorrow. Still need to work on the ones for today."):
+   do not search, find or build anything new, and spend no credits. Run only the System check on
+   the leads already waiting, then end in one short line with no notification.
 2. **Find 5 businesses.** Rotate trades by weekday (Mon plumbing, HVAC, electricians; Tue salons,
    barbers, nail and spa; Wed auto repair, detailing, tire shops; Thu restaurants, bakeries,
    caterers, food trucks; Fri cleaning, landscaping, pest control, roofing, fitness studios).
