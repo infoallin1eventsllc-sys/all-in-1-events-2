@@ -154,3 +154,16 @@ node ../../../.claude/skills/meridian-social-video/scripts/cover.cjs OUT/<file>.
   Cover "New Year's Eve Package" from second 21 (all four pieces); 16:9 cover zoomed onto the website and flyers
   (`--zoom 1.6 --fx 1 --fy 0.15`) so the list panel's words never sit beside the plate's. Stills checked in every shape.
   Review page: https://claude.ai/artifact/JxpQVaYav3Kmu8BNQUMGrr. Not posted; posting waits for his word on the account.
+
+### Real New Year's clips behind the opening and the last scene (18 Dec 2026)
+Otis asked what Higgsfield could add, then "let's go ahead and do it at 70 credits and see what it looks like", then
+"Approve both clips" after watching them. Two Seedance 2.5 clips, 5 s, 720p, no sound, 35 credits each (quoted first):
+vertical `img/nye-clip-9x16.mp4` (job e6901833-dfd4-4dbf-a116-56b60b76c5dd) and wide `img/nye-clip-16x9.mp4`
+(job d53dffe0-a6b0-4b0f-abde-ce97d75e73d3): gold confetti and a turning disco ball on violet, no people or text.
+Approved for THIS ad only; any other use needs his yes again.
+- `ad.html` takes `clipset=nye` with `clip=1`: the vertical clip for 9:16, 4:5 and 1:1, the wide one for 16:9, played
+  at 0.8 speed behind the opening and "One look, everywhere", under a violet shade (left-heavy in 16:9) so the words stay clear.
+- Frames are not in git. Make them first:
+  `ffmpeg -i img/nye-clip-9x16.mp4 -vf "scale=1080:1920:flags=lanczos,eq=saturation=1.12:brightness=0.02,unsharp=5:5:0.5" -q:v 3 clip-nye/c%03d.jpg`
+  and the same from `img/nye-clip-16x9.mp4` at 1920:1080 into `clip-nye-w/`.
+- Render: `node render.cjs . F FR/fr-nyel-F all a "theme=nye&vo=1&present=list&clip=1&clipset=nye"`; same voice mix, build and covers as above.

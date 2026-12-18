@@ -139,9 +139,11 @@ document.documentElement.style.setProperty('--photo',`url(img/${TH.photo})`);doc
 [['glow1',TH.g1,TH.o1,-.25,-.12,1.15],['glow2',TH.g2,TH.o2,.5,.62,.95]].forEach(([id,c,o,x,y,k])=>Object.assign($(id).style,{width:W*k+'px',height:W*k+'px',left:W*x+'px',top:H*y+'px',borderRadius:'50%',background:c,opacity:o}));
 // clip=1: a real balloon and confetti clip (made in Higgsfield, approved by Otis 16 Dec) plays behind the opening and the last scene.
 // Its frames sit in clip/c001.jpg ... (extract them from img/balloons-clip.mp4, see README). Vertical clip, so not used in 16:9.
-const CLIP=q.get('clip')==='1'&&FMT!=='16x9',CLIPN=121,CLIPY={'9x16':0,'4x5':285,'1x1':420}[FMT]||0,clipImgs=[];
+// clipset=nye (18 Dec 2026, approved by Otis): the New Year's clips, clip-nye/ (vertical) and clip-nye-w/ (wide, so 16:9 gets one too)
+const CS=q.get('clipset')||'',CDIR=CS?`clip-${CS}${FMT==='16x9'?'-w':''}`:'clip',CSW=CS&&FMT==='16x9'?1920:1080;
+const CLIP=q.get('clip')==='1'&&(FMT!=='16x9'||CS),CLIPN=121,CLIPY={'9x16':0,'4x5':285,'1x1':420}[FMT]||0,clipImgs=[];
 const cv=$('clipc');cv.width=W;cv.height=H;const cx=cv.getContext('2d');
-if(CLIP)for(let i=1;i<=CLIPN;i++){const im=new Image();im.src=`clip/c${String(i).padStart(3,'0')}.jpg`;clipImgs.push(im)}
+if(CLIP)for(let i=1;i<=CLIPN;i++){const im=new Image();im.src=`${CDIR}/c${String(i).padStart(3,'0')}.jpg`;clipImgs.push(im)}
 // confetti behind everything: slow, sparse, in the party colours
 let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const CFC=TH.cf,HEART='polygon(50% 100%,0 38%,4% 16%,18% 3%,34% 3%,50% 18%,66% 3%,82% 3%,96% 16%,100% 38%)';
@@ -226,7 +228,7 @@ window.render=(t)=>{
  let CA=0;   // how much of the clip shows right now (0 = the plain backdrop)
  if(CLIP){const aIn=1-seg(t,T.web-.4,.6),aEnd=seg(t,ALL-.3,.5);CA=Math.max(aIn,aEnd);
   if(CA>0){const tc=cl((aEnd>0?(t-(ALL-.3))*.8+.25:t*.8),0,(CLIPN-1.01)/24),fi=Math.floor(tc*24),fr=tc*24-fi;
-   cx.globalAlpha=1;cx.drawImage(clipImgs[fi],0,CLIPY,1080,H,0,0,W,H);cx.globalAlpha=fr;cx.drawImage(clipImgs[fi+1],0,CLIPY,1080,H,0,0,W,H);cx.globalAlpha=1}
+   cx.globalAlpha=1;cx.drawImage(clipImgs[fi],0,CLIPY,CSW,H,0,0,W,H);cx.globalAlpha=fr;cx.drawImage(clipImgs[fi+1],0,CLIPY,CSW,H,0,0,W,H);cx.globalAlpha=1}
   cv.style.opacity=CA;$('scrim').style.opacity=CA;$('glow1').style.opacity=TH.o1*(1-CA);$('glow2').style.opacity=TH.o2*(1-CA)}
  $('glow1').style.transform=`translate(${Math.sin(t*.35)*40}px,${Math.cos(t*.3)*34}px)`;$('glow2').style.transform=`translate(${Math.cos(t*.28)*46}px,${Math.sin(t*.33)*30}px)`;
  CF.forEach(c=>{const y=(c.y+c.v*t)%(H+80)-40,x=c.x+Math.sin(t*.8+c.ph)*c.sw;c.e.style.transform=`translate(${x}px,${y}px) rotate(${c.rv*t+c.ph*57}deg)`;
@@ -262,7 +264,8 @@ window.render=(t)=>{
 // Each product gets one effect from that reel: glass type (opening), pullback reveal (website), orbit (video ads),
 // frame break (live card), paper cut with ransom letters (flyers), checklist (all four ticked), zoom-through between scenes.
 if(q.get('present')==='list'){
- const GOLD='#ffd23f',INK='#24123a';document.documentElement.style.setProperty('--gold',GOLD);
+ const GOLD='#ffd23f',INK='#24123a';
+ if(CS)$('scrim').style.cssText=`left:0;top:0;width:100%;height:100%;opacity:0;background:${FMT==='16x9'?'linear-gradient(90deg,rgba(40,8,100,.8),rgba(40,8,100,.35) 45%,rgba(40,8,100,.1))':'linear-gradient(rgba(40,8,100,.78),rgba(40,8,100,.4) 40%,rgba(40,8,100,.12))'}`;document.documentElement.style.setProperty('--gold',GOLD);
  for(const k in slots)slots[k].style.display='none';
  capEls.slice(1).forEach(d=>d.style.display='none');
  {const by={'9x16':90,'4x5':60,'1x1':50,'16x9':0}[FMT];board.style.transform=`translate(${L.board[0]}px,${L.board[1]+by}px) scale(${L.board[2]})`}
