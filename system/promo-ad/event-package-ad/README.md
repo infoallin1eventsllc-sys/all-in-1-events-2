@@ -175,3 +175,13 @@ Approved for THIS ad only; any other use needs his yes again.
   clip as footage, "Cheers to 2027", then "Live DJ. Midnight toast. Balloon drop.", then a gold "Get tickets", a running
   progress bar and sound bars) and the scene pushes in on the screen (digital zoom). The card keeps playing in the last scene.
   Needs `clip=1&clipset=nye`; without the clip the card scene falls back to the still art.
+
+### Posting kit (18 Dec 2026)
+Otis: "Okay, I like it. Prepare it for all social media platforms. I'll add my own music." He posts it himself (he adds the
+song in each app). Kit page with Save and Copy buttons: https://claude.ai/artifact/SP7EGANzdovnPyP8WGoe2f
+- Six files, each 30.3 s, -15.9 LUFS, cover held for the first 0.5 s, voice and effects only: tall 9:16 (Reels, Stories,
+  Shorts), TikTok cut (`safe=tiktok`, rendered as `fr-nyett-9x16`; checked with TikTok's button areas shaded), 4:5, 1:1,
+  16:9, and the second opening in 9:16. A cover picture and the words for each (main caption, TikTok, X, YouTube title).
+- The page also says how to add a song in each app (keep the video's own sound up, the song at about a quarter), and that
+  LinkedIn, X, regular YouTube and feed posts have no song picker: for those the song must be mixed into the file first.
+- No city, no prices in the captions. Nothing posted by Claude.
