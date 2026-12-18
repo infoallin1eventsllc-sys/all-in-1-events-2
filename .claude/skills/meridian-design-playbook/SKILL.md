@@ -954,8 +954,16 @@ Def9pj5TWtA, 27 s, about 1 M plays). Take the idea, never his footage, wording o
 
 **14c. Used first on:** the New Year's Eve event package ad, `present=list` in
 `system/promo-ad/event-package-ad/ad.html` (18 Dec 2026): glass "2027" behind the disco ball, then the list and counter,
-pullback (website), orbit (video ads in three shapes), frame break (live card), paper cut with ransom letters "2027"
-(flyers), checklist (all four), zoom-through between scenes and into the ending. Same voice, words and timing as before.
+pullback (website), orbit (video ads in three shapes), digital zoom onto the live card's screen while the ad plays on it,
+paper cut with ransom letters "2027" (flyers), checklist (all four), zoom-through between scenes and into the ending.
+Same voice, words and timing as before.
+
+**14d. Show what the words say (Otis, 18 Dec 2026):** "On the ad where it says a live digital card, your ad plays on it.
+It should show the ad playing on the card." The first cut had the card's screen nearly still while a disco ball broke out
+of the frame: an effect, but not the thing being said. Rule: whatever the voice or caption claims at that moment is what
+the picture shows, plainly ("your ad plays on it" = footage moving on the card's screen, words changing, a progress bar
+running, sound bars). Pick the effect that makes the claim easier to see (here a digital zoom onto the screen), never one
+that competes with it. A live card in any ad or sample always has its video visibly playing (CLAUDE.md, 2 Dec).
 
 ## Finding more: references for every build, and where new upgrades come from
 **Every build starts from references** (the first "unslop" fix): before designing a lead, pull two or three

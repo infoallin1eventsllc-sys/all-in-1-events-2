@@ -170,3 +170,8 @@ Approved for THIS ad only; any other use needs his yes again.
 - Fix, 18 Dec: Otis saw a pale box behind the first digit of the glass "2027". The glass fill was clipped on the whole word;
   it now sits on each digit (`.glass span`) and the sheen is each digit brightening in turn. Lesson: with `background-clip:text`
   on a parent whose letters are separate moving spans, put the fill on the spans, and look at the opening close up.
+- Change, 18 Dec: Otis: "On the ad where it says a live digital card, your ad plays on it. It should show the ad playing on
+  the card." The frame break is gone from the card scene. Now a short cut of the ad plays on the card's screen (the approved
+  clip as footage, "Cheers to 2027", then "Live DJ. Midnight toast. Balloon drop.", then a gold "Get tickets", a running
+  progress bar and sound bars) and the scene pushes in on the screen (digital zoom). The card keeps playing in the last scene.
+  Needs `clip=1&clipset=nye`; without the clip the card scene falls back to the still art.

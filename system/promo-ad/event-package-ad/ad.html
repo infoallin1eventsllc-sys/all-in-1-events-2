@@ -285,9 +285,19 @@ if(q.get('present')==='list'){
  const DBW=document.createElement('div');DBW.className='a';Object.assign(DBW.style,{left:0,top:0,width:(TALL?420:330)+'px',transformOrigin:'50% 50%'});DBW.appendChild(DB);board.appendChild(DBW);
  const HK={g:TALL?[480,330]:[480,300],b:TALL?[480,640]:[480,470]};
  // the card's frame break: its disco ball leaves the screen, glass shards fly
- const BRK=document.createElement('img');BRK.src='img/'+TH.things[0][0];BRK.className='a';Object.assign(BRK.style,{left:0,top:0,width:'100px',filter:'drop-shadow(0 18px 24px rgba(30,0,80,.45))'});board.appendChild(BRK);
- const SH=[...Array(9)].map((_,i)=>{const e=document.createElement('div');e.className='shard';board.appendChild(e);return{e,a:-2.6+i*.32+(i%2?.12:-.08),d:170+(i*53)%120,r:(i*97)%360}});
- const cardBall=P.card.querySelector('.bl');
+ // live card (Otis, 18 Dec: "It should show the ad playing on the card"): a short cut of the ad plays in the card's screen,
+ // with the real clip as its footage, three beats of words, a running progress bar and sound bars; the scene pushes in on it
+ const LIVE=CLIP,cart=P.card.querySelector('.cardv .art'),ZC=TALL?[480,763,1.75,0]:[480,534,1.45,0];
+ const CV2=document.createElement('canvas');CV2.width=632;CV2.height=568;CV2.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%';const c2=CV2.getContext('2d');
+ const B2=document.createElement('div'),B3=document.createElement('div'),EQ=document.createElement('div');
+ if(LIVE){const sc=document.createElement('div');sc.style.cssText='position:absolute;inset:0;background:linear-gradient(rgba(30,5,80,.62),rgba(30,5,80,.2) 55%,rgba(30,5,80,.55))';
+  cart.insertBefore(sc,cart.firstChild);cart.insertBefore(CV2,sc);cart.querySelectorAll('.bl').forEach(b=>b.style.visibility='hidden');
+  $('cd').style.color='#fff';$('ct').style.color='#fff';$('ct').style.textShadow='0 .6cqw 2cqw rgba(20,0,60,.5)';
+  const pg=cart.querySelector('.prog');pg.style.background='rgba(255,255,255,.3)';pg.style.bottom='18%';$('cg').style.background='#fff';
+  B2.style.cssText='position:absolute;left:7.5%;right:7.5%;top:31%;font:700 9.6cqw/1.12 H;color:#fff;text-shadow:0 .6cqw 2cqw rgba(20,0,60,.5)';B2.innerHTML=TH.short.split('. ').map(x=>x.replace(/\.$/,'')+'.').join('<br>');
+  B3.style.cssText=`position:absolute;left:7.5%;top:36%;background:${GOLD};color:${INK};font:700 8.4cqw/1 H;border-radius:99px;padding:.55em 1.1em;white-space:nowrap;transform-origin:30% 50%`;B3.textContent=TH.btn;
+  EQ.style.cssText='position:absolute;right:7.5%;top:20.5%;height:5cqw;display:flex;gap:.9cqw;align-items:flex-end';EQ.innerHTML='<i></i><i></i><i></i>';[...EQ.children].forEach(b=>b.style.cssText='display:block;width:1.3cqw;border-radius:1cqw;background:#fff');
+  cart.append(B2,B3,EQ)}
  // the flyer's paper cut: torn scraps behind it, ransom letters for the year
  seed=31;const torn=(w,h)=>{let p=[];const n=9;for(let i=0;i<=n;i++)p.push(`${i/n*100}% ${rnd()*5}%`);for(let i=1;i<=n;i++)p.push(`${100-rnd()*4}% ${i/n*100}%`);for(let i=n-1;i>=0;i--)p.push(`${i/n*100}% ${100-rnd()*5}%`);for(let i=n-1;i>0;i--)p.push(`${rnd()*4}% ${i/n*100}%`);return `polygon(${p.join(',')})`};
  const SC=(TALL?[[GOLD,380,300,250,300,-12],['#fffaf2',260,210,770,190,14],['#ff8ad0',360,280,760,780,9]]:[[GOLD,330,250,330,180,-12],['#fffaf2',230,180,830,150,14],['#ff8ad0',300,220,820,560,9]]).map(([c,w,h,x,y,r])=>{
@@ -301,7 +311,7 @@ if(q.get('present')==='list'){
  window.CUES=[[0.05,'whoosh',-14],[.35,'pop',-13],[.47,'pop',-14],[.59,'pop',-14],[.71,'pop',-13],[1.6,'shine',-13],[T.web-.4,'whoosh',-13],[T.web-.2,'tick',-12],
   [T.web+.05,'whoosh',-12],[T.web+1.15,'tick',-12],
   [T.ad+.02,'whoosh',-12],[T.ad+.3,'tick',-12],[T.ad+.9,'whoosh',-17],
-  [T.card+.02,'whoosh',-12],[T.card+.3,'tick',-12],[T.card+1.0,'hit',-12],[T.card+1.08,'glitch',-18],
+  [T.card+.02,'whoosh',-12],[T.card+.3,'tick',-12],[T.card+.58,'whoosh',-16],[T.card+1.62,'tick',-13],[T.card+2.52,'pop',-12],
   [T.fly+.02,'whoosh',-13],[T.fly+.3,'hit',-11],[T.fly+.45,'tick',-12],[T.fly+.9,'pop',-13],[T.fly+1.0,'pop',-14],[T.fly+1.1,'pop',-14],[T.fly+1.2,'pop',-13],
   [ALL+.05,'tick',-12],[ALL+.3,'pop',-12],[ALL+.45,'pop',-13],[ALL+.6,'pop',-13],[ALL+.75,'pop',-14],[ALL+1.5,'shine',-12],[DUR-.8,'whoosh',-14]];
  for(const k of ORDER)window.CUES.push([T[k]+HD[k]+.08,'whoosh',-18]);
@@ -336,6 +346,7 @@ if(q.get('present')==='list'){
    const L0=LS[k],o=zout(u,HD[k]);let pose=L0,op=o.o,bl=o.b;
    if(k==='web'){const v=io(seg(u,0,1.0));pose=mix([L0[0]+237*2,L0[1]+64*2,2,0],L0,v);op*=seg(u,0,.2)}
    else{const z=zin(u);pose=[L0[0],L0[1],L0[2]*z.s,L0[3]];op*=z.o;bl=Math.max(bl,z.b)}
+   if(k==='card'&&LIVE)pose=mix(pose,ZC,io(seg(u,.55,.5)));
    if(k==='fly'){const v=ez(seg(u,0,.32)),sk=Math.max(0,1-(u-.3)/.35)*(u>.3?1:0);pose=[L0[0]+Math.sin(u*90)*14*sk,L0[1]+Math.cos(u*70)*10*sk,L0[2]*(1.9-.9*v),L0[3]];op=seg(u,0,.12)*o.o;bl=o.b}
    pose=[pose[0],pose[1],pose[2]*o.s,pose[3]];put(p,pose,op,bl)}
   // website: pulls back first, then the button is pressed and the page scrolls
@@ -346,11 +357,15 @@ if(q.get('present')==='list'){
     const w=parseFloat(e.style.width),h=parseFloat(e.style.height),c=LS.ad,o=zout(u,HD.ad),a=u*1.15+i*2.094-1.2,d=Math.sin(a),sc=ORB.s*(.78+.22*(d+1)/2)*o.s,
      tx=c[0]+Math.cos(a)*ORB.rx*o.s,ty=c[1]+d*ORB.ry+(i-1)*30;
     e.style.zIndex=d>0?7:3;e.style.transform=`translate(${tx-x}px,${ty-y}px) scale(${sc*back(seg(u,.35+i*.12,.45))})`;e.style.opacity=(u<0||u>SL.ad?0:seg(u,.35+i*.12,.15))*o.o*(.55+.45*(d+1)/2);e.style.filter=o.b>.2?`blur(${o.b}px)`:''})}
-  // live card: the disco ball breaks out of the card's screen, shards fly
-  {const u=t-T.card,on=u>=1&&u<=SL.card&&t<ALL,cp=P.card.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\).*scale\(([-\d.]+)\)/),[cx,cy,s]=cp?cp.slice(1).map(Number):[0,0,1];
-   cardBall.style.visibility=on?'hidden':'visible';const v=back(seg(u,1,.55)),bx=cx+109*s+v*90*s,by=cy-242*s+v*50*s,w=95*s*(1+1.3*v);
-   BRK.style.transform=`translate(${bx-50}px,${by-50}px) rotate(${-v*12+Math.sin(t*2)*3}deg) scale(${w/100})`;BRK.style.opacity=on?P.card.style.opacity:0;BRK.style.filter=P.card.style.filter||'drop-shadow(0 18px 24px rgba(30,0,80,.45))';
-   SH.forEach(({e,a,d,r})=>{const f=ez(seg(u,1,.75));e.style.transform=`translate(${cx+170*s+Math.cos(a+1.4)*d*f*s-22}px,${cy-200*s+Math.sin(a+1.4)*d*f*s-26}px) rotate(${r+f*200}deg) scale(${s*(1-.4*f)})`;e.style.opacity=on?(1-seg(u,1.4,.5))*seg(u,1,.05):0})}
+  // live card: the ad plays on the card's screen (footage, three beats of words, progress bar, sound bars)
+  if(LIVE){const u=t>=ALL?1.2+(t-ALL)*0:t-T.card,fi=Math.floor((((t-T.card)*24)%120+120)%120),im=clipImgs[fi];
+   if(im&&im.complete&&im.naturalWidth)CSW===1920?c2.drawImage(im,359,0,1202,1080,0,0,632,568):c2.drawImage(im,0,240,1080,970,0,0,632,568);
+   const b1=(1-seg(u,1.45,.15)),b2=back(seg(u,1.6,.35)),b2o=seg(u,1.6,.12)*(1-seg(u,2.4,.12)),b3=back(seg(u,2.5,.35));
+   $('ct').style.opacity=(+$('ct').style.opacity)*b1;$('cd').style.opacity=seg(u,.55,.18);
+   B2.style.opacity=b2o;B2.style.transform=`translateY(${(1-b2)*8}cqw)`;
+   B3.style.opacity=seg(u,2.5,.1);B3.style.transform=`scale(${(.6+.4*b3)*(1+.04*Math.sin(t*9))})`;
+   $('cg').style.width=(t>=ALL?(((t-ALL)/4)%1)*100:seg(u,.5,2.6)*100)+'%';
+   [...EQ.children].forEach((b,i)=>b.style.height=(1.4+3.4*Math.abs(Math.sin(t*(7+i*2.3)+i)))+'cqw')}
   // flyers: torn paper slides in behind, then the flyer slaps down, then the year in cut-out letters
   {const u=t-T.fly,o=zout(u,HD.fly),hide=u<0||t>=ALL,keep=t>=ALL;
    SC.forEach(({e,x,y,r},i)=>{const v=ez(seg(u,i*.08,.35));e.style.transform=`translate(${x+(1-v)*(i===1?400:-400)*(i===2?-1:1)}px,${y}px) rotate(${r}deg) scale(${o.s})`;e.style.opacity=hide||u>SL.fly?0:seg(u,i*.08,.1)*o.o});
