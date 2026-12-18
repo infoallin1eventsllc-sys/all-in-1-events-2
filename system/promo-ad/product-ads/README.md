@@ -103,3 +103,7 @@ Otis: "Let's configure the hiring portal ad for all social media and make sure i
   deleted it (the sign-in cannot post to a company page, so LinkedIn is open); TikTok refused a direct post, so the
   video is a draft in his @kingcali415 inbox for him to post. The final files are on the review page (9:16) and in scratch only; rebuild the
   other shapes from the 16 Dec page's progress files with the command above.
+- He then chose to post TikTok and LinkedIn by hand ("Just print it up for me to do it manually"). Kit page with the
+  files, words and steps: https://claude.ai/artifact/TqUXAkiST7ywWVxq7FpzJf . For the next ad, make this kit page from
+  the start for any platform that is not connected: files too large for email (over about 7.5 MB) can be saved from a
+  page that declares the downloads capability.
