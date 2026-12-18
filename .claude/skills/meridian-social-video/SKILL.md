@@ -1,6 +1,6 @@
 ---
 name: meridian-social-video
-description: Deliver every Meridian Interface video, ad, reel or commercial in all the social media shapes at once (9:16 Reels/TikTok/Shorts with text clear of the app buttons, 4:5 Instagram/Facebook feed, 1:1 square, 16:9 YouTube/LinkedIn/X/website). Use whenever a video or ad is made, re-cut or exported for Otis or a client, whenever Otis says a video "looks weird" on Instagram or another platform, or asks for a video "for all social media". Carries the safe zones, the layered build that makes four shapes from one render without new credits, the crop offsets, and the posting guide.
+description: Deliver every Meridian Interface video, ad, reel or commercial in all the social media shapes at once (9:16 Reels/TikTok/Shorts with text clear of the app buttons, 4:5 Instagram/Facebook feed, 1:1 square, 16:9 YouTube/LinkedIn/X/website). Use whenever a video or ad is made, re-cut or exported for Otis or a client, whenever Otis says a video "looks weird" on Instagram or another platform, or asks for a video "for all social media". Carries the safe zones, the layered build that makes four shapes from one render without new credits, the crop offsets, and the posting guide. Also carries the cover standard (18 Dec 2026): every video gets a designed cover picture, made by scripts/cover.cjs and set when posting, so a profile grid reads as one brand; use it whenever Otis mentions a cover, a thumbnail, or how his posts look on his profile.
 ---
 
 # Every video ships in every social shape
@@ -77,6 +77,7 @@ clip), the crop and blur steps alone still apply, but add captions per format.
   Look for cut-off captions, panels cut by the crop, text on faces, and the
   end card fitting.
 - Durations equal, audio present in all four.
+- Each shape has its cover beside it and the cover check picture was looked at (see "A cover for every video").
 - Upload all four to Otis's Higgsfield library (media_upload, PUT from the
   sandbox, media_confirm) and give him the links with the posting table above.
 
@@ -90,6 +91,63 @@ clip), the crop and blur steps alone still apply, but add captions per format.
 - LinkedIn and X: **4:5** or **1:1** in the feed, **16:9** for a normal video.
 - YouTube: **9:16** as a Short, **16:9** as a normal video.
 - Website: **16:9** (or 9:16 inside a phone frame).
+
+## A cover for every video (Otis, 18 Dec 2026)
+
+"I noticed on my social media platforms that they don't have this feature, and it looks weird. The last one that we
+posted on my social media needs this upgrade. But moving forward, I would like this to happen for all my Meridian
+interface products when we're posting on social media, or when we sending out videos to clients or customers."
+He sent a creator's reel about one cover rule for every video. Idea only; none of that creator's artwork or wording.
+
+Why it looked weird: an app that is given no cover shows the video's first frame on the profile grid, and our ads open
+on an empty backdrop before the first words arrive (the event planner ad showed a blank pink square).
+
+**The standard. A video is not finished until its cover is saved next to it.**
+1. **The picture is a frame from the finished video,** never a separate layout. Pick the second that shows the product
+   or the result at its best. Never a blank frame, a half-faded caption or the logo ending.
+2. **One name plate, one set of words.** A solid plate in the brand's darkest colour carries a small tag line (the mark
+   and MERIDIAN INTERFACE) and a headline of two to four words: the product or the promise ("Event Package"), not a
+   sentence. The plate goes over the frame's own caption, so the cover never shows two sets of words: `--plate top`
+   when the frame's words are at the top (our product ads), bottom otherwise (photo ads, client ads).
+3. **Type:** Hanken Grotesk 800, white, tight tracking; the tag in the muted light grey, wide tracking. Same on every
+   Meridian cover, so the grid reads as one brand. Never redraw the mark; never recolour it.
+4. **Safe area:** every word sits inside the middle 3:4 of a 9:16 cover (y 240 to 1680 on 1080 x 1920), because
+   Instagram's and TikTok's profile grids crop to that. A bottom plate also stays inside the middle square.
+5. **Saved next to the video** as `<video>-cover.jpg`, one per shape that will be posted, and named on the review page.
+6. **Look before it goes anywhere:** open `<video>-cover-check.jpg` (the whole cover, the 3:4 grid crop, the square
+   crop). The script measures; it does not see.
+
+```bash
+K=.claude/skills/meridian-social-video/scripts
+node $K/cover.cjs /abs/video-9x16.mp4 --at 21.3 --headline "Event Package" --plate top   # Meridian's own
+node $K/cover.cjs /abs/video.mp4 --first                                                  # does it open on a blank frame?
+```
+Options are listed at the top of the script (`--shift`, `--zoom`, `--edge`, `--tag`, `--mark`, `--ink`, `--font`, `--sample`).
+The script fails if the words leave the grid crop and warns when the chosen frame, or the video's first frame, is blank.
+
+**Whose brand is on the plate**
+- Meridian's own videos: navy plate (`#0f172a`), his mark, MERIDIAN INTERFACE. The defaults.
+- A client's or prospect's video ad: their look, not his. `--tag "THEIR NAME" --mark none` (or their logo file),
+  `--ink` their darkest colour, `--muted` their accent, `--font` their display font if it is in the build. A prospect
+  sample adds `--sample`, and the frame keeps the video's own SAMPLE watermark.
+- Card and website walk-through videos get no plate: their picture is a clean frame that shows the design.
+
+**Setting it (checked 18 Dec 2026; the apps change, so re-check when it matters)**
+- Instagram: when posting through the connection, pass the cover as `cover_url`. After posting, only in the app: the
+  reel, the three dots, Edit, Cover, add from camera roll. The connection cannot change a posted reel's cover.
+- Facebook Page: choose the picture when the reel is created (Meta Business Suite, or the thumbnail field when posting
+  through the connection). After posting, the reel's Edit screen sometimes offers it; not on every account.
+- TikTok: only before posting (Edit cover, Upload). A posted video's cover cannot be changed.
+- YouTube: the 16:9 cover is the custom thumbnail. Shorts take a frame chosen in the app.
+- Every video Meridian posts from now on is posted with its cover; a post without one is not ready.
+
+**Videos sent to clients and customers**
+- A paid video is delivered with its covers (one per shape) in the client's own look, and the delivery email says so.
+- In a sample email the play picture of a video ad is that ad's cover: give the sample a `"cover"` entry in
+  `email.json` and `meridian-client-email`'s `pictures.cjs` builds it (see that skill).
+- A video must not open on a blank frame, because Drive, text messages and phone galleries choose the first frame
+  themselves. `cover.cjs --first` reports it. Claude's reading, not his words: fixing this means starting new ads on
+  a finished-looking frame; it is not a reason to re-cut a video he already approved without asking him.
 
 ## The ending
 

@@ -129,6 +129,13 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Built in code from the business's own facts and photos: free. A photo-real AI version needs his yes to the Higgsfield job and cost, as always.
 - Take the idea only; never copy Rashad Ashur's pictures, words or layout details.
 
+## Every video has a cover (18 Dec 2026)
+"I noticed on my social media platforms that they don't have this feature, and it looks weird. The last one that we posted on my social media needs this upgrade. But moving forward, I would like this to happen for all my Meridian interface products when we're posting on social media, or when we sending out videos to clients or customers." Said with a creator's reel about one cover rule for every video.
+- Every video Meridian posts gets a designed cover picture, set when it is posted: a frame from the finished video, a navy plate with his mark and a headline of two to four words, words inside the profile grid's crop. Nothing is posted without one.
+- Every video ad sent to a prospect or client comes with its cover in that business's own look (SAMPLE on a prospect's). In the email, the ad's play picture is that cover.
+- Standard, tool and how each app takes a cover: `meridian-social-video`, "A cover for every video" (`scripts/cover.cjs`).
+- Claude's reading, not his words: "this feature" is the cover picture. Covers on posts already up are changed by him in the apps (the connections cannot), and posting still needs his word each time.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.

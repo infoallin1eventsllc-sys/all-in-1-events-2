@@ -56,12 +56,19 @@ For a paying client (a delivery, not samples) set `"item_word": "Delivery"` or s
 - **No `tel:` links.** Gmail strips them and leaves a dead link. The phone number is plain text.
 - **Pictures are inline attachments** (`cid:attN`); Gmail drops any other picture. Tables and inline styles only, percentage widths, `white-space:nowrap` on buttons and phone numbers.
 - **Videos:** H.264 High at level 4.1 or lower, yuv420p, AAC, fast start, about -16 LUFS. The diagnostic fails a video above level 4.2, because some older phones refuse it. Fix with `ffmpeg -i in.mp4 -c:v libx264 -profile:v high -level:v 4.1 -preset slow -crf 17 -pix_fmt yuv420p -c:a copy -movflags +faststart out.mp4`, host the new file, and put the new link in `email.json`.
+- **A video ad's play picture is its cover (Otis, 18 Dec 2026).** Give every video ad sample
+  `"cover": {"headline": "Two to four words", "at": <second>, "ink": "<their darkest colour>", "muted": "<their accent>"}`
+  in `email.json`. `pictures.cjs` builds the cover in the business's own look (their name on the plate, SAMPLE added
+  for a prospect), keeps it as `<image>-cover.jpg`, and makes the play picture from it. Say in that sample's points
+  that the ad comes with its cover, so it looks right on their profile. Card and website videos get no plate; set
+  `frame_at` to a second that shows the design (the script warns on a blank frame). A paid delivery attaches or links
+  the covers for every shape. Rules: `meridian-social-video`, "A cover for every video".
 - **Nothing about a prospect goes in git:** `email.json`, their photos and the built email stay in the lead's working folder.
 
 ## Files
 
 - `scripts/build_email.py` builds the email from `email.json`.
-- `scripts/pictures.cjs` makes the play-button pictures.
+- `scripts/pictures.cjs` makes the play-button pictures. A sample with a `"cover"` entry gets its cover first and the play picture is made from it.
 - `scripts/preview.cjs` renders the email at computer and phone width and fails if it runs off the side or a picture is broken.
 - `scripts/diagnose.py` is the pre-send diagnostic; it calls `scripts/playcheck.cjs`, which plays each video link in a real browser (start, skip to the middle, finish).
 - `scripts/shoot_cards.cjs` re-takes the two pictures of Otis's cards from the website repo after his card changes.

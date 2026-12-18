@@ -131,6 +131,10 @@ in 5 days we can take them off the follow-up list"). The 5 days count only from 
    `{result: "wait", ...}` (the page shows "waiting on Google Drive" and keeps Send locked; keep the
    old check in `system_check_before`) until he confirms it plays. If it still fails hours later, upload
    a fresh copy, put the new link in the email, rebuild it and send him a new copy.
+   Every video ad gets its cover (Otis, 18 Dec 2026; `meridian-social-video`, "A cover for every video"): pick the
+   second that shows their product best and a headline of two to four words from their own main service, and put it
+   in that sample's `"cover"` entry in email.json, in the business's own colours. Applies to new batches; a package
+   already in his inbox is not rebuilt for this unless he asks.
 5. Build the email (email.json like the last sent ones: Prepared for, findings, three samples,
    his two cards, "Want something different?", quote line twice, signature "Otis Williams" /
    "Meridian Interface", no Owner). `pictures.cjs`, `build_email.py`, `diagnose.py`.
@@ -172,6 +176,8 @@ d. Content read-through of final.html: no prices, no em dashes, only facts from 
 e. Samples: each card's buttons listed side by side (same social buttons on both cards; every
    social account linked from their site has a button); every card has its video playing;
    every poster on the page loads.
+   Covers (18 Dec): every video ad has its cover, the words sit inside the 3:4 grid crop, the frame is not blank,
+   and the plate hides the ad's own caption (one set of words). No video opens on a blank frame.
    Polish (playbook 12a, Otis 12 Dec): main service enlarged, no lone word on a headline's last line,
    play icons optically centred, one icon style, tabular numbers on prices and hours, tap feedback,
    loading placeholders, a specific headline; the ad's `design` names its ad research (12c).

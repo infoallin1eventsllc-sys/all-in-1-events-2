@@ -176,3 +176,9 @@ Sunshine State 353745496 (start 24 s).
 ## The outreach email
 
 Build, check and send it with the `meridian-client-email` skill (layout Otis approved 2 Dec 2026, pre-send diagnostic, copy to his Meridian address first). `videos.sh` now encodes at H.264 level 4.1 so the samples pass that diagnostic.
+
+## Covers (Otis, 18 Dec 2026)
+Every sample video ad gets a cover picture in the business's own look, with SAMPLE on the plate, made by
+`meridian-social-video/scripts/cover.cjs` (through the `"cover"` entry in the lead's `email.json`). New ads open on a
+finished-looking frame, never an empty backdrop, because many apps show the first frame as the picture. Rules:
+`meridian-social-video`, "A cover for every video".
