@@ -79,3 +79,16 @@ Otis: "Let's fit the hiring portal ad for all social media platforms."
 - Review page (shape and song switch): https://claude.ai/artifact/Mr5uCKdvaokMKgJeY8d2Ma
 - Open: his song pick (then four final files), ending and logo colour if he wants another, posting (nothing is posted).
 
+## Covers for the hiring ad (18 Dec 2026)
+Otis: "Let's configure the hiring portal ad for all social media and make sure it has a cover."
+- The four shapes were already built (16 Dec). The scratch copies were lost in a container change, so the 12 finished
+  files were read back from the 16 Dec review page (https://claude.ai/artifact/Mr5uCKdvaokMKgJeY8d2Ma; its published
+  files are the only copies until the ad is rebuilt).
+- Covers, one per shape, in `hire/cover/`: the board frame at second 11.6, bottom plate, "Hiring Portal":
+  `cover.cjs VIDEO --at 11.6 --headline "Hiring Portal" --edge 1010` (9:16), `--edge 860` (4:5), `--edge 700` (1:1),
+  `--edge 800` (16:9). The edge sits just above each shape's caption strip, so the plate hides the ad's own caption.
+- The 16:9 file trips the blank-first-frame warning; looked at, it opens on the empty inbox screen, not a blank frame.
+- Page with the covers, the three songs and the proposed caption: https://claude.ai/artifact/829Wi2gqypPf23g51xTts5
+- Open: his song pick, then posting on his word (Facebook and Instagram through the connections with the cover;
+  TikTok, YouTube, LinkedIn and X are not connected, he posts those). Nothing posted.
+
