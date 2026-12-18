@@ -95,4 +95,10 @@ Otis: "Let's configure the hiring portal ad for all social media and make sure i
   cover for it." The 12 files were rebuilt with `--bake 0.5 --maxrate 3500k`: the cover is the first half second of
   each file (15 frames), sound moved by the same half second, 29.7 s, about -16.4 LUFS, H.264 High 4.1. Checked in
   every shape: frames 0 and 14 are the cover, frame 15 is the ad's first frame. The page now plays these files.
-
+- Same day, Otis picked the song and asked for it posted: "The song I picked was The Signs of Progress. Let's polish it
+  and post it on my Meridian Interface social media accounts. Instagram, Facebook, TikTok, LinkedIn."
+  Final files: the progress version, `cover.cjs --bake 0.5 --crf 17 --maxrate 4000k`, with the new 0.2 s dissolve from
+  cover to ad. Posted with the cover: Instagram https://www.instagram.com/reel/DhGDO5cBdjd/ and Facebook
+  https://www.facebook.com/reel/1518163976898510/ . Not posted: TikTok and LinkedIn (not connected; waiting for his
+  sign-in or for him to post them). The final files are on the review page (9:16) and in scratch only; rebuild the
+  other shapes from the 16 Dec page's progress files with the command above.

@@ -15,7 +15,8 @@
 //   --ink #0f172a --fg #ffffff --muted #cbd5e1 --font /abs/font.woff2 --weight 800   a client's own brand for paid work
 //   --out /abs/cover.jpg
 //   --bake [S]        also write <video>-with-cover.mp4: the same video with the cover held for S seconds (default 0.5)
-//                     at the very start, sound moved by the same amount, so every app shows the cover before it plays
+//                     at the very start, sound moved by the same amount, so every app shows the cover before it plays.
+//                     The cover dissolves into the ad over --fade seconds (default 0.2; 0 for a cut). --crf, --maxrate set quality.
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const a=process.argv.slice(2);if(!a[0]){console.error('usage: cover.cjs video.mp4 --at S --headline "A|B"');process.exit(2)}
 const video=path.resolve(a[0]);const o={};for(let i=1;i<a.length;i++){if(a[i].startsWith('--')){const k=a[i].slice(2);if(i+1<a.length&&!/^--[a-z]/.test(a[i+1])){o[k]=a[++i]}else o[k]=true}}
@@ -92,8 +93,10 @@ if(!pw){console.error('Playwright not found. Tried: '+tries.join(', '));process.
     const fr=execFileSync('ffprobe',['-v','error','-select_streams','v:0','-show_entries','stream=r_frame_rate','-of','csv=p=0',video]).toString().trim();
     const hasA=execFileSync('ffprobe',['-v','error','-select_streams','a:0','-show_entries','stream=codec_name','-of','csv=p=0',video]).toString().trim()!=='';
     const ms=Math.round(d*1000);
-    const fc=`[0:v]scale=${VW}:${VH}:flags=lanczos,setsar=1,fps=${fr},format=yuv420p[c];[1:v]setsar=1,fps=${fr},format=yuv420p[m];[c][m]concat=n=2:v=1:a=0[v]`+(hasA?`;[1:a]adelay=${ms}:all=1[a]`:'');
-    execFileSync('ffmpeg',['-v','error','-y','-loop','1','-framerate',fr,'-t',String(d),'-i',out,'-i',video,'-filter_complex',fc,'-map','[v]',...(hasA?['-map','[a]','-c:a','aac','-b:a','192k','-ar','48000']:[]),
+    const f=o.fade!==undefined?parseFloat(o.fade):0.2;   // the cover dissolves into the ad instead of cutting; --fade 0 for a cut
+    const prep=`setsar=1,fps=${fr},format=yuv420p,settb=AVTB`;
+    const fc=`[0:v]scale=${VW}:${VH}:flags=lanczos,${prep}[c];[1:v]${prep}[m];`+(f>0?`[c][m]xfade=transition=fade:duration=${f}:offset=${d}[v]`:`[c][m]concat=n=2:v=1:a=0[v]`)+(hasA?`;[1:a]adelay=${ms}:all=1[a]`:'');
+    execFileSync('ffmpeg',['-v','error','-y','-loop','1','-framerate',fr,'-t',String(d+f),'-i',out,'-i',video,'-filter_complex',fc,'-map','[v]',...(hasA?['-map','[a]','-c:a','aac','-b:a','192k','-ar','48000']:[]),
       '-c:v','libx264','-profile:v','high','-level:v','4.1','-preset','slow','-crf',String(o.crf||18),...(o.maxrate?['-maxrate',o.maxrate,'-bufsize',String(parseInt(o.maxrate)*2)+'k']:[]),
       '-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',baked],{stdio:'inherit'});
     console.log(JSON.stringify({with_cover:baked,cover_held_seconds:d}))}

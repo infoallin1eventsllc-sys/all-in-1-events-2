@@ -118,6 +118,8 @@ on an empty backdrop before the first words arrive (the event planner ad showed 
    Every ad is built with `--bake`: the cover is held for the first half second of the file, the sound moved by the
    same half second, so a player, a feed, a text message or a phone gallery shows the cover before the ad starts
    without anyone setting it. The delivered file is `<video>-with-cover.mp4`; the file without it is a working copy.
+   The cover dissolves into the ad over 0.2 s (`--fade`, 0 for a hard cut). For a final post use
+   `--bake 0.5 --crf 17 --maxrate 4000k`.
 6. **Saved next to the video** as `<video>-cover.jpg`, one per shape that will be posted, and named on the review page.
 7. **Look before it goes anywhere:** open `<video>-cover-check.jpg` (the whole cover, the 3:4 grid crop, the square
    crop). The script measures; it does not see.
