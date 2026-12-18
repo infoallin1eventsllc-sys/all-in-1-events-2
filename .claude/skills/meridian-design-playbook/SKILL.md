@@ -1,6 +1,6 @@
 ---
 name: meridian-design-playbook
-description: Otis's design playbook for every Meridian Interface visual (client websites, mockups, video ads, live digital cards, social graphics, his own site). Carries the accent-colour rule, 20 named graphic styles matched to niches with how to build each without copying anyone's artwork, a brand identity system (logo, mark, colour, pattern, type, signage, stationery, mockups), typography and font pairs, editorial and modern layouts, sound effects for ads, 20 social post formats, an unslop list, 40 named motion effects with what each is for and ready easing code, and the rules on artwork rights and Higgsfield. Use whenever designing, styling, animating or reviewing anything visual for Otis or a client, when he names a style ("make it graffiti", "Swiss", "Y2K", "clay"), a motion effect ("count-up", "light sweep", "impact shake"), says "upgrade the design", "make it less flat", "different style for this niche", asks which style or animation fits a business, or asks for sound effects, a layout, a carousel or social post format, or a brand identity, brand kit, brand board, logo and logo mark, colour system, brand pattern, typography, signage, stationery or brand mockups. Also carries the sample upgrade pass every prospect or client sample starts with (accent found in their own product, chroma check for clashing colours, nested corners, 20 more niche graphic references), so use it whenever a sample is created, rebuilt or upgraded. Also carries the scroll-scene website style and its build kit (3D scroll websites: one 3D object or scene that changes as the visitor scrolls, numbered scenes, built free in code with three.js), so use it whenever a website, landing page or website sample is designed or built, or when he says "3D website", "scroll website", "scroll scene", "like Rashad's site" or "upgrade the website graphics". Works with the Impeccable skill (vocabulary and anti-slop) and meridian-brand (his own logo and colours).
+description: Otis's design playbook for every Meridian Interface visual (client websites, mockups, video ads, live digital cards, social graphics, his own site). Carries the accent-colour rule, 20 named graphic styles matched to niches with how to build each without copying anyone's artwork, a brand identity system (logo, mark, colour, pattern, type, signage, stationery, mockups), typography and font pairs, editorial and modern layouts, sound effects for ads, 20 social post formats, an unslop list, 40 named motion effects with what each is for and ready easing code, and the rules on artwork rights and Higgsfield. Use whenever designing, styling, animating or reviewing anything visual for Otis or a client, when he names a style ("make it graffiti", "Swiss", "Y2K", "clay"), a motion effect ("count-up", "light sweep", "impact shake"), says "upgrade the design", "make it less flat", "different style for this niche", asks which style or animation fits a business, or asks for sound effects, a layout, a carousel or social post format, or a brand identity, brand kit, brand board, logo and logo mark, colour system, brand pattern, typography, signage, stationery or brand mockups. Also carries the sample upgrade pass every prospect or client sample starts with (accent found in their own product, chroma check for clashing colours, nested corners, 20 more niche graphic references), so use it whenever a sample is created, rebuilt or upgraded. Also carries the scroll-scene website style and its build kit (3D scroll websites: one 3D object or scene that changes as the visitor scrolls, numbered scenes, built free in code with three.js), so use it whenever a website, landing page or website sample is designed or built, or when he says "3D website", "scroll website", "scroll scene", "like Rashad's site" or "upgrade the website graphics". Also carries the lit list-and-counter way of presenting information in an ad and 17 video effects from the reel Otis sent 18 Dec (orbit, frame break, glass type, paper cut, pullback reveal, zoom-through cut, checklist, cover story, chart grow and more), so use it whenever an ad walks through several products or steps, or he names one of those effects. Works with the Impeccable skill (vocabulary and anti-slop) and meridian-brand (his own logo and colours).
 ---
 
 # Meridian design playbook
@@ -908,6 +908,55 @@ dimmed and slightly blurred, a laptop frame drawn in code, our recording on its 
 The kit has two scenes today: `wheel` and `photos`. Still to build as models: the before and after wipe, the one-slot
 product swap, the raw-to-plate photo journey, the named-steps bar, and the laptop-in-a-room presenter (13j).
 
+## 14. Present the information as a lit list with a counter, and 17 reel effects (Otis, 18 Dec 2026)
+"I want to try something different when you present the information on the ad ... Read this post, apply all skills
+to my design updates." The post: Marc Cleroux (@tenfoldmarc), "17 video effects claude can create" (Instagram reel
+Def9pj5TWtA, 27 s, about 1 M plays). Take the idea, never his footage, wording or layouts (rights rule above).
+
+**14a. The presentation format (use it whenever an ad walks through several things)**
+- A panel at the top holds the whole list at once (two columns), so the viewer always sees how many things there are
+  and where they are. The current item is lit in the accent (accent fill, dark text, a small overshoot when it lights);
+  items already shown get a tick that draws itself; items still to come sit at about half strength.
+- A big counter beside the list title, "2/4" (tabular numbers, the "/4" small and muted; the digit rolls up when it
+  changes, with a tick sound).
+- One short line under the list that repeats the voice, its key words in the accent ("Sized for Reels, Stories and
+  **every feed**"), so the ad works with the sound off.
+- Below the panel, the item itself, shown with ONE effect that fits it (14b), then a zoom-through cut to the next.
+- Last beat: every item ticked, the title turns to the promise ("One look, everywhere"), all items together.
+- The panel is a dark, nearly solid glass card (about 90 percent) so whatever moves behind it never muddies the words.
+- In 9:16 the panel sits in the top safe area (from y 290) and the picture below moves down to make room (the board
+  starts about 90 px lower); in 16:9 the panel is the left column.
+- This is a showcase format: one effect per item is allowed here even when that is more than the usual two or three
+  per ad (section 3), because each effect is tied to one item and they never overlap.
+
+**14b. The 17 effects from the reel, what each is for, how we build it**
+"Code" = built in HTML/CSS on the frame renderer, free. "Needs a person" = it is built around someone on camera
+(Otis, a client, or client footage); without that footage, use the code alternative named.
+| Effect | What it is | Use it for | How we build it |
+|---|---|---|---|
+| Orbit | Cards or screens circle round the subject in 3D | Several sizes or channels of one thing (ad shapes, menu items) | Code: ellipse path, scale and stacking by depth (behind on the far side). Person version needs footage |
+| Couch wall | Screenshots pinned on the wall behind a speaker | Proof: reviews, results, posts | Needs a person; code alternative: screenshots pinned behind the product |
+| UI world | A giant app screen above the subject, items drop in | Showing a tool working | Code: big chat or app panel, items drop in with pop-in |
+| Frame break | The subject bursts out of a post or phone frame | The moment the product "comes alive" | Code: a copy of one element leaves the screen past the frame edge, glass shards fly |
+| Digital zoom | Punch-in on a word or face, two-tone headline | Emphasis on one claim | Code: scale 1 to 1.15 in 0.15 s; one word in the accent |
+| Phone mockup | A phone floats beside the subject showing a screen | Apps, cards, booking | Code: our phone frame (live card kit) |
+| Checklist | A card whose items tick one by one, "1 of 3" | Steps, what is included | Code: line-drawn ticks, tick sound (used in 14a) |
+| Headline wall | Notes and headlines tile the wall behind | News, buzz, press | Code: paper notes tiled behind, pop-in one by one |
+| Zoom-through cut | Blur zoom into the next scene | Every scene change in a list ad | Code: scale up 1 to 2.3 with blur 0 to 18 px over 0.45 s, the next comes in from 0.5 |
+| Chart grow | Axis and a glowing line rising, "SCALE" pill | Growth, results, before/after numbers | Code: line draw plus count-up; only real numbers |
+| Pullback reveal | Starts close on one detail, pulls back to show the whole app or page | Websites, dashboards | Code: start at 2x on the headline, ease out to full size in 1 s |
+| Green screen | Person cut out over a web page or a timer | Talking over a page | Needs a person (cut-out footage) |
+| Paper cut | Torn paper, scribbles, ransom-note letters | Flyers, print, events, crafts | Code: torn clip-path scraps slide in, item slaps down with impact shake, letters pop in on scraps |
+| Doodle boil | Wobbly hand-drawn outline and doodles round the subject | Handmade, kids, bakeries | Code: SVG outline redrawn with small jitter every 3 frames (line boil, section 3) |
+| Vertigo | Dolly zoom: subject holds, background stretches | Drama, one big claim | Code: foreground fixed, background scales the other way |
+| Cover story | Magazine masthead behind and over the subject | Premium, beauty, events, a feature | Code: huge serif masthead behind, small cover lines; needs a cut-out photo to sit "in" it |
+| Glass type | 3D glass letters behind the subject | Openings, a year or a word as the hero | Code: big type with clear fill, light stroke, stacked drop shadows for depth, a sheen sweep; the subject cut-out in front |
+
+**14c. Used first on:** the New Year's Eve event package ad, `present=list` in
+`system/promo-ad/event-package-ad/ad.html` (18 Dec 2026): glass "2027" behind the disco ball, then the list and counter,
+pullback (website), orbit (video ads in three shapes), frame break (live card), paper cut with ransom letters "2027"
+(flyers), checklist (all four), zoom-through between scenes and into the ending. Same voice, words and timing as before.
+
 ## Finding more: references for every build, and where new upgrades come from
 **Every build starts from references** (the first "unslop" fix): before designing a lead, pull two or three
 references for that trade and match or combine their styling, never their artwork or words.
@@ -951,3 +1000,4 @@ MERIDIAN INTERFACE watermark; no prices anywhere.
 - The seven polish rules (12a) and a specific headline: checked one by one.
 - Ads: ad research (12c) written in `design`; a paid client's ad comes in two hook versions (12d).
 - All of the above applies to Meridian's own site, ads and posts too (Otis, 12 Dec).
+- An ad that walks through several things uses the lit list and counter (section 14a), one fitting effect per item (14b).

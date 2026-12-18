@@ -5,7 +5,7 @@
 import subprocess,sys,json,os
 VO,TH,TLF,BCUES,ECUES,SFX,out=sys.argv[1:8]
 tl=json.load(open(TLF));CUT=tl['cut'];TOT=CUT+float(os.environ.get('END','7.4'))
-TAKE={'sunset':'h_any_1','sunsetb':'h_anyb_1','nye':'h_nye_1','game':'h_game_1','love':'h_love_2'}[TH]
+TAKE={'sunset':'h_any_1','sunsetb':'h_anyb_1','nye':'h_nye_1','nyeb':'h_anyb_1','game':'h_game_1','love':'h_love_2'}[TH]
 BRAND='brand_1.mp3' if os.path.exists(f'{VO}/brand_1.mp3') else 'brand.wav'   # brand_1: "Meridian Interface. Get your event package at meridianinterface.com."
 lines=[(0.2,TAKE+'.mp3'),(tl['web']+.15,'web_1.mp3'),(tl['ad']+.15,'ad_1.mp3'),(tl['card']+.15,'card_1.mp3'),(tl['fly']+.15,'fly_1.mp3'),(tl['all']+.15,'all_1.mp3'),(CUT+0.9,BRAND)]
 inp=[];parts=[];lab=[]

@@ -63,6 +63,28 @@ html,body{margin:0;background:var(--bg);overflow:hidden}
 #cap h1{font:700 1em/1.02 H;letter-spacing:-.03em;margin:0}
 #cap p{font:500 .4em/1.25 H;color:var(--sub);margin:.5em 0 0}
 #cap span.w{display:inline-block;transform-origin:50% 85%}
+/* present=list (18 Dec 2026, from the "17 video effects" reel Otis sent): a glass panel at the top lists the four products,
+   the current one lit in the accent, a big counter, one line of the voice with its key words in the accent */
+#lp{position:absolute;left:0;top:0;width:100%;box-sizing:border-box;padding:.26em .3em .28em;border-radius:.3em;background:rgba(34,12,70,.9);
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),0 .2em .5em rgba(30,0,80,.25);opacity:0}
+#lp .hd{display:flex;align-items:center;gap:.22em}
+#lp .ct{font:700 .86em/1 H;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+#lp .ct small{font-size:.42em;color:#fff;opacity:.7;margin-left:.06em}
+#lp .tt{font:700 .38em/1.1 H;color:#fff}
+#lp .gr{display:grid;grid-template-columns:1fr 1fr;gap:.12em .14em;margin-top:.2em}
+#lp .it{position:relative;font:700 .42em/1 H;color:#fff;border-radius:99px;padding:.36em .7em .36em 1.9em;white-space:nowrap;transform-origin:20% 50%}
+#lp .it i{position:absolute;left:.65em;top:50%;width:.95em;height:.95em;margin-top:-.475em;border-radius:50%;box-shadow:inset 0 0 0 .1em rgba(255,255,255,.55)}
+#lp .it svg{position:absolute;left:.65em;top:50%;width:.95em;height:.95em;margin-top:-.475em}
+#lp .sb{font:500 .36em/1.25 H;color:#fff;margin-top:.5em;min-height:1.25em;position:relative}
+#lp .sb b{color:var(--gold);font-weight:700}
+#lp .sb div{position:absolute;left:0;top:0;right:0}
+.glass{position:absolute;font:700 330px/1 H;letter-spacing:-.04em;white-space:nowrap;color:transparent;
+ background:linear-gradient(170deg,rgba(255,255,255,.95) 8%,rgba(255,255,255,.35) 42%,rgba(220,200,255,.18) 60%,rgba(255,255,255,.7) 92%);-webkit-background-clip:text;background-clip:text;
+ -webkit-text-stroke:3px rgba(255,255,255,.75);filter:drop-shadow(0 6px 0 rgba(160,110,255,.55)) drop-shadow(0 14px 0 rgba(90,30,200,.35)) drop-shadow(0 30px 40px rgba(30,0,90,.45))}
+.glass span{display:inline-block}
+.scrap{position:absolute;left:0;top:0;transform-origin:50% 50%;box-shadow:0 8px 18px rgba(30,0,60,.3)}
+.rl{position:absolute;left:0;top:0;display:grid;place-items:center;transform-origin:50% 50%;box-shadow:0 6px 12px rgba(30,0,60,.35)}
+.shard{position:absolute;left:0;top:0;width:44px;height:52px;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(220,200,255,.4));clip-path:polygon(50% 0,100% 70%,30% 100%)}
 </style></head><body><div id="s">
  <canvas id="clipc" class="a" style="left:0;top:0;opacity:0"></canvas><div class="a" id="scrim" style="left:0;top:0;right:0;height:46%;opacity:0;background:linear-gradient(rgba(238,36,96,.6),rgba(238,36,96,0))"></div><div class="a" id="glow1"></div><div class="a" id="glow2"></div>
  <div id="board"></div>
@@ -235,5 +257,104 @@ window.render=(t)=>{
  CAPS.forEach(([a,b],i)=>{const d=capEls[i];d.style.opacity=seg(t,a,.16)*(1-seg(t,b,.2));d.style.transform=`translateY(${(1-ez(seg(t,a,.3)))*14}px)`;
   [...d.querySelectorAll('.w')].forEach((w,n)=>{const v=back(seg(t,a+.04+n*.07,.34));w.style.transform=`scale(${.7+.3*v}) translateY(${(1-v)*24}px)`;w.style.opacity=seg(t,a+.04+n*.07,.12)})});
 };
+// ---- present=list: the same words, voice and timing, shown the way the "17 video effects" reel shows its list (18 Dec 2026) ----
+// A glass panel at the top lists the four products; the current one is lit in gold and a big counter says 1/4 ... 4/4.
+// Each product gets one effect from that reel: glass type (opening), pullback reveal (website), orbit (video ads),
+// frame break (live card), paper cut with ransom letters (flyers), checklist (all four ticked), zoom-through between scenes.
+if(q.get('present')==='list'){
+ const GOLD='#ffd23f',INK='#24123a';document.documentElement.style.setProperty('--gold',GOLD);
+ for(const k in slots)slots[k].style.display='none';
+ capEls.slice(1).forEach(d=>d.style.display='none');
+ {const by={'9x16':90,'4x5':60,'1x1':50,'16x9':0}[FMT];board.style.transform=`translate(${L.board[0]}px,${L.board[1]+by}px) scale(${L.board[2]})`}
+ const LP=document.createElement('div');LP.id='lp';cap.appendChild(LP);if(FMT==='16x9')LP.style.fontSize='.8em';
+ LP.innerHTML=`<div class="hd"><div class="ct"><span id="ctn">1</span><small>/4</small></div><div class="tt" style="position:relative;flex:1"><div id="tt1">Everything it needs to get seen</div><div id="tt2" style="position:absolute;left:0;top:0;opacity:0">One look, everywhere</div></div></div>
+  <div class="gr">${ORDER.map((k,i)=>`<div class="it" id="it${i}"><i></i><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 7.5" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="22" stroke-dashoffset="22"/></svg>${NAME[k]}</div>`).join('')}</div>
+  <div class="sb">${[['Guests see the details and <b>save their spot.</b>'],['Sized for Reels, Stories and <b>every feed.</b>'],['A live card. <b>Your ad plays</b> right on it.'],['With a code that <b>opens it all.</b>'],['<b>Everywhere</b> your guests are.']].map((s,i)=>`<div id="sb${i}" style="opacity:0">${s}</div>`).join('')}</div>`;
+ const its=ORDER.map((k,i)=>$('it'+i)),sbs=[0,1,2,3,4].map(i=>$('sb'+i));
+ // poses for each piece while it is the one shown: [centre x, centre y, scale, turn] on the board
+ const LS=TALL?{web:[480,430,1.0,0],ad:[480,470,1.18,0],card:[480,490,1.2,0],fly:[560,560,1.18,-3]}:{web:[480,360,.98,0],ad:[480,360,.9,0],card:[480,370,.92,0],fly:[590,400,.98,-3]};
+ const ORB=TALL?{rx:400,ry:120,s:1.6}:{rx:385,ry:70,s:1.15};
+ // opening: glass "2027" behind the disco ball
+ const GL=document.createElement('div');GL.className='glass';GL.innerHTML='2027'.split('').map(c=>`<span>${c}</span>`).join('');GL.style.fontSize=(TALL?330:300)+'px';board.appendChild(GL);
+ const GW=document.createElement('div');GW.className='a';Object.assign(GW.style,{left:0,top:0,width:'560px',height:'560px',borderRadius:'50%',background:'radial-gradient(circle,rgba(255,226,140,.55),rgba(255,226,140,0) 65%)'});board.appendChild(GW);
+ const DB=document.createElement('img');DB.src='img/'+TH.things[0][0];DB.className='a';Object.assign(DB.style,{left:0,top:0,width:'100%',filter:'drop-shadow(0 30px 40px rgba(30,0,80,.45))'});
+ const DBW=document.createElement('div');DBW.className='a';Object.assign(DBW.style,{left:0,top:0,width:(TALL?420:330)+'px',transformOrigin:'50% 50%'});DBW.appendChild(DB);board.appendChild(DBW);
+ const HK={g:TALL?[480,330]:[480,300],b:TALL?[480,640]:[480,470]};
+ // the card's frame break: its disco ball leaves the screen, glass shards fly
+ const BRK=document.createElement('img');BRK.src='img/'+TH.things[0][0];BRK.className='a';Object.assign(BRK.style,{left:0,top:0,width:'100px',filter:'drop-shadow(0 18px 24px rgba(30,0,80,.45))'});board.appendChild(BRK);
+ const SH=[...Array(9)].map((_,i)=>{const e=document.createElement('div');e.className='shard';board.appendChild(e);return{e,a:-2.6+i*.32+(i%2?.12:-.08),d:170+(i*53)%120,r:(i*97)%360}});
+ const cardBall=P.card.querySelector('.bl');
+ // the flyer's paper cut: torn scraps behind it, ransom letters for the year
+ seed=31;const torn=(w,h)=>{let p=[];const n=9;for(let i=0;i<=n;i++)p.push(`${i/n*100}% ${rnd()*5}%`);for(let i=1;i<=n;i++)p.push(`${100-rnd()*4}% ${i/n*100}%`);for(let i=n-1;i>=0;i--)p.push(`${i/n*100}% ${100-rnd()*5}%`);for(let i=n-1;i>0;i--)p.push(`${rnd()*4}% ${i/n*100}%`);return `polygon(${p.join(',')})`};
+ const SC=(TALL?[[GOLD,380,300,250,300,-12],['#fffaf2',260,210,770,190,14],['#ff8ad0',360,280,760,780,9]]:[[GOLD,330,250,330,180,-12],['#fffaf2',230,180,830,150,14],['#ff8ad0',300,220,820,560,9]]).map(([c,w,h,x,y,r])=>{
+  const e=document.createElement('div');e.className='scrap';Object.assign(e.style,{width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-h/2+'px',background:c,clipPath:torn()});board.insertBefore(e,F2);return{e,x,y,r}});
+ const RL=[['2','#111','#fff','A',0],['0',GOLD,INK,'H',1],['2','#fffaf2','#d4145a','A',0],['7','#ff8ad0','#111','H',1]].map(([ch,bg,fg,f,b],i)=>{const e=document.createElement('div');e.className='rl';
+  const w=TALL?104:86,h=TALL?128:106;Object.assign(e.style,{width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-h/2+'px',background:bg,color:fg,font:`${f==='A'?400:700} ${TALL?96:80}px/1 ${f==='A'?'A,Georgia,serif':'H'}`,clipPath:torn()});
+  e.textContent=ch;board.appendChild(e);return{e,x:(TALL?150:120)+i*(TALL?112:92),y:(TALL?96:80)+(i%2?16:-6),r:[-8,6,-5,9][i]}});
+ // the post shapes: kept as they are for the last scene, circled round the phone in the video ads scene
+ const PO=POSTS.map(e=>({e,x:parseFloat(e.style.left)+parseFloat(e.style.width)/2,y:parseFloat(e.style.top)+parseFloat(e.style.height)/2}));
+ // sound: one effect at a time, timed to the motion
+ window.CUES=[[0.05,'whoosh',-14],[.35,'pop',-13],[.47,'pop',-14],[.59,'pop',-14],[.71,'pop',-13],[1.6,'shine',-13],[T.web-.4,'whoosh',-13],[T.web-.2,'tick',-12],
+  [T.web+.05,'whoosh',-12],[T.web+1.15,'tick',-12],
+  [T.ad+.02,'whoosh',-12],[T.ad+.3,'tick',-12],[T.ad+.9,'whoosh',-17],
+  [T.card+.02,'whoosh',-12],[T.card+.3,'tick',-12],[T.card+1.0,'hit',-12],[T.card+1.08,'glitch',-18],
+  [T.fly+.02,'whoosh',-13],[T.fly+.3,'hit',-11],[T.fly+.45,'tick',-12],[T.fly+.9,'pop',-13],[T.fly+1.0,'pop',-14],[T.fly+1.1,'pop',-14],[T.fly+1.2,'pop',-13],
+  [ALL+.05,'tick',-12],[ALL+.3,'pop',-12],[ALL+.45,'pop',-13],[ALL+.6,'pop',-13],[ALL+.75,'pop',-14],[ALL+1.5,'shine',-12],[DUR-.8,'whoosh',-14]];
+ for(const k of ORDER)window.CUES.push([T[k]+HD[k]+.08,'whoosh',-18]);
+ window.CUES.sort((a,b)=>a[0]-b[0]);
+ const baseRender=window.render;
+ const zin=(u)=>{const e=ez(seg(u,0,.45));return{s:.5+.5*e,b:(1-e)*16,o:seg(u,0,.3)}},zout=(u,h)=>{const x=io(seg(u,h+.05,.45));return{s:1+1.3*x,b:x*18,o:1-x}};
+ const put=(el,[x,y,s,r],o,b=0)=>{el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;el.style.opacity=o;el.style.filter=b>.2?`blur(${b.toFixed(1)}px)`:''};
+ window.render=(t)=>{baseRender(t);
+  // panel
+  const cur=t>=ALL?4:ORDER.findIndex((k,i)=>t>=T[k]-.05&&(i===3||t<T[ORDER[i+1]]-.05)),pin=seg(t,T.web-.4,.35);
+  LP.style.opacity=pin;LP.style.transform=`translateY(${(1-ez(pin))*30}px)`;
+  its.forEach((e,i)=>{const pv=back(seg(t,T.web-.35+i*.07,.35)),on=i===cur,done=cur>i,tl=done?(i===3?ALL:T[ORDER[i+1]]):0,lv=on?back(seg(t,T[ORDER[i]],.3)):0;
+   e.style.opacity=seg(t,T.web-.35+i*.07,.12)*(on||done?1:.55);e.style.transform=`scale(${(.7+.3*pv)*(1+.06*lv)})`;
+   e.style.background=on?GOLD:'rgba(255,255,255,'+(done?.14:.08)+')';e.style.color=on?INK:'#fff';
+   const ci=e.querySelector('i');ci.style.background=done?GOLD:'transparent';ci.style.boxShadow=done?'none':`inset 0 0 0 .1em ${on?'rgba(36,18,58,.6)':'rgba(255,255,255,.55)'}`;
+   e.querySelector('path').style.strokeDashoffset=done?22*(1-io(seg(t,tl,.3))):22});
+  const n=Math.max(1,Math.min(4,cur<0?1:cur+1)),tc=cur<=0?T.web:cur>=4?ALL:T[ORDER[cur]],cv=back(seg(t,tc,.35));
+  $('ctn').textContent=n;$('ctn').style.display='inline-block';$('ctn').style.transform=`translateY(${(1-cv)*.35}em)`;$('ctn').style.opacity=cur<=0?1:seg(t,tc,.15);
+  $('tt1').style.opacity=1-seg(t,ALL,.25);$('tt2').style.opacity=seg(t,ALL+.1,.25);
+  sbs.forEach((e,i)=>{const a=i<4?T[ORDER[i]]:ALL,b=i<4?(i<3?T[ORDER[i+1]]:ALL):DUR+1;e.style.opacity=seg(t,a+.1,.2)*(1-seg(t,b-.12,.15));e.style.transform=`translateY(${(1-ez(seg(t,a+.1,.3)))*10}px)`});
+  // opening: glass year rises digit by digit, a sheen runs over it, the disco ball sways in front; all of it zooms through into the website
+  {const ox=zout(t,T.web-.55),os=ox.s;GL.style.transform=`translate(${HK.g[0]}px,${HK.g[1]}px) translate(-50%,-50%) scale(${os})`;GL.style.opacity=ox.o;GL.style.filter=(ox.b>.2?`blur(${ox.b}px) `:'')+'drop-shadow(0 6px 0 rgba(160,110,255,.55)) drop-shadow(0 14px 0 rgba(90,30,200,.35)) drop-shadow(0 30px 40px rgba(30,0,90,.45))';
+   GL.style.left='0';GL.style.top='0';GL.style.backgroundSize='240% 100%';GL.style.backgroundPosition=`${100-io(seg(t,1.5,1.1))*100}% 0`;
+   [...GL.children].forEach((c,i)=>{const v=back(seg(t,.3+i*.12,.5));c.style.transform=`translateY(${(1-v)*120}px)`;c.style.opacity=seg(t,.3+i*.12,.15)});
+   const bv=back(seg(t,.1,.7)),bw=TALL?420:330;DBW.style.transform=`translate(${HK.b[0]-bw/2}px,${HK.b[1]-bw/2+(1-bv)*300+Math.sin(t*1.6)*8}px) rotate(${Math.sin(t*1.1)*4}deg) scale(${os*(.8+.2*bv)})`;
+   DBW.style.opacity=seg(t,.1,.2)*ox.o;DBW.style.filter=ox.b>.2?`blur(${ox.b}px)`:'';
+   GW.style.transform=`translate(${HK.b[0]-280}px,${HK.b[1]-280}px) scale(${(1+Math.sin(t*2)*.05)*os})`;GW.style.opacity=seg(t,.3,.5)*ox.o}
+  // the four pieces: only the current one shows until the last scene
+  for(const k of ORDER){const p=P[k],u=t-T[k];
+   if(t>=ALL){const i=ORDER.indexOf(k),v=back(seg(t,ALL+.3+i*.15,.4));put(p,[FIN[k][0],FIN[k][1],FIN[k][2]*(.6+.4*v),FIN[k][3]],seg(t,ALL+.3+i*.15,.15));continue}
+   if(u<0||u>SL[k]){p.style.opacity=0;continue}
+   const L0=LS[k],o=zout(u,HD[k]);let pose=L0,op=o.o,bl=o.b;
+   if(k==='web'){const v=io(seg(u,0,1.0));pose=mix([L0[0]+237*2,L0[1]+64*2,2,0],L0,v);op*=seg(u,0,.2)}
+   else{const z=zin(u);pose=[L0[0],L0[1],L0[2]*z.s,L0[3]];op*=z.o;bl=Math.max(bl,z.b)}
+   if(k==='fly'){const v=ez(seg(u,0,.32)),sk=Math.max(0,1-(u-.3)/.35)*(u>.3?1:0);pose=[L0[0]+Math.sin(u*90)*14*sk,L0[1]+Math.cos(u*70)*10*sk,L0[2]*(1.9-.9*v),L0[3]];op=seg(u,0,.12)*o.o;bl=o.b}
+   pose=[pose[0],pose[1],pose[2]*o.s,pose[3]];put(p,pose,op,bl)}
+  // website: pulls back first, then the button is pressed and the page scrolls
+  {const u=t-T.web;$('wpage').style.transform=`translateY(${-io(seg(u,1.5,.9))*250}px)`;const pr=seg(u,1.05,.14)*(1-seg(u,1.19,.2));$('wbtn').style.transform=`scale(${1-.08*pr})`;$('wbtn').style.boxShadow=`0 0 0 ${pr*12}px rgba(106,31,224,.28)`}
+  // video ads: the three post shapes circle the phone (behind it on the far side)
+  {const u=t-T.ad;P.ad.style.zIndex=5;
+   PO.forEach(({e,x,y},i)=>{if(t>=ALL){e.style.zIndex=6;e.style.filter='';return}
+    const w=parseFloat(e.style.width),h=parseFloat(e.style.height),c=LS.ad,o=zout(u,HD.ad),a=u*1.15+i*2.094-1.2,d=Math.sin(a),sc=ORB.s*(.78+.22*(d+1)/2)*o.s,
+     tx=c[0]+Math.cos(a)*ORB.rx*o.s,ty=c[1]+d*ORB.ry+(i-1)*30;
+    e.style.zIndex=d>0?7:3;e.style.transform=`translate(${tx-x}px,${ty-y}px) scale(${sc*back(seg(u,.35+i*.12,.45))})`;e.style.opacity=(u<0||u>SL.ad?0:seg(u,.35+i*.12,.15))*o.o*(.55+.45*(d+1)/2);e.style.filter=o.b>.2?`blur(${o.b}px)`:''})}
+  // live card: the disco ball breaks out of the card's screen, shards fly
+  {const u=t-T.card,on=u>=1&&u<=SL.card&&t<ALL,cp=P.card.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\).*scale\(([-\d.]+)\)/),[cx,cy,s]=cp?cp.slice(1).map(Number):[0,0,1];
+   cardBall.style.visibility=on?'hidden':'visible';const v=back(seg(u,1,.55)),bx=cx+109*s+v*90*s,by=cy-242*s+v*50*s,w=95*s*(1+1.3*v);
+   BRK.style.transform=`translate(${bx-50}px,${by-50}px) rotate(${-v*12+Math.sin(t*2)*3}deg) scale(${w/100})`;BRK.style.opacity=on?P.card.style.opacity:0;BRK.style.filter=P.card.style.filter||'drop-shadow(0 18px 24px rgba(30,0,80,.45))';
+   SH.forEach(({e,a,d,r})=>{const f=ez(seg(u,1,.75));e.style.transform=`translate(${cx+170*s+Math.cos(a+1.4)*d*f*s-22}px,${cy-200*s+Math.sin(a+1.4)*d*f*s-26}px) rotate(${r+f*200}deg) scale(${s*(1-.4*f)})`;e.style.opacity=on?(1-seg(u,1.4,.5))*seg(u,1,.05):0})}
+  // flyers: torn paper slides in behind, then the flyer slaps down, then the year in cut-out letters
+  {const u=t-T.fly,o=zout(u,HD.fly),hide=u<0||t>=ALL,keep=t>=ALL;
+   SC.forEach(({e,x,y,r},i)=>{const v=ez(seg(u,i*.08,.35));e.style.transform=`translate(${x+(1-v)*(i===1?400:-400)*(i===2?-1:1)}px,${y}px) rotate(${r}deg) scale(${o.s})`;e.style.opacity=hide||u>SL.fly?0:seg(u,i*.08,.1)*o.o});
+   RL.forEach(({e,x,y,r},i)=>{const v=back(seg(u,.9+i*.1,.3));e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${(.3+.7*v)*o.s})`;e.style.opacity=hide||u>SL.fly?0:seg(u,.9+i*.1,.08)*o.o});
+   if(!keep&&u<SL.fly){F2.style.opacity=0;F3.style.opacity=0}tape.style.opacity=keep?1:0}
+  // the end: everything zooms through into the Meridian ending
+  {const z=io(seg(t,DUR-.85,.85));S.style.transform=z>0?`scale(${1+.45*z})`:'';S.style.filter=z>.02?`blur(${(z*12).toFixed(1)}px)`:''}
+ };
+}
 Promise.all([document.fonts.ready,...[...document.images,...clipImgs].map(i=>i.decode().catch(()=>{})),new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='img/balloons.jpg'})]).then(()=>{window.render(0);window.READY=true});
 </script></body></html>

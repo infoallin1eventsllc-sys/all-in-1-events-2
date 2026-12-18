@@ -123,3 +123,34 @@ Otis asked for a cover on this post and on every video from now on (`meridian-so
 `node ../../../.claude/skills/meridian-social-video/scripts/cover.cjs VIDEO --at 21.3 --headline "Event Package" --plate top`.
 The ad opens on an empty pink frame, which is what the posts showed. Otis picked "Event Package" (18 Dec); the picture went to his Meridian inbox Set on the Facebook reel through his connection the same day, on his word; Instagram: reposted with the cover as https://www.instagram.com/reel/DhF_pZ_tpJh/ (18 Dec); he deletes the old reel (DhB1aTqKvZF) in the app. TikTok: his to redo in the app.
 
+
+## New Year's Eve, presented as a lit list (18 Dec 2026)
+Otis: "On the event planner, you have a New Year's Eve ad. I want to try something different when you present the
+information on the ad." He sent Marc Cleroux's reel "17 video effects claude can create" (Instagram Def9pj5TWtA) and said
+"apply all skills to my design updates". The reel's format and its 17 effects are now in `meridian-design-playbook`,
+section 14 (idea only; none of his footage or words).
+- `ad.html` takes `present=list` (used with `theme=nye&vo=1`). Same voice lines, words, timing and ending as the first
+  New Year's version; only the way the information is shown changed:
+  - Opening: glass type "2027" rises digit by digit behind the disco ball, a sheen runs over it, then it zooms through.
+  - A dark glass panel at the top lists Website, Video ads, Live card, Flyers; the current one is lit gold, done ones get
+    a drawn tick, a big counter reads 1/4 to 4/4, and one line under the list repeats the voice with its key words gold.
+  - Website: pullback reveal (starts close on "Cheers to 2027", pulls back to the whole page, button pressed, page scrolls).
+  - Video ads: orbit (the Reels, Feed and Square shapes circle the phone, behind it on the far side).
+  - Live card: frame break (the disco ball leaves the card's screen past the phone's edge, glass shards fly).
+  - Flyers: paper cut (torn gold, cream and pink paper slides in, the flyer slaps down with a shake, "2027" in ransom
+    letters on scraps).
+  - Last scene: all four ticked, "One look, everywhere", the pieces together as before; then everything zooms through
+    into the red carpet ending. Zoom-through cuts between scenes.
+- One accent (gold) on the lit item, the ticks, the counter and the key words. No new pictures, no Higgsfield, no music.
+- Second opening: `hook=b` ("Great event. Empty seats?"), voiced with `h_anyb_1` (`mixvo.py` theme `nyeb`), 9:16 only.
+- Build (frames root FR; the ending frames are the same as every event version, linked as `end-premiere-nyel-F`):
+```
+node render.cjs . F FR/fr-nyel-F all a "theme=nye&vo=1&present=list"          # hook b: fr-nyelb-9x16 ... all b
+python3 mixvo.py vo nye FR/fr-nyel-9x16/tl.json FR/fr-nyel-9x16/cues.json END/cues.json SFX mix/nyel.wav   # nyeb for hook b
+CUT=22.4 END=7.4 MAXRATE=2500k ../product-ads/crm/build.sh FR nyel mix/nyel.wav premiere OUT
+node ../../../.claude/skills/meridian-social-video/scripts/cover.cjs OUT/<file>.mp4 --at 21 --headline "New Year's Eve Package" --plate top --bake
+```
+- Built 18 Dec: 4 shapes plus hook b in 9:16, 30.3 s with the cover held for the first 0.5 s, H.264 High 4.1, -15.9 LUFS.
+  Cover "New Year's Eve Package" from second 21 (all four pieces); 16:9 cover zoomed onto the website and flyers
+  (`--zoom 1.6 --fx 1 --fy 0.15`) so the list panel's words never sit beside the plate's. Stills checked in every shape.
+  Review page: https://claude.ai/artifact/JxpQVaYav3Kmu8BNQUMGrr. Not posted; posting waits for his word on the account.
