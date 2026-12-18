@@ -134,7 +134,7 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Every video Meridian posts gets a designed cover picture, set when it is posted: a frame from the finished video, a navy plate with his mark and a headline of two to four words, words inside the profile grid's crop. Nothing is posted without one.
 - Every video ad sent to a prospect or client comes with its cover in that business's own look (SAMPLE on a prospect's). In the email, the ad's play picture is that cover.
 - Standard, tool and how each app takes a cover: `meridian-social-video`, "A cover for every video" (`scripts/cover.cjs`).
-- Claude's reading, not his words: "this feature" is the cover picture. Covers on posts already up are changed by him in the apps (the connections cannot), and posting still needs his word each time.
+- Claude's reading, not his words: "this feature" is the cover picture. On a post that is already up, the Facebook connection can set the cover (done 18 Dec on his word); Instagram and TikTok cannot be changed from outside, so he does Instagram in the app. Posting, and changing a post, still needs his word each time.
 
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.

@@ -135,8 +135,10 @@ The script fails if the words leave the grid crop and warns when the chosen fram
 **Setting it (checked 18 Dec 2026; the apps change, so re-check when it matters)**
 - Instagram: when posting through the connection, pass the cover as `cover_url`. After posting, only in the app: the
   reel, the three dots, Edit, Cover, add from camera roll. The connection cannot change a posted reel's cover.
-- Facebook Page: choose the picture when the reel is created (Meta Business Suite, or the thumbnail field when posting
-  through the connection). After posting, the reel's Edit screen sometimes offers it; not on every account.
+- Facebook Page: the connection can set it, before or after posting: `FACEBOOK_SET_VIDEO_THUMBNAIL` (page id, video
+  id, the cover file, `is_preferred` true), then `FACEBOOK_LIST_VIDEO_THUMBNAILS` to confirm the new one is preferred.
+  The file goes in through the Composio workbench (`upload_local_file` gives the `s3key`). Done this way on the event
+  planner reel, 18 Dec 2026, on Otis's word.
 - TikTok: only before posting (Edit cover, Upload). A posted video's cover cannot be changed.
 - YouTube: the 16:9 cover is the custom thumbnail. Shorts take a frame chosen in the app.
 - Every video Meridian posts from now on is posted with its cover; a post without one is not ready.
