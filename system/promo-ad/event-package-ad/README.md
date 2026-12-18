@@ -167,3 +167,6 @@ Approved for THIS ad only; any other use needs his yes again.
   `ffmpeg -i img/nye-clip-9x16.mp4 -vf "scale=1080:1920:flags=lanczos,eq=saturation=1.12:brightness=0.02,unsharp=5:5:0.5" -q:v 3 clip-nye/c%03d.jpg`
   and the same from `img/nye-clip-16x9.mp4` at 1920:1080 into `clip-nye-w/`.
 - Render: `node render.cjs . F FR/fr-nyel-F all a "theme=nye&vo=1&present=list&clip=1&clipset=nye"`; same voice mix, build and covers as above.
+- Fix, 18 Dec: Otis saw a pale box behind the first digit of the glass "2027". The glass fill was clipped on the whole word;
+  it now sits on each digit (`.glass span`) and the sheen is each digit brightening in turn. Lesson: with `background-clip:text`
+  on a parent whose letters are separate moving spans, put the fill on the spans, and look at the opening close up.
