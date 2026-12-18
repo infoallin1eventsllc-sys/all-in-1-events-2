@@ -965,6 +965,13 @@ the picture shows, plainly ("your ad plays on it" = footage moving on the card's
 running, sound bars). Pick the effect that makes the claim easier to see (here a digital zoom onto the screen), never one
 that competes with it. A live card in any ad or sample always has its video visibly playing (CLAUDE.md, 2 Dec).
 
+**14e. No dull stretch behind the products (Otis, 18 Dec 2026):** "When it goes to the purple background, it just seems
+really dull... That middle section needs party atmosphere, people having a good time." A flat brand colour behind product
+scenes reads as empty once a moving opening has set the mood. Behind every product scene put footage of the thing being
+sold happening (for an event: guests celebrating; for a trade: the work being done), one clip per scene, washed in the
+brand colour so the product stays brightest. Use licensed stock (his free Adobe Stock collection first) or the client's own
+footage; clear, well-lit faces only, and place them where the product does not cover them in each shape.
+
 ## Finding more: references for every build, and where new upgrades come from
 **Every build starts from references** (the first "unslop" fix): before designing a lead, pull two or three
 references for that trade and match or combine their styling, never their artwork or words.

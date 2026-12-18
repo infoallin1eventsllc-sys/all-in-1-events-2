@@ -175,6 +175,24 @@ Approved for THIS ad only; any other use needs his yes again.
   clip as footage, "Cheers to 2027", then "Live DJ. Midnight toast. Balloon drop.", then a gold "Get tickets", a running
   progress bar and sound bars) and the scene pushes in on the screen (digital zoom). The card keeps playing in the last scene.
   Needs `clip=1&clipset=nye`; without the clip the card scene falls back to the still art.
+- Change, 18 Dec: Otis: "when it goes to the purple background, it just seems really dull... That middle section needs
+  party atmosphere, people having a good time." Real party footage now plays behind the four product scenes, from the end
+  of the opening clip to the start of the closing clip: `party=nye` (with `clip=1&clipset=nye`). One clip per scene, cut on
+  the scene changes, at 0.9 speed, under a light violet wash so the products stay the brightest thing.
+  - Footage: Adobe Stock, his free collection (licensed, no credits, no Higgsfield). Website and flyers scenes: 110130563
+    (friends dancing and throwing gold confetti; from 4.0 s and from 13.0 s). Video ads scene: 296484998 (friends toasting
+    with champagne, gold balloons; from 1.0 s). Live card scene: 603740287 (champagne tower poured at a party; from 2.0 s).
+    Tried and dropped: 209964783 and 301010533 (hazy, the people disappeared under the tint), 364119954 (a cartoon).
+  - Frames are not in git (`party-nye/`, 460 files, 2560x1440, 115 per scene named a, b, c, d). Make them from the 4K
+    downloads: `ffmpeg -ss START -i CLIP.mov -frames:v 115 -vf "fps=25,scale=2560:1440:flags=lanczos" -q:v 3 party-nye/a%03d.jpg`
+    (crop 110130563 to 3840:2160 first; it is 4096 wide). The ad loads them one at a time (`window.render` returns a promise).
+  - Placement: 16:9 fills the frame. Tall shapes start the footage under the list panel and fade it in, which keeps the
+    view wide enough for people on both sides of a phone. In 9:16 the website and flyer cover the middle, so those two
+    scenes start the footage lower and smaller (`band`), putting the faces in the open space under the product.
+  - Lessons: judge stock footage by how it reads small, tinted and half covered, not on its own; hazy backlit clips vanish.
+    Check where the faces land against the product in each shape; a face cut in half by the product reads as a mistake.
+  - Render: `node render.cjs . F FR/fr-nyel-F all a "theme=nye&vo=1&present=list&clip=1&clipset=nye&party=nye"`; timing
+    and sound cues are unchanged, so the same voice mixes, build and covers apply.
 
 ### Posting kit (18 Dec 2026)
 Otis: "Okay, I like it. Prepare it for all social media platforms. I'll add my own music." He posts it himself (he adds the

@@ -375,5 +375,36 @@ if(q.get('present')==='list'){
   {const z=io(seg(t,DUR-.85,.85));S.style.transform=z>0?`scale(${1+.45*z})`:'';S.style.filter=z>.02?`blur(${(z*12).toFixed(1)}px)`:''}
  };
 }
+// party=nye (Otis, 18 Dec 2026: "That middle section needs party atmosphere, people having a good time"): licensed party footage
+// (Adobe Stock, free collection) plays behind the four product scenes, one clip per scene, cut on the scene changes. Frames are
+// 16:9 (party-nye/, 2560x1440, loaded one at a time). In the tall shapes the footage starts under the list panel and fades in,
+// which keeps the view wide enough to show people on both sides of the product. A light violet wash keeps the products brightest.
+if(q.get('party')){
+ const PD=`party-${q.get('party')}`,FW=2560,FH=1440,PN=115,SPD=.9*25,WIDE=FMT==='16x9';
+ const SY=WIDE?0:({'9x16':520,'4x5':330,'1x1':250}[FMT]||0),FADE=230,RH=H-SY;
+ const pc=document.createElement('canvas');pc.width=W;pc.height=H;pc.className='a';pc.style.cssText='left:0;top:0;opacity:0';S.insertBefore(pc,$('scrim'));
+ const px=pc.getContext('2d'),cache=new Map();
+ // per clip: contrast lift, and the point of the frame (0..1) kept in view when it is cropped
+ // band (9:16 only): where the product hides the middle of the frame, the footage starts lower (top), smaller (s), so the faces land in the open space under it
+ const SET={a:{fx:'contrast(1.12) saturate(1.1)',x:.45,y:.5,band:{top:1230,s:.75,x:.45}},b:{fx:'contrast(1.1) saturate(1.1)',x:.5,y:.45},c:{fx:'contrast(1.15) saturate(1.1)',x:.42,y:.5},d:{fx:'contrast(1.12) saturate(1.1)',x:.5,y:.5,band:{top:1180,s:.75,x:.6}}};
+ const VG=WIDE?px.createLinearGradient(0,0,W,0):px.createLinearGradient(0,SY,0,H);
+ if(WIDE){VG.addColorStop(0,'rgba(34,10,84,.66)');VG.addColorStop(.42,'rgba(34,10,84,.22)');VG.addColorStop(1,'rgba(34,10,84,.12)')}
+ else{VG.addColorStop(0,'rgba(34,10,84,.5)');VG.addColorStop(.3,'rgba(34,10,84,.14)');VG.addColorStop(.85,'rgba(34,10,84,.12)');VG.addColorStop(1,'rgba(34,10,84,.36)')}
+ const TOP=px.createLinearGradient(0,SY,0,SY+FADE);TOP.addColorStop(0,'rgba(0,0,0,1)');TOP.addColorStop(1,'rgba(0,0,0,0)');
+ const img=k=>{if(cache.has(k))return cache.get(k);const pr=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=`${PD}/${k}.jpg`});cache.set(k,pr);if(cache.size>10)cache.delete(cache.keys().next().value);return pr};
+ const SEG=[['a',T.web-.45],['b',T.ad-.06],['c',T.card-.06],['d',T.fly-.06]],r0=window.render;
+ window.render=async t=>{r0(t);
+  const a=seg(t,T.web-.45,.55)*(1-seg(t,ALL-.25,.5));pc.style.opacity=a;if(a<=0)return;
+  $('glow1').style.opacity=(+$('glow1').style.opacity)*(1-a);$('glow2').style.opacity=(+$('glow2').style.opacity)*(1-a);
+  let sg=SEG[0];for(const x of SEG)if(t>=x[1])sg=x;
+  const st=SET[sg[0]],f=cl((t-sg[1])*SPD,0,PN-1.01),fi=Math.floor(f),fr=f-fi,nm=i=>sg[0]+String(i+1).padStart(3,'0'),[A,B]=await Promise.all([img(nm(fi)),img(nm(fi+1))]);
+  const bd=FMT==='9x16'&&st.band,y0=bd?bd.top:SY,rh=H-y0,sc=bd?bd.s:Math.max(W/FW,rh/FH),cw=W/sc,ch=rh/sc,cx0=cl((bd?bd.x:st.x)*FW-cw/2,0,FW-cw),cy0=bd?0:cl(st.y*FH-ch/2,0,FH-ch);
+  px.globalCompositeOperation='source-over';px.globalAlpha=1;px.clearRect(0,0,W,H);px.filter=st.fx;
+  if(A)px.drawImage(A,cx0,cy0,cw,ch,0,y0,W,rh);if(B){px.globalAlpha=fr;px.drawImage(B,cx0,cy0,cw,ch,0,y0,W,rh);px.globalAlpha=1}
+  px.filter='none';px.globalCompositeOperation='multiply';px.fillStyle='#d6c4ff';px.fillRect(0,y0,W,rh);
+  px.globalCompositeOperation='source-over';if(bd){px.fillStyle='rgba(34,10,84,.14)';px.fillRect(0,y0,W,rh)}else{px.fillStyle=VG;px.fillRect(0,SY,W,RH)}
+  if(!WIDE){const g=bd?px.createLinearGradient(0,y0,0,y0+FADE):TOP;if(bd){g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)')}
+   px.globalCompositeOperation='destination-out';px.fillStyle=g;px.fillRect(0,y0,W,FADE);px.globalCompositeOperation='source-over'}};
+}
 Promise.all([document.fonts.ready,...[...document.images,...clipImgs].map(i=>i.decode().catch(()=>{})),new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='img/balloons.jpg'})]).then(()=>{window.render(0);window.READY=true});
 </script></body></html>
