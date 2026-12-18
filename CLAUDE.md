@@ -137,6 +137,12 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Standard, tool and how each app takes a cover: `meridian-social-video`, "A cover for every video" (`scripts/cover.cjs`).
 - Claude's reading, not his words: "this feature" is the cover picture. On a post that is already up, the Facebook connection can set the cover (done 18 Dec on his word); Instagram and TikTok cannot be changed from outside, so he does Instagram in the app. Posting, and changing a post, still needs his word each time.
 
+## Name the account before posting (18 Dec 2026)
+"I deleted the LinkedIn account post because it's the wrong account." Said after the hiring ad went on his own LinkedIn profile (Otis Williams) when he had asked for his Meridian Interface accounts.
+- Before any public post, tell him the exact account it will go on (the name and handle the connection reports) and wait for his yes to that account. A new sign-in is not a yes.
+- Known right accounts: Instagram @meridianinterface (never big_cali415), the Meridian Interface Facebook page. LinkedIn: not his own profile; the right one is not named yet. TikTok: the sign-in is @kingcali415; confirm it with him before treating it as the Meridian account.
+- Claude's reading, not his words: the connections' limits (LinkedIn posts only as the member, TikTok only as an inbox draft) are told to him before he is asked to sign in, and again before posting.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.

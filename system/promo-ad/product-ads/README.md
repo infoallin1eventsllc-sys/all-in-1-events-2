@@ -99,7 +99,7 @@ Otis: "Let's configure the hiring portal ad for all social media and make sure i
   and post it on my Meridian Interface social media accounts. Instagram, Facebook, TikTok, LinkedIn."
   Final files: the progress version, `cover.cjs --bake 0.5 --crf 17 --maxrate 4000k`, with the new 0.2 s dissolve from
   cover to ad. Posted with the cover: Instagram https://www.instagram.com/reel/DhGDO5cBdjd/ and Facebook
-  https://www.facebook.com/reel/1518163976898510/ . After he connected both: LinkedIn posted on his own profile
-  (https://www.linkedin.com/feed/update/urn:li:ugcPost:7539712980305846272/); TikTok refused a direct post, so the
+  https://www.facebook.com/reel/1518163976898510/ . After he connected both: LinkedIn was posted on his own profile, which was the wrong account; he
+  deleted it (the sign-in cannot post to a company page, so LinkedIn is open); TikTok refused a direct post, so the
   video is a draft in his @kingcali415 inbox for him to post. The final files are on the review page (9:16) and in scratch only; rebuild the
   other shapes from the 16 Dec page's progress files with the command above.
