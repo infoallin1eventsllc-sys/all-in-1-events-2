@@ -91,4 +91,8 @@ Otis: "Let's configure the hiring portal ad for all social media and make sure i
 - Page with the covers, the three songs and the proposed caption: https://claude.ai/artifact/829Wi2gqypPf23g51xTts5
 - Open: his song pick, then posting on his word (Facebook and Instagram through the connections with the cover;
   TikTok, YouTube, LinkedIn and X are not connected, he posts those). Nothing posted.
+- Same day, Otis: "I don't see a cover on the front page before it starts... Every time an ad is produced, it has a
+  cover for it." The 12 files were rebuilt with `--bake 0.5 --maxrate 3500k`: the cover is the first half second of
+  each file (15 frames), sound moved by the same half second, 29.7 s, about -16.4 LUFS, H.264 High 4.1. Checked in
+  every shape: frames 0 and 14 are the cover, frame 15 is the ad's first frame. The page now plays these files.
 

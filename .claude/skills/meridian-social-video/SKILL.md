@@ -113,13 +113,18 @@ on an empty backdrop before the first words arrive (the event planner ad showed 
    Meridian cover, so the grid reads as one brand. Never redraw the mark; never recolour it.
 4. **Safe area:** every word sits inside the middle 3:4 of a 9:16 cover (y 240 to 1680 on 1080 x 1920), because
    Instagram's and TikTok's profile grids crop to that. A bottom plate also stays inside the middle square.
-5. **Saved next to the video** as `<video>-cover.jpg`, one per shape that will be posted, and named on the review page.
-6. **Look before it goes anywhere:** open `<video>-cover-check.jpg` (the whole cover, the 3:4 grid crop, the square
+5. **The cover is inside the video too (Otis, 18 Dec 2026).** "I don't see a cover on the front page before it
+   starts. I thought we put that inside the package for skills. Every time an ad is produced, it has a cover for it."
+   Every ad is built with `--bake`: the cover is held for the first half second of the file, the sound moved by the
+   same half second, so a player, a feed, a text message or a phone gallery shows the cover before the ad starts
+   without anyone setting it. The delivered file is `<video>-with-cover.mp4`; the file without it is a working copy.
+6. **Saved next to the video** as `<video>-cover.jpg`, one per shape that will be posted, and named on the review page.
+7. **Look before it goes anywhere:** open `<video>-cover-check.jpg` (the whole cover, the 3:4 grid crop, the square
    crop). The script measures; it does not see.
 
 ```bash
 K=.claude/skills/meridian-social-video/scripts
-node $K/cover.cjs /abs/video-9x16.mp4 --at 21.3 --headline "Event Package" --plate top   # Meridian's own
+node $K/cover.cjs /abs/video-9x16.mp4 --at 21.3 --headline "Event Package" --plate top --bake   # Meridian's own
 node $K/cover.cjs /abs/video.mp4 --first                                                  # does it open on a blank frame?
 ```
 Options are listed at the top of the script (`--shift`, `--zoom`, `--edge`, `--tag`, `--mark`, `--ink`, `--font`, `--sample`).
@@ -149,9 +154,9 @@ The script fails if the words leave the grid crop and warns when the chosen fram
 - A paid video is delivered with its covers (one per shape) in the client's own look, and the delivery email says so.
 - In a sample email the play picture of a video ad is that ad's cover: give the sample a `"cover"` entry in
   `email.json` and `meridian-client-email`'s `pictures.cjs` builds it (see that skill).
-- A video must not open on a blank frame, because Drive, text messages and phone galleries choose the first frame
-  themselves. `cover.cjs --first` reports it. Claude's reading, not his words: fixing this means starting new ads on
-  a finished-looking frame; it is not a reason to re-cut a video he already approved without asking him.
+- Sample and client video ads are built with `--bake` as well, so the file they open or download starts on its cover.
+  `cover.cjs --first` reports whether a file opens on a blank frame. A video already posted or already approved in
+  his inbox is not re-cut for this unless he asks.
 
 ## The ending
 

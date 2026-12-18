@@ -14,6 +14,8 @@
 //   --mark PATH|none  small logo beside the tag (default: Otis's mark from the brand skill, never redrawn)
 //   --ink #0f172a --fg #ffffff --muted #cbd5e1 --font /abs/font.woff2 --weight 800   a client's own brand for paid work
 //   --out /abs/cover.jpg
+//   --bake [S]        also write <video>-with-cover.mp4: the same video with the cover held for S seconds (default 0.5)
+//                     at the very start, sound moved by the same amount, so every app shows the cover before it plays
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const a=process.argv.slice(2);if(!a[0]){console.error('usage: cover.cjs video.mp4 --at S --headline "A|B"');process.exit(2)}
 const video=path.resolve(a[0]);const o={};for(let i=1;i<a.length;i++){if(a[i].startsWith('--')){const k=a[i].slice(2);if(i+1<a.length&&!/^--[a-z]/.test(a[i+1])){o[k]=a[++i]}else o[k]=true}}
@@ -86,5 +88,14 @@ if(!pw){console.error('Playwright not found. Tried: '+tries.join(', '));process.
   await b.close();fs.unlinkSync(page);fs.unlinkSync(tmp);
   console.log(JSON.stringify({cover:out,check,size:W+'x'+H,from_second:at,plate,edge:Math.round(edge),headline_px:fit.fs,words_inside_grid_crop:inSafe,words_inside_square_crop:sq,video_opens_blank:first<12}));
   if(!inSafe){console.log('FAIL the words leave the 3:4 grid crop. Shorten the headline or move the edge.');process.exit(1)}
-  if(first<12)console.log('NOTE the video itself opens on a blank frame; set this cover when posting, because apps that choose their own picture take the first frame.');
+  if(o.bake){const d=o.bake===true?0.5:parseFloat(o.bake);const baked=video.replace(/\.[^.]+$/,'')+'-with-cover.mp4';
+    const fr=execFileSync('ffprobe',['-v','error','-select_streams','v:0','-show_entries','stream=r_frame_rate','-of','csv=p=0',video]).toString().trim();
+    const hasA=execFileSync('ffprobe',['-v','error','-select_streams','a:0','-show_entries','stream=codec_name','-of','csv=p=0',video]).toString().trim()!=='';
+    const ms=Math.round(d*1000);
+    const fc=`[0:v]scale=${VW}:${VH}:flags=lanczos,setsar=1,fps=${fr},format=yuv420p[c];[1:v]setsar=1,fps=${fr},format=yuv420p[m];[c][m]concat=n=2:v=1:a=0[v]`+(hasA?`;[1:a]adelay=${ms}:all=1[a]`:'');
+    execFileSync('ffmpeg',['-v','error','-y','-loop','1','-framerate',fr,'-t',String(d),'-i',out,'-i',video,'-filter_complex',fc,'-map','[v]',...(hasA?['-map','[a]','-c:a','aac','-b:a','192k','-ar','48000']:[]),
+      '-c:v','libx264','-profile:v','high','-level:v','4.1','-preset','slow','-crf',String(o.crf||18),...(o.maxrate?['-maxrate',o.maxrate,'-bufsize',String(parseInt(o.maxrate)*2)+'k']:[]),
+      '-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',baked],{stdio:'inherit'});
+    console.log(JSON.stringify({with_cover:baked,cover_held_seconds:d}))}
+  else if(first<12)console.log('NOTE the video itself opens on a blank frame; set this cover when posting, or build with --bake, because apps that choose their own picture take the first frame.');
 })();
