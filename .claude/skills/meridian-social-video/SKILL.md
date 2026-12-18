@@ -134,7 +134,9 @@ The script fails if the words leave the grid crop and warns when the chosen fram
 
 **Setting it (checked 18 Dec 2026; the apps change, so re-check when it matters)**
 - Instagram: when posting through the connection, pass the cover as `cover_url`. After posting, only in the app: the
-  reel, the three dots, Edit, Cover, add from camera roll. The connection cannot change a posted reel's cover.
+  reel, the three dots, Edit, Cover, add from camera roll. The connection cannot change a posted reel's cover, and
+  cannot delete a reel either (Instagram refuses it, 18 Dec 2026). To replace one on Otis's word: post the same file
+  again with `cover_url`, read the new reel's `thumbnail_url` back and look at it, then he deletes the old reel in the app.
 - Facebook Page: the connection can set it, before or after posting: `FACEBOOK_SET_VIDEO_THUMBNAIL` (page id, video
   id, the cover file, `is_preferred` true), then `FACEBOOK_LIST_VIDEO_THUMBNAILS` to confirm the new one is preferred.
   The file goes in through the Composio workbench (`upload_local_file` gives the `s3key`). Done this way on the event

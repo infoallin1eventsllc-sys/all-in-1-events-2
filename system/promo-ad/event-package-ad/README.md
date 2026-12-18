@@ -121,5 +121,5 @@ Otis asked for a cover on this post and on every video from now on (`meridian-so
 `cover/event-package-9x16-cover.jpg` ("Event Package", Claude's pick) and `cover/event-package-9x16-cover-option-2.jpg`
 ("Planning an event?"), both from second 21.3 of the TikTok-safe 9:16 cut with the plate on top:
 `node ../../../.claude/skills/meridian-social-video/scripts/cover.cjs VIDEO --at 21.3 --headline "Event Package" --plate top`.
-The ad opens on an empty pink frame, which is what the posts showed. Otis picked "Event Package" (18 Dec); the picture went to his Meridian inbox Set on the Facebook reel through his connection the same day, on his word; Instagram he sets in the app.
+The ad opens on an empty pink frame, which is what the posts showed. Otis picked "Event Package" (18 Dec); the picture went to his Meridian inbox Set on the Facebook reel through his connection the same day, on his word; Instagram: reposted with the cover as https://www.instagram.com/reel/DhF_pZ_tpJh/ (18 Dec); he deletes the old reel (DhB1aTqKvZF) in the app. TikTok: his to redo in the app.
 
