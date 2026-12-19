@@ -1,5 +1,7 @@
 # Refund & cancellation policy: DRAFT for Otis to decide
 
+**Replaced 19 Dec 2026** by `CLIENT-AGREEMENT.md` (section 8 holds the refund terms, with the choices filled in). Kept for history.
+
 **Not published.** These are business terms, so they are yours to set. Fill in
 or change every `[CHOOSE: …]`, then ask Claude to add the final text to the
 site's Terms page (and link it from the Stripe checkout). Have an attorney
