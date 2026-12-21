@@ -4353,3 +4353,12 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Last week's 11 waiting businesses: every Drive video link answers (206, video); Thursday's 5 stay passed (stored emails match their checksums); Wednesday's 6 stay on hold until Otis says their videos play in Drive's player.
 - Meta Ad Library research was not run for this batch (noted on each lead).
 - Search credits: about 502 of 1,200 this month. Higgsfield: free sandbox reads and one free storage upload only, no credits.
+
+### 21 Dec 2026: "Whatever needs to be sent out today, let's send it all"
+- Otis (21 Dec): "Any follow-ups on any other businesses. Whatever needs to be sent out today, let's send it all. After that, we're going to start a new way to promote to clients and customers."
+- Sent today's 5 new sample emails and last week's 11 waiting ones, each exactly as Otis's inbox copy, after re-checking stored files, Drive videos (206) and each website finding on a phone (free Higgsfield sandbox). One sentence reworded where the site had changed (a cookie notice no longer shown); Otis got that new copy first.
+- Follow-ups (7 days after the first email): 16 built from the stored originals (rebuilt byte-for-byte first to prove the copy), findings re-checked on a phone today, diagnostic 0 FAIL / 0 HOLD each, Otis's copy first, then the business. Subjects over 90 characters shortened to "Following up: your free samples for <business>".
+- One follow-up held: the business's site now has a Call Now button at the top, so the first email's reason for a new website no longer holds; their office is also closed 21 to 25 Dec. Otis decides (noted on the daily page).
+- Learned: before sending follow-ups, check the @meridianinterface Instagram inbox. On 14 Dec Otis DMed about 23 leads; per his 14 Dec clarification only the 5 named that morning were on the 5-day cut-off, so the others keep the normal flow (follow-up email, then one social message). Three businesses due for the social step had already had their one DM on 14 Dec, so none is queued again; the page shows them as messaged 14 Dec.
+- Facebook/Instagram step: 6 businesses ready on the daily page (pages and a message to copy; 4 pages linked from their own sites, 2 found by search and marked for a glance), 1 with no clear page (his call), 3 already messaged.
+- Firecrawl: about 509 of 1,200 this month (6 for three page searches, 1 earlier today). Higgsfield: free sandbox reads only.
