@@ -26,6 +26,12 @@ END=5.8 BRAND_AT=1.7 python3 mix.py vo $FR/fr-lineup-9x16/tl.json $FR/fr-lineup-
 CUT=26.1 END=5.8 FMTS=9x16 MAXRATE=2500k ../product-ads/crm/build.sh $FR lineup lineup-glass.wav glass OUT
 ```
 
+**Song options (21 Dec, on the review page, his ear decides):** the lineup + glass ending with three licensed songs from
+his free Adobe Stock collection: "That Technology Beat" 470629611, "Stylish Future Bass (loop 30)" 675781854, "Future
+Trip-Hop Inspiring (loop)" 526744047. Music at -24 LUFS under the voice (looped where the song is shorter than the ad),
+0.25 s fade in, 2.6 s half-sine fade out from 29.7 s, whole mix at -16 LUFS by fixed gain (no limiter). Claude cannot
+hear them; chosen by style name. Not offered again: the 14 Dec Agent CRM options (Fluid Data and four others).
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every
