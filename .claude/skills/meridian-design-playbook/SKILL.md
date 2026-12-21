@@ -768,7 +768,7 @@ their website is already good). Meridian's own ads follow it too: two hooks per 
 ### 12e. Trade and question pages on meridianinterface.com (live 12 Dec)
 10 trade pages (`/for/<trade>/`), 5 owner-question pages (`/answers/<slug>/`) and a hub (`/for/`), plain HTML
 built by the website repo's `scripts/build-trade-pages.py` (edit the lists there, run it, it also updates
-the sitemap). Linked from the site footer ("Trades we serve"); every button opens the free samples form
+the sitemap). Linked from the site footer ("Trades we serve"); every button opens the quote form (the free samples form until 21 Dec 2026)
 (`/?samples=<service>`). No town names: Otis, 12 Dec, "Anywhere it says Houston and Katy needs to be removed
 from the website"; pages say "in your city or small town". Facts only, no Meridian prices; the market ranges on the cost page are cited as
 found in Dec 2026, so refresh them yearly. Once a month: ask ChatGPT (and Google) the five questions and

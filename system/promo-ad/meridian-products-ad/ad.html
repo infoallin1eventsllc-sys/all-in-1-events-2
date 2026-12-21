@@ -47,7 +47,7 @@
 .shop .dr{position:absolute;right:36px;top:104px;width:54px;height:96px;border-radius:5px 5px 0 0;background:#7a4a2a;box-shadow:inset 0 0 0 4px #3a2418}
 .shop .nt{position:absolute;inset:0 0 0 0;background:#0b1030;opacity:0;mix-blend-mode:multiply;border-radius:8px}
 .tap{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:5px solid #ffbe3b;left:0;top:0}
-/* ---------- v=first: a printed poster. Big type, one stamp, "see it before you pay" ---------- */
+/* ---------- v=first: a printed poster. Big type, one stamp, "know the price first" ---------- */
 .v3{background:#f2ecdf;color:#14130f}
 .v3 #dots{inset:0;background-image:radial-gradient(rgba(20,19,15,.16) 1.5px,transparent 1.9px);background-size:17px 17px;-webkit-mask-image:linear-gradient(180deg,transparent 12%,#000 60%)}
 .v3 .big{font:400 100px/.9 L,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;transform-origin:0 0;letter-spacing:.005em}
@@ -192,13 +192,13 @@ function buildDay(){
   fade.style.opacity=zo};
 }
 
-/* =========================== 3. SEE IT FIRST =========================== */
+/* =========================== 3. QUOTE FIRST =========================== */
 function buildFirst(){
  const T=TRADE.garden,INK='#14130f';TL=timeline('s',3.05,3.1);S.className='v3';
- const HK=HOOK==='b'?['See your new','website','first.']:['See it built','before','you pay.'];
+ const HK=HOOK==='b'?['Five tools.','One','quote.']:['Know the','price','first.'];
  const BIG={web:'Website',ad:'Video ad',card:'Live card',crm:'Agent CRM',hire:'Hiring portal'};
  const SUB={web:'Built from your own photos.',ad:'Ready for every app.',card:'One tap to call or book.',crm:'It drafts the follow-ups. You approve.',hire:'Every applicant on one board.'};
- const ST={web:'Free sample',ad:'Free sample',card:'Free sample',crm:'Live demo',hire:'Live demo'};
+ const ST={web:'Get a quote',ad:'Get a quote',card:'Get a quote',crm:'Live demo',hire:'Live demo'};
  const band='Websites<em>/</em>Video ads<em>/</em>Live cards<em>/</em>Agent CRM<em>/</em>Hiring portal<em>/</em>';
  S.innerHTML=`<div id="w" class="a" style="inset:0"><div id="dots" class="a"></div>
  ${[[60,246],[1020,246],[60,1760],[1020,1760]].map(p=>`<div class="a reg" style="left:${p[0]}px;top:${p[1]}px"></div>`).join('')}
@@ -207,8 +207,8 @@ function buildFirst(){
  <div id="idx" class="a"><span>01 / 05</span>${PID.map(()=>'<u><i></i></u>').join('')}</div>
  ${PID.map(id=>`<div class="a big pw" data-id="${id}" style="left:60px;top:336px">${BIG[id]}</div><div class="a sub" data-id="${id}">${SUB[id]}</div>`).join('')}
  <div id="blk" class="a"></div><div id="pr" class="a" style="inset:0"></div>
- <div id="fin" class="a" style="left:60px;top:300px">${['Free','samples','first.'].map(l=>`<div class="big fl">${l}</div>`).join('')}</div><div class="a sub" id="fs" style="font-weight:700;font-size:58px">Then you decide.</div>
- <div class="a stamp" id="st0">Free samples</div>${PID.map(id=>`<div class="a stamp" data-id="${id}">${ST[id]}</div>`).join('')}</div>
+ <div id="fin" class="a" style="left:60px;top:300px">${['One call.','One','quote.'].map(l=>`<div class="big fl">${l}</div>`).join('')}</div><div class="a sub" id="fs" style="font-weight:700;font-size:58px">Then you decide.</div>
+ <div class="a stamp" id="st0">Written quote</div>${PID.map(id=>`<div class="a stamp" data-id="${id}">${ST[id]}</div>`).join('')}</div>
  <div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
  const fit=(e,cap)=>{e.style.fontSize='100px';const w=e.getBoundingClientRect().width;const f=Math.min(cap,960/w*100);e.style.fontSize=f+'px';return f*.9};
  let y=0;const hl=[...S.querySelectorAll('.hl')].map(e=>{const h=fit(e,430);e.style.position='absolute';e.style.left='0';e.style.top=y+'px';const o={e,y,h};y+=h-4;return o});const hkH=y;

@@ -173,11 +173,15 @@ Deno.serve(async (req) => {
   if (!p || Array.isArray(p)) return json({ ok: false, error: "expected a JSON object" }, 400);
   const kind = String((raw.type ?? "") as string);
   const isAppointment = kind === "appointment";
-  // The website's "Get free samples" form (Dec 2026) posts through the same
-  // booking envelope with serviceTitle "Free samples: ...". It books no call,
-  // so it carries no date or time, and its acknowledgement says so.
-  const isSamples = isAppointment &&
-    /^free samples\b/i.test(String((p as Record<string, unknown>).serviceTitle ?? ""));
+  // The website's "Get a quote" form (21 Dec 2026; it was "Get free samples"
+  // before) posts through the same booking envelope with serviceTitle
+  // "Quote request: ...". It books no call, so it carries no date or time, and
+  // its acknowledgement says so. "Free samples: ..." is still recognised for a
+  // page left open from before the change.
+  const formTitle = String((p as Record<string, unknown>).serviceTitle ?? "");
+  const isQuote = isAppointment && /^quote request\b/i.test(formTitle);
+  const isSamples = isAppointment && /^free samples\b/i.test(formTitle);
+  const noCall = isQuote || isSamples;
 
   // Every field is capped before it reaches the database or an email body.
   // Without this an unauthenticated caller chooses how many megabytes of text
@@ -192,8 +196,8 @@ Deno.serve(async (req) => {
   const source = cap(p.source ?? (isAppointment ? "meridian-website:booking" : "meridian-website"), 120);
 
   // Build a readable message. For bookings, summarise the request.
-  const preferredDate = isSamples ? null : bookingDate(p.preferredDate);
-  const preferredSlot = isSamples ? null : bookingSlot(p.preferredTimeSlot);
+  const preferredDate = noCall ? null : bookingDate(p.preferredDate);
+  const preferredSlot = noCall ? null : bookingSlot(p.preferredTimeSlot);
   let message = cap(p.message ?? p.details ?? p.notes ?? "", CAP.message) || null;
   if (isAppointment) {
     const parts = [
@@ -207,7 +211,9 @@ Deno.serve(async (req) => {
         : null,
     ].filter(Boolean).join(" · ");
     const notes = cap(p.notes ?? "", CAP.message);
-    message = [`${isSamples ? "Free samples request" : "Booking request"}: ${parts}`, notes ? `Notes: ${notes}` : null].filter(Boolean).join(" — ");
+    // A quote request's title already starts "Quote request:", so it needs no label.
+    const label = isQuote ? "" : isSamples ? "Free samples request: " : "Booking request: ";
+    message = [`${label}${parts}`, notes ? `Notes: ${notes}` : null].filter(Boolean).join(" — ");
   }
 
   if (!email && !phone) return json({ ok: false, error: "email or phone required" }, 400);
@@ -294,7 +300,7 @@ Deno.serve(async (req) => {
 
   await sb.from("activities").insert({
     contact_id: contactId, type: isAppointment ? "booking" : "note", direction: "inbound",
-    subject: isSamples ? "New free samples request" : isAppointment ? "New booking request" : "New inquiry", body: message,
+    subject: isQuote ? "New quote request" : isSamples ? "New free samples request" : isAppointment ? "New booking request" : "New inquiry", body: message,
     meta: {
       source,
       ...(existing ? { returning_contact: true } : {}),
@@ -387,7 +393,9 @@ Deno.serve(async (req) => {
           ? `${preferredDate}${preferredSlot && preferredSlot !== "To be arranged" ? ` at ${preferredSlot}` : ""}`
           : "";
 
-        const subject = isSamples
+        const subject = isQuote
+          ? "We have your quote request"
+          : isSamples
           ? "We have your free samples request"
           : isAppointment
           ? `We have your booking request${when ? ` for ${when}` : ""}`
@@ -396,13 +404,17 @@ Deno.serve(async (req) => {
         const bodyText = [
           `Hi ${first},`,
           "",
-          isSamples
+          isQuote
+            ? `Thanks for asking ${studio} for a quote. We have your request and it is in front of us now.`
+            : isSamples
             ? `Thanks for asking ${studio} for free samples. We have your request and it is in front of us now.`
             : isAppointment
             ? `Thanks for booking with ${studio}. We have your request${when ? ` for ${when}` : ""} and it is in front of us now.`
             : `Thanks for getting in touch with ${studio}. Your message is in front of us now.`,
           "",
-          isSamples
+          isQuote
+            ? "This is an automatic acknowledgement so you know the form worked. We will look at what you asked for and email your written quote. That email comes from a person, not this message, and nothing is owed until you agree to it."
+            : isSamples
             ? "This is an automatic acknowledgement so you know the form worked. We will look at your business and email you your samples. That email comes from a person, not this message, and there is no cost or obligation."
             : isAppointment
             ? "This is an automatic acknowledgement so you know the form worked. A person will confirm the time with you and answer anything you asked. That reply comes from a human, not this message."
@@ -410,7 +422,9 @@ Deno.serve(async (req) => {
           "",
           website ? `In the meantime you can see the work, and try the demos, at ${website}.` : "",
           "",
-          isSamples
+          isQuote
+            ? "Your written quote lists every item and what it is for. Rather talk it through? Call 281-882-9198."
+            : isSamples
             ? "If you like what you see, the reply after that includes an itemised quote showing what each line is for."
             : "If you asked about a particular piece of work, the reply will include an itemised quote showing what each line is for.",
           "",

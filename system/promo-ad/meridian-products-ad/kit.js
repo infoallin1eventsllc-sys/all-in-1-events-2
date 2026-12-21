@@ -15,9 +15,9 @@ const lerpC=(a,b,k)=>{const A=hex(a),B=hex(b);return `rgb(${A.map((v,i)=>Math.ro
 const TICK='<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-.14em"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // Length of each voice line in seconds (Sarah, ElevenLabs, measured from the files in vo/).
-const VO={brand:4.73,l_hook_a:3.34,l_hook_b:3.47,l_web:2.40,l_ad:2.22,l_card:3.11,l_crm:3.42,l_hire:4.00,l_all:2.35,
+const VO={brand:2.53,l_hook_a:3.34,l_hook_b:3.47,l_web:2.40,l_ad:2.22,l_card:3.11,l_crm:3.42,l_hire:4.00,l_all:2.35,
  d_hook_a:2.46,d_web:3.00,d_ad:2.87,d_card:4.00,d_crm:5.02,d_hire:3.11,d_all:1.49,
- s_hook_a:2.40,s_web:2.17,s_ad:2.04,s_card:2.32,s_crm:3.76,s_hire:3.16,s_all:2.22};
+ s_hook_a:2.51,s_web:2.17,s_ad:2.04,s_card:2.32,s_crm:3.76,s_hire:3.16,s_all:3.42};
 const IDS=['hook','web','ad','card','crm','hire','all'];
 // Scene starts: each scene lasts as long as its voice line plus a breath, and never less than `min` seconds.
 function timeline(pre,min,lastMin){const TL={lines:[]};let t=0;IDS.forEach((id,i)=>{const f=pre+'_'+id+(id==='hook'?'_'+HOOK:'');const d=VO[f]||VO[pre+'_hook_a'];

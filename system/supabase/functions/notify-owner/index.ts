@@ -39,9 +39,11 @@ const MAX_PER_RUN = 20;
 const DEFAULT_OWNER_EMAIL = "otis@meridianinterface.com";
 const PORTAL_HINT = "Open the portal and look under Saved Lists to price it.";
 
-/** The activity subjects intake writes for a booking and for the website's
- *  "Get free samples" form (Dec 2026). Both get an alert. */
+/** The activity subjects intake writes for a booking, for the website's
+ *  "Get a quote" form (21 Dec 2026) and for the "Get free samples" form it
+ *  replaced. All three get an alert. */
 const BOOKING_SUBJECT = "New booking request";
+const QUOTE_SUBJECT = "New quote request";
 const SAMPLES_SUBJECT = "New free samples request";
 
 async function ownerEmail(sb: SupabaseClient): Promise<string> {
@@ -68,6 +70,22 @@ function alertBody(contact: any, activity: any): string {
     contact?.phone ? `Phone   : ${contact.phone}` : null,
     payload.id ? `Ref     : ${payload.id}` : null,
   ].filter(Boolean).join("\n");
+
+  if (activity?.subject === QUOTE_SUBJECT) {
+    return [
+      "A business asked for a quote on meridianinterface.com.",
+      "",
+      who,
+      "",
+      "WHAT THEY SENT",
+      // The service they chose is in the activity line; the note carries their site and details.
+      String(activity?.body ?? "").trim() || note || "(no details were attached)",
+      "",
+      "Reply with their written quote. Nothing is owed until they agree to it.",
+      "",
+      "Meridian Interface",
+    ].join("\n");
+  }
 
   if (activity?.subject === SAMPLES_SUBJECT) {
     return [
@@ -114,7 +132,7 @@ Deno.serve(async (req) => {
   const { data: activities, error: actErr } = await sb
     .from("activities")
     .select("id, contact_id, occurred_at, subject")
-    .in("subject", [BOOKING_SUBJECT, SAMPLES_SUBJECT])
+    .in("subject", [BOOKING_SUBJECT, QUOTE_SUBJECT, SAMPLES_SUBJECT])
     .gte("occurred_at", since)
     .order("occurred_at", { ascending: true })
     .limit(MAX_PER_RUN);
@@ -153,7 +171,9 @@ Deno.serve(async (req) => {
     // carry a link or anything else into the subject line of an email that
     // arrives looking like the studio's own (22 Oct test: a name of
     // "Visit http://evil.example now" went straight into it).
-    const subject = activity.subject === SAMPLES_SUBJECT
+    const subject = activity.subject === QUOTE_SUBJECT
+      ? `Quote request: ${subjectName(contact?.full_name)}`
+      : activity.subject === SAMPLES_SUBJECT
       ? `Free samples request: ${subjectName(contact?.full_name)}`
       : `New booking — ${subjectName(contact?.full_name)} sent their saved list`;
 

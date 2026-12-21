@@ -9,19 +9,25 @@ the ad. Websites. Virtual business cards. And ads."
 **Status: three 9:16 mock-ups built, shown to him, nothing posted. He picks one; then the other three shapes, the second
 opening, and a song are built for that one.**
 
+**21 Dec, later: "free samples" replaced by "Call now and get a quote" in all three.** Otis: "On the website, I want to
+change that to get a quote at Meridian interface, not free samples... Call now and get a quote at Meridian interface. We
+need to change it on the website first, then the ads." The website went live first; then these ads were rebuilt. No ad
+says "free samples" any more.
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every
 shape; the card plays your ad, one tap to call or book; agents draft, a person approves; every applicant, every step).
-"Free samples" is the offer in every ending. The free samples are the website, the ad and the card; the CRM and the
-hiring portal are working demos on the site, so version 3 stamps those two "Live demo", not "Free sample".
+"Call now and get a quote" is the offer in every ending (the words "Get a Quote", a blue "Call now: 281-882-9198" button,
+meridianinterface.com). Version 3 stamps the website, the ad and the card "Get a quote"; the CRM and the hiring portal
+are working demos on the site, so those two are stamped "Live demo".
 
 ## The three versions (`ad.html#v=...`)
 | `v` | Name | Background | How the products are shown | Sample business | Ending |
 |---|---|---|---|---|---|
 | `lineup` | The lineup | Dark studio, a globe of turning meridian lines, drifting dust | A lit list with a 1/5 counter (the format of his example), one product at a time, all five together at the end | Remodeler (kitchen photo) | `premiere` red carpet |
 | `day` | A day in your business | A sky that moves from sunrise to night, the sun crossing an arc that keeps a dot for each hour | Five moments: 8 AM a customer searches, noon they scroll, 3 PM you meet one, 6 PM leads come in, 9 PM applications arrive | Bakery (pastry photo) | `daylight` |
-| `first` | See it first | A printed poster: cream paper, halftone dots, huge condensed type | One giant word per product, the mock-up on a black block, a red stamp ("Free sample" / "Live demo") slammed on each | Landscaper (garden photo) | `swarm` |
+| `first` | Know the price first (was "See it first") | A printed poster: cream paper, halftone dots, huge condensed type | One giant word per product, the mock-up on a black block, a red stamp ("Get a quote" / "Live demo") slammed on each. Opens "Know the / price / first.", closes "One call. / One / quote." | Landscaper (garden photo) | `swarm` |
 
 Every mock-up is drawn in code for a made-up business called "Your Business" (number 555-0142). No Higgsfield, no AI
 pictures. Each version uses one accent: blue (lineup), sun gold (day), stamp red (first).
@@ -32,10 +38,10 @@ story of a business changing (Anthony's Lawn Care, 745 days, video); a free stra
 Designs, 718 days); a studio opening with a question to the owner and listing what it builds (Divine Flow Digital, 471
 days); one product shown working in the hand (Dot.cards, 434 days, video); "Everything your business needs. One trusted
 printer" (Rainbow Printing, 174 days). Ideas taken, never their footage or words: list everything from one studio
-(lineup), tell a business's day (day), lead with the free offer (first).
+(lineup), tell a business's day (day), lead with the offer (first: now the written quote, one call).
 
 ## Voice (Sarah, ElevenLabs voice id EXAVITQu4vr4xnSDxMaL, model eleven_multilingual_v2, one take each)
-22 lines, about 1,070 credits (about 11 cents). Files in `vo/`. `l_card.mp3` is her earlier line from the event ad.
+22 lines, about 1,070 credits (about 11 cents), plus 3 re-recorded on 21 Dec for the quote wording (139 credits). Files in `vo/`. `l_card.mp3` is her earlier line from the event ad.
 - Lineup: "Running a business? Here's everything it needs to get found." / "A website, with your number on every
   screen." / "Video ads, sized for every feed." / "A live digital card. Your ad plays right on it." / "An Agent CRM.
   Agents do the busywork. You approve." / "And a hiring portal, for every applicant, every step." / "One studio.
@@ -44,13 +50,14 @@ printer" (Rainbow Printing, 174 days). Ideas taken, never their footage or words
   answers." / "Noon. They scroll. Your video ad stops them." / "Three P.M. You meet a customer. Your live card plays
   your ad." / "Six P.M. Leads come in. Your Agent CRM drafts the follow-ups. You approve." / "Nine P.M. Your hiring
   portal tracks every applicant." / "All day. One studio."
-- First: "See it built for your business, before you pay." / "Your website, built from your own photos." / "Your
+- First: "Know the full price, before you spend a dollar." / "Your website, built from your own photos." / "Your
   video ad, ready for every app." / "Your live card. One tap to call or book." / "Your Agent CRM. It drafts the
-  follow-ups. You approve." / "Your hiring portal. Every applicant on one board." / "Free samples first. Then you decide."
-- Close, all three: "Meridian Interface. Get your free samples at meridianinterface.com." (`brand.mp3`)
+  follow-ups. You approve." / "Your hiring portal. Every applicant on one board." / "One call. One written quote. Then
+  you decide."
+- Close, all three: "Call now and get a quote at Meridian Interface." (`brand.mp3`, his exact phrase, 2.5 s)
 - Second openings (playbook 12d). Recorded: lineup "Five tools. One studio. All built around your business."
   (`l_hook_b.mp3`). Not recorded yet (the free plan's per-minute limit): day "Your customers look for you all day. Be
-  there every time.", first "What if you could see your new website before you paid for it?". `hook=b` shows the words.
+  there every time.", first (to be written for the quote offer; the screen words are "Five tools. / One / quote."). `hook=b` shows the words.
 
 ## Sound
 `mix.py`: voice + light effects, no music. The retired default score is not used. The song is his pick once he has
@@ -66,20 +73,22 @@ node render.cjs lineup 9x16 $FR/fr-lineup-9x16 all a          # also day, first;
 MARK=aurora node ../product-ads/ending/render.cjs ENDSITE premiere 9x16 $FR/end-premiere-lineup-9x16 all products
 node ../product-ads/ending/render.cjs ENDSITE daylight 9x16 $FR/end-daylight-day-9x16 all products
 MARK=aurora node ../product-ads/ending/render.cjs ENDSITE swarm 9x16 $FR/end-swarm-first-9x16 all products
-END=7.4 python3 mix.py vo $FR/fr-lineup-9x16/tl.json $FR/fr-lineup-9x16/cues.json $FR/end-premiere-lineup-9x16/cues.json $SFX lineup.wav
+END=7.4 BRAND_AT=2.2 python3 mix.py vo $FR/fr-lineup-9x16/tl.json $FR/fr-lineup-9x16/cues.json $FR/end-premiere-lineup-9x16/cues.json $SFX lineup.wav
 CUT=<tl.cut> END=7.4 FMTS=9x16 MAXRATE=2500k ../product-ads/crm/build.sh $FR lineup lineup.wav premiere OUT
 node ../../../.claude/skills/meridian-social-video/scripts/cover.cjs OUT/<video>.mp4 --at S --headline "A|B" --plate top --bake
 ```
-Endings: `premiere` END=7.4, `daylight` END=5.8 (BRAND_AT=0.55), `swarm` END=6.6. `ending.html` has a new preset
-`products` ("Free Samples", "Websites, video ads and live digital cards. / Plus an Agent CRM and a hiring portal.").
+Endings: `premiere` END=7.4 BRAND_AT=2.2, `daylight` END=5.8 BRAND_AT=0.9, `swarm` END=6.6 BRAND_AT=2.2 (the short
+brand line lands as "Get a Quote" and the button appear). `ending.html` preset `products`: "Get a Quote", "Websites,
+video ads, live cards, CRM and hiring. / meridianinterface.com", and the button reads "Call now: 281-882-9198" (`PILL`;
+the other presets keep the web address on the button). Body cuts: lineup 26.1, day 27.8, first 24.73.
 `render.cjs <v> <fmt> <out> auto` writes two stills per scene for a quick check.
 
 ## Review page and covers
 - Page with the three videos: https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ (private to Otis).
-- Built: lineup 34.0 s, day 34.1 s, first 30.8 s (each with its cover held for the first half second), 1080 x 1920,
-  H.264 High 4.1, 30 fps, AAC, about -15.9 LUFS. Stills of every scene and a strip of each finished file were looked at.
+- Built: lineup 34.0 s, day 34.1 s, first 31.8 s (each with its cover held for the first half second), 1080 x 1920,
+  H.264 High 4.1, 30 fps, AAC, -15.7 to -16.2 LUFS. Stills of every scene and a strip of each finished file were looked at.
 - Covers in `cover/` (`cover.cjs --bake --maxrate 2500k`): lineup "Five tools. / One studio." (`--at 25.2 --plate top
-  --edge 745`), day "Your business, / all day" (`--at 5.7`), first "See it / first" (`--at 5.3 --plate top --edge 790`).
+  --edge 745`), day "Your business, / all day" (`--at 5.7`), first "Know the / price first" (`--at 5.4 --plate top --edge 790`).
 - The videos themselves are not in git (size); they are on the page. Rebuild with the commands above.
 
 ## Open
