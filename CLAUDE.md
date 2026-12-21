@@ -155,3 +155,10 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 "That needs to be changed to websites and video ads for local businesses in your city or small town. Anywhere it says Houston and Katy needs to be removed from the website."
 - meridianinterface.com names no city: it says "in your city or small town". Applies to new pages, titles, structured data and share pictures. (Client emails keep "Katy, Texas" in the footer as his approved address line; that is not the website.)
 
+
+## The offer is "Call now and get a quote", not free samples (21 Dec 2026)
+"On the website, it says free samples for Meridian interface, and on the ads, it say free samples. On the website, I want to change that to get a quote at Meridian interface, not free samples. I want to change it. Call now and get a quote at Meridian interface. We need to change it on the website first, then the ads."
+- meridianinterface.com and Meridian's own ads say "Call now and get a quote" (with 281-882-9198), never "free samples". New pages, ads, covers and share pictures follow this.
+- Order: the website first, then the ads.
+- The website change still needs his yes before it goes live (his 11 Dec rule). Draft and its state: `system/SESSION.md`.
+- Claude's reading, not his words: the daily outreach emails, which send samples to a business, are not named here and stay as they are until he says otherwise.
