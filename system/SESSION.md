@@ -4345,3 +4345,11 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
   - `system/legal/CLIENT-AGREEMENT.md` (Word copy sent in chat): 50% deposit, 2 rounds of changes, full refund within 3 business days before work starts, pay-for-work-done after, 7-day late pause, 30-day idle close, ownership after full payment, licensed parts and his tools carved out, portfolio unless the client says no, domain and accounts stay the client's, liability capped at the amount paid, Texas law. Terms are Claude's suggested defaults, his to change; suggested an attorney read before a large project. Replaces the 16 Oct refund draft.
   - `system/products/HANDOFF.md`: six steps from yes to delivered (yes, gather, build, review, deliver, day-7 check) and the review request email.
   - Page: https://claude.ai/artifact/NHr11D4WzZcVo8c1QcmvBy with his five free steps (sitemap submit, Google Business Profile, LinkedIn company page, Meta business portfolio and ad account with no card, bio link tags) and the paid items for later (Texas DBA or LLC, then business bank and Square/Stripe; PO box; ad money).
+
+### 21 Dec 2026: Monday batch (morning run)
+- 5 plumbing, heating and air, and electrical businesses built, checked and in Otis's inbox; all 5 passed the system check and wait for his Send tap on the daily page. 2 had good sites (two ads and two cards each); 3 got a scroll-scene website, an ad and a card. Nothing went to a business. Their websites today: https://claude.ai/artifact/ELW5GL8enfEDDCFNs7CHzj
+- Business details live only on the daily page and in his private Drive work folder (public repo).
+- Kit: two new scroll-scene models in `meridian-prospect-samples/scrollscene/models.js`, `acunit` (outdoor AC condenser for heating and air) and `panel` (breaker panel for electricians); `scripts/build.py` card buttons gained YouTube and TikTok icons.
+- Last week's 11 waiting businesses: every Drive video link answers (206, video); Thursday's 5 stay passed (stored emails match their checksums); Wednesday's 6 stay on hold until Otis says their videos play in Drive's player.
+- Meta Ad Library research was not run for this batch (noted on each lead).
+- Search credits: about 502 of 1,200 this month. Higgsfield: free sandbox reads and one free storage upload only, no credits.

@@ -67,7 +67,11 @@ three.js: free, no Higgsfield, no third-party artwork. The kit is `scrollscene/`
 - `models.js` holds the 3D presets. `wheel`: auto repair, tires, brakes, detailing (tire, alloy wheel, drilled rotor and a
   caliper in the accent colour; scenes: wheel, tires and alignment with a light beam, brakes seen from behind the wheel,
   exploded view with part labels and a scan ring, back together). `photos`: any business, from 3 to 6 of its own photos
-  floating in depth, the camera gliding to one per scene. Use `photos` until a niche has its own model.
+  floating in depth, the camera gliding to one per scene. `acunit`: heating and air (an outdoor condenser: top grille,
+  fan, louvered panels, coil, compressor in the accent colour, capacitor, cool-air rings; labels FAN GRILLE, FAN MOTOR,
+  CONDENSER COIL, COMPRESSOR, CAPACITOR). `panel`: electricians (a breaker panel whose door swings open, dead front,
+  breakers, main breaker in the accent colour, a glowing current line; labels PANEL DOOR, DEAD FRONT, MAIN BREAKER,
+  BREAKER, CIRCUITS). Both first used 21 Dec. Use `photos` until a niche has its own model.
 - `example-site.json` shows every field. Write the lead's `site.json` in the scratch work folder, never in this repo.
 - Choose the story before the scenes: design playbook 13g (the patterns) and 13h (which story for which trade). The first
   and last headlines answer each other; `"hint"` is the scroll hint and says what scrolling does ("Scroll to see the repair").

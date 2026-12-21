@@ -290,4 +290,166 @@ export function burger(THREE, cfg) {
   return { root, parts, keys, labels, labelOffset, labelsAt: 4, tick, shadow: false };
 }
 
-export const MODELS = { wheel, photos, burger };
+// ---------- ACUNIT: HVAC, AC repair and installation ----------
+// An outdoor condenser. Scrolling lifts the fan grille, spins the fan out, opens the louvered panels to the coil,
+// spreads every part with its name, then puts it back together. The compressor is the accent (cfg.accent).
+export function acunit(THREE, cfg) {
+  const acc = new THREE.Color(cfg.accent || '#e8541e');
+  const root = new THREE.Group();
+  const M = (color, rough = 0.45, metal = 0.6, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, ...extra });
+  const shellM = M(0xe9eaec, 0.42, 0.35), slatM = M(0xcfd2d6, 0.5, 0.4), darkM = M(0x24272c, 0.6, 0.5), grillM = M(0x2b2e33, 0.4, 0.8);
+  const copper = M(0xc27a43, 0.35, 0.95), finM = M(0x9aa1a8, 0.5, 0.9), bladeM = M(0x1c1f23, 0.5, 0.3, { side: THREE.DoubleSide });
+  const accM = M(acc, 0.32, 0.25);
+  const W = 1.7, H = 1.5;
+  // base
+  const base = new THREE.Mesh(roundedBox(THREE, W + 0.12, 0.12, W + 0.12, 0.03), darkM); base.position.y = -H / 2 - 0.06;
+  // louvered panels: front+left (one part), back+right (other part)
+  function panel(len) {
+    const g = new THREE.Group();
+    const fr = new THREE.Mesh(new THREE.BoxGeometry(len, H, 0.03), shellM); g.add(fr);
+    for (let i = 0; i < 15; i++) { const sl = new THREE.Mesh(new THREE.BoxGeometry(len - 0.16, 0.035, 0.05), slatM); sl.position.set(0, -H / 2 + 0.12 + i * 0.087, 0.03); sl.rotation.x = -0.5; g.add(sl); }
+    return g;
+  }
+  const front = new THREE.Group();
+  const pf = panel(W); pf.position.z = W / 2; front.add(pf);
+  const pl = panel(W); pl.rotation.y = -PI / 2; pl.position.x = -W / 2; front.add(pl);
+  const back = new THREE.Group();
+  const pb = panel(W); pb.rotation.y = PI; pb.position.z = -W / 2; back.add(pb);
+  const pr = panel(W); pr.rotation.y = PI / 2; pr.position.x = W / 2; back.add(pr);
+  // corner posts belong to the front part
+  for (const [x, z] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.07, H, 0.07), shellM); c.position.set(x * W / 2, 0, z * W / 2); (z > 0 ? front : back).add(c); }
+  // coil: four walls of fins with copper bends
+  const coil = new THREE.Group();
+  const cw = W - 0.22;
+  for (let side = 0; side < 4; side++) {
+    const wall = new THREE.Group();
+    for (let i = 0; i < 34; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.008, H - 0.22, 0.06), finM); f.position.x = -cw / 2 + 0.03 + i * (cw - 0.06) / 33; wall.add(f); }
+    for (let j = 0; j < 7; j++) { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, cw, 10), copper); t.rotation.z = PI / 2; t.position.y = -H / 2 + 0.2 + j * 0.18; wall.add(t); }
+    wall.rotation.y = side * PI / 2; wall.position.set(Math.sin(side * PI / 2) * cw / 2, 0, Math.cos(side * PI / 2) * cw / 2); coil.add(wall);
+  }
+  // compressor (accent) with copper lines
+  const comp = new THREE.Group();
+  const body = new THREE.Mesh(lathe(THREE, [[0, -0.42], [0.3, -0.42], [0.33, -0.35], [0.33, 0.2], [0.28, 0.33], [0.14, 0.4], [0, 0.42]], 64), accM); body.rotation.x = -PI / 2; comp.add(body);
+  const line1 = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.025, 10, 40, PI), copper); line1.position.set(0.3, 0.25, 0); line1.rotation.y = PI / 2; comp.add(line1);
+  comp.position.y = -0.3;
+  // capacitor / control board
+  const cap = new THREE.Group();
+  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.32, 32), M(0x8d949c, 0.3, 0.9)); cap.add(cyl);
+  const tops = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.04, 6), darkM); tops.position.y = 0.18; cap.add(tops);
+  cap.position.set(0.48, -0.35, 0.42);
+  // fan and motor
+  const fan = new THREE.Group();
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.22, 32), darkM); fan.add(hub);
+  const blades = new THREE.Group();
+  for (let i = 0; i < 4; i++) { const bl = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.012, 0.24), bladeM); bl.position.x = 0.38; bl.rotation.x = 0.45; const arm = new THREE.Group(); arm.add(bl); arm.rotation.y = i * PI / 2; blades.add(arm); }
+  blades.position.y = 0.04; fan.add(blades);
+  fan.position.y = H / 2 - 0.2;
+  // top with round grille
+  const top = new THREE.Group();
+  const lid = new THREE.Mesh(new THREE.RingGeometry(0.72, 0.98, 4, 1, PI / 4), shellM); lid.rotation.x = -PI / 2; lid.scale.set(1.23, 1.23, 1); top.add(lid);
+  for (let r = 0; r < 5; r++) { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.16 + r * 0.14, 0.008, 6, 80), grillM); ring.rotation.x = PI / 2; top.add(ring); }
+  for (let i = 0; i < 12; i++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.01, 0.01), grillM); sp.position.x = 0.37; const a = new THREE.Group(); a.add(sp); a.rotation.y = i * PI / 6; top.add(a); }
+  top.position.y = H / 2 + 0.01;
+  // cool air: small rings that rise off the top while the fan runs
+  const airM = new THREE.MeshBasicMaterial({ color: 0x9fd8ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+  const air = []; for (let i = 0; i < 4; i++) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.012, 8, 80), airM.clone()); a.rotation.x = PI / 2; root.add(a); air.push(a); }
+
+  const turn = new THREE.Group(); root.add(turn);
+  const parts = { top, fan, front, back, coil, comp, cap };
+  turn.add(base, ...Object.values(parts));
+  const P = (p, r = [0, 0, 0]) => ({ p, r });
+  const rest = { top: P([0, H / 2 + 0.01, 0]), fan: P([0, H / 2 - 0.2, 0]), front: P([0, 0, 0]), back: P([0, 0, 0]), coil: P([0, 0, 0]), comp: P([0, -0.3, 0]), cap: P([0.48, -0.35, 0.42]) };
+  const with_ = (o) => Object.assign({}, rest, o);
+  const keys = [
+    { cam: [5.58, 2.94, 7.13], look: [0, 0, 0], parts: with_({}) },
+    { cam: [4.5, 5.58, 5.58], look: [0, 0.6, 0], parts: with_({ top: P([0, H / 2 + 1.35, 0], [0.15, 0, 0]), fan: P([0, H / 2 + 0.55, 0]) }) },
+    { cam: [4.96, 1.86, 6.2], look: [0, -0.1, 0], parts: with_({ top: P([0, H / 2 + 2.2, 0]), fan: P([0, H / 2 + 1.4, 0]), front: P([1.5, 0, 0.7]), back: P([-0.3, 0, -0.6]) }) },
+    { cam: [8.37, 3.72, 8.68], look: [0, 0.3, 0], parts: with_({ top: P([0, 2.55, 0]), fan: P([0, 1.75, 0]), front: P([1.2, 0, 2.1]), back: P([-1.1, 0, -1.6]), coil: P([0, 0.1, 0]), comp: P([-0.2, -0.25, 1.1]), cap: P([1.1, 0.1, 1.15]) }) },
+    { cam: [5.12, 2.48, 6.82], look: [0, 0, 0], parts: with_({}) },
+  ];
+  const labels = { top: 'FAN GRILLE', fan: 'FAN MOTOR', coil: 'CONDENSER COIL', comp: 'COMPRESSOR', cap: 'CAPACITOR' };
+  const labelOffset = { top: [0.9, 0.15, 0], fan: [0.8, 0.1, 0], coil: [0, 0.95, 0], comp: [0, 0.6, 0], cap: [0.25, 0.3, 0] };
+  function bump(s, at, w = 0.6) { return Math.max(0, 1 - Math.abs(s - at) / w); }
+  function tick(t, s, api) {
+    const m = api.motion ? 1 : 0;
+    const run = 0.35 + bump(s, 0, 0.9) + bump(s, 1, 0.8) + bump(s, 4, 0.9);
+    blades.userData.a = (blades.userData.a || 0) + m * api.dt * 7 * run; blades.rotation.y = blades.userData.a;
+    turn.userData.a = (turn.userData.a || 0) + m * api.dt * 0.18; turn.rotation.y = -0.35 + Math.sin(turn.userData.a) * 0.25;
+    const show = (bump(s, 0, 0.9) + bump(s, 4, 0.9));
+    air.forEach((a, i) => { const k = ((t * 0.35 + i / air.length) % 1); a.position.y = H / 2 + 0.15 + k * 1.3; a.scale.setScalar(0.7 + k * 0.7); a.material.opacity = m * show * Math.sin(k * PI) * 0.7; });
+  }
+  return { root, parts, keys, labels, labelOffset, labelsAt: 3, tick };
+}
+
+// ---------- PANEL: electricians, panel upgrades, generators ----------
+// A breaker panel. Scrolling swings the door open, takes the cover off to the breakers, slides the main breaker and
+// one breaker out with their names, then closes it again. The main breaker is the accent (cfg.accent).
+export function panel(THREE, cfg) {
+  const acc = new THREE.Color(cfg.accent || '#2f6bff');
+  const root = new THREE.Group();
+  const M = (color, rough = 0.4, metal = 0.7, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, ...extra });
+  const steel = M(0xb9bec4, 0.38, 0.85), steelD = M(0x7d838a, 0.45, 0.85), inner = M(0x1a1c20, 0.8, 0.2);
+  const brk = M(0x15171a, 0.55, 0.1), tog = M(0xf2f2ee, 0.4, 0.05), accM = M(acc, 0.35, 0.2), bus = M(0xc9a347, 0.3, 0.95);
+  const W = 1.3, H = 2.0, D = 0.32;
+  const box = new THREE.Group();
+  const back = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.03), steelD); back.position.z = -D / 2; box.add(back);
+  for (const [w, h, x, y] of [[0.03, H, -W / 2, 0], [0.03, H, W / 2, 0], [W, 0.03, 0, H / 2], [W, 0.03, 0, -H / 2]]) { const s = new THREE.Mesh(new THREE.BoxGeometry(w, h, D), steel); s.position.set(x, y, 0); box.add(s); }
+  const pan = new THREE.Mesh(new THREE.BoxGeometry(W - 0.06, H - 0.06, 0.01), inner); pan.position.z = -D / 2 + 0.03; box.add(pan);
+  const busbar = new THREE.Mesh(new THREE.BoxGeometry(0.08, H - 0.5, 0.02), bus); busbar.position.set(0, -0.1, -D / 2 + 0.06); box.add(busbar);
+  // breakers: two columns
+  const breakers = new THREE.Group();
+  const bG = new THREE.BoxGeometry(0.34, 0.11, 0.12), tG = new THREE.BoxGeometry(0.05, 0.05, 0.06);
+  for (let c = 0; c < 2; c++) for (let i = 0; i < 9; i++) {
+    if (c === 1 && i === 3) continue; // this slot is the "one" breaker
+    const b = new THREE.Mesh(bG, brk); b.position.set(c ? 0.2 : -0.2, 0.42 - i * 0.135, -D / 2 + 0.12);
+    const tg = new THREE.Mesh(tG, tog); tg.position.set(c ? -0.03 : 0.03, 0, 0.08); b.add(tg); breakers.add(b);
+  }
+  const one = new THREE.Group();
+  const ob = new THREE.Mesh(bG, brk); one.add(ob); const ot = new THREE.Mesh(tG, tog); ot.position.set(-0.03, 0, 0.08); one.add(ot);
+  one.position.set(0.2, 0.42 - 3 * 0.135, -D / 2 + 0.12);
+  const main = new THREE.Group();
+  const mb = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.26, 0.16), brk); main.add(mb);
+  const mh = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 0.1), accM); mh.position.z = 0.1; main.add(mh);
+  main.position.set(0, 0.74, -D / 2 + 0.13);
+  // dead front: cover plate with a window for the breakers
+  const dead = new THREE.Group();
+  const sh = new THREE.Shape(); sh.moveTo(-W / 2 + 0.04, -H / 2 + 0.04); sh.lineTo(W / 2 - 0.04, -H / 2 + 0.04); sh.lineTo(W / 2 - 0.04, H / 2 - 0.04); sh.lineTo(-W / 2 + 0.04, H / 2 - 0.04); sh.lineTo(-W / 2 + 0.04, -H / 2 + 0.04);
+  const hole = new THREE.Path(); hole.moveTo(-0.42, -0.8); hole.lineTo(0.42, -0.8); hole.lineTo(0.42, 0.9); hole.lineTo(-0.42, 0.9); hole.lineTo(-0.42, -0.8); sh.holes.push(hole);
+  const dg = new THREE.ExtrudeGeometry(sh, { depth: 0.02, bevelEnabled: false }); const dm = new THREE.Mesh(dg, M(0xd5d9de, 0.35, 0.6)); dead.add(dm);
+  dead.position.z = D / 2 - 0.06;
+  // door on a hinge at the left edge
+  const door = new THREE.Group();
+  const dp = new THREE.Mesh(roundedBox(THREE, W + 0.04, H + 0.04, 0.025, 0.02), M(0xe3e6ea, 0.3, 0.55)); dp.position.x = W / 2; door.add(dp);
+  const latch = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.22, 0.04), steelD); latch.position.set(W - 0.08, 0, 0.03); door.add(latch);
+  const lbl = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.3), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 })); lbl.position.set(W / 2, 0.45, 0.016); door.add(lbl);
+  door.position.set(-W / 2, 0, D / 2 + 0.01);
+  // current: a glowing line up the bus bar
+  const cur = glowLine(THREE, acc, H - 0.5, 0.008); cur.rotation.z = PI / 2; cur.position.set(0, -0.1, -D / 2 + 0.08); root.add(cur);
+
+  const turn = new THREE.Group(); root.add(turn);
+  const parts = { box, breakers, one, main, dead, door };
+  turn.add(...Object.values(parts)); turn.add(cur);
+  const P = (p, r = [0, 0, 0]) => ({ p, r });
+  const rest = { box: P([0, 0, 0]), breakers: P([0, 0, 0]), one: P([0.2, 0.42 - 3 * 0.135, -D / 2 + 0.12]), main: P([0, 0.74, -D / 2 + 0.13]), dead: P([0, 0, D / 2 - 0.06]), door: P([-W / 2, 0, D / 2 + 0.01]) };
+  const w = (o) => Object.assign({}, rest, o);
+  const open = P([-W / 2, 0, D / 2 + 0.01], [0, -1.95, 0]);
+  const keys = [
+    { cam: [3.52, 0.96, 7.04], look: [0, 0, 0], parts: w({}) },
+    { cam: [4.16, 0.8, 6.4], look: [0, 0, 0], parts: w({ door: open }) },
+    { cam: [3.6, 0.5, 5.2], look: [-0.85, 0.1, 0], parts: w({ door: open, dead: P([0.25, -0.1, 1.4], [0, -0.25, 0]) }) },
+    { cam: [5.44, 1.44, 6.88], look: [0.2, 0.1, 0.3], parts: w({ door: open, dead: P([0.3, -0.2, 1.9], [0, -0.3, 0]), main: P([0, 1.15, 0.85], [0.2, 0, 0]), one: P([0.9, 0.1, 1.0], [0, -0.4, 0]) }) },
+    { cam: [3.2, 0.88, 7.36], look: [0, 0, 0], parts: w({}) },
+  ];
+  const labels = { door: 'PANEL DOOR', dead: 'DEAD FRONT', main: 'MAIN BREAKER', one: 'BREAKER', breakers: 'CIRCUITS' };
+  const labelOffset = { door: [0.7, 0.55, 0], dead: [0.15, -0.65, 0], main: [0, 0.32, 0], one: [0.45, 0.12, 0], breakers: [-0.75, -0.95, 0] };
+  function bump(s, at, wd = 0.6) { return Math.max(0, 1 - Math.abs(s - at) / wd); }
+  function tick(t, s, api) {
+    const m = api.motion ? 1 : 0;
+    turn.userData.a = (turn.userData.a || 0) + m * api.dt * 0.2; turn.rotation.y = -0.25 + Math.sin(turn.userData.a) * 0.18;
+    const g = bump(s, 2, 0.8) + bump(s, 3, 0.6);
+    cur.userData.set(Math.min(1, g) * (m ? 0.65 + 0.35 * Math.sin(t * 9) : 0.8));
+  }
+  return { root, parts, keys, labels, labelOffset, labelsAt: 3, tick };
+}
+
+export const MODELS = { wheel, photos, burger, acunit, panel };

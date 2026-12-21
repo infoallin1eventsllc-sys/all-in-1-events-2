@@ -340,6 +340,8 @@ ICON = {
  'yelp': '<path d="M12 2v9M12 11l-7-3M12 11l7-3M12 11l-5 7M12 11l5 7"/>',
  'x': '<path d="M4 4l16 16M20 4 4 20"/>',
  'ig': '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
+ 'yt': '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+ 'tt': '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.8 2.4 4.6 5 5"/>',
  'tool': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
 }
 def sv(n): return f'<svg viewBox="0 0 24 24">{ICON[n]}</svg>'
