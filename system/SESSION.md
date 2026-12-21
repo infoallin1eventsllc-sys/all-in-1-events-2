@@ -4433,3 +4433,8 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Both shown on https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ as they stand (quote wording, 9x16, voice and effects, cover baked, their own endings, no song, no other shapes). Files checked: 34.1 s and 31.8 s, about -16 LUFS. Nothing rebuilt.
 - Not clear from his words which of the three new backgrounds "this one" is: asked him (1 City lights, 2 Light ribbons, 3 Spotlight). The final lineup build waits for that answer.
 
+### 21 Dec 2026: "A day in your business" ad, real skies from Adobe Stock
+- Otis: "let's work on a day in your business ad. The background needs to be updated. Does Adobe have any motion backgrounds that can fit this ad? If not, let's use Hicksfield." Adobe did (free collection), so Higgsfield was not used.
+- Eight sky time-lapse clips licensed free, seven used (ids in `meridian-products-ad/README.md`). New version: `ad.html#v=day&sky=film`, 34.1 s, 9x16, -15.9 LUFS, cover baked, same voice, words and daylight ending. Also fixed "applicant." alone on a line. Shown beside the old version on https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ . Not posted.
+- Waiting for him: is this the sky he wants (then song options, then the other shapes); which lineup background (1, 2 or 3); yes or no on the quote form's confirmation email.
+

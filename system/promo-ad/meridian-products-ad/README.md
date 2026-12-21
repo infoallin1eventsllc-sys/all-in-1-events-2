@@ -81,6 +81,21 @@ direction and come up with a different background that fits the ad."
 - `stage` renders slowly (about 1 to 3 frames a second) because of the canvas blur on the beams.
 - Waiting for his pick. Then: that background in four shapes and both openings, new covers, song, page.
 
+**21 Dec, the day ad gets real skies.** Otis: "Okay, let's work on a day in your business ad. The background needs to be
+updated. Does Adobe have any motion backgrounds that can fit this ad? If not, let's use Hicksfield." Adobe had them, so
+no Higgsfield. `ad.html#v=day&sky=film` drops the drawn hills, shop, clouds and sun and plays licensed time-lapse skies
+(Adobe Stock free collection, 1080x1920): sunrise 481719382 (opening), dawn 503221610 (8 AM), noon 807720679, afternoon
+841665478 (3 PM), sunset 571777436 (6 PM), night 539347938 (9 PM), pink 709773040 ("All day."). The arc and its hour dots
+stay; all words are white with a soft shade behind them. `skyframes.sh` cuts the clips into frames (speed, crop, grade).
+The clips are not in git: license again by id (free, already licensed) to download.
+```
+./skyframes.sh CLIPS SKY                                                    # clips named <word>-<id>.mov, about 15 s
+for i in 0 1 2 3; do SKY=SKY PART=$i/4 node render.cjs day 9x16 $FR/fr-day-9x16 all a & done; wait    # about 45 s
+CUT=27.8 END=5.8 FMTS=9x16 MAXRATE=3400k ../product-ads/crm/build.sh $FR day day.wav daylight OUT      # then cover.cjs --at 5.7
+```
+Shown to him in 9x16 with voice and effects, no song yet. After his yes: song options, then the other shapes (day is
+only laid out for 9x16; the wide shape needs landscape versions of the skies).
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every
