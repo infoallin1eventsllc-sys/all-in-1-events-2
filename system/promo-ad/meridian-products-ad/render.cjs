@@ -1,3 +1,4 @@
+// [LOOK=wall|paper|shops SKY=<posterframes.sh output> for v=first]
 // [SKY=<skyframes.sh output> for v=day] [PART=0/4 renders one quarter, run four at once]
 // [BG=globe|ribbon|street|stage] node render.cjs <v: lineup|day|first> <fmt> <outdir> [t,t,t | all] [hook a|b]    frames at 30 fps as JPEG; writes cues.json and tl.json beside them
 const http=require('http'),fs=require('fs'),path=require('path');let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}
@@ -6,7 +7,7 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
 (async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const S={'9x16':[1080,1920],'4x5':[1080,1350],'1x1':[1080,1080],'16x9':[1920,1080]}[fmt];if(!S||(v!=='lineup'&&fmt!=='9x16')){console.log('only lineup is laid out for the other shapes');process.exit(1)}
  fs.mkdirSync(out,{recursive:true});const b=await pw.chromium.launch({args:['--force-color-profile=srgb']});const p=await b.newPage({viewport:{width:S[0],height:S[1]}});
  p.on('pageerror',e=>console.log('PAGEERR',String(e)));p.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text())});
- await p.goto(`http://127.0.0.1:${srv.address().port}/ad.html#v=${v}&fmt=${fmt}&hook=${hook||'a'}&bg=${process.env.BG||'globe'}${process.env.SKY?'&sky=film':''}`);await p.waitForFunction('window.READY',null,{timeout:30000});
+ await p.goto(`http://127.0.0.1:${srv.address().port}/ad.html#v=${v}&fmt=${fmt}&hook=${hook||'a'}&bg=${process.env.BG||'globe'}${process.env.SKY?'&sky=film':''}${process.env.LOOK?'&look='+process.env.LOOK:''}`);await p.waitForFunction('window.READY',null,{timeout:30000});
  fs.writeFileSync(path.join(out,'cues.json'),JSON.stringify(await p.evaluate('window.CUES')));fs.writeFileSync(path.join(out,'tl.json'),JSON.stringify(await p.evaluate('window.TL')));
  const dur=await p.evaluate('window.DUR');let ts;if(!which||which==='all'){ts=[];for(let i=0;i<Math.round(dur*30);i++)ts.push(i/30)}else if(which==='auto'){const tl=await p.evaluate('window.TL');ts=[];for(const k of ['hook','web','ad','card','crm','hire','all']){ts.push(tl[k]+.9,tl[k]+2.3)}ts.push(tl.cut-.2)}else ts=which.split(',').map(Number);
  const [pn,pc]=(process.env.PART||'0/1').split('/').map(Number);
