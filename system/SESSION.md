@@ -4421,3 +4421,9 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - The eight finished globe files were taken off the page (still in the session scratch folder only). After his pick: four shapes and two openings on the new background.
 - Still waiting: his yes or no on deploying the quote-aware `intake` / `notify-owner` functions.
 
+### 21 Dec 2026: Higgsfield price check for the products ad backgrounds (nothing generated)
+- Otis: "Give me a cost on what it would to run all three of them through Higgsfield. And exactly what would Higgsfield enhance if we used it?"
+- Free checks only (model list, price calculator, balance): balance 3,000.16 credits, plan now Ultra. Default video model is Seedance 2.6. Silent text-to-video, per clip: 5 s 720p 35; 10 s 720p 70; 5 s 1080p 80; 26 s 720p 182. Same price tall or wide. Still pictures (Nano Banana 3): 0.75 each.
+- For all three backgrounds: stills 2.25; tall clips only 105; tall and wide 210; 10 s tall and wide 420; 1080p tall and wide 480. One background only, tall and wide: 70.
+- Told him what it would change (photo-real footage behind the products; words, screens, ending, voice and song stay code) and what it would not. Nothing spent; waiting for his word.
+
