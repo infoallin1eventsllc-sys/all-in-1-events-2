@@ -4,7 +4,7 @@
 /* ad.html#v=lineup|day|first&fmt=9x16&hook=a|b   (21 Dec 2026: three different looks for one ad, Otis picks one) */
 /* Otis picked v=lineup: it is laid out for 9x16, 4x5, 1x1 and 16x9 (LAY in buildLineup). day and first are 9x16 only. */
 /* v=day &sky=film puts licensed time-lapse skies behind it (skyframes.sh; render.cjs with SKY=<frames folder>). */
-/* v=first &look=wall|paper|shops puts licensed footage behind the poster. */
+/* v=first &look=ink|paper|shops|wall puts licensed footage behind the poster. */
 /* &bg=globe|ribbon|street|stage picks the lineup's background (bg.js); globe is the first one, with the meridian line. */
 .grp{left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
 /* ---------- v=lineup: a dark studio with turning meridian lines, the five products as a lit list ---------- */
@@ -74,7 +74,7 @@
 .v3 #band em{font-style:normal;color:#ff4a1c;margin:0 26px}
 .v3 .reg{width:34px;height:34px;margin:-17px 0 0 -17px;background:linear-gradient(#14130f,#14130f) 50% 0/2px 100% no-repeat,linear-gradient(#14130f,#14130f) 0 50%/100% 2px no-repeat;opacity:.55}
 .v3 .reg:after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid #14130f}
-/* v=first &look=wall|paper|shops: licensed footage behind the poster (posterframes.sh; render.cjs with LOOK= and SKY=<frames folder>) */
+/* v=first &look=ink|paper|shops|wall: licensed footage behind the poster (posterframes.sh; render.cjs with LOOK= and SKY=<frames folder>) */
 .lk #dots{display:none}.lk #flm{inset:-26px;overflow:hidden;background:#d8cebf}.lk #flm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .paper{background:#ec6a10}.paper #flm{background:#ec6a10}
 .paper .stamp{color:#f7f0e2;background:#14130f;border-color:#f7f0e2;box-shadow:0 0 0 5px #14130f,0 0 0 9px #f7f0e2,0 18px 30px rgba(0,0,0,.35)}
@@ -85,6 +85,12 @@
 .shops #idx u{background:rgba(251,246,234,.3)}.shops #idx u i{background:#fbf6ea}
 .shops .reg{background:linear-gradient(#fbf6ea,#fbf6ea) 50% 0/2px 100% no-repeat,linear-gradient(#fbf6ea,#fbf6ea) 0 50%/100% 2px no-repeat}.shops .reg:after{border-color:#fbf6ea}
 .shops #band{background:#fbf6ea;color:#14130f}
+/* ink: the same light type and open panels as shops, over blue ink falling through water */
+.ink{background:#07182c;color:#fff}.ink #flm{background:#07182c}.ink #blk{display:none}
+.ink #shd{inset:-26px;background:linear-gradient(180deg,rgba(4,14,34,.52) 0%,rgba(4,14,34,.5) 36%,rgba(4,14,34,.1) 56%,rgba(4,14,34,0) 84%,rgba(4,14,34,.28) 100%)}
+.ink #idx u{background:rgba(255,255,255,.32)}.ink #idx u i{background:#fff}
+.ink .reg{background:linear-gradient(#fff,#fff) 50% 0/2px 100% no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 2px no-repeat}.ink .reg:after{border-color:#fff}
+.ink #band{background:#fff;color:#0b1a33}.ink .big,.ink .sub{text-shadow:0 3px 26px rgba(4,14,34,.45)}.ink #band .big,.ink .stamp{text-shadow:none}
 </style></head><body><div id="s"></div>
 <script src="kit.js"></script>
 <script src="bg.js"></script>

@@ -1,4 +1,4 @@
-// [LOOK=wall|paper|shops SKY=<posterframes.sh output> for v=first]
+// [LOOK=ink|paper|shops|wall SKY=<posterframes.sh output> for v=first]
 // [SKY=<skyframes.sh output> for v=day] [PART=0/4 renders one quarter, run four at once]
 // [BG=globe|ribbon|street|stage] node render.cjs <v: lineup|day|first> <fmt> <outdir> [t,t,t | all] [hook a|b]    frames at 30 fps as JPEG; writes cues.json and tl.json beside them
 const http=require('http'),fs=require('fs'),path=require('path');let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}

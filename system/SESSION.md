@@ -4448,5 +4448,5 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 
 ### 21 Dec 2026: "Know the price first" with three filmed backgrounds
 - Otis asked for three new backgrounds and whether to use Adobe or Higgsfield. Recommended and used Adobe Stock (free); no Higgsfield use of any kind.
-- On https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ : 1 real owners at work (recommended), 2 orange paper, 3 sunlit wall. Not posted.
+- On https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ : 1 real owners at work, 2 orange paper, 3 blue ink (recommended; it replaced the sunlit wall, which he did not like). Not posted.
 - Waiting: background 1, 2 or 3 and song for this ad; day ad song (1 unless he says otherwise); lineup background 1, 2 or 3; yes or no on the quote form's confirmation email.

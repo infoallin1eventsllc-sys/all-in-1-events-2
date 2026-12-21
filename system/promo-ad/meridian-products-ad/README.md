@@ -115,9 +115,11 @@ earlier." Read as: the day ad is liked, show the third ad. Same picture; sound r
 **21 Dec, three new backgrounds for "Know the price first".** Otis: "these also need new backgrounds. Let's do 3 different
 new backgrounds... Let me know what you think. Should we use Adobe or Higgs field." Answer given: Adobe. Real owners read as
 more honest than generated ones, it is free, and Higgsfield is worth it only for a scene nobody has filmed.
-- `ad.html#v=first&look=shops|paper|wall`, footage cut by `posterframes.sh` (Adobe Stock ids listed in it).
+- `ad.html#v=first&look=shops|paper|ink`, footage cut by `posterframes.sh` (Adobe Stock ids listed in it).
 - 1 `shops`: a different trade behind each product, cream type. 2 `paper`: orange stop-motion paper, black stamps.
-  3 `wall`: leaf shadows on a warm wall. All three with song 1 (Stomp Central) and their covers baked in.
+  3 `ink`: blue ink falling through dark water (780582479, from 3.0 s, slowed to 0.735 so it billows to the last word).
+  All three with song 1 (Stomp Central) and their covers baked in. `ink` replaced `wall` (leaf shadows on a warm wall) the
+  same day: "Sunlit wall, I don't like it. Replace it with something new and different." Do not offer the wall again.
 - Build: `posterframes.sh CLIPS SKYDIR`, then `LOOK=shops SKY=SKYDIR PART=0/4 node render.cjs first 9x16 $FR/fr-shops-9x16 all a`
   (parts 0 to 3 at once), `CUT=24.73 END=6.6 FMTS=9x16 MAXRATE=3200k ../product-ads/crm/build.sh $FR shops first-calm.wav swarm OUT`,
   `cover.cjs ... --at 5.4 --headline "Know the|price first" --plate top --edge 790 --bake --maxrate 3200k`, `addmusic.sh`.
