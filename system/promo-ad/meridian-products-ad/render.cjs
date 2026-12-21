@@ -2,7 +2,7 @@
 const http=require('http'),fs=require('fs'),path=require('path');let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}
 const [v,fmt,out,which,hook]=process.argv.slice(2);const ROOT=__dirname;const MIME={html:'text/html',js:'text/javascript',css:'text/css',woff2:'font/woff2',png:'image/png',jpg:'image/jpeg',webp:'image/webp'};
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':MIME[f.split('.').pop()]||'application/octet-stream'});r.end(b)})});
-(async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const S={'9x16':[1080,1920]}[fmt];if(!S){console.log('only 9x16 is laid out so far');process.exit(1)}
+(async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const S={'9x16':[1080,1920],'4x5':[1080,1350],'1x1':[1080,1080],'16x9':[1920,1080]}[fmt];if(!S||(v!=='lineup'&&fmt!=='9x16')){console.log('only lineup is laid out for the other shapes');process.exit(1)}
  fs.mkdirSync(out,{recursive:true});const b=await pw.chromium.launch({args:['--force-color-profile=srgb']});const p=await b.newPage({viewport:{width:S[0],height:S[1]}});
  p.on('pageerror',e=>console.log('PAGEERR',String(e)));p.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text())});
  await p.goto(`http://127.0.0.1:${srv.address().port}/ad.html#v=${v}&fmt=${fmt}&hook=${hook||'a'}`);await p.waitForFunction('window.READY',null,{timeout:30000});

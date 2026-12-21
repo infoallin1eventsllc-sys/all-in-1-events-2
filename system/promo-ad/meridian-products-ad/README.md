@@ -32,6 +32,28 @@ Trip-Hop Inspiring (loop)" 526744047. Music at -24 LUFS under the voice (looped 
 0.25 s fade in, 2.6 s half-sine fade out from 29.7 s, whole mix at -16 LUFS by fixed gain (no limiter). Claude cannot
 hear them; chosen by style name. Not offered again: the 14 Dec Agent CRM options (Fluid Data and four others).
 
+**21 Dec, song picked and all shapes built.** Otis: "Let's go with number 1." (That Technology Beat, 470629611; an
+.m4a copy is in his private Drive work folder). Built and on the review page, nothing posted:
+- Four shapes, each with its own layout (`LAY` in `buildLineup`: three groups, opening words / list panel / product,
+  placed per shape; 16:9 puts the list left and the product right, no blurred sides): 9x16, 4x5, 1x1, 16x9.
+- Two openings (playbook 12d): A "Running a business?" and B "Five tools. / One studio." (`hook=b`, `l_hook_b.mp3`;
+  the `|` in the headline forces the line break so no word sits alone). Body cuts: A 26.1, B 26.23.
+- Eight files, 32.4 s (A) and 32.5 s (B), H.264 High 4.1, AAC, -16.0 LUFS, true peak about -1.6 dBTP, each opens on its
+  cover. Names: `meridian-products-ad-opening-<a|b>-<shape>.mp4`. They are on the page (under `f/`), not in git.
+- Covers "Five tools. / One studio.", `--plate top`: 9x16 `--edge 745`, 4x5 default, 1x1 `--edge 256`, 16x9
+  `--edge 270 --shift 130`; `--at 25.2` (A) or `25.33` (B). The four A covers are in `cover/`.
+- Captions for Instagram and Facebook, TikTok, YouTube, LinkedIn and X are on the page.
+```
+for f in 9x16 4x5 1x1 16x9; do node render.cjs lineup $f $FR/fr-lineup-$f all a; node render.cjs lineup $f $FR/fr-lineupb-$f all b
+  MARK=aurora node ../product-ads/ending/render.cjs ENDSITE glass $f $FR/end-glass-lineup-$f all products; done   # link end-glass-lineupb-$f to it
+END=5.8 BRAND_AT=1.7 python3 mix.py vo $FR/fr-lineupb-9x16/tl.json $FR/fr-lineupb-9x16/cues.json $FR/end-glass-lineup-9x16/cues.json $SFX lineupb-glass.wav
+CUT=26.23 END=5.8 MAXRATE=2500k ../product-ads/crm/build.sh $FR lineupb lineupb-glass.wav glass OUT     # all four shapes
+node cover.cjs OUT/<file>.mp4 --at 25.33 --headline "Five tools.|One studio." --plate top --bake --maxrate 2500k
+./addmusic.sh OUT/<file>-with-cover.mp4 SONG final.mp4                                                  # the song, -16 LUFS
+```
+Open: which accounts and when (name each account back to him first; TikTok sign-in and LinkedIn are not confirmed as
+Meridian's). Hook A's headline still breaks "Running a / business?" (one word on the last line); left as he approved it.
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every

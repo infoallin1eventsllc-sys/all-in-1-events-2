@@ -4401,3 +4401,11 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Open for this ad: his yes on the ending; two or three licensed songs to hear; 4:5, 1:1 and 16:9 layouts; second opening (line not recorded); captions; posting only on his word and named account.
 - Still waiting for his yes: the quote-aware `intake` / `notify-owner` functions (written, not deployed).
 - Same hour: three licensed song options mixed under the lineup + glass ad and put on the review page for him to hear (That Technology Beat, Stylish Future Bass, Future Trip-Hop Inspiring; Adobe Stock free). Waiting for: yes on the ending, his song pick. Then the other three shapes, second opening, captions.
+
+### 21 Dec 2026: the Meridian products ad is finished in every shape (song 1)
+- Otis: "Let's go with number 1." (song: That Technology Beat, Adobe Stock 470629611, free licence; copy in his private Drive work folder).
+- The lineup + glass ending + that song, built in four shapes (9:16, 4:5, 1:1, 16:9, each its own layout, wide has no blurred sides) and two openings (A "Running a business?", B "Five tools. One studio."): eight files, 32 s, -16.0 LUFS, each opens on its cover. Captions per platform written. All on https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ . NOT posted.
+- Checked: stills of every scene in the three new shapes, strips of the finished files, covers (square and wide adjusted so no words are cut), ffprobe and loudness on all eight. Fixed before showing: opening B's headline left "studio." alone on a line; now breaks "Five tools." / "One studio.". Claude cannot hear audio; his listen is the sound check.
+- New in the repo: `LAY` per-shape layout in `meridian-products-ad/ad.html`, `render.cjs` takes all four shapes for the lineup, `addmusic.sh` (song under a finished file, glide-out, fixed gain to -16 LUFS).
+- Waiting for Otis: which accounts and when (name each account back first); and still his yes or no on deploying the quote-aware `intake` / `notify-owner` functions.
+

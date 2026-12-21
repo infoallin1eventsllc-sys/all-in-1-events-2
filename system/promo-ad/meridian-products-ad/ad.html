@@ -2,6 +2,8 @@
 <link rel="stylesheet" href="kit.css">
 <style>
 /* ad.html#v=lineup|day|first&fmt=9x16&hook=a|b   (21 Dec 2026: three different looks for one ad, Otis picks one) */
+/* Otis picked v=lineup: it is laid out for 9x16, 4x5, 1x1 and 16x9 (LAY in buildLineup). day and first are 9x16 only. */
+.grp{left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
 /* ---------- v=lineup: a dark studio with turning meridian lines, the five products as a lit list ---------- */
 .v1{background:#05080f;color:#fff}
 .v1 #hk{left:70px;top:520px;width:940px}
@@ -69,27 +71,35 @@ const S=document.getElementById('s'),$=id=>document.getElementById(id);let TL,CU
 const cue=(t,n,g=-14)=>CUES.push([+t.toFixed(3),n,g]);
 const NAMES=['Websites','Video ads','Live digital cards','Agent CRM','Hiring portal'],PID=['web','ad','card','crm','hire'];
 const nextOf=id=>id==='hire'?'all':PID[PID.indexOf(id)+1];
-const wordsOf=s=>s.split(' ').map(w=>`<span>${w}</span>`).join('');
+const wordsOf=s=>s.split(' ').map(w=>w==='|'?'<br>':`<span>${w}</span>`).join('');   // | starts a new line, so no word is left alone on the last line
 
 /* =========================== 1. LINEUP =========================== */
 function buildLineup(){
  const T=TRADE.remodel,ACC='#5b9bff';TL=timeline('l',3.1,3.3);S.className='v1';
- const HK=HOOK==='b'?['Five tools. One studio.','All built around <b class="k">your business</b>.']:['Running a business?','Here&rsquo;s everything it needs to <b class="k">get found</b>.'];
+ const HK=HOOK==='b'?['Five tools. | One studio.','All built around <b class="k">your business</b>.']:['Running a business?','Here&rsquo;s everything it needs to <b class="k">get found</b>.'];
  const CAP={web:'Your <b class="k">number</b> on every screen.',ad:'Sized for <b class="k">every feed</b>.',card:'Your <b class="k">ad plays</b> right on it.',crm:'Agents do the busywork. <b class="k">You approve.</b>',hire:'<b class="k">Every applicant</b>, every step.',all:'One studio. <b class="k">Everywhere</b> your customers are.'};
- S.innerHTML=`<canvas id="gl" class="a" width="1080" height="1920"></canvas>
- <div id="hk" class="a"><h1>${wordsOf(HK[0])}</h1><p>${HK[1]}</p></div>
- <div id="lp" class="a"><div class="cn"><b>1</b><i>/5</i></div><div class="cap">Built by one studio</div><div class="ls">${NAMES.map(n=>`<div class="li"><u></u><span>${n}</span></div>`).join('')}</div></div>
- <div id="lc" class="a">${[...PID,'all'].map(id=>`<div data-id="${id}">${CAP[id]}</div>`).join('')}</div>
- <div id="pr" class="a" style="inset:0"></div><div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
+ // Each shape has its own layout: the opening words (h), the list panel with its caption (t) and the product mock-ups (p)
+ // are three groups drawn on the 1080 x 1920 plan, then placed as [x, y, scale]. 16x9 puts the list left and the product right.
+ const LAY={'9x16':{W:1080,H:1920,h:[0,0,1],t:[0,0,1],p:[0,0,1]},
+  '4x5':{W:1080,H:1350,h:[0,-90,1],t:[75.6,-202,.86],p:[21.6,-319,.96]},
+  '1x1':{W:1080,H:1080,h:[81,-110,.85],t:[162,-170,.7],p:[108,-294,.8]},
+  '16x9':{W:1920,H:1080,h:[420,-225,1],t:[14.2,79.6,.93],p:[943.2,-591.6,.92]}}[FMT],W=LAY.W,H=LAY.H;
+ S.style.width=W+'px';S.style.height=H+'px';const grp=k=>`transform:translate(${LAY[k][0]}px,${LAY[k][1]}px) scale(${LAY[k][2]})`;
+ S.innerHTML=`<canvas id="gl" class="a" width="${W}" height="${H}"></canvas>
+ <div class="a grp" style="${grp('h')}"><div id="hk" class="a"><h1>${wordsOf(HK[0])}</h1><p>${HK[1]}</p></div></div>
+ <div class="a grp" style="${grp('t')}"><div id="lp" class="a"><div class="cn"><b>1</b><i>/5</i></div><div class="cap">Built by one studio</div><div class="ls">${NAMES.map(n=>`<div class="li"><u></u><span>${n}</span></div>`).join('')}</div></div>
+ <div id="lc" class="a">${[...PID,'all'].map(id=>`<div data-id="${id}">${CAP[id]}</div>`).join('')}</div></div>
+ <div class="a grp" style="${grp('p')}"><div id="pr" class="a" style="inset:0"></div></div><div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
  const pr=$('pr'),g=$('gl').getContext('2d'),r=rnd(11);
- const dust=[...Array(80)].map(()=>({x:r()*1080,y:r()*1920,s:.7+r()*1.9,v:10+r()*26,a:.12+r()*.45}));
- function bg(t,cy,R,al){g.clearRect(0,0,1080,1920);let gr=g.createRadialGradient(540,cy,0,540,cy,1350);gr.addColorStop(0,'#14295a');gr.addColorStop(.42,'#0a1530');gr.addColorStop(1,'#04070d');g.fillStyle=gr;g.fillRect(0,0,1080,1920);
-  g.save();g.translate(540,cy);g.rotate(-.3);g.lineWidth=2;
+ const dust=[...Array(80)].map(()=>({x:r()*W,y:r()*H,s:.7+r()*1.9,v:10+r()*26,a:.12+r()*.45}));
+ const [PX,PY,PS]=LAY.p,GR=1350*Math.max(1,W/1080);   // the globe sits behind the product, wherever this shape puts it
+ function bg(t,cy,R,al){const gx=PX+540*PS;cy=PY+cy*PS;R*=PS;g.clearRect(0,0,W,H);let gr=g.createRadialGradient(gx,cy,0,gx,cy,GR);gr.addColorStop(0,'#14295a');gr.addColorStop(.42,'#0a1530');gr.addColorStop(1,'#04070d');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.save();g.translate(gx,cy);g.rotate(-.3);g.lineWidth=2;
   for(let i=0;i<12;i++){const th=i*Math.PI/12+t*.17,rx=Math.max(.5,Math.abs(Math.cos(th))*R);g.strokeStyle=`rgba(96,160,255,${al*(.13+.3*Math.abs(Math.sin(th)))})`;g.beginPath();g.ellipse(0,0,rx,R,0,0,7);g.stroke()}
   for(const la of[-60,-30,0,30,60]){const y=R*Math.sin(la*Math.PI/180),rr=R*Math.cos(la*Math.PI/180);g.strokeStyle=`rgba(96,160,255,${al*.15})`;g.beginPath();g.ellipse(0,y,rr,rr*.13,0,0,7);g.stroke()}
   g.shadowColor='rgba(120,180,255,.9)';g.shadowBlur=22;g.strokeStyle=`rgba(175,212,255,${al*.85})`;g.lineWidth=3;g.beginPath();g.moveTo(0,-R*1.1);g.lineTo(0,R*1.1);g.stroke();g.restore();
-  for(const d of dust){const y=((d.y-d.v*t)%1920+1920)%1920;g.fillStyle=`rgba(170,205,255,${d.a})`;g.beginPath();g.arc(d.x+Math.sin(t*.5+d.y)*10,y,d.s,0,7);g.fill()}
-  gr=g.createRadialGradient(540,1790,0,540,1790,760);gr.addColorStop(0,`rgba(70,130,255,${.26*al+.1})`);gr.addColorStop(1,'rgba(70,130,255,0)');g.save();g.scale(1,.42);g.translate(0,1790/.42-1790);g.fillStyle=gr;g.fillRect(0,0,1080,4600);g.restore()}
+  for(const d of dust){const y=((d.y-d.v*t)%H+H)%H;g.fillStyle=`rgba(170,205,255,${d.a})`;g.beginPath();g.arc(d.x+Math.sin(t*.5+d.y)*10,y,d.s,0,7);g.fill()}
+  const fy=H-130,fr=760*W/1080;gr=g.createRadialGradient(W/2,fy,0,W/2,fy,fr);gr.addColorStop(0,`rgba(70,130,255,${.26*al+.1})`);gr.addColorStop(1,'rgba(70,130,255,0)');g.save();g.scale(1,.42);g.translate(0,fy/.42-fy);g.fillStyle=gr;g.fillRect(0,0,W,H/.42+200);g.restore()}
  const P={web:hold(M.site(T),pr),crm:hold(M.crm(T),pr),hire:hold(M.hire(T),pr)};
  const th1=el(`<div class="a th" style="width:270px;height:338px"><span>Feed</span></div>`),th2=el(`<div class="a th" style="width:270px;height:270px"><span>Square</span></div>`);[th1,th2].forEach(e=>{theme(e,T);pr.appendChild(e)});
  const lab=el(`<div class="a lab">Reels</div>`);pr.appendChild(lab);
