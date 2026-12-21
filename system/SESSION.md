@@ -4428,3 +4428,8 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Told him what it would change (photo-real footage behind the products; words, screens, ending, voice and song stay code) and what it would not. Nothing spent; waiting for his word.
 - Otis answered the price check: "No Higgsfield". The products ad background stays code-drawn; do not offer Higgsfield for it again. Still waiting for his pick of background 1, 2 or 3.
 
+### 21 Dec 2026: the other two product ads pulled up again
+- Otis: "Okay, I'm content with this one. You had made 3 of them. This is one out of the 3 before. Pull up the other 2 ads from earlier." Read as: he is content with The lineup, and wants to see the two designs he did not pick (`day` "A day in your business", `first` "Know the price first").
+- Both shown on https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ as they stand (quote wording, 9x16, voice and effects, cover baked, their own endings, no song, no other shapes). Files checked: 34.1 s and 31.8 s, about -16 LUFS. Nothing rebuilt.
+- Not clear from his words which of the three new backgrounds "this one" is: asked him (1 City lights, 2 Light ribbons, 3 Spotlight). The final lineup build waits for that answer.
+
