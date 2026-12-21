@@ -66,6 +66,21 @@ inside the mixing graph; it hands on 192 kHz sound and the mix dropped the song'
 - Rule for every ad: never `loudnorm` inside a mix graph (or put `aresample=48000` straight after it), and read the
   last seconds of the finished file by meter before showing it. A loudness number for the whole file does not show a cut.
 
+**21 Dec, a new background is being chosen.** Otis approved the fade ("Okay, the sound fade is good.") and then:
+"Let's move to the background with the globe, with the line, meridian line going through it. Let's go in a totally new
+direction and come up with a different background that fits the ad."
+- `bg.js` holds the lineup's backgrounds; `ad.html#...&bg=globe|ribbon|street|stage` and `BG=<name> node render.cjs ...`
+  pick one (globe, the first one, stays the default until he chooses). All drawn in code: free, no Higgsfield.
+  - `street` "City lights": a main street at dusk drawn sharp on a hidden canvas, then blurred onto the ad with lens
+    discs on top, so it reads as an out-of-focus night photo; windows and shop fronts come on with each product.
+  - `ribbon` "Light ribbons": silk bands in the mark's blue and violet, a soft glow under each.
+  - `stage` "Spotlight": beams from above meeting on the product, a glossy floor with a horizon line.
+- Shown to him as the full 9x16 ad with opening A, glass ending, cover and song 1, three videos on the review page.
+  Checked in stills in 16x9 too (all three hold; on `street` the light band runs behind the list and caption in the wide
+  shape: dim it there before the final build). A sharp flat skyline looked like clip art; the blur is what fixed it.
+- `stage` renders slowly (about 1 to 3 frames a second) because of the canvas blur on the beams.
+- Waiting for his pick. Then: that background in four shapes and both openings, new covers, song, page.
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every

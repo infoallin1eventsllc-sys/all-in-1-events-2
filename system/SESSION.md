@@ -4415,3 +4415,9 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Claude cannot hear audio: the fade is set and checked by meter; his listen is the sound check.
 - Not checked: older ads built with a similar loudness-then-fade chain (`street-market-ad/build.sh`, `digital-card-ad/src/build2.sh` and `build3.sh`). Measure their last seconds before any of them is reused.
 
+### 21 Dec 2026: products ad, the fade approved and three new backgrounds to choose from
+- Otis: "Okay, the sound fade is good." Then: "Let's go in a totally new direction and come up with a different background that fits the ad." (the globe with the meridian line goes).
+- Built three in code (`meridian-products-ad/bg.js`): City lights (out-of-focus main street at night, lights come on per product), Light ribbons (the mark's blue and violet), Spotlight (showroom beams and a glossy floor). Each shown as the full tall ad on https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ . Claude's pick: City lights. Free, no Higgsfield. Not posted.
+- The eight finished globe files were taken off the page (still in the session scratch folder only). After his pick: four shapes and two openings on the new background.
+- Still waiting: his yes or no on deploying the quote-aware `intake` / `notify-owner` functions.
+
