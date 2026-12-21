@@ -1,0 +1,88 @@
+# Meridian products ad: three versions for Otis to choose from (21 Dec 2026)
+
+Otis: "I want to create an ad for Meridian Interface, offering all Meridian Interface products to customers with its own
+custom background, voice, and what the product can do for a business... We can do like 3 different markups and see which
+one I like and prefer to use to market to clients." He uploaded the New Year's lit-list ad as an example ("but we can go
+in a different direction"), then named the products: "add the API hiring portal in the agent CRM dashboard as product for
+the ad. Websites. Virtual business cards. And ads."
+
+**Status: three 9:16 mock-ups built, shown to him, nothing posted. He picks one; then the other three shapes, the second
+opening, and a song are built for that one.**
+
+## The five products, in every version
+Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
+from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every
+shape; the card plays your ad, one tap to call or book; agents draft, a person approves; every applicant, every step).
+"Free samples" is the offer in every ending. The free samples are the website, the ad and the card; the CRM and the
+hiring portal are working demos on the site, so version 3 stamps those two "Live demo", not "Free sample".
+
+## The three versions (`ad.html#v=...`)
+| `v` | Name | Background | How the products are shown | Sample business | Ending |
+|---|---|---|---|---|---|
+| `lineup` | The lineup | Dark studio, a globe of turning meridian lines, drifting dust | A lit list with a 1/5 counter (the format of his example), one product at a time, all five together at the end | Remodeler (kitchen photo) | `premiere` red carpet |
+| `day` | A day in your business | A sky that moves from sunrise to night, the sun crossing an arc that keeps a dot for each hour | Five moments: 8 AM a customer searches, noon they scroll, 3 PM you meet one, 6 PM leads come in, 9 PM applications arrive | Bakery (pastry photo) | `daylight` |
+| `first` | See it first | A printed poster: cream paper, halftone dots, huge condensed type | One giant word per product, the mock-up on a black block, a red stamp ("Free sample" / "Live demo") slammed on each | Landscaper (garden photo) | `swarm` |
+
+Every mock-up is drawn in code for a made-up business called "Your Business" (number 555-0142). No Higgsfield, no AI
+pictures. Each version uses one accent: blue (lineup), sun gold (day), stamp red (first).
+
+## Ad research (playbook 12c, 0 credits charged)
+Meta Ad Library, "website design for small business" and "digital business card", US. Longest runners: an owner's
+story of a business changing (Anthony's Lawn Care, 745 days, video); a free strategy session offer (MSW Interactive
+Designs, 718 days); a studio opening with a question to the owner and listing what it builds (Divine Flow Digital, 471
+days); one product shown working in the hand (Dot.cards, 434 days, video); "Everything your business needs. One trusted
+printer" (Rainbow Printing, 174 days). Ideas taken, never their footage or words: list everything from one studio
+(lineup), tell a business's day (day), lead with the free offer (first).
+
+## Voice (Sarah, ElevenLabs voice id EXAVITQu4vr4xnSDxMaL, model eleven_multilingual_v2, one take each)
+22 lines, about 1,070 credits (about 11 cents). Files in `vo/`. `l_card.mp3` is her earlier line from the event ad.
+- Lineup: "Running a business? Here's everything it needs to get found." / "A website, with your number on every
+  screen." / "Video ads, sized for every feed." / "A live digital card. Your ad plays right on it." / "An Agent CRM.
+  Agents do the busywork. You approve." / "And a hiring portal, for every applicant, every step." / "One studio.
+  Everywhere your customers are."
+- Day: "What if your business kept working while you're busy?" / "Eight A.M. A customer searches. Your website
+  answers." / "Noon. They scroll. Your video ad stops them." / "Three P.M. You meet a customer. Your live card plays
+  your ad." / "Six P.M. Leads come in. Your Agent CRM drafts the follow-ups. You approve." / "Nine P.M. Your hiring
+  portal tracks every applicant." / "All day. One studio."
+- First: "See it built for your business, before you pay." / "Your website, built from your own photos." / "Your
+  video ad, ready for every app." / "Your live card. One tap to call or book." / "Your Agent CRM. It drafts the
+  follow-ups. You approve." / "Your hiring portal. Every applicant on one board." / "Free samples first. Then you decide."
+- Close, all three: "Meridian Interface. Get your free samples at meridianinterface.com." (`brand.mp3`)
+- Second openings (playbook 12d). Recorded: lineup "Five tools. One studio. All built around your business."
+  (`l_hook_b.mp3`). Not recorded yet (the free plan's per-minute limit): day "Your customers look for you all day. Be
+  there every time.", first "What if you could see your new website before you paid for it?". `hook=b` shows the words.
+
+## Sound
+`mix.py`: voice + light effects, no music. The retired default score is not used. The song is his pick once he has
+chosen a version (licensed, Adobe Stock free collection, two or three options to hear first).
+
+## Photos (Adobe Stock, free licence)
+Kitchen 181666488, pastries 561825227, backyard garden 299202721, in `img/`. No people in any of them.
+
+## Build (9:16 only so far; the other shapes need their own layout)
+```
+FR=<frames root>; SFX=<effects folder: the kit's sfx plus crowd.wav, firework.wav, shutter.wav for the red carpet>
+node render.cjs lineup 9x16 $FR/fr-lineup-9x16 all a          # also day, first; writes tl.json and cues.json
+MARK=aurora node ../product-ads/ending/render.cjs ENDSITE premiere 9x16 $FR/end-premiere-lineup-9x16 all products
+node ../product-ads/ending/render.cjs ENDSITE daylight 9x16 $FR/end-daylight-day-9x16 all products
+MARK=aurora node ../product-ads/ending/render.cjs ENDSITE swarm 9x16 $FR/end-swarm-first-9x16 all products
+END=7.4 python3 mix.py vo $FR/fr-lineup-9x16/tl.json $FR/fr-lineup-9x16/cues.json $FR/end-premiere-lineup-9x16/cues.json $SFX lineup.wav
+CUT=<tl.cut> END=7.4 FMTS=9x16 MAXRATE=2500k ../product-ads/crm/build.sh $FR lineup lineup.wav premiere OUT
+node ../../../.claude/skills/meridian-social-video/scripts/cover.cjs OUT/<video>.mp4 --at S --headline "A|B" --plate top --bake
+```
+Endings: `premiere` END=7.4, `daylight` END=5.8 (BRAND_AT=0.55), `swarm` END=6.6. `ending.html` has a new preset
+`products` ("Free Samples", "Websites, video ads and live digital cards. / Plus an Agent CRM and a hiring portal.").
+`render.cjs <v> <fmt> <out> auto` writes two stills per scene for a quick check.
+
+## Review page and covers
+- Page with the three videos: https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ (private to Otis).
+- Built: lineup 34.0 s, day 34.1 s, first 30.8 s (each with its cover held for the first half second), 1080 x 1920,
+  H.264 High 4.1, 30 fps, AAC, about -15.9 LUFS. Stills of every scene and a strip of each finished file were looked at.
+- Covers in `cover/` (`cover.cjs --bake --maxrate 2500k`): lineup "Five tools. / One studio." (`--at 25.2 --plate top
+  --edge 745`), day "Your business, / all day" (`--at 5.7`), first "See it / first" (`--at 5.3 --plate top --edge 790`).
+- The videos themselves are not in git (size); they are on the page. Rebuild with the commands above.
+
+## Open
+- His pick of the three (or a mix: the look of one with the words of another).
+- For the pick: 4:5, 1:1 and 16:9 layouts, the second opening, a song, captions for each platform, then posting on his
+  word and only on the account he names.
