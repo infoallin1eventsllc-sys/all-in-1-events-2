@@ -106,6 +106,12 @@ ad was silent for almost 3 s; and the whole sound track sat 0.25 s early, becaus
   2 Inspirational Cinematic 449240551, 3 Happy Bright Morning Loop 513024730. Waiting for his pick.
 - **The lineup files made before this carry the same 0.25 s early sound.** Remix with the fixed `mix.py` in the final build.
 
+**21 Dec, "Know the price first" (`first`) brought back.** Otis: "Okay, I like that one too. Pull up the last one from
+earlier." Read as: the day ad is liked, show the third ad. Same picture; sound remixed with the fixed `mix.py`:
+`BRAND=brand_calm END=6.6 BRAND_AT=2.0`, swarm ending, voice ends 1.8 s before the picture.
+- Three songs shown (free Adobe Stock): 1 Stomp Central (instrumental) 2244550503, 2 Get into the groove 526744338,
+  3 Fashion Hip Hop Beat Lifestyle Music 519160439. Waiting for his pick.
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every

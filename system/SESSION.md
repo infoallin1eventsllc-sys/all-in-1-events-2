@@ -4442,3 +4442,6 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Otis: "The voiceover at the end ends abruptly and this ends weird. It needs to be readjusted to end smoothly before the video ends." Last line re-recorded calmer and moved later; sound no longer stops 3 s early; a 0.25 s sync fault in `mix.py` fixed (it also affects the lineup files: remix in the final build).
 - Three song versions on https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ . Not posted. Waiting: song 1, 2 or 3; the lineup background 1, 2 or 3; yes or no on the quote form's confirmation email.
 
+### 21 Dec 2026: "Know the price first" shown again
+- Otis: "Okay, I like that one too. Pull up the last one from earlier." The third products ad is on top of https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ with its ending and timing fixed and three songs. Not posted.
+- Waiting: its song (1, 2 or 3); the day ad's song (song 1 unless he says otherwise, told to him); the lineup background 1, 2 or 3; yes or no on the quote form's confirmation email.
