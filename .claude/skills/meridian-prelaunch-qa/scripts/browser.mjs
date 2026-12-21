@@ -122,19 +122,20 @@ if (ONLY !== 'demos') {
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     if (await p.locator('[role=dialog][aria-label="Search the studio"]').count()) FAIL(`${here}: search does not close on Escape`);
     let posted = false; await p.route('**/functions/v1/intake*', r => { if (r.request().method() === 'POST') posted = true; r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }); });
-    // Since Dec 2026 the footer's main button is "Get free samples" (a form on its own page, no dialog).
-    const samplesBtn = p.locator('footer button').filter({ hasText: /^Get free samples$/i });
+    // Since Dec 2026 the footer's main button opens a form on its own page, no dialog:
+    // "Get free samples" until 21 Dec 2026, "Get a quote" after (Otis: "Call now and get a quote").
+    const samplesBtn = p.locator('footer button').filter({ hasText: /^(Get free samples|Get a quote)$/i });
     if (await samplesBtn.count()) {
       await samplesBtn.last().click(); await p.waitForTimeout(600);
       const form = p.locator('main form').first();
-      if (!(await form.count())) FAIL(`${here}: free samples form does not open`);
+      if (!(await form.count())) FAIL(`${here}: the quote form does not open`);
       else {
         await form.locator('button[type=submit]').first().click(); await p.waitForTimeout(300);
-        if (posted) FAIL(`${here}: an EMPTY samples request was sent`);
+        if (posted) FAIL(`${here}: an EMPTY quote request was sent`);
         for (const inp of await form.locator('input:visible:not([type=checkbox]):not([type=radio]):not([type=date]):not([tabindex="-1"])').all()) { const t = await inp.getAttribute('type'); await inp.fill(t === 'email' ? 'qa@example.com' : t === 'tel' ? '2815550100' : t === 'url' ? 'https://example.com' : 'QA Visitor'); }
         for (const ta of await form.locator('textarea:visible').all()) await ta.fill('QA test');
         await form.locator('button[type=submit]').first().click(); await p.waitForTimeout(1500);
-        if (!posted) FAIL(`${here}: a filled samples request was not sent to the server`);
+        if (!posted) FAIL(`${here}: a filled quote request was not sent to the server`);
       }
     } else await p.locator('footer button').filter({ hasText: /Book Appointment/i }).last().click(); await p.waitForTimeout(500);
     const dlg = p.locator('[role=dialog][aria-label="Book an appointment"]');
