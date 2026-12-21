@@ -96,6 +96,16 @@ CUT=27.8 END=5.8 FMTS=9x16 MAXRATE=3400k ../product-ads/crm/build.sh $FR day day
 Shown to him in 9x16 with voice and effects, no song yet. After his yes: song options, then the other shapes (day is
 only laid out for 9x16; the wide shape needs landscape versions of the skies).
 
+**21 Dec, the day ad's ending fixed.** Otis: "The voiceover at the end ends abruptly and this ends weird. It needs to be
+readjusted to end smoothly before the video ends." Measured: the last line was rushed (2.3 s for nine words) and then the
+ad was silent for almost 3 s; and the whole sound track sat 0.25 s early, because the mix began at the first word.
+- `mix.py`: a silent bed as long as the ad goes in first (every line now lands within 0.01 s of its plan).
+- `vo/brand_calm.mp3`: the last line read slower (2.9 s, Sarah, 98 ElevenLabs credits for two takes). `BRAND=brand_calm`.
+- Day ad: `BRAND=brand_calm END=5.8 BRAND_AT=1.3`; the voice ends 1.7 s before the picture and the song fades over that.
+- Three songs shown (free Adobe Stock): 1 Inspiring Motivational Delicate Background 462871480 (from 3 s in),
+  2 Inspirational Cinematic 449240551, 3 Happy Bright Morning Loop 513024730. Waiting for his pick.
+- **The lineup files made before this carry the same 0.25 s early sound.** Remix with the fixed `mix.py` in the final build.
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every

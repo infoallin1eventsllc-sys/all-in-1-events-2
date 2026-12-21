@@ -4438,3 +4438,7 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Eight sky time-lapse clips licensed free, seven used (ids in `meridian-products-ad/README.md`). New version: `ad.html#v=day&sky=film`, 34.1 s, 9x16, -15.9 LUFS, cover baked, same voice, words and daylight ending. Also fixed "applicant." alone on a line. Shown beside the old version on https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ . Not posted.
 - Waiting for him: is this the sky he wants (then song options, then the other shapes); which lineup background (1, 2 or 3); yes or no on the quote form's confirmation email.
 
+### 21 Dec 2026: day ad ending fixed, three songs to choose from
+- Otis: "The voiceover at the end ends abruptly and this ends weird. It needs to be readjusted to end smoothly before the video ends." Last line re-recorded calmer and moved later; sound no longer stops 3 s early; a 0.25 s sync fault in `mix.py` fixed (it also affects the lineup files: remix in the final build).
+- Three song versions on https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ . Not posted. Waiting: song 1, 2 or 3; the lineup background 1, 2 or 3; yes or no on the quote form's confirmation email.
+
