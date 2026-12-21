@@ -14,6 +14,18 @@ change that to get a quote at Meridian interface, not free samples... Call now a
 need to change it on the website first, then the ads." The website went live first; then these ads were rebuilt. No ad
 says "free samples" any more.
 
+**21 Dec, his pick: version 1, The lineup, with the glass ending.** Otis: "The lineup is number one. That ending, I want
+to change it. to glass agent ending. Logo flat on the ad." Built: lineup body (cut 26.1) + `glass` ending, preset
+`products`, `MARK=aurora`, `END=5.8 BRAND_AT=1.7` (Sarah's line lands as "Get a Quote" and the button appear), 32.4 s
+with its cover, -15.7 LUFS. The red carpet (`premiere`) is no longer this ad's ending. Versions 2 and 3 are not being
+taken further. On the review page; waiting for his yes on the ending. Then: song options to hear, 4:5 / 1:1 / 16:9,
+the second opening, captions. Nothing posted.
+```
+MARK=aurora node ../product-ads/ending/render.cjs ENDSITE glass 9x16 $FR/end-glass-lineup-9x16 all products
+END=5.8 BRAND_AT=1.7 python3 mix.py vo $FR/fr-lineup-9x16/tl.json $FR/fr-lineup-9x16/cues.json $FR/end-glass-lineup-9x16/cues.json $SFX lineup-glass.wav
+CUT=26.1 END=5.8 FMTS=9x16 MAXRATE=2500k ../product-ads/crm/build.sh $FR lineup lineup-glass.wav glass OUT
+```
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every
