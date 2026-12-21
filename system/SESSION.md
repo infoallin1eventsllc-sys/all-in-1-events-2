@@ -4409,3 +4409,9 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - New in the repo: `LAY` per-shape layout in `meridian-products-ad/ad.html`, `render.cjs` takes all four shapes for the lineup, `addmusic.sh` (song under a finished file, glide-out, fixed gain to -16 LUFS).
 - Waiting for Otis: which accounts and when (name each account back first); and still his yes or no on deploying the quote-aware `intake` / `notify-owner` functions.
 
+### 21 Dec 2026: the products ad's song now fades out
+- Otis: "At the end of the video, the song ends abruptly. It needs to fade out smoothly." It was a real fault: the song was cut dead 2 s before the end by the mixing step (`loudnorm` inside the mix graph), on all eight files.
+- Fixed in `meridian-products-ad/addmusic.sh` (plain gain, a 4 dB lift as the voice ends, one raised-cosine fade to the last frame, and a built-in check of the last 3 s). All eight files rebuilt and replaced on https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ . Picture unchanged. Not posted; he answered "Not yet" to posting.
+- Claude cannot hear audio: the fade is set and checked by meter; his listen is the sound check.
+- Not checked: older ads built with a similar loudness-then-fade chain (`street-market-ad/build.sh`, `digital-card-ad/src/build2.sh` and `build3.sh`). Measure their last seconds before any of them is reused.
+

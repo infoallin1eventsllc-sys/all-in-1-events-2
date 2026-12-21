@@ -54,6 +54,18 @@ node cover.cjs OUT/<file>.mp4 --at 25.33 --headline "Five tools.|One studio." --
 Open: which accounts and when (name each account back to him first; TikTok sign-in and LinkedIn are not confirmed as
 Meridian's). Hook A's headline still breaks "Running a / business?" (one word on the last line); left as he approved it.
 
+**21 Dec, the song's exit fixed.** Otis, after watching the finished files: "At the end of the video, the song ends
+abruptly. It needs to fade out smoothly." Measured: the song was cut to silence at 30.4 s, two seconds before the
+picture ends, on every file (and on the three song options he had picked from). Cause: `addmusic.sh` ran `loudnorm`
+inside the mixing graph; it hands on 192 kHz sound and the mix dropped the song's tail with no error.
+- Now: the song's level is measured first and set with a plain gain. As Sarah's last word lands the song comes up 4 dB,
+  then one raised-cosine fade runs from just before her voice ends to 0.15 s before the last frame.
+- `addmusic.sh` now measures the last 3 s of every file it writes and stops with "MUSIC EXIT FAIL" on a cut.
+- All eight files rebuilt (picture streams identical, -16.1 LUFS, true peak -1.5 / -1.8 dBTP). Level every quarter
+  second over the last 3 s of opening A: -17 -18 -20 -22 -26 -24 -26 -28 -36 -40 -53 -77.
+- Rule for every ad: never `loudnorm` inside a mix graph (or put `aresample=48000` straight after it), and read the
+  last seconds of the finished file by meter before showing it. A loudness number for the whole file does not show a cut.
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every
