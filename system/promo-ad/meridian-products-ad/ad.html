@@ -6,7 +6,7 @@
 /* v=day &sky=film puts licensed time-lapse skies behind it (skyframes.sh; render.cjs with SKY=<frames folder>). */
 /* &trade=home|salon|auto|remodel|cafe|garden: whose business the mock-ups show (default: remodel, cafe, garden). */
 /* v=first &look=ink|paper|shops|wall puts licensed footage behind the poster. */
-/* &bg=globe|ribbon|street|stage|show|rooms picks the lineup's background (bg.js); globe is the first one, with the meridian line. */
+/* &bg=globe|ribbon|street|stage|show|rooms|coast picks the lineup's background (bg.js); globe is the first one, with the meridian line. */
 .grp{left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
 /* ---------- v=lineup: a dark studio with turning meridian lines, the five products as a lit list ---------- */
 .v1{background:#05080f;color:#fff}
@@ -32,6 +32,9 @@
 .rooms{background:#cfc9c0}.rooms #hk{top:286px}.rooms #hk h1{font-size:101px;white-space:nowrap}.rooms #hk p{margin-top:24px;font-size:58px;color:#fff;text-wrap:balance}.rooms #hk{text-shadow:0 2px 26px rgba(12,10,8,.55),0 1px 3px rgba(12,10,8,.4)}.rooms #hk b.k{color:#ffc27a}
 .rooms #lp{background:rgba(255,255,255,.95);color:#1c1a17;box-shadow:0 26px 60px rgba(30,22,12,.34)}.rooms #lp .cap{color:#6a635a}.rooms .li u{color:#fff}
 .rooms #lc{top:622px}.rooms #lc span{display:inline-block;background:rgba(255,255,255,.95);color:#1c1a17;border-radius:24px;padding:11px 30px 13px;font-size:44px;font-weight:600;box-shadow:0 16px 36px rgba(30,22,12,.26)}.rooms #lc b.k{color:#ad5a12}
+/* &bg=coast: California from inside a cliff home (coastframes.sh, SKY=<frames>). The rooms look with a classic serif and one bronze accent */
+.coast #hk{top:252px}.coast .hero h2{text-wrap:balance}.coast #hk h1{font:400 124px/1 C;letter-spacing:-.02em}.coast #hk p{font:400 72px/1.06 C;letter-spacing:-.005em;margin-top:22px}.coast #hk b.k{font-weight:400;color:#ffdf9f}
+.coast #lp .cn{font:400 196px/1 C;top:26px;left:50px;font-variant-numeric:lining-nums}.coast #lp .cn i{font-size:80px}.coast #lc span{font:400 54px/1.1 C;padding:8px 26px 14px;letter-spacing:-.018em;white-space:nowrap}.coast #lc b.k{font-weight:400;color:#80602b}
 /* &bg=show: the light show. The panel is darker and the words carry a shade, so the moving lights never fight them */
 .show #lp{background:linear-gradient(180deg,rgba(14,16,40,.80),rgba(14,16,40,.70));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.26),0 30px 60px rgba(0,0,0,.45)}
 .show #hk,.show #lc{text-shadow:0 2px 24px rgba(4,5,16,.75),0 1px 3px rgba(4,5,16,.5)}.show #hk b.k{color:#ff8ccb}.show #hk p{color:#fff;text-wrap:balance}
@@ -115,7 +118,7 @@ const wordsOf=s=>s.split(' ').map(w=>w==='|'?'<br>':`<span>${w}</span>`).join(''
 
 /* =========================== 1. LINEUP =========================== */
 function buildLineup(){
- const T=TRADE[Q.get('trade')]||TRADE.remodel,SHOW=Q.get('bg')==='show',ROOMS=Q.get('bg')==='rooms',ACC0=ROOMS?'#ad5a12':'#5b9bff',INKC=ROOMS?'#1c1a17':'#fff';TL=timeline('l',3.1,3.3);S.className='v1'+(SHOW?' show':ROOMS?' rooms':'');
+ const COAST=Q.get('bg')==='coast',T=TRADE[Q.get('trade')]||(COAST?TRADE.coast:TRADE.remodel),SHOW=Q.get('bg')==='show',ROOMS=COAST||Q.get('bg')==='rooms',ACC0=COAST?'#80602b':ROOMS?'#ad5a12':'#5b9bff',INKC=ROOMS?'#1c1a17':'#fff';TL=timeline('l',3.1,3.3);S.className='v1'+(SHOW?' show':ROOMS?' rooms'+(COAST?' coast':''):'');
  const HK=HOOK==='b'?['Five tools. | One studio.','All built around <b class="k">your business</b>.']:['Running a business?','Here&rsquo;s everything it needs to <b class="k">get found</b>.'];
  const CAP={web:'Your <b class="k">number</b> on every screen.',ad:'Sized for <b class="k">every feed</b>.',card:'Your <b class="k">ad plays</b> right on it.',crm:'Agents do the busywork. <b class="k">You approve.</b>',hire:'<b class="k">Every applicant</b>, every step.',all:'One studio. <b class="k">Everywhere</b> your customers are.'};
  // Each shape has its own layout: the opening words (h), the list panel with its caption (t) and the product mock-ups (p)

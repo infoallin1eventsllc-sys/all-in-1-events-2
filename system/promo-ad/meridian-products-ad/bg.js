@@ -1,10 +1,47 @@
-/* Backgrounds for the lineup ad: ad.html#v=lineup&bg=globe|ribbon|street|stage|show|rooms
+/* Backgrounds for the lineup ad: ad.html#v=lineup&bg=globe|ribbon|street|stage|show|rooms|coast
    Otis, 21 Dec 2026, about the globe with the meridian line: "Let's go in a totally new direction and come up with a
    different background that fits the ad." Three new ones, all drawn in code (free), none with a globe or a meridian line.
    Each maker gets the canvas context g and o = {W,H, gx (product centre x), cy0 (product centre y at rest), PS (product
    scale), rnd} and returns draw(t, s), s = {cy (product centre y now), al (0.5 calm .. 1 opening), cur (-1 opening,
    0..4 product, 5 all five), since (seconds since this product or the all-five scene began), hook (1..0)}. */
 const BGS={
+/* California coast, from inside a cliff home (Otis, 22 Dec: "coastline California homes, multi-million-dollar homes ... generational
+   wealth ... The Golden Gate Bridge, the Pacific coastline, and homes. Looking from a home on a cliff can see the ocean ... northern,
+   southern, and central"). A walnut ceiling with a warm light line, a wall of glass, a polished stone floor that mirrors the view.
+   A glass panel glides across and the next stretch of coast is outside. Licensed footage, coastframes.sh. */
+coast(g,o){const {W,H,rnd}=o,L={},D=1.05,CY=196,FY=1652,VY=930,cl=x=>Math.max(0,Math.min(1,x)),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+ const R=[['hook',0],...['web','ad','card','crm','hire','all'].map(i=>[i,TL[i]-.42])],mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
+ const im=async(id,t0,t)=>{const n=Math.max(1,Math.floor((t-t0)*30+1e-6)+1),u=`sky/${id}/${String(n).padStart(4,'0')}.jpg`;if(L[id]?.u===u)return L[id].i;const i=new Image;i.src=u;await i.decode();L[id]={u,i};return i};
+ const [vc,v]=mk(W,H),[sc,s]=mk(90,44),r=rnd(5);
+ // ceiling: walnut boards running to the same far point as the floor joints
+ const [cc,c]=mk(W,CY);{const px=(x,y)=>W/2+(x-W/2)*(VY-y)/(VY-CY);const bw=66;for(let x=-8*bw;x<W+8*bw;x+=bw){const k=r(),b=[52+k*20,34+k*13,22+k*8];c.fillStyle=`rgb(${b.map(Math.round)})`;c.beginPath();c.moveTo(px(x,0),0);c.lineTo(px(x+bw,0),0);c.lineTo(x+bw,CY);c.lineTo(x,CY);c.fill();
+   for(let i=0;i<7;i++){const u=x+r()*bw;c.strokeStyle=`rgba(${r()>.5?'120,84,54':'18,10,6'},${.1+r()*.16})`;c.lineWidth=.8+r();c.beginPath();c.moveTo(px(u,0),0);c.lineTo(u+(r()-.5)*4,CY);c.stroke()}
+   c.strokeStyle='rgba(8,4,2,.75)';c.lineWidth=3;c.beginPath();c.moveTo(px(x,0),0);c.lineTo(x,CY);c.stroke()}
+  let q=c.createLinearGradient(0,0,0,CY);q.addColorStop(0,'rgba(6,3,1,.62)');q.addColorStop(.6,'rgba(20,10,4,.15)');q.addColorStop(1,'rgba(255,190,110,.34)');c.fillStyle=q;c.fillRect(0,0,W,CY);
+  for(const x of[-.02,.34,.66,1.02]){const X=W/2+(x-.5)*W*1.08,Y=92;q=c.createRadialGradient(X,Y,0,X,Y,120);q.addColorStop(0,'rgba(255,214,150,.5)');q.addColorStop(1,'rgba(255,190,110,0)');c.fillStyle=q;c.fillRect(X-120,0,240,CY);c.fillStyle='#fff3da';c.beginPath();c.ellipse(X,Y,17,6,0,0,7);c.fill()}}
+ // floor joints, drawn over the reflection
+ const [fc,f]=mk(W,H-FY);{const px=(x,y)=>W/2+(x-W/2)*(y+FY-VY)/(FY-VY);f.strokeStyle='rgba(60,50,40,.34)';f.lineWidth=2;for(let x=-540;x<=W+540;x+=270){f.beginPath();f.moveTo(x,0);f.lineTo(px(x,H-FY),H-FY);f.stroke()}for(const y of[52,140]){f.beginPath();f.moveTo(0,y);f.lineTo(W,y);f.stroke()}
+  for(let i=0;i<26;i++){f.strokeStyle=`rgba(120,98,70,${.05+r()*.1})`;f.lineWidth=1+r()*2;let x=r()*W,y=r()*(H-FY);f.beginPath();f.moveTo(x,y);for(let j=0;j<5;j++){x+=(r()-.3)*90;y+=(r()-.5)*36;f.lineTo(x,y)}f.stroke()}}
+ const put=(i,p,dx,dy=0)=>{const k=1.1+.05*p;v.drawImage(i,W/2-W*k/2+dx,H*.5-H*k*.5+dy,W*k,H*k)};
+ const bar=(x,w)=>{const q=g.createLinearGradient(x,0,x+w,0);q.addColorStop(0,'#0c0b0a');q.addColorStop(.28,'#4a443c');q.addColorStop(.45,'#1d1a17');q.addColorStop(1,'#080706');g.fillStyle=q;g.fillRect(x,CY,w,FY-CY)};
+ return async(t,q)=>{let i=0;while(i<R.length-1&&t>=R[i+1][1])i++;const [id,t0]=R[i],nx=R[i+1]?.[1]??TL.cut+.5,A=await im(id,t0,t),age=t-t0,mv=i>0&&age<D,k=mv?io(age/D):1,x=W*(1-k)*1.06-W*.03;
+  put(A,cl(age/(nx-t0+D)),mv?46*(1-k):0,id==='hook'?90:0);
+  if(mv){const [pi,p0]=R[i-1],B=await im(pi,p0,t);v.save();v.beginPath();v.rect(0,0,Math.max(0,x),H);v.clip();put(B,1,-46*k,pi==='hook'?90:0);v.restore()}
+  g.drawImage(vc,0,0);
+  // the moving panel: a soft sheen on the new glass, a dark bronze stile, its shadow
+  if(mv){let e=g.createLinearGradient(x,0,x+520,0);e.addColorStop(0,'rgba(255,250,238,.26)');e.addColorStop(1,'rgba(255,250,238,0)');g.fillStyle=e;g.fillRect(x,CY,520,FY-CY);e=g.createLinearGradient(x-70,0,x,0);e.addColorStop(0,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(0,0,0,.4)');g.fillStyle=e;g.fillRect(x-70,CY,70,FY-CY);bar(x-15,30)}
+  bar(-6,22);bar(W-16,22);
+  // sky glare at the top of the glass, and a light shade so the words and the product stand off the view
+  let e=g.createLinearGradient(0,CY,0,1000);e.addColorStop(0,`rgba(${q.hook>.02?'38,14,34':'12,10,14'},${.38*q.hook+.02})`);e.addColorStop(.6,`rgba(38,14,34,${.28*q.hook})`);e.addColorStop(1,'rgba(12,10,14,0)');g.fillStyle=e;g.fillRect(0,CY,W,1000-CY);
+  // floor: pale stone, the view mirrored in it
+  s.save();s.translate(0,44);s.scale(1,-1);s.drawImage(vc,0,FY-(H-FY)*2.3,W,(H-FY)*2.3,0,0,90,44);s.restore();
+  if(mv){s.fillStyle='rgba(16,14,12,.8)';s.fillRect(x/12-1.3,0,2.6,44)}
+  g.fillStyle='#d9d0c2';g.fillRect(0,FY,W,H-FY);g.save();g.globalAlpha=.62;g.imageSmoothingQuality='high';g.drawImage(sc,0,FY,W,H-FY);g.restore();g.drawImage(fc,0,FY);
+  e=g.createLinearGradient(0,FY,0,H);e.addColorStop(0,'rgba(255,246,228,.3)');e.addColorStop(.4,'rgba(255,240,215,.05)');e.addColorStop(1,'rgba(24,17,10,.5)');g.fillStyle=e;g.fillRect(0,FY,W,H-FY);
+  e=g.createLinearGradient(0,FY-16,0,FY+8);e.addColorStop(0,'#37322b');e.addColorStop(.5,'#12100e');e.addColorStop(1,'#050403');g.fillStyle=e;g.fillRect(0,FY-14,W,20);
+  // ceiling and its line of warm light
+  g.drawImage(cc,0,0);g.fillStyle='#0f0c09';g.fillRect(0,CY-4,W,16);g.save();g.shadowColor='rgba(255,196,110,.95)';g.shadowBlur=30;g.fillStyle='#ffe3b0';g.fillRect(0,CY-9,W,5);g.restore();
+ }},
 /* Home showcase, for remodelers and builders (Otis, 22 Dec: "Remodelers and builders are all about showcasing their product.
    Let's make it feel more like a showcase experience."). A remodel under way is wiped by a before and after slider into the
    finished kitchen; after that every product opens a new finished room, like double doors. Licensed footage, roomframes.sh. */

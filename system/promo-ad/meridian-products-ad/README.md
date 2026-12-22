@@ -195,6 +195,17 @@ Build: `roomframes.sh CLIPS SKY`, `BG=rooms SKY=SKY PART=i/4 node render.cjs lin
 `glass`, `CUT=26.1 END=5.8 MAXRATE=5200k`, cover as ad 11, sound copied unchanged from the old ad 10. Rule: when an ad is
 "best for" one trade, its background shows that trade's own world.
 
+**22 Dec, ad 9 becomes the California coast.** Otis: "coastline California homes, multi-million-dollar homes ... make it
+look really wealthy, generational wealth ... The Golden Gate Bridge, the Pacific coastline, and homes. Looking from a home
+on a cliff can see the ocean ... northern, southern, and central coastline homes." `BG=coast` replaces the city lights: you
+stand in a cliff home (walnut ceiling, wall of glass, stone floor that mirrors the view, drawn in code) and a glass panel
+glides to the next stretch of coast: Golden Gate, Big Sur, Malibu homes, Monterey, Palos Verdes villas, La Jolla, then an
+infinity pool over the ocean (Otis did not ask for the pool; its place is not named in the clip, so never call it California).
+Clips and ids in `coastframes.sh`, all 4K, free. Serif: Cormorant Garamond (OFL). The mock-ups show a made-up luxury real
+estate business (`TRADE.coast`, photo `img/coast.jpg`, Unsplash, Rosemary Media). No place names on screen.
+Build: `coastframes.sh CLIPS SKY`, `BG=coast SKY=SKY PART=i/4 node render.cjs lineup 9x16 $FR/fr-coast-9x16 all a`, ending
+`glass`, `CUT=26.1 END=5.8 MAXRATE=6500k`, cover as ad 11, sound copied unchanged from the old ad 9 (That Technology Beat).
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every

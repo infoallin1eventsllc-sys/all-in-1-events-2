@@ -1,6 +1,7 @@
 @font-face{font-family:H;src:url(fonts/hanken7.woff2) format("woff2");font-weight:700}
 @font-face{font-family:H;src:url(fonts/hanken5.woff2) format("woff2");font-weight:500}
 @font-face{font-family:A;src:url(fonts/abril.woff2) format("woff2")}
+@font-face{font-family:C;src:url(fonts/cormorant6.woff2) format("woff2")}
 @font-face{font-family:L;src:url(fonts/league.woff2) format("woff2")}
 html,body{margin:0;background:#000;overflow:hidden}
 #s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:H,Arial,sans-serif}
