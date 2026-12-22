@@ -4465,3 +4465,9 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 ### 21 Dec 2026 (night): the ink ad in four new color patterns
 - Otis: "I like the blue ink, but can we switch the color, different color patterns using the ink?" Built free by repainting the same footage (`inkcolors.py`): 1 sunset, 2 green and gold, 3 blue and coral, 4 full color. Full ads, same voice and song as the blue one, shown on top of https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ .
 - Waiting: which colors he wants (one, some or all), and whether they join or replace the blue one. Then: store in Drive, add to `ads.json`, the daily page's `ads/`. The home services ad also uses the blue ink. Still waiting too: his word on the example email with the QR code.
+
+### 21 Dec 2026 (night): four ink colors in, auto shop ad recolored, 17 client ads
+- Otis: "I like all 4 colors. Add them to the ads list for clients. The auto shop ad ... That orange background needs to change to different colors."
+- Ink: sunset, green and gold, blue and coral, full color added beside the blue one. Auto shop: orange retired (out of `ads.json` and both pages; the old file is still in his Drive folder), replaced by red, blue, yellow, and carbon with red, same voice and song. `ads.json` now has 17; all 17 Drive links answer 206 with the approved bytes; a test auto email passed the diagnostic (22 PASS, 0 FAIL, 0 HOLD), not sent.
+- Picker: new `had` list, so a business never gets the same ad again in another color.
+- He has not yet seen the four auto colors; the landscaping ad still has an orange paper version (`price-paper`). Waiting: any auto color he wants out, and his word on the example email with the QR code.

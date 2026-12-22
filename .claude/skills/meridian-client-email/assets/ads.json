@@ -101,9 +101,9 @@
    "sha256": "8451e8fe6e43cb5789e56bef84a97f63aa6f17ea0c2781eb6e61b159f67c4668"
   },
   {
-   "id": "price-auto",
+   "id": "price-auto-red",
    "title": "Know the price first",
-   "look": "Auto shop version, orange paper",
+   "look": "Auto shop version, racing red",
    "shows": "auto",
    "trades": [
     "auto"
@@ -111,9 +111,54 @@
    "any": false,
    "seconds": 32,
    "song": "Fashion Hip Hop Beat Lifestyle Music",
-   "drive_id": "1cMH1Bl1LrQfSnYuepTPyN8bi7gR9BvuO",
-   "url": "https://drive.google.com/file/d/1cMH1Bl1LrQfSnYuepTPyN8bi7gR9BvuO/view",
-   "sha256": "7393d36949c90883769f7fb30fc21eee7e31b62ed45ec8c5ebab40bda8508224"
+   "drive_id": "1NHyJghrPAP9MQvjAeV9Zw_zjhCUfVO3w",
+   "url": "https://drive.google.com/file/d/1NHyJghrPAP9MQvjAeV9Zw_zjhCUfVO3w/view",
+   "sha256": "80782e731c01ffefed57f6bcd766825d2947d01a3a2abcaff6991b29c779255a"
+  },
+  {
+   "id": "price-auto-blue",
+   "title": "Know the price first",
+   "look": "Auto shop version, electric blue",
+   "shows": "auto",
+   "trades": [
+    "auto"
+   ],
+   "any": false,
+   "seconds": 32,
+   "song": "Fashion Hip Hop Beat Lifestyle Music",
+   "drive_id": "10a_smII5jgvYlcCcR4BfiprTKWMFoIcb",
+   "url": "https://drive.google.com/file/d/10a_smII5jgvYlcCcR4BfiprTKWMFoIcb/view",
+   "sha256": "f9c5d4bdb6fdfcb9683d13b1cdb5424d66f54462cd22efb6d5b043b51af0aa4a"
+  },
+  {
+   "id": "price-auto-yellow",
+   "title": "Know the price first",
+   "look": "Auto shop version, yellow",
+   "shows": "auto",
+   "trades": [
+    "auto"
+   ],
+   "any": false,
+   "seconds": 32,
+   "song": "Fashion Hip Hop Beat Lifestyle Music",
+   "drive_id": "1nOH-Pzw_IWp1W2gPZgTth8S7I5eQUQDI",
+   "url": "https://drive.google.com/file/d/1nOH-Pzw_IWp1W2gPZgTth8S7I5eQUQDI/view",
+   "sha256": "ef8a3f9dc3fb5c0300d34a70bd259f670ef5f38a83c6e2c2bc9d1d93a971a1a3"
+  },
+  {
+   "id": "price-auto-carbon",
+   "title": "Know the price first",
+   "look": "Auto shop version, carbon and red",
+   "shows": "auto",
+   "trades": [
+    "auto"
+   ],
+   "any": false,
+   "seconds": 32,
+   "song": "Fashion Hip Hop Beat Lifestyle Music",
+   "drive_id": "1kGx_x6vxGylrJxkY8cZFxUTdoET_ha5D",
+   "url": "https://drive.google.com/file/d/1kGx_x6vxGylrJxkY8cZFxUTdoET_ha5D/view",
+   "sha256": "d5cf68a03a2eea26f5130fb162768254764761a2e617303d704fca47ab98174b"
   },
   {
    "id": "price-ink",
