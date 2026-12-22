@@ -212,3 +212,36 @@ in the first half second; song "Let's Go Party" (Adobe Stock 1536841701, free) i
 Built with `VOICE_END=27.59 addmusic.sh` (the ad pauses before its last line). 29.6 s, -16 LUFS. In `ads.json` as `event-package` (trade `events`),
 in the Drive ads folder, on the daily page and as ad 18 on the ads page. The email's words fit it: website, video ads, live card, flyers.
 The sample event is dated Saturday, January 16: it will look past after that day (an easy re-render with a later date).
+
+## Six events: the client version, new background (22 Dec 2026, evening)
+Otis: "the planner event package, needs to have a background that goes with the theme. Event planners plan weddings, bar mitzvahs, graduations,
+birthdays, anniversaries, corporate events, the background needs to have that as its theme, what event planners do, and how these products can
+draw in customers or clients to their event."
+- New page `events.html` (the pink `ad.html` is untouched). Each event has its own invitation: lettering, colour, gold seal. The invitation shuts
+  over the last scene and its two halves swing open on real footage of that event. Opening: all six events in 4 s under "Planning an event?".
+  Website = a wedding (guest taps "Save your spot", the guest count climbs, "Olivia said yes"). Video ads = a graduation, then a birthday (the feed
+  is swiped; messages ask for a party). Live card = a corporate event (Book, "New booking"). Flyers = a bar mitzvah and a fiftieth anniversary (the
+  code is scanned). Close: "One look. Every event.", all four pieces and the six events ticked. Then the red carpet ending with the phone number.
+- Names, dates and replies are made up. The two dates (June 12, May 15) are 2027 Saturdays. The codes really open meridianinterface.com.
+- Footage: Adobe Stock free collection, ids and crops in `eventframes.sh`. The bar mitzvah is a photo with a slow camera move (321142459, a boy's
+  hand reading the Torah at a bar mitzvah); the free collection has no bar mitzvah video. Recognisable photos of a real boy on Unsplash were not used.
+- Lettering (all OFL): Great Vibes, Cinzel, Graduate, Chango, Cormorant Garamond italic, Archivo; headlines Abril Fatface, text Hanken Grotesk.
+- Voice: Sarah's existing lines (`h_any_1`, `web_1`, `ad_1`, `card_1`, `fly_1`, `all_1`) and `../meridian-products-ad/vo/brand.mp3` ("Call now and
+  get a quote at Meridian Interface."). ElevenLabs was down all evening (server error on every try, nothing charged). Written and ready to record:
+  "Weddings. Bar mitzvahs. Graduations. Birthdays. Anniversaries. Corporate events." / "You plan the event. We help you bring in the guests, and
+  your next client." / "A website, where guests save their spot." / "Video ads, that show people the kind of party you can plan." / "A live digital
+  card. One tap, to call or book you." / "And flyers, with a code that opens it all." / "One studio, for every event you plan."
+  `events.html` already takes them: VO=<json: words[6 start times], list, plan, bring, hook, web, ad, card, fly, all (seconds)> times every scene
+  to the lines and adds a "You plan the event. / We bring them in." scene (that scene has not been looked at yet).
+- Song: "Let's Go Party" (1536841701), as before.
+- Build:
+```
+./eventframes.sh CLIPS SKY
+for i in 0 1 2 3; do SKY=SKY PART=$i/4 node eventrender.cjs FR/fr-sx-9x16 all & done; wait
+END=7.4 BRAND=$PWD/../meridian-products-ad/vo/brand.mp3 BRAND_AT=2.2 python3 mixvo.py vo sunset FR/fr-sx-9x16/tl.json FR/fr-sx-9x16/cues.json END/cues.json SFX mix.wav
+CUT=22.866667 END=7.4 FMTS=9x16 MAXRATE=6500k CRF=19 ../product-ads/crm/build.sh FR sx mix.wav premiere OUT
+SKY=SKY COVER=1 node eventrender.cjs STILL 21.6
+node ../../../.claude/skills/meridian-social-video/scripts/cover.cjs OUT/<file>.mp4 --at 21.6 --still STILL/t21.60.jpg --headline "Event Package" --plate top --shift 50 --edge 505 --bake --maxrate 6500k
+VOICE_END=28.1 ../meridian-products-ad/addmusic.sh OUT/<file>-with-cover.mp4 SONG.wav event.mp4 && ../meridian-products-ad/clientcopy.sh event.mp4 c-event.mp4
+```
+- 30.8 s, H.264 High 4.1, -16.1 LUFS, 7.1 MB. On the ads page as ad 18. Waiting for his yes: Drive, `ads.json` and the daily page still hold the pink one.

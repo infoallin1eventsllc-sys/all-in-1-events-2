@@ -7,10 +7,11 @@ VO,TH,TLF,BCUES,ECUES,SFX,out=sys.argv[1:8]
 tl=json.load(open(TLF));CUT=tl['cut'];TOT=CUT+float(os.environ.get('END','7.4'))
 TAKE={'sunset':'h_any_1','sunsetb':'h_anyb_1','nye':'h_nye_1','nyeb':'h_anyb_1','game':'h_game_1','love':'h_love_2'}[TH]
 BRAND='brand_1.mp3' if os.path.exists(f'{VO}/brand_1.mp3') else 'brand.wav'   # brand_1: "Meridian Interface. Get your event package at meridianinterface.com."
-lines=[(0.2,TAKE+'.mp3'),(tl['web']+.15,'web_1.mp3'),(tl['ad']+.15,'ad_1.mp3'),(tl['card']+.15,'card_1.mp3'),(tl['fly']+.15,'fly_1.mp3'),(tl['all']+.15,'all_1.mp3'),(CUT+0.9,BRAND)]
+BRAND=os.environ.get('BRAND',BRAND)
+lines=[(0.2,TAKE+'.mp3'),(tl['web']+.15,'web_1.mp3'),(tl['ad']+.15,'ad_1.mp3'),(tl['card']+.15,'card_1.mp3'),(tl['fly']+.15,'fly_1.mp3'),(tl['all']+.15,'all_1.mp3'),(CUT+float(os.environ.get('BRAND_AT','0.9')),BRAND)]   # BRAND=<file> BRAND_AT=<seconds into the ending> (22 Dec 2026: the 'Call now and get a quote' line)
 inp=[];parts=[];lab=[]
 for t,f in lines:
-    i=len(lab);inp+=['-i',f'{VO}/{f}'];ms=int(t*1000)
+    i=len(lab);inp+=['-i',f if '/' in f else f'{VO}/{f}'];ms=int(t*1000)
     parts.append(f'[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,loudnorm=I=-17:TP=-2:LRA=7,adelay={ms}|{ms}[v{i}]');lab.append(f'[v{i}]')
 nv=len(lab)
 cues=[[t,n,g-9] for t,n,g in json.load(open(BCUES)) if t<CUT]+[[CUT+.05,'whoosh',-20]]

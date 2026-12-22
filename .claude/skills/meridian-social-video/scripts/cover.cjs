@@ -4,6 +4,7 @@
 //   node cover.cjs /abs/video.mp4 --first        only reports whether the video opens on a blank frame
 // Writes <video>-cover.jpg (the video's own size) and <video>-cover-check.jpg (how each grid crops it) next to the video.
 // Options:
+//   --still PATH      a picture of the same size to use instead of the frame at --at (for example the scene without its own headline)
 //   --at S            second of the finished video the picture is taken from (required)
 //   --headline "A|B"  two to four words; | starts a new line (required)
 //   --plate bottom|top  where the name plate sits. bottom is the standard; top when the frame's own words are at the top
@@ -34,7 +35,7 @@ const words=String(o.headline).replace(/\|/g,' ').trim().split(/\s+/).length;
 if(words>4)console.log('WARN the headline has '+words+' words; the standard is two to four.');
 const k=1080/Math.min(VW,VH);const W=Math.round(VW*k),H=Math.round(VH*k),S=1080;   // cover is at least 1080 on its short side
 const out=path.resolve(o.out||video.replace(/\.[^.]+$/,'')+'-cover.jpg');const check=out.replace(/\.jpe?g$/i,'')+'-check.jpg';
-const tmp=out+'.frame.png';execFileSync('ffmpeg',['-v','error','-y','-ss',String(at),'-i',video,'-frames:v','1',tmp]);
+const tmp=out+'.frame.png';execFileSync('ffmpeg',o.still?['-v','error','-y','-i',path.resolve(o.still),'-frames:v','1',tmp]:['-v','error','-y','-ss',String(at),'-i',video,'-frames:v','1',tmp]);
 if(spread(at)<12)console.log('WARN the chosen frame is nearly blank; pick another second.');
 const tall=W/H<=0.75, wide=W/H>1.1;
 const safe=tall?{x:0,y:(H-W*4/3)/2,w:W,h:W*4/3}:wide?{x:0,y:0,w:W,h:H}:{x:(W-H*.75)/2,y:0,w:H*.75,h:H};   // what a 3:4 profile grid keeps
