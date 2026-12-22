@@ -225,6 +225,17 @@ Build: `nicheframes.sh CLIPS SKY`, `BG=niche SKY=SKY PART=i/4 node render.cjs li
 `glass`, `CUT=26.1 END=5.8 MAXRATE=6500k`, cover `--at 0.9 --edge 690`, sound copied unchanged from the old salon ad (Get into
 the groove). The old ribbon version stays buildable (`TRADE=salon BG=ribbon`).
 
+### Ad 15, prestige detailing (22 Dec 2026)
+Otis: "make this a professional car wash detail ad ... professional, upscale, with high-end clientele background. Very prestigious and
+elegant." `LOOK=detail` (`buildDetail` in `ad.html`): a black gallery with a polished floor, champagne lettering (Cinzel, open licence),
+and one bar of studio light that crosses the room with the next scene behind it. Scenes: a black hood finished by hand, a silver classic,
+a polished black car, cream leather, well-dressed clients in a showroom, a detailer under studio lights, a car beside a private jet.
+Mock-ups show a made-up studio (`TRADE.detail`; its photo is a licensed frame, so it comes from the frames folder, not git).
+Clips and ids in `detailframes.sh`, all free. Same words, voice, beats and ending as the auto shop ad. Song: "A Touch of Mystique"
+(Adobe Stock 513023953, free: calm, elegant), chosen for the niche instead of the hip hop beat; louder option, "Luxury House" (429391694).
+Build: `detailframes.sh CLIPS SKY`, then `TRADE=detail LOOK=detail SKY=SKY PART=i/4 node render.cjs first 9x16 $FR/fr-detail-9x16 all a`
+with i = 0 to 3, then as Ad 14; cover `--at 4.9 --headline "Know the|price first" --plate top`. Waiting for his yes.
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every

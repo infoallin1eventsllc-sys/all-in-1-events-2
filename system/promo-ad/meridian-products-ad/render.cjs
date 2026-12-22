@@ -1,6 +1,6 @@
 // [INK=sunset|emerald|coral|rainbow|violet|aqua]  LOOK=ink in other colours (inkcolors.py makes the frames); with LOOK=paper: red|blue|yellow|carbon
-// [TRADE=home|salon|auto|remodel|cafe|garden]  whose business the mock-ups show
-// [LOOK=ink|paper|shops|wall SKY=<posterframes.sh output> for v=first]
+// [TRADE=home|salon|auto|remodel|cafe|garden|wash|detail]  whose business the mock-ups show
+// [LOOK=ink|paper|shops|wall|wash|detail SKY=<posterframes.sh output> for v=first]
 // [SKY=<skyframes.sh output> for v=day, <roomframes.sh output> for BG=rooms, <coastframes.sh output> for BG=coast] [PART=0/4 renders one quarter, run four at once]
 // [BG=globe|ribbon|street|stage|show|rooms|coast|niche] node render.cjs <v: lineup|day|first> <fmt> <outdir> [t,t,t | all] [hook a|b]    frames at 30 fps as JPEG; writes cues.json and tl.json beside them
 const http=require('http'),fs=require('fs'),path=require('path');let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}

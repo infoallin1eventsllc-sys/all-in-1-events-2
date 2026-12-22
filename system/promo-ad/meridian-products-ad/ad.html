@@ -123,6 +123,15 @@
 .nch .nt2 em{flex:none;width:72px;height:72px;border-radius:22px;display:grid;place-items:center;color:#fff}.nch .nt2 em svg{width:42px;height:42px}
 .nch .nt2 b{display:block;font:700 35px/1.15 H}.nch .nt2 small{display:block;font:500 29px/1.2 H;color:#6a5c60;margin-top:3px}
 .nch .nt2.s{width:466px;box-sizing:border-box;gap:16px;padding:16px 18px;border-radius:26px}.nch .nt2.s em{width:62px;height:62px;border-radius:18px}.nch .nt2.s em svg{width:36px;height:36px}.nch .nt2.s b{font-size:31px}.nch .nt2.s small{font-size:26px}
+/* v=first &look=detail: a private gallery for prestige detailing (detailframes.sh). Black, champagne, a polished floor. */
+.dtl{background:#090807;color:#f4ead6}.dtl .flm{position:absolute;left:0;top:320px;width:1080px;height:1600px;overflow:hidden}.dtl .flm img{position:absolute;inset:0;width:1080px;height:1600px;display:block}
+.dtl #sh{inset:0;background:linear-gradient(180deg,#090807 0,#090807 318px,rgba(9,8,7,.86) 400px,rgba(9,8,7,.3) 540px,rgba(9,8,7,0) 680px,rgba(9,8,7,0) 1080px,rgba(9,8,7,.42) 1330px,rgba(9,8,7,.93) 1590px,#090807 1700px)}
+.dtl .tt{left:0;top:236px;width:1080px;text-align:center}.dtl .ln{font:500 116px/1.08 Z,Georgia,serif;white-space:nowrap;letter-spacing:.012em}.dtl .ln span{display:inline-block;background:linear-gradient(100deg,#b98f45 0,#f6e6bd 28%,#d8b569 46%,#fff8e4 50%,#d8b569 54%,#f3dfae 74%,#b98f45 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em}
+.dtl .rl{height:2px;width:220px;margin:20px auto 18px;background:linear-gradient(90deg,transparent,#d8b569,transparent)}.dtl .sub{font:500 44px/1.2 H;color:#f4ead6;letter-spacing:.002em;position:static;width:auto;white-space:nowrap}
+.dtl #st{left:390px;top:200px;width:300px;display:flex;gap:9px}.dtl #st u{flex:1;height:4px;border-radius:2px;background:rgba(244,234,214,.22);overflow:hidden}.dtl #st i{display:block;height:100%;width:0;background:#e2c27c}
+.dtl .pl{left:0;top:0;font:700 34px/1 H;color:#1a1408;background:linear-gradient(100deg,#c79f55,#f3dfae 45%,#cfa85c);border-radius:60px;padding:21px 40px 22px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.55);transform-origin:50% 50%}
+.dtl .mk{box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1.5px rgba(226,194,124,.55)}.dtl .hd{-webkit-box-reflect:below 5px linear-gradient(transparent 66%,rgba(0,0,0,.3))}
+.dtl .li5{left:0;top:1420px;width:1080px;text-align:center;font:500 40px/1.6 H;color:#f4ead6}
 </style></head><body><div id="s"></div>
 <script src="kit.js"></script>
 <script src="bg.js"></script>
@@ -377,6 +386,39 @@ function buildFirst(){
   const fa=ez(sg(t,TL.all+.85,.4));fs.style.opacity=fa;fs.style.transform=`translateY(${20*(1-fa)}px)`;
   w.style.transform=`translate(${Math.sin(t*95)*9*shake}px,${Math.cos(t*77)*7*shake}px) scale(${1+.18*zo})`;fade.style.opacity=zo;return LOOK?film(t):0};
 }
+/* 3c. PRESTIGE DETAILING (Otis, 22 Dec, ad 15: "a professional car wash detail ad ... professional, upscale, with high-end clientele background.
+   Very prestigious and elegant"). A black gallery; one bar of studio light crosses the room and the next scene is behind it. Beats as buildFirst. */
+function buildDetail(){
+ const T=TRADE.detail;TL=timeline('s',3.05,3.1);S.className='dtl';const ORD=['hook',...PID,'all'],LEAD=.34,DUR=.66;
+ const WD={hook:[['Know the'],['price','first.']],web:[['Website']],ad:[['Video ad']],card:[['Live card']],crm:[['Agent CRM']],hire:[['Hiring portal']],all:[['One call.'],['One','quote.']]};
+ const SUB={web:'Built from your own photos.',ad:'Ready for every app.',card:'One tap to call or book.',crm:'It drafts the follow-ups. You approve.',hire:'Every applicant on one board.',all:'Then you decide.'};
+ const ST={hook:'Written quote',web:'Get a quote',ad:'Get a quote',card:'Get a quote',crm:'Live demo',hire:'Live demo'};
+ S.innerHTML=`<div id="w" class="a" style="inset:0"><div class="flm"><img id="fA"></div><div class="flm" id="fb"><img id="fB"></div><div id="sh" class="a"></div><div id="sh2" class="a" style="inset:0;background:linear-gradient(180deg,#090807 0,rgba(9,8,7,.96) 480px,rgba(9,8,7,.72) 610px,rgba(9,8,7,0) 800px)"></div><canvas id="cv" class="a" width="1080" height="1920" style="left:0;top:0"></canvas>
+ <div id="st" class="a">${PID.map(()=>'<u><i></i></u>').join('')}</div>
+ ${ORD.map(id=>`<div class="a tt" data-id="${id}">${WD[id].map(l=>`<div class="ln">${l.map(x=>`<span>${x}</span>`).join(' ')}</div>`).join('')}${SUB[id]?`<div class="rl"></div><div class="sub">${SUB[id]}</div>`:''}</div>`).join('')}
+ <div id="pr" class="a" style="inset:0"></div>${Object.keys(ST).map(id=>`<div class="a pl" data-id="${id}">${ST[id]}</div>`).join('')}<div class="a li5">Websites, video ads, live cards,<br>Agent CRM, hiring portal</div></div><div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
+ const tt={},pl={};S.querySelectorAll('.tt').forEach(e=>tt[e.dataset.id]={e,sp:[...e.querySelectorAll('.ln span')],rl:e.querySelector('.rl'),sub:e.querySelector('.sub')});S.querySelectorAll('.pl').forEach(e=>pl[e.dataset.id]=e);
+ const pr=$('pr'),w=$('w'),fA=$('fA'),fB=$('fB'),fb=$('fb'),st=$('st'),segs=[...st.querySelectorAll('i')],fade=$('fade'),X=$('cv').getContext('2d'),l5=S.querySelector('.li5');
+ const P={web:hold(M.site(T),pr),crm:hold(M.crm(T),pr),hire:hold(M.hire(T),pr),ad:hold(M.ad(T),pr),card:hold(M.card(T),pr)};
+ const BASE={web:[540,1330,.92],crm:[540,1330,.92],hire:[540,1330,.92],ad:[540,1270,.94],card:[540,1270,.94]},PY={hook:1500,web:1612,crm:1612,hire:1612,ad:1632,card:1632},STAMP=1.3,r=rnd(9);
+ const MO=[...Array(46)].map(()=>({x:r()*1080,y:r()*1500+300,s:.8+r()*2.2,v:6+r()*14,a:.12+r()*.4,p:r()*6.3}));
+ let shown={};const setF=async(im,u)=>{if(shown[im.id]===u)return;shown[im.id]=u;im.src=u;await im.decode()};
+ const fr=(id,t)=>`sky/${id}/${String(Math.min(id==='hire'?131:999,Math.max(1,Math.floor((t-Math.max(0,(TL[id]||0)-LEAD))*30)+1))).padStart(4,'0')}.jpg`;
+ const strip=(x,a)=>{const g=X.createLinearGradient(x-260,0,x+260,0);g.addColorStop(0,'rgba(255,232,186,0)');g.addColorStop(.38,`rgba(255,226,170,${.12*a})`);g.addColorStop(.485,`rgba(255,240,208,${.6*a})`);g.addColorStop(.5,`rgba(255,255,255,${a})`);g.addColorStop(.515,`rgba(255,240,208,${.6*a})`);g.addColorStop(.62,`rgba(255,226,170,${.12*a})`);g.addColorStop(1,'rgba(255,232,186,0)');X.fillStyle=g;X.fillRect(x-260,320,520,1330);
+  X.save();X.globalCompositeOperation='destination-out';const tp=X.createLinearGradient(0,320,0,560);tp.addColorStop(0,'#000');tp.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=tp;X.fillRect(0,300,1080,260);X.restore();X.save();X.globalAlpha=.32;const f=X.createLinearGradient(0,1650,0,1900);f.addColorStop(0,`rgba(255,240,208,${.8*a})`);f.addColorStop(1,'rgba(255,240,208,0)');X.fillStyle=f;X.beginPath();X.moveTo(x-9,1650);X.lineTo(x+9,1650);X.lineTo(x+34+(x-540)*.12,1900);X.lineTo(x-34+(x-540)*.12,1900);X.fill();X.restore()};
+ renderFn=t=>{const zo=io(sg(t,TL.cut-.1,.55)),i=ORD.reduce((a,id,j)=>t>=(TL[id]||0)-LEAD?j:a,0),id=ORD[i],pv=ORD[i-1],raw=i?sg(t,TL[id]-LEAD,DUR):1,k=io(raw);X.clearRect(0,0,1080,1920);
+  const z=q=>1.08-.08*sg(t,Math.max(0,(TL[q]||0)-LEAD),4.6);fB.style.transform=`scale(${z(id)})`;if(pv)fA.style.transform=`scale(${z(pv)})`;
+  const x=-60+1200*k;fb.style.clipPath=raw<1?`inset(0 ${Math.max(0,1080-x)}px 0 0)`:'none';if(raw<1)strip(x,Math.min(1,Math.sin(Math.PI*raw)*1.6));
+  MO.forEach(m=>{const y=300+((m.y-300-m.v*t)%1400+1400)%1400;X.fillStyle=`rgba(255,228,170,${m.a*(.6+.4*Math.sin(t*1.4+m.p))})`;X.beginPath();X.arc(m.x+Math.sin(t*.5+m.p)*14,y,m.s,0,7);X.fill()});
+  st.style.opacity=sg(t,TL.web,.3)*(1-sg(t,TL.all-.3,.2));segs.forEach((g,j)=>{const a=TL[PID[j]],b=TL[nextOf(PID[j])];g.style.width=cl((t-a)/(b-a))*100+'%'});
+  ORD.forEach((q,qi)=>{const o=tt[q],a=q==='hook'?0:TL[q]-.04,nx=ORD[qi+1],en=nx?TL[nx]-LEAD:99,on=t>=a&&t<en+.26;o.e.style.visibility=on?'visible':'hidden';if(!on)return;o.e.style.opacity=1-io(sg(t,en,.24));
+   const sh=((t-a)/2.6)%1.9;o.sp.forEach((s,j)=>{const at=q==='hook'?.05+j*.3:q==='all'?a+.07+j*.22:a+.05+j*.1,kk=ez(sg(t,at,.5));s.style.opacity=kk;s.style.transform=`translateY(${26*(1-kk)}px)`;s.style.backgroundPosition=`${100-cl(sh)*100}% 0`});
+   if(o.sub){const k1=ez(sg(t,a+(q==='all'?.7:.25),.5)),k2=ez(sg(t,a+(q==='all'?.85:.38),.45));o.rl.style.transform=`scaleX(${k1})`;o.rl.style.opacity=k1;o.sub.style.opacity=k2;o.sub.style.transform=`translateY(${16*(1-k2)}px)`}});
+  Object.keys(pl).forEach(q=>{const e=pl[q],a=q==='hook'?1.5:TL[q]+STAMP,nx=q==='hook'?TL.web:TL[nextOf(q)],kk=ez(sg(t,a,.4)),on=t>=a&&t<nx-LEAD+.26;e.style.visibility=on?'visible':'hidden';e.style.opacity=kk*(1-io(sg(t,nx-LEAD,.22)));e.style.transform=`translate(${540-e.offsetWidth/2}px,${PY[q]-e.offsetHeight/2}px) scale(${1.18-.18*kk})`});
+  PID.forEach(q=>{const a=TL[q],nx=TL[nextOf(q)],en=nx-LEAD,p=t-a,m=P[q],[bx,by,bs]=BASE[q];if(p<-.02||t>=en+.26){m.at(0,0,1,0,0);return}const kk=ez(sg(p,.04,.62)),o=io(sg(t,en,.24));m.upd(p,nx-a);m.at(bx,by+70*(1-kk),bs*(.95+.05*kk),0,sg(p,.04,.3)*(1-o))});
+  $('sh2').style.opacity=id==='all'?ez(sg(t,TL.all-LEAD,.7)):id==='hook'?.45:.45*(1-raw)*(pv==='hook'?1:0);const k5=ez(sg(t,TL.all+1.15,.6));l5.style.opacity=k5;l5.style.transform=`translateY(${20*(1-k5)}px)`;
+  w.style.transform=`scale(${1+.08*zo})`;fade.style.opacity=zo;return Promise.all([setF(fB,fr(id,t)),raw<1&&pv?setF(fA,fr(pv,t)):0])};
+}
 /* 3b. CAR WASH (Otis, 22 Dec, ad 14: "a car wash background ... fun, laughter, joy, excitement. Beautiful women washing luxury cars").
    Same words, voice and beats as buildFirst. A curtain of foam in the next colour falls, then lifts on the next scene. */
 function buildWash(){
@@ -425,8 +467,8 @@ function buildWash(){
    else{const [x,y2,s,rr]=SLOT[q],k=back(sg(t,TL.all+.12+j*.07,.45));m.upd(D+3+(t-TL.all),D);m.at(x,y2+90*(1-k),s*(.6+.4*k),rr,sg(t,TL.all+.12+j*.07,.12)*(1-zo))}});
   w.style.transform=`scale(${1+.18*zo})`;fade.style.opacity=zo;return film(t)};
 }
-const pics=Object.values(TRADE).filter(T=>!T.photo.startsWith('sky/')||Q.get('look')==='wash').map(T=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=T.photo}));
-Promise.all([document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),document.fonts.load('20px G'),...(Q.get('bg')==='niche'?Object.values(NICHE).filter(n=>n.T).map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=n.T.photo})):[]),...pics]).then(()=>{
- ({lineup:Q.get('bg')==='niche'?buildNiche:buildLineup,day:buildDay,first:Q.get('look')==='wash'?buildWash:buildFirst})[V]();
+const pics=Object.values(TRADE).filter(T=>!T.photo.startsWith('sky/')||['wash','detail'].includes(Q.get('look'))).map(T=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=T.photo}));
+Promise.all([document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),document.fonts.load('20px G'),document.fonts.load('20px Z'),...(Q.get('bg')==='niche'?Object.values(NICHE).filter(n=>n.T).map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=n.T.photo})):[]),...pics]).then(()=>{
+ ({lineup:Q.get('bg')==='niche'?buildNiche:buildLineup,day:buildDay,first:({wash:buildWash,detail:buildDetail})[Q.get('look')]||buildFirst})[V]();
  window.TL=TL;window.CUES=CUES.sort((a,b)=>a[0]-b[0]);window.DUR=TL.cut+.45;window.render=t=>renderFn(t);Promise.resolve(window.render(0)).then(()=>{window.READY=1})});
 </script></body></html>

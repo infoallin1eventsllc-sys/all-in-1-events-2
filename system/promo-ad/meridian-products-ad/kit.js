@@ -48,6 +48,9 @@ const TRADE={
  wash:{photo:'sky/photo.jpg',pos:'50% 40%',tag:'Shine that turns heads',svc:['Wash','Wax','Interior'],search:'car wash near me',ad:['Drive in','dirty, leave','shining'],cta:'Book a wash',
   leads:[['Maria G.','Full detail, SUV',95],['Dan W.','Wash and wax',82],['Priya S.','Interior clean',68]],draft:'Hi Maria, a full detail on your SUV takes about three hours. We have Saturday at 10 open. Shall I save it for you?',job:'Wash crew',
   c:{bg:'#ffffff',ink:'#16213d',sub:'#5a6480',acc:'#e3126f',line:'#e3e9f2',soft:'#f1f7fb'}},
+ detail:{photo:'sky/photo.jpg',pos:'60% 40%',tag:'Finished by hand',svc:['Detailing','Ceramic coating','Interior'],search:'car detailing near me',ad:['Every line,','every inch,','by hand'],cta:'Reserve a visit',
+  leads:[['Maria G.','Ceramic coating',97],['Dan W.','Two cars, monthly',89],['Priya S.','Leather care',74]],draft:'Hi Maria, a full ceramic coating takes two days. We can collect your car Thursday morning. Shall I reserve that for you?',job:'Master detailer',
+  c:{bg:'#fdfbf6',ink:'#15130f',sub:'#6b6458',acc:'#8a6726',line:'#e9e2d3',soft:'#f6f1e6'}},
  auto:{photo:'img/auto.jpg',pos:'62% 60%',tag:'Your car, looked after',svc:['Repair','Tires','Detailing'],search:'auto shop near me',ad:['In today,','back on','the road'],cta:'Book a bay',
   leads:[['Sam R.','Brakes squeal',94],['Lee K.','Full detail',79],['Nia B.','Oil change',58]],draft:'Hi Sam, squealing brakes are worth a look soon. We can check them tomorrow at 9. Does that work?',job:'Technician',
   c:{bg:'#ffffff',ink:'#1d2126',sub:'#5d666f',acc:'#c2410c',line:'#e6e8eb',soft:'#f5f6f7'}}
