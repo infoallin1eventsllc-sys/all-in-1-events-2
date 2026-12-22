@@ -102,6 +102,15 @@ One studio." and "Call now and get a quote at Meridian Interface." were two sepa
 one closing thought recorded as ONE take, starting with the last scene and running into the ending: `CLOSE=<file>` in
 `mix.py` replaces `d_all.mp3` and the brand line. The picture is untouched. Rule for every ad from now on: record the last
 scene and the closing line together, in full sentences, never as separate pieces.
+Measured: "All day. One studio." sat at a median pitch of 290 Hz against about 200 for every other line, then dropped back
+(`praat-parselmouth`, median pitch per line); the lineup and price ads have no such jump. Two takes shown to him:
+- 1 `vo/d_close.mp3` (recommended): "So while you take care of your customers, your business keeps working, all day long.
+  Call Meridian Interface now, and get your quote." `CLOSE=d_close.mp3 CLOSE_AT=24.6 END=6.4`; the ending's last still
+  frame is held 0.6 s longer (repeat f0173.jpg to f0195).
+- 2 `vo/d_close_2.mp3`: "And that's your whole day, taken care of, by one studio. Call now, and get a quote at Meridian
+  Interface." `CLOSE=d_close_2.mp3 CLOSE_AT=24.95 END=5.8`.
+Cover `--at 5.7 --headline "Your business,|all day" --bake --maxrate 3400k`, song delicate-3s. After his pick: Drive, `ads.json`
+(`day`), daily page `ads/day.mp4`, review page.
 
 **21 Dec, the day ad's ending fixed.** Otis: "The voiceover at the end ends abruptly and this ends weird. It needs to be
 readjusted to end smoothly before the video ends." Measured: the last line was rushed (2.3 s for nine words) and then the

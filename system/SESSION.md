@@ -4484,3 +4484,8 @@ Otis: "Save everything. We'll continue tomorrow."
   5. Posting Meridian's own ad: "Not yet" so far; needs his word and the account.
 - His own to-dos: the 6 Facebook and Instagram messages on the daily page; VG Electrical.
 - Runs by itself: hourly check of taps and replies on workdays; no samples and no follow-ups until Fri 1 Jan 2027, 4:37 a.m. Houston, when the first five ad emails are prepared for his tap.
+
+### 22 Dec 2026: the day ad's last words
+- Otis: her last few words in "A day in your business" do not sound natural; she should say something different that flows. Cause measured (a clipped line 90 Hz higher than the rest, joined to a second recording). Two new endings, each one continuous take, on top of https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ with a "Play just the ending" button. Files `/dayv/c-day-1.mp4` and `c-day-2.mp4` in the scratchpad; voices in `vo/`.
+- Waiting: ending 1 or 2. Until then the January list still holds the old day ad; swap it after his pick.
+- Hourly check 9:15 a.m.: no taps, no replies.

@@ -8,8 +8,8 @@ tl=json.load(open(TLF));CUT=tl['cut'];TOT=CUT+float(os.environ.get('END','7.4'))
 lines=[(t,f) for t,f in tl['lines']]+[(CUT+float(os.environ.get('BRAND_AT','0.9')),os.environ.get('BRAND','brand')+'.mp3')]   # BRAND=brand_calm: the slower read of the last line
 # A silent bed as long as the ad goes in first. Without it the mix began at the first word and dropped the 0.25 s of
 # silence before it, so every word and effect came a quarter second early (found 21 Dec 2026).
-if os.environ.get('CLOSE'):   # CLOSE=<file>: the last scene and the ending spoken as ONE recording, in place of <x>_all.mp3 and the brand line
-    lines=lines[:-2]+[(lines[-2][0],os.environ['CLOSE'])]
+if os.environ.get('CLOSE'):   # CLOSE=<file> [CLOSE_AT=<second>]: the last scene and the ending spoken as ONE recording, in place of <x>_all.mp3 and the brand line
+    lines=lines[:-2]+[(float(os.environ.get('CLOSE_AT',lines[-2][0])),os.environ['CLOSE'])]
 inp=['-f','lavfi','-t',str(TOT),'-i','anullsrc=r=48000:cl=stereo'];parts=[];lab=['[0:a]']
 for t,f in lines:
     i=len(lab);inp+=['-i',f'{VO}/{f}'];ms=int(t*1000)
