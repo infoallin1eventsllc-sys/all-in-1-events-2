@@ -136,6 +136,15 @@ more honest than generated ones, it is free, and Higgsfield is worth it only for
 - `clientcopy.sh`: the copy a client opens, under 7.3 MB at full size. Library and picker: `meridian-client-email`
   (`assets/ads.json`, `scripts/ad_email.py`).
 
+**21 Dec, the ink in other colours.** Otis: "The blue ink ad, I like the blue ink, but can we switch the color, different
+color patterns using the ink?" `inkcolors.py` repaints the finished ink frames: brightness picks the shade, two to four
+inks drift over the frame and mix where they meet; the billowing is untouched. Free, no new footage, no Higgsfield.
+Six patterns exist (sunset, emerald, coral, rainbow, violet, aqua); four built and shown: 1 sunset, 2 green and gold
+(emerald), 3 blue and coral, 4 full color (rainbow). Build:
+`for i in 0 1 2 3; do python3 inkcolors.py SKY/ink INKS sunset $i/4 & done; wait`, then
+`INK=sunset LOOK=ink SKY=INKS PART=i/4 node render.cjs first 9x16 ...` (add `TRADE=home` for the home services ad),
+`first-calm.wav`, swarm ending, cover `--at 4.95`, Stomp Central. Not in `ads.json` until he picks.
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every
