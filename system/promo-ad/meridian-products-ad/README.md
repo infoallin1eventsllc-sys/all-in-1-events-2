@@ -349,23 +349,29 @@ VOICE_END=33.0 ./addmusic.sh OUT/<file>-with-cover.mp4 WORK/song/513024159.wav d
 ```
 - 34.9 s, H.264 High 4.1, -16.1 LUFS, 7.1 MB. On the ads page as ad 1. Drive, `ads.json` (`day`) and the daily page keep the old one until his yes.
 
-## Ad 17, Southern barbecue and blues (22 Dec 2026, evening)
-Otis: "Number 17 ad, I want to turn it to a ad for barbecue and Southern cuisine. Texas, Louisiana, Mississippi, Tennessee, cuisine. With Southern
-blues background for music." Then: "Make sure all the human people, woman or man or child, are African American."
-- `LOOK=bbq` (`bbq.js`): a smokehouse wall of charred wood. A neon sign of each state lights over that state's food: Texas brisket (website), Louisiana
-  crawfish (video ad), Mississippi catfish and the blues (live card), Tennessee ribs (Agent CRM), "Now hiring" (hiring portal), all four states and a
-  family at the table (one call, one quote). Scenes change with a burning edge. State shapes: `states.js`, made by `states-make.cjs` (US Census, public domain).
-- People: only clips their makers label African American (`bbqframes.sh`). The cook is lifted off a studio wall by `bbqcook.py`. A backyard lunch clip with
-  watermelon was left out on purpose. Keep both rules if this ad is ever changed.
-- Fonts: Alfa Slab One, Tilt Neon (SIL Open Font License). Voice and swarm ending unchanged. Song: "Delta Blues" 438224478, cut by `bbqsong.py` so the band
-  comes in as Texas lights up. It takes the place of the dark gray and red auto shop ad (`price-auto-carbon`) in the set.
+## Ad 17, "Come on in, y'all": Southern kitchen and zydeco (22 Dec 2026, second version, DRAFT)
+Otis on the first version (neon state signs, blues; commit b3dd255): "let's change the music to Zydeco. And the pieces with showing the states, I don't
+want to see the states or naming the states. Let's make it fun, family oriented. Change the beginning and the end with the lady. Let's just redo the whole
+thing ... experience the Southern hospitality of the South, of the African-American culture. With the food, the cuisine, the music, the joy, the love, the
+rhythm of it all." Still in force: "Make sure all the human people ... are African American."
+- `LOOK=bbq` (`bbq.js`): a hand-stitched quilt. People dancing and cooking on top, a band of quilt squares that two-steps, fan-quilted cloth below, enamel
+  plates (gumbo, jambalaya, cornbread, hot chicken, catfish) that hop. Scenes change as quilt squares turn over. No state is shown or named.
+- Everything is on a beat clock: `BPM=126`, scene lengths in beats (`BEATS`). A new song needs the same tempo, or change BPM and render again.
+- Opening: a couple in aprons two-stepping. End: three generations toasting ("Pull up a chair."). The lady with the platter is out of both.
+- Clips, plates and the people rule: `bbqframes.sh`. Font: Shrikhand (SIL Open Font License).
+- **Sound is not final.** The draft on the ads page has a stand-in beat and no voice. Waiting on Otis: the ElevenLabs account is on the free plan, whose
+  sound may not be used for business (elevenlabs.io help, "Can I publish the content I generate"). Starter is $1 the first month until 29 Dec 2026, then $6.
+  Already made on the account, not downloaded or used: two 40 s zydeco takes (flow OkU9ofv66wWaWfZEWmXg) and the opening line by "Jamicia - Louisiana
+  Southern Voice" (gKryUNZzRDpaLbPZPsQp, flow ZRC9CTCusHJpp7LMPKjb). Music terms 1.5: music in the account at the upgrade comes under the new plan. Voice
+  lines made on the free plan do not, so voice is recorded again after the upgrade.
+- Lines to record (Jamicia, eleven_v4), named `z_<scene>.mp3`, each must fit its scene: hook "Come on in, y'all! Food's hot, and the music's jumpin'!" web "A website that
+  makes folks hungry." ad "A video ad they can almost taste." card "A live card that gets passed around like a plate." crm "An agent drafts every reply.
+  You just say yes." hire "And a hiring portal, to grow the family." all "One call. One quote." ending "Meridian Interface. Call now, get your quote, and save us a plate!"
 ```
 ./bbqframes.sh WORK WORK/sky
-for i in 0 1 2 3; do PART=$i/4 LOOK=bbq SKY=WORK/sky node render.cjs first 9x16 FR/fr-bbq-9x16 all a & done; wait       # about 100 s
-BRAND=brand_calm END=6.6 BRAND_AT=2.0 python3 mix.py vo FR/fr-bbq-9x16/tl.json FR/fr-bbq-9x16/cues.json FR/end-swarm-bbq-9x16/cues.json SFX mix.wav
-CUT=24.73 END=6.6 FMTS=9x16 MAXRATE=6500k CRF=19 ../product-ads/crm/build.sh FR bbq mix.wav swarm OUT
-COVER=1 LOOK=bbq SKY=WORK/sky node render.cjs first 9x16 STILL 23.1 a
-cover.cjs OUT/<file>.mp4 --at 23.1 --still STILL/t23.10.jpg --headline "Know the|price first" --plate top --edge 850 --bake --maxrate 6500k
-python3 bbqsong.py WORK/song/438224478.wav delta.wav; VOICE_END=30.05 ./addmusic.sh OUT/<file>-with-cover.mp4 delta.wav bbq.mp4; ./clientcopy.sh bbq.mp4 c-bbq.mp4
+for i in 0 1 2 3; do PART=$i/4 LOOK=bbq SKY=WORK/sky node render.cjs first 9x16 FR/fr-bbq-9x16 all a & done; wait       # about 60 s
+CUT=24.762 END=6.6 FMTS=9x16 MAXRATE=6500k CRF=19 ../product-ads/crm/build.sh FR bbq mix.wav swarm OUT
+COVER=1 LOOK=bbq SKY=WORK/sky node render.cjs first 9x16 STILL 1.3 a
+cover.cjs OUT/<file>.mp4 --at 1.3 --still STILL/t01.30.jpg --headline "Come on in,|y'all" --plate top --edge 800 --bake --maxrate 6500k
 ```
-- 31.9 s, H.264 High 4.1, -16 LUFS, 7.0 MB. On the ads page as ad 17. After his yes: Drive, `ads.json` (add `price-bbq`, take out `price-auto-carbon`) and the daily page.
+- Draft: 31.9 s, H.264 High 4.1, -16 LUFS, 7.1 MB. After the final sound and his yes: Drive, `ads.json` (add `price-bbq`, take out `price-auto-carbon`) and the daily page.

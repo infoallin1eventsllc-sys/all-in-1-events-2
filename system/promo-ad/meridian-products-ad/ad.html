@@ -70,18 +70,15 @@
 .film #mo{opacity:.95}
 .film #sun{width:34px;height:34px;margin:-17px 0 0 -17px}
 .film .dot{box-shadow:0 0 0 4px rgba(255,255,255,.4)}
-/* ---------- v=first &look=bbq: smokehouse and neon (bbq.js, bbqframes.sh) ---------- */
-@font-face{font-family:Alfa;src:url(fonts/alfa.woff2) format("woff2")}@font-face{font-family:Neon;src:url(fonts/tiltneon.woff2) format("woff2")}
-.bbq{background:#120b08;color:#fff1dc}.bbq #wd{left:0;top:-60px;width:1080px;height:1280px;filter:brightness(.62)}.bbq #lt{inset:0;mix-blend-mode:screen}
-.bbq .fw{inset:0;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent 740px,#000 900px)}.bbq .fw{background:linear-gradient(180deg,#17100c 45%,#0d0705)}.bbq .fw img{position:absolute;left:0;width:1080px;-webkit-mask:linear-gradient(180deg,transparent 0,#000 150px);object-fit:cover;transform-origin:50% 45%}
-.bbq #sh{inset:0;background:linear-gradient(180deg,transparent 0,rgba(18,9,5,.0) 500px,rgba(18,9,5,.55) 620px,rgba(18,9,5,.42) 820px,transparent 1000px,transparent 1500px,rgba(14,7,4,.55) 1920px)}.bbq #cv{left:0;top:0}
-.bbq .mp{left:230px;top:210px;width:620px}.bbq .mp svg{display:block;width:100%;overflow:visible}
-.bbq .sg{display:flex;align-items:center;gap:34px;white-space:nowrap}.bbq .sg svg{display:block;overflow:visible;flex:none}
-.bbq .sg b{display:block;font:400 104px/1 Neon,H;color:#fffaf2;letter-spacing:.01em;text-shadow:0 0 5px #fff,0 0 16px var(--n),0 0 34px var(--n),0 0 70px var(--n)}.bbq .sg i{display:block;font:500 40px/1.2 H;font-style:normal;color:#ffe9cd;margin-top:16px}
-.bbq .sg[data-id=hire]{text-align:center;border:7px solid var(--n);border-radius:34px;padding:34px 60px 32px;box-shadow:0 0 26px var(--n),inset 0 0 26px var(--n)}.bbq .sg[data-id=hire] b{font-size:120px}
-.bbq .tt{left:0;top:586px;width:1080px;text-align:center}.bbq .ln{line-height:1.02;white-space:nowrap}.bbq .ln span{display:inline-block;font-family:Alfa,serif;line-height:1.02;color:#fff1dc;text-shadow:0 4px 0 #6d1d0e,0 10px 30px rgba(0,0,0,.75)}.bbq .tt p{margin:14px 0 0;font:700 44px/1.2 H;color:#fff1dc;text-shadow:0 2px 14px rgba(0,0,0,.9)}
-.bbq #st{left:390px;top:172px;width:300px;display:flex;gap:9px}.bbq #st u{flex:1;height:5px;border-radius:3px;background:rgba(255,241,220,.2);overflow:hidden}.bbq #st i{display:block;height:100%;width:0;background:#ffb52e}
-.bbq .pl{left:0;top:0;font:700 38px/1 H;color:#2b1206;background:#ffb52e;border-radius:60px;padding:22px 42px 23px;white-space:nowrap;box-shadow:0 12px 36px rgba(0,0,0,.6)}.bbq .mk{box-shadow:0 34px 80px rgba(0,0,0,.65)}
+/* ---------- v=first &look=bbq: a quilt that two-steps (bbq.js, bbqframes.sh) ---------- */
+@font-face{font-family:Shri;src:url(fonts/shrikhand.woff2) format("woff2")}
+.bbq .zs{inset:0;overflow:hidden}.bbq .fan{left:0;top:880px}.bbq .zf{left:0;top:0;width:1080px;height:960px;overflow:hidden}.bbq .zf img{position:absolute;left:0;top:0;width:1080px;height:960px;transform-origin:50% 60%}
+.bbq .zb{left:-80px;top:838px;transform:rotate(-2.4deg)}
+.bbq .ln{line-height:.98;white-space:nowrap}.bbq .ln span{display:inline-block;font-family:Shri,serif;line-height:1;color:var(--w);text-shadow:0 5px 0 rgba(40,8,0,.55),0 12px 26px rgba(40,8,0,.35)}
+.bbq .tt p{margin:16px 0 0;font:700 46px/1.15 H;color:var(--w)}.bbq .tt{z-index:3}
+.bbq .zp{border-radius:50%;background:#fffaf0;border:7px solid #23407f;box-shadow:0 20px 34px rgba(40,8,0,.45)}.bbq .zp img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);border-radius:50%}
+.bbq .pr{inset:0;z-index:2}.bbq .pl{left:0;top:0;z-index:4;font:700 40px/1 H;color:#3a1206;background:#ffc23a;border:4px solid #fff1d8;border-radius:60px;padding:22px 42px 23px;white-space:nowrap;box-shadow:0 12px 30px rgba(40,8,0,.45)}
+.bbq .zs[data-id=ad] .pl{background:#c9301b;color:#fff1d8}.bbq .mk{box-shadow:0 26px 60px rgba(40,8,0,.5)}.bbq #cv{left:0;top:0;z-index:5}.bbq #fade{z-index:6}
 /* ---------- v=day &bg=tuscan: an old stone bakery above the Italian sea (tuscan.js, tuscanframes.sh) ---------- */
 .tus{background:#1a100a;color:#fff}
 .tus #vw{left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:50% 40%}.tus .vv{position:absolute;inset:0}
@@ -179,7 +176,7 @@
 </style></head><body><div id="s"></div>
 <script src="kit.js"></script>
 <script src="bg.js"></script>
-<script src="tuscan.js"></script><script src="states.js"></script><script src="bbq.js"></script>
+<script src="tuscan.js"></script><script src="bbq.js"></script>
 <script>
 const S=document.getElementById('s'),$=id=>document.getElementById(id);let TL,CUES=[],renderFn;
 const cue=(t,n,g=-14)=>CUES.push([+t.toFixed(3),n,g]);
@@ -572,7 +569,7 @@ function buildWash(){
   w.style.transform=`scale(${1+.18*zo})`;fade.style.opacity=zo;return film(t)};
 }
 const pics=Object.values(TRADE).filter(T=>!T.photo.startsWith('sky/')||['wash','detail'].includes(Q.get('look'))||(T===TRADE.bakery&&Q.get('bg')==='tuscan')).map(T=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=T.photo}));
-Promise.all([document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),document.fonts.load('20px G'),document.fonts.load('20px Z'),document.fonts.load('20px Alfa'),document.fonts.load('20px Neon'),document.fonts.load('800 20px B'),...(Q.get('bg')==='niche'?Object.values(NICHE).filter(n=>n.T).map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=n.T.photo})):[]),...pics,...(Q.get('bg')==='tuscan'?['basket','loaf','loaves','crois1','crois2','crois3','danish','slice','cup1','cup2','cup3','cup4','oil','candle','spread','arch','table'].map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='sky/cut/'+n+'.webp'})):[])]).then(()=>{
+Promise.all([document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),document.fonts.load('20px G'),document.fonts.load('20px Z'),document.fonts.load('20px Shri'),document.fonts.load('800 20px B'),...(Q.get('bg')==='niche'?Object.values(NICHE).filter(n=>n.T).map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=n.T.photo})):[]),...pics,...(Q.get('bg')==='tuscan'?['basket','loaf','loaves','crois1','crois2','crois3','danish','slice','cup1','cup2','cup3','cup4','oil','candle','spread','arch','table'].map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='sky/cut/'+n+'.webp'})):[])]).then(()=>{
  ({lineup:Q.get('bg')==='niche'?buildNiche:buildLineup,day:Q.get('bg')==='tuscan'?buildTuscan:buildDay,first:({wash:buildWash,detail:buildDetail,trades:buildTrades,bbq:buildBbq})[Q.get('look')]||buildFirst})[V]();
  window.TL=TL;window.CUES=CUES.sort((a,b)=>a[0]-b[0]);window.DUR=TL.cut+.45;window.render=t=>renderFn(t);Promise.resolve(window.render(0)).then(()=>{window.READY=1})});
 </script></body></html>

@@ -1,63 +1,69 @@
-/* ad.html#v=first&look=bbq : "Know the price first" for barbecue and Southern kitchens (Otis, 22 Dec 2026, ad 17: "turn it to a ad for barbecue and
-   Southern cuisine. Texas, Louisiana, Mississippi, Tennessee ... With Southern blues background for music"). A smokehouse wall of charred wood; a neon
-   sign of each state lights up over that state's food. Scenes change with a burning edge. Beats as buildFirst. Frames: bbqframes.sh. Shapes: states.js. */
+/* ad.html#v=first&look=bbq : ad 17, barbecue and Southern kitchens (Otis, 22 Dec 2026). Second version, his words: "change the music to Zydeco ... I don't want
+   to see the states or naming the states ... fun, family oriented ... Southern hospitality ... the African-American culture. With the food, the cuisine, the
+   music, the joy, the love, the rhythm of it all." A hand-stitched quilt: people dancing and cooking on top, a quilt band that two-steps, a stitched cloth
+   under it (fan quilting), enamel plates that hop. Scenes change as quilt squares turn over. Everything lands on the beat: BPM and BEATS set the clock.
+   Frames: bbqframes.sh. The first version (neon states, blues) is in git history, commit b3dd255. */
 TRADE.bbq={photo:'sky/photo.jpg',pos:'50% 55%',tag:'Smoked low and slow',svc:['Brisket','Ribs','Catering'],search:'barbecue near me',ad:['Hot, fresh','crawfish','tonight'],cta:'Order ahead',
-  leads:[['Family reunion','Catering for 120',96],['Dan W.','Two racks of ribs',84],['Nia B.','Office lunch, Friday',73]],draft:'Hi! Yes, we can smoke brisket and ribs for 120 on Saturday. Would you like beans, slaw and cornbread with that?',job:'Line cook',
-  c:{bg:'#fff8ec',ink:'#2b1710',sub:'#785f4e',acc:'#b5301c',line:'#ecd9bf',soft:'#f7ead5'}};
+  leads:[['Family reunion','Catering for 120',96],['Dan W.','Two racks of ribs',84],['Nia B.','Sunday dinner for 12',73]],draft:'Hi! Yes, we can smoke brisket and ribs for 120 on Saturday. Would you like beans, slaw and cornbread with that?',job:'Line cook',
+  c:{bg:'#fff8ec',ink:'#2b1710',sub:'#785f4e',acc:'#c9341c',line:'#ecd9bf',soft:'#f7ead5'}};
 function buildBbq(){
- const T=TRADE.bbq;TL=timeline('s',3.05,3.1);S.className='bbq';const ORD=['hook',...PID,'all'],LEAD=.34,DUR=.62;
- const WD={hook:['Know the','price first.'],web:['Website'],ad:['Video ad'],card:['Live card'],crm:['Agent CRM'],hire:['Hiring portal'],all:['One call.','One quote.']};
- const SUB={web:'Built from your own photos.',ad:'Ready for every app.',card:'One tap to call or order.',crm:'It drafts the follow-ups. You approve.',hire:'Every applicant on one board.',all:'Then you decide.'};
- const ST={hook:'Written quote',web:'Get a quote',ad:'Get a quote',card:'Get a quote',crm:'Live demo',hire:'Live demo'};
- // the neon signs: state, colour, name, what they cook there
- const N={web:['TX','#ff4b2b','Texas','Slow-smoked brisket'],ad:['LA','#ffb52e','Louisiana','Crawfish and gumbo'],card:['MS','#3fb2ff','Mississippi','Fried catfish and the blues'],crm:['TN','#ff7a1c','Tennessee','Ribs, dry or sauced'],hire:['','#ff4b2b','Now hiring','Cooks, servers, pit crew']};
- const MC={TX:'#ff4b2b',LA:'#ffb52e',MS:'#3fb2ff',TN:'#ff7a1c'};
- const tube=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w*2.6}" opacity=".5" style="filter:blur(${w*1.6}px)"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="${w*.36}" stroke-linejoin="round"/>`;
- const map=id=>`<div class="a mp" id="${id}"><svg viewBox="-20 -20 1040 ${STATES.H+40}">${Object.keys(MC).map(a=>`<g data-s="${a}">${tube(STATES.map[a],MC[a],11)}</g>`).join('')}</svg></div>`;
- const sign=q=>{const [a,c,n,d]=N[q],s=a&&STATES[a],W=a==='TN'?390:a==='MS'?190:300,k=s?W/s.w:0;return `<div class="a sg" data-id="${q}" style="--n:${c}">${s?`<svg style="width:${W+40}px" viewBox="${-20/k} ${-20/k} ${s.w+40/k} ${s.h+40/k}">${tube(s.d,c,9/k)}</svg>`:''}<div><b>${n}</b><i>${d}</i></div></div>`};
- S.innerHTML=`<div id="w" class="a" style="inset:0"><img id="wd" class="a" src="sky/wood.jpg"><div id="lt" class="a"></div><div class="fw a" id="wa"><img id="fA"></div><div class="fw a" id="wb"><img id="fB"></div><div id="sh" class="a"></div><canvas id="cv" class="a" width="1080" height="1920"></canvas>
- ${map('m0')}${map('m1')}${PID.map(sign).join('')}
- ${ORD.map(q=>`<div class="a tt" data-id="${q}">${WD[q].map(l=>`<div class="ln"><span>${l}</span></div>`).join('')}${SUB[q]?`<p>${SUB[q]}</p>`:''}</div>`).join('')}
- <div id="st" class="a">${PID.map(()=>'<u><i></i></u>').join('')}</div><div id="pr" class="a" style="inset:0"></div>${Object.keys(ST).map(q=>`<div class="a pl" data-id="${q}">${ST[q]}</div>`).join('')}</div><div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
- const by=(s,o={})=>{S.querySelectorAll(s).forEach(e=>o[e.dataset.id]=e);return o},tt=by('.tt'),pl=by('.pl'),sgn=by('.sg'),w=$('w'),pr=$('pr'),fade=$('fade'),lt=$('lt'),X=$('cv').getContext('2d'),segs=[...S.querySelectorAll('#st i')];
- Object.values(tt).forEach(e=>e.querySelectorAll('.ln span').forEach(s=>{s.style.fontSize='100px';const f=Math.min(e.dataset.id==='hook'||e.dataset.id==='all'?148:140,950/s.getBoundingClientRect().width*100);s.style.fontSize=f+'px'}));
- Object.values(sgn).forEach(e=>{e.style.left=(540-e.offsetWidth/2)+'px';e.style.top=(388-e.offsetHeight/2)+'px'});
- const P={web:hold(M.site(T),pr),crm:hold(M.crm(T),pr),hire:hold(M.hire(T),pr),ad:hold(M.ad(T),pr),card:hold(M.card(T),pr)};
+ const T=TRADE.bbq,BPM=126,B=60/BPM,BEATS={hook:8,web:8,ad:6,card:8,crm:8,hire:8,all:6},ORD=Object.keys(BEATS),LEAD=.36,CR=Q.get('cover');S.className='bbq';
+ TL={lines:[],bpm:BPM};let t0=0;ORD.forEach(q=>{TL[q]=+t0.toFixed(3);TL.lines.push([+(t0+(q==='hook'?.2:.12)).toFixed(3),'z_'+q+'.mp3']);t0+=BEATS[q]*B});TL.cut=+t0.toFixed(3);
+ const WD={hook:['Come on in,','y&rsquo;all!'],web:['Website'],ad:['Video','ad'],card:['Live','card'],crm:['Agent CRM'],hire:['Hiring portal'],all:['Pull up','a chair.']};
+ const SUB={hook:'Food&rsquo;s hot. Music&rsquo;s jumping.',web:'Makes folks hungry.',ad:'They can almost taste it.',card:'Pass it around like a plate.',crm:'It drafts the reply. You say yes.',hire:'Grow the family.',all:'One call. One quote.'};
+ const ST={web:'Get a quote',ad:'Get a quote',card:'Get a quote',crm:'Live demo',hire:'Live demo'};
+ const RED='#c9301b',GOLD='#f6ab1c',TEAL='#0f7f83',SKY='#9fd3cf',INDIGO='#22306e',GREEN='#3c7a35',BERRY='#a8255c',CREAM='#fff1d8',ORANGE='#ea6a1e';
+ // cloth under each scene, its words, its shout colour
+ const CL={hook:[RED,CREAM,GOLD],web:[TEAL,CREAM,GOLD],ad:[GOLD,'#7c1a0d',RED],card:[INDIGO,CREAM,GOLD],crm:[GREEN,CREAM,GOLD],hire:[BERRY,CREAM,GOLD],all:[RED,CREAM,GOLD]};
+ // second picture in a scene: [folder, the beat it comes in on]
+ const TWO={hook:['hook2',4],web:['web2',4],crm:['crm2',4]},LEN={hook:90,hook2:80,web:90,web2:80,ad:110,card:135,crm:90,crm2:80,hire:125,all:150};
+ const PLT={hook:[[178,1640,300,1],[540,1700,340,3],[902,1640,300,5]],web:[[60,1800,230,4],[1020,1800,230,2]],ad:[[70,1770,250,1],[395,1790,220,5]],card:[[1010,1780,250,2],[690,1800,220,3]],crm:[[60,1800,230,3],[1020,1800,230,5]],hire:[[60,1800,230,6],[1020,1800,230,4]],all:[[60,1660,250,4],[300,1740,260,3],[560,1700,280,1],[820,1745,260,2],[1040,1655,250,5]]};
+ // fan quilting, the stitch many church quilts are finished with
+ const fan=(c)=>{let d='';for(let y=0;y<12;y++)for(let x=-1;x<9;x++)for(let r=1;r<6;r++)d+=`<path d="M${x*150+(y%2)*75} ${y*92-r*26+120}a${r*26} ${r*26} 0 0 1 ${r*26} ${r*26}"/>`;return `<svg class="a fan" width="1080" height="1060" viewBox="0 0 1080 1060"><g fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round">${d}</g></svg>`};
+ S.innerHTML=ORD.map(q=>`<div class="a zs" data-id="${q}" style="--w:${CL[q][1]};--k:${CL[q][2]};background:${CL[q][0]}">${fan(CL[q][0]===GOLD?'rgba(124,26,13,.2)':'rgba(255,241,216,.17)')}<div class="a zf"><img class="f1">${TWO[q]?'<img class="f2">':''}</div>
+  ${PLT[q].map(p=>`<div class="a zp" style="width:${p[2]}px;height:${p[2]}px;left:${p[0]-p[2]/2}px;top:${p[1]-p[2]/2}px"><img src="sky/p${p[3]}.jpg"></div>`).join('')}<canvas class="a zb" width="1240" height="190"></canvas>
+  <div class="a tt">${WD[q].map(l=>`<div class="ln"><span>${l}</span></div>`).join('')}<p>${SUB[q]}</p></div><div class="a pr"></div>${ST[q]?`<div class="a pl">${ST[q]}</div>`:''}</div>`).join('')+`<canvas id="cv" class="a" width="1080" height="1920"></canvas><div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
+ const sc={};S.querySelectorAll('.zs').forEach(e=>{const g=s=>e.querySelector(s);sc[e.dataset.id]={e,f1:g('.f1'),f2:g('.f2'),tt:g('.tt'),ln:[...e.querySelectorAll('.ln span')],p:g('.tt p'),pr:g('.pr'),pl:g('.pl'),pt:[...e.querySelectorAll('.zp')],bd:g('.zb').getContext('2d')}});
+ if(CR)S.querySelectorAll('.zs').forEach(e=>{const f=e.querySelector('.zf');f.style.cssText='top:770px;height:1150px';f.querySelectorAll('img').forEach(i=>i.style.cssText='height:1150px;object-fit:cover;object-position:62% 50%');e.querySelector('.zb').style.top='690px';e.querySelector('.fan').style.top='0'});   // the cover: the dancers below, room for the name plate above
+ const X=$('cv').getContext('2d'),fade=$('fade');
+ // words: panels sit under a centred word, phones sit beside a two-line one
+ const TP={hook:['c',1052,0],web:['c',1022,0],ad:['l',1040,70],card:['r',1040,70],crm:['c',1022,0],hire:['c',1022,0],all:['c',1052,0]};
+ ORD.forEach(q=>{const [al,y]=TP[q],o=sc[q].tt,W=al==='c'?1080:620;o.style.cssText+=`;top:${y}px;width:${W}px;left:${al==='c'?0:al==='l'?20:440}px;text-align:center`;sc[q].ln.forEach(s=>{s.style.fontSize='100px';s.style.fontSize=Math.min(q==='hook'||q==='all'?178:al==='c'?164:190,(al==='c'?960:520)/s.getBoundingClientRect().width*100)+'px'})});
+ const P={web:hold(M.site(T),sc.web.pr),crm:hold(M.crm(T),sc.crm.pr),hire:hold(M.hire(T),sc.hire.pr),ad:hold(M.ad(T),sc.ad.pr),card:hold(M.card(T),sc.card.pr)};
  const w0=P.web.el;w0.querySelector('.book').textContent='Order online';w0.querySelectorAll('.svc small').forEach(e=>e.textContent='See photos and order');w0.querySelector('.hours em').textContent='11 to 9';
  P.card.el.querySelectorAll('.bts span')[1].textContent='Order';P.card.el.querySelector('.im').style.background='url(sky/catfish.jpg) 50% 50%/cover';
- const pim=P.ad.el.querySelector('.im'),pf=el('<img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">');pim.appendChild(pf);
- const BASE={web:[540,1112,.9],crm:[540,1112,.9],hire:[540,1536,.8],ad:[540,1240,.98],card:[234,1262,.96]},PY={hook:[540,1500],web:[540,1408],crm:[540,1408],hire:[540,1770],ad:[540,1640],card:[234,1652]},STAMP=1.3;
- // film: where its box starts, its height, push-in
- const FB={hook:[660,1280],web:[880,1140],ad:[560,1796],card:[520,1400],crm:[640,1590],hire:[430,1920],all:[830,1160]};
- let shown={};const setF=async(im,u)=>{if(shown[im.id||'p']===u)return;shown[im.id||'p']=u;im.src=u;await im.decode()};
- const CAP={hook:130,web:130,ad:130,card:130,crm:150,hire:140,all:130},fr=(q,t)=>q==='web'?'sky/brisket.jpg':`sky/${q}/${String(Math.min(CAP[q],Math.max(1,Math.floor((t-Math.max(0,(TL[q]||0)-LEAD))*30)+1))).padStart(4,'0')}.jpg`;
- const put=(im,q,t)=>{const [y,h]=FB[q],z=1.02+(q==='web'?.12:.05)*sg(t,Math.max(0,(TL[q]||0)-LEAD),4.6);im.style.objectPosition=q==='web'?'46% 50%':'50% 50%';im.style.webkitMaskImage=`linear-gradient(180deg,transparent 0,#000 ${q==='all'?330:150}px)`;im.style.top=y+'px';im.style.height=h+'px';im.style.transform=`scale(${z})`};
- const r=rnd(17),EM=[...Array(70)].map(()=>({x:r()*1080,y:r()*1300,s:1.2+r()*3,v:90+r()*210,a:.35+r()*.6,p:r()*6.3,w:10+r()*34})),SM=[...Array(9)].map(()=>({x:r()*1080,y:r(),s:300+r()*340,v:.05+r()*.05,p:r()*6.3,a:.05+r()*.06}));
- const puff=document.createElement('canvas');puff.width=puff.height=256;{const c=puff.getContext('2d');for(let i=0;i<26;i++){const x=128+(r()-.5)*110,y=128+(r()-.5)*110,q=30+r()*44,g=c.createRadialGradient(x,y,0,x,y,q);g.addColorStop(0,'rgba(236,222,206,.16)');g.addColorStop(1,'rgba(236,222,206,0)');c.fillStyle=g;c.fillRect(0,0,256,256)}}
- const nz=x=>Math.sin(x*1.7)*.5+Math.sin(x*3.9+1.3)*.3+Math.sin(x*9.1+.7)*.2,edge=(k,t)=>[...Array(61)].map((_,i)=>[i*18,mix(1990,640,k)+nz(i*.2+t*2.2)*70+nz(i*.8+t*6)*13]);
- // a neon tube starting: two blinks, then steady with a faint hum
- const lit=p=>p<0?0:p<.05?.9:p<.11?.12:p<.17?.8:p<.24?.2:p<.3?.95:.97+.03*Math.sin(p*31);
- cue(.05,'pop',-20);cue(.35,'hit',-18);cue(.75,'hit',-17);cue(1.5,'pop',-18);PID.forEach(q=>{cue(TL[q]-.3,'whoosh',-17);cue(TL[q]+.02,'pop',-22);cue(TL[q]+STAMP,'pop',-19)});cue(TL.crm+1.0,'type',-24);cue(TL.hire+.95,'flip',-21);cue(TL.all-.3,'whoosh',-17);cue(TL.all+.05,'hit',-19);cue(TL.all+.3,'hit',-18);cue(TL.cut-.7,'riser',-23);
- renderFn=t=>{const zo=io(sg(t,TL.cut-.1,.55)),i=ORD.reduce((a,q,j)=>t>=(TL[q]||0)-LEAD?j:a,0),id=ORD[i],pv=ORD[i-1],raw=i?sg(t,TL[id]-LEAD,DUR):1,k=mix(raw,io(raw),.5);X.clearRect(0,0,1080,1920);
-  put($('fB'),id,t);if(pv)put($('fA'),pv,t);
-  if(raw<1){const e=edge(k,t);$('wb').style.clipPath=`polygon(${e.map(p=>p[0]+'px '+p[1].toFixed(1)+'px').join(',')},1080px 1920px,0 1920px)`;X.save();X.globalCompositeOperation='lighter';X.lineJoin='round';
-   const L=(lw,c,b,dy)=>{X.beginPath();e.forEach((p,j)=>j?X.lineTo(p[0],p[1]+dy):X.moveTo(p[0],p[1]+dy));X.lineWidth=lw;X.strokeStyle=c;X.shadowColor='#ff5a10';X.shadowBlur=b;X.stroke()};L(46,'rgba(255,70,10,.34)',60,6);L(20,'rgba(255,120,20,.8)',34,2);L(7,'#ffe2a0',14,0);
-   e.forEach((p,j)=>{if(j%2)return;const h=60+70*Math.abs(nz(j*2.1+t*13)),g=X.createLinearGradient(0,p[1]-h,0,p[1]);g.addColorStop(0,'rgba(255,90,10,0)');g.addColorStop(1,'rgba(255,170,60,.55)');X.fillStyle=g;X.beginPath();X.moveTo(p[0]-24,p[1]+4);X.quadraticCurveTo(p[0]-8,p[1]-h*.4,p[0]+Math.sin(t*20+j)*12,p[1]-h);X.quadraticCurveTo(p[0]+14,p[1]-h*.4,p[0]+24,p[1]+4);X.fill()});X.restore()}else $('wb').style.clipPath='none';
-  $('wa').style.visibility=raw<1&&pv?'visible':'hidden';
-  SM.forEach(m=>{const u=(m.y+m.v*t)%1,y=1750-u*1500;X.globalAlpha=m.a*Math.sin(Math.PI*u)*4.6;X.save();X.translate(m.x+Math.sin(t*.4+m.p)*60,y);X.rotate(m.p+t*.05);const z=m.s*(1+u);X.drawImage(puff,-z/2,-z/2,z,z);X.restore()});X.globalAlpha=1;
-  X.save();X.globalCompositeOperation='lighter';EM.forEach(m=>{const y=1920-((m.y+m.v*t)%1500),a=m.a*Math.min(1,(1920-y)/200)*cl((y-420)/500)*(.6+.4*Math.sin(t*9+m.p));X.fillStyle=`rgba(255,${120+Math.floor(80*Math.abs(Math.sin(m.p)))},40,${a})`;X.beginPath();X.ellipse(m.x+Math.sin(t*1.3+m.p)*m.w,y,m.s*.7,m.s*1.3,0,0,7);X.fill()});X.restore();
-  // signs
-  let glow=[0,'255,75,43'];const hx=c=>hex(c).join(',');const mps=(e,a,b)=>{const o=1-io(sg(t,b,.2)),on=t>=a-.01&&o>0;e.style.visibility=on?'visible':'hidden';e.style.opacity=o;if(on)e.querySelectorAll('g').forEach((g,j)=>{const l=lit(t-a-j*.13+(a?0:.35));g.style.opacity=.1+.9*l;glow=[Math.max(glow[0],l*o*.8),'255,110,40']})};
-  mps($('m0'),0,TL.web-LEAD);mps($('m1'),TL.all-.1,99);
-  PID.forEach(q=>{const e=sgn[q],a=TL[q]-.1,b=TL[nextOf(q)]-LEAD,on=t>=a&&t<b+.22;e.style.visibility=on?'visible':'hidden';if(!on)return;const l=lit(t-a),o=1-io(sg(t,b,.2));e.style.opacity=o;[...e.children].forEach((c,j)=>c.style.opacity=.1+.9*lit(t-a-j*.12));e.querySelector('i').style.opacity=ez(sg(t,a+.35,.3));glow=[l*o,hx(N[q][1])]});
-  lt.style.background=`radial-gradient(760px 520px at 50% 390px,rgba(${glow[1]},${.42*glow[0]}),rgba(${glow[1]},${.12*glow[0]}) 60%,transparent)`;
-  $('st').style.opacity=sg(t,TL.web,.3)*(1-sg(t,TL.all-.3,.2));segs.forEach((g,j)=>{const a=TL[PID[j]],b=TL[nextOf(PID[j])];g.style.width=cl((t-a)/(b-a))*100+'%'});
-  ORD.forEach((q,qi)=>{const e=tt[q],a=q==='hook'?0:TL[q]-.04,nx=ORD[qi+1],en=nx?TL[nx]-LEAD:99,on=t>=a&&t<en+.24;e.style.visibility=on?'visible':'hidden';if(!on)return;e.style.opacity=1-io(sg(t,en,.22));
-   e.querySelectorAll('.ln span').forEach((s,j)=>{const at=q==='hook'?.02+j*.36:a+.05+j*.24,z=ez(sg(t,at,.26));s.style.opacity=sg(t,at,.1);s.style.transform=`translateY(${34*(1-z)}px) scale(${1.12-.12*z})`});
-   const p=e.querySelector('p');if(p){const z=ez(sg(t,a+(q==='all'?.75:.32),.4));p.style.opacity=z;p.style.transform=`translateY(${14*(1-z)}px)`}});
-  Object.keys(pl).forEach(q=>{const e=pl[q],a=q==='hook'?1.5:TL[q]+STAMP,nx=q==='hook'?TL.web:TL[nextOf(q)],z=back(sg(t,a,.36)),on=t>=a&&t<nx-LEAD+.24;e.style.visibility=on?'visible':'hidden';e.style.opacity=sg(t,a,.1)*(1-io(sg(t,nx-LEAD,.2)));e.style.transform=`translate(${PY[q][0]-e.offsetWidth/2}px,${PY[q][1]-e.offsetHeight/2}px) scale(${z})`});
-  PID.forEach(q=>{const a=TL[q],nx=TL[nextOf(q)],en=nx-LEAD,p=t-a,m=P[q],[bx,bY,bs]=BASE[q];if(p<.1||t>=en+.24){m.at(0,0,1,0,0);return}const z=back(sg(p,.12,.5)),o=io(sg(t,en,.22));m.upd(p,nx-a);m.at(bx,bY+300*(1-z)-40*o,bs,(1-z)*3,sg(p,.12,.14)*(1-o))});
-  if(Q.get('cover'))S.querySelectorAll('.tt,.pl,.mp,.sg,#st').forEach(e=>e.style.visibility='hidden');
-  w.style.transform=`scale(${1+.08*zo})`;fade.style.opacity=zo;const pj=Math.max(1,Math.min(150,Math.floor((t-TL.ad)*30)+1));
-  return Promise.all([setF($('fB'),fr(id,t)),raw<1&&pv?setF($('fA'),fr(pv,t)):0,id==='ad'||pv==='ad'?setF(pf,`sky/pcraw/${String(pj).padStart(4,'0')}.jpg`):0])};
+ const pf=el('<img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">');P.ad.el.querySelector('.im').appendChild(pf);
+ const BASE={web:[540,1532,.86],crm:[540,1532,.86],hire:[540,1532,.86],ad:[820,1330,1.02],card:[262,1330,1.02]},PY={web:[540,1796],crm:[540,1796],hire:[540,1796],ad:[330,1540],card:[750,1540]};
+ // ---- quilt squares, sewn once and reused ----
+ const r=rnd(1865),PAL=[RED,GOLD,TEAL,INDIGO,GREEN,CREAM,ORANGE,BERRY,SKY],pick=(...n)=>{let c;do c=PAL[Math.floor(r()*PAL.length)];while(n.includes(c));return c},SQ=[];
+ for(let k=0;k<18;k++){const c=document.createElement('canvas');c.width=c.height=216;const g=c.getContext('2d'),R=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)},Tq=(f,...p)=>{g.fillStyle=f;g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.fill()};const a=pick(),b=pick(a),d=pick(a,b);R(0,0,216,216,a);
+  const ty=k%6;if(ty===0){let i=0,x0=0,y0=0,x1=216,y1=216;while(x1-x0>50){const w=22+r()*8,f=[b,d,CREAM,a][Math.floor(i/1)%4];if(i%4===0){R(x0,y0,x1-x0,w,f);y0+=w}else if(i%4===1){R(x1-w,y0,w,y1-y0,f);x1-=w}else if(i%4===2){R(x0,y1-w,x1-x0,w,f);y1-=w}else{R(x0,y0,w,y1-y0,f);x0+=w}i++}R(x0,y0,x1-x0,y1-y0,RED)}   // log cabin, its red centre the hearth
+  else if(ty===1){for(let y=0;y<4;y++)for(let x=0;x<2;x++){const X0=x*108,Y0=y*54;R(X0,Y0,108,54,x+y&1?b:d);Tq(CREAM,[X0,Y0+54],[X0+54,Y0],[X0+108,Y0+54])}}   // flying geese
+  else if(ty===2){let x=0;while(x<216){const w=16+r()*30;R(x,0,w+1,216,pick());x+=w}}   // string piecing
+  else if(ty===3){for(let y=0;y<3;y++)for(let x=0;x<3;x++)R(x*72,y*72,72,72,(x+y)&1?b:d)}   // nine patch
+  else if(ty===4){R(0,0,216,216,CREAM);[[0,0],[1,0],[1,1],[0,1]].forEach(([x,y],i)=>{const cx=108,cy=108,f=i&1?b:d,q=x*216,s=y*216;Tq(f,[cx,cy],[q,s],[x?216:0,108]);Tq(i&1?d:b,[cx,cy],[q,s],[108,y?216:0])})}   // pinwheel
+  else{R(0,0,216,216,b);Tq(d,[108,8],[208,108],[108,208],[8,108]);Tq(CREAM,[108,50],[166,108],[108,166],[50,108])}
+  for(let i=0;i<900;i++){g.fillStyle=`rgba(${r()>.5?'255,255,255':'0,0,0'},${.03+.05*r()})`;const h=r()>.5;g.fillRect(r()*216,r()*216,h?8+r()*18:1,h?1:8+r()*18)}   // weave
+  g.strokeStyle='rgba(255,246,228,.85)';g.lineWidth=2.6;g.setLineDash([9,7]);g.strokeRect(9,9,198,198);g.setLineDash([]);const e=g.createLinearGradient(0,0,0,216);e.addColorStop(0,'rgba(255,255,255,.16)');e.addColorStop(.12,'rgba(255,255,255,0)');e.addColorStop(.88,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(40,10,0,.28)');g.fillStyle=e;g.fillRect(0,0,216,216);SQ.push(c)}
+ const COL=5,ROW=9,CW=216,CH=214;
+ const beat=t=>t/B,hop=(t,off=0)=>Math.abs(Math.sin(Math.PI*(beat(t)+off)/1)),sway=t=>Math.sin(Math.PI*beat(t)),kick=t=>Math.exp(-5.5*(beat(t)%1));
+ cue(.02,'pop',-22);cue(B*2,'hit',-20);ORD.slice(1).forEach(q=>{cue(TL[q]-LEAD,'flip',-19);cue(TL[q]-LEAD+.12,'flip',-22);cue(TL[q]+.02,'pop',-20);if(ST[q])cue(TL[q]+3*B,'pop',-20)});cue(TL.crm+1.0,'type',-25);cue(TL.cut-.7,'riser',-24);
+ let shown=new Map();const setF=async(im,u)=>{if(shown.get(im)===u)return;shown.set(im,u);im.src=u;await im.decode()};
+ const file=(n,f)=>`sky/${n}/${String(Math.max(1,Math.min(LEN[n],Math.floor(f)+1))).padStart(4,'0')}.jpg`;
+ // the band: quilt squares sewn in a row, sliding a little, every other one up on every other beat
+ const band=(g,t)=>{g.clearRect(0,0,1240,190);const n=11,w=124,sl=(beat(t)*14)%w;for(let j=-1;j<n;j++){const id=j-Math.floor(beat(t)*14/w),up=((id%2)+2)%2,h=26*Math.max(0,Math.sin(Math.PI*(beat(t)+up)))*1,x=j*w+sl,y=46-h;g.save();g.shadowColor='rgba(30,8,0,.45)';g.shadowBlur=14;g.shadowOffsetY=9;g.translate(x+w/2,y+w/2);g.rotate((up?1:-1)*.05*sway(t));g.drawImage(SQ[((id*7)%18+18)%18],-w/2,-w/2,w,w);g.restore()}};
+ renderFn=t=>{const jobs=[],zo=io(sg(t,TL.cut-.1,.5)),i=ORD.reduce((a,q,j)=>t>=TL[q]-LEAD&&j?j:a,0),id=ORD[i],pv=ORD[i-1],p0=i?t-(TL[id]-LEAD):9,TD=.72,moving=p0<TD&&i>0;X.clearRect(0,0,1080,1920);
+  // squares turning over: out of the corner, each one flips up to its patch, holds a breath, flips away
+  let open='';if(moving)for(let y=0;y<ROW;y++)for(let x=0;x<COL;x++){const cx=i&1?x:COL-1-x,d=(cx+y)*.021,u=(p0-d)/.4;if(u>=.5)open+=`M${x*CW} ${y*CH}h${CW}v${CH}h-${CW}z`;if(u<=0||u>=1)continue;const s=u<.34?back(u/.34):u<.62?1:1-ez((u-.62)/.38),v=Math.max(.001,Math.min(1.06,s));X.save();X.translate(x*CW+CW/2,y*CH+CH/2);X.shadowColor='rgba(20,5,0,.5)';X.shadowBlur=20;X.scale((x+y)&1?v:1.01,(x+y)&1?1.01:v);X.drawImage(SQ[(x*5+y*7+i*3)%18],-CW/2-1,-CH/2-1,CW+2,CH+2);X.restore()}
+  ORD.forEach(q=>{const o=sc[q],on=q===id||(moving&&q===pv);o.e.style.visibility=on?'visible':'hidden';o.e.style.zIndex=q===id?2:1;o.e.style.clipPath=q===id&&moving?`path('${open||'M0 0'}')`:'none';if(!on)return;
+   const a=TL[q],p=t-a,st=Math.max(0,a-LEAD),two=TWO[q],cutT=two?a+two[1]*B:1e9,s2=t>=cutT,punch=s2?t-cutT:p+LEAD,z=1.03+.018*kick(t)+.07*Math.exp(-7*Math.max(0,punch))+.02*sg(t,st,4);
+   jobs.push(setF(o.f1,file(q,(t-st)*30)));if(two){o.f2.style.visibility=s2&&on?'inherit':'hidden';jobs.push(setF(o.f2,file(two[0],(t-cutT)*30)))}
+   o.f1.style.transform=`scale(${z})`;if(o.f2)o.f2.style.transform=`scale(${z})`;band(o.bd,t);
+   o.ln.forEach((s,j)=>{const k=back(sg(p,j*B*(q==='hook'?2:1)*.5+(i?.0:.02),.34));s.style.opacity=CR?0:sg(p,j*B*(q==='hook'?2:1)*.5,.08);s.style.transform=`translateY(${46*(1-k)-9*hop(t,j*.5)}px) rotate(${(j&1?-1:1)*1.5*sway(t)}deg) scale(${.7+.3*k})`});
+   const kp=ez(sg(p,B*(q==='hook'||q==='all'?2:1.2),.3));o.p.style.opacity=CR?0:kp;o.p.style.transform=`translateY(${18*(1-kp)}px)`;
+   o.pt.forEach((e,j)=>{const k=back(sg(p,.08+j*B*.5,.42)),h=hop(t,j*.5);e.style.opacity=CR?0:sg(p,.05+j*B*.5,.08);e.style.transform=`translateY(${240*(1-k)-34*h}px) rotate(${(j&1?-1:1)*(7*sway(t)+2)}deg) scale(${1+.03*(1-h)},${1-.03*(1-h)})`});
+   if(o.pl){const k=back(sg(p,3*B,.36));o.pl.style.opacity=sg(p,3*B,.1);o.pl.style.transform=`translate(${PY[q][0]-o.pl.offsetWidth/2}px,${PY[q][1]-o.pl.offsetHeight/2}px) scale(${k*(1+.05*kick(t))}) rotate(${-1.6*sway(t)}deg)`}
+   const m=P[q];if(m){const [bx,by,bs]=BASE[q],k=back(sg(p,.06,.5));m.upd(Math.max(0,p),BEATS[q]*B);m.at(bx,by+260*(1-k)-7*hop(t),bs,(q==='ad'?3:q==='card'?-3:0)+.5*sway(t)+(1-k)*4,sg(p,.04,.12))}});
+  jobs.push(setF(pf,`sky/phone/${String(Math.max(1,Math.min(120,Math.floor((t-TL.ad)*30)+1))).padStart(4,'0')}.jpg`));
+  S.style.transform=`scale(${1+.06*zo})`;fade.style.opacity=zo;return Promise.all(jobs)};
 }
