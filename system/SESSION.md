@@ -4457,3 +4457,7 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - The morning schedule is set to months 1 to 11: the first January run must set it back to every month (step 0 in the runbook).
 - Page: https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ (ten ads and the email). Waiting for his word on the three new trade versions and the example email.
 - HawkScan not run (no key, no running app).
+
+### 21 Dec 2026 (night): all ten ads approved, card and QR code in the ad email
+- Otis: use all the ads; put his digital card in the email with a QR code to download it after the ad; send a sample email. Done: `card_qr` in the builder, code scanned from both previews, live contact file answers 200 as a download, 22 PASS 0 FAIL, new example sent to Otis only. Older email layouts build byte for byte as before.
+- Waiting: his word on that example email. Nothing on the website was changed.

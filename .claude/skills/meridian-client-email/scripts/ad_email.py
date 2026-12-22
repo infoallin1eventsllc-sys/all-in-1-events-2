@@ -49,7 +49,7 @@ def main():
      'intro':['My name is Otis Williams. I own Meridian Interface, a Katy studio that builds websites, video ads, live digital business cards, an Agent CRM and a hiring portal for local businesses.',
               (L['opener'].strip()+' ' if L.get('opener') else '')+why],
      'quote_plain':f'Call now and get a quote at {PHONE}.','quote_bold':'Or reply and tell me what you would like, and I will send you a quote.',
-     'item_word':'Watch this first','watermark_note':False,
+     'item_word':'Watch this first','watermark_note':False,'card_qr':True,
      'samples':[{'title':ad['title'],'text':f"{ad['seconds']} seconds, best with the sound on. Tap the picture to watch it.",
        'bullets':['A website built from your own photos, with your number on every screen.','Video ads sized for every app.','A live digital card: one tap to call or book.','An Agent CRM that drafts your follow-ups for you to approve, and a hiring portal that keeps every applicant on one board.'],
        'button':'Watch the ad','url':ad['url'],'video':video,'frame_at':0.2,'image':'pic-ad.jpg','image_name':'meridian-interface-ad.jpg','alt':f"Watch the Meridian Interface ad: {ad['title']}"}],
