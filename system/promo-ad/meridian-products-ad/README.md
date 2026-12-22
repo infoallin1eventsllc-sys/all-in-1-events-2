@@ -359,7 +359,7 @@ African American", and no states shown or named. Earlier looks: neon states b3dd
 - Beat clock: `BPM=108` (what the picked song was asked for; measure the real file and change BPM if it differs), scene lengths in `BEATS`. Cut at 26.111 s.
 - Clips and the people rule: `bbqframes.sh`. The crops keep out everyone who is not African American: do not widen them. Font: Shrikhand (SIL Open Font License).
 - **Song picked by Otis: 4, "Sunday supper"** (instrumental, ElevenLabs iSoNHryMcVwnx5VSqsRz).
-- **Sound is not final.** The draft on the ads page has a stand-in beat and no voice. Waiting on Otis: the ElevenLabs account is on the free plan, whose
+- If he wants "Sunday supper" or the Louisiana voice later, that waits on him: the ElevenLabs account is on the free plan, whose
   sound may not be used for business (elevenlabs.io help, "Can I publish the content I generate"). Starter is $1 the first month until 29 Dec 2026, then $6.
   Already made on the account, not downloaded or used: two 40 s zydeco takes (flow OkU9ofv66wWaWfZEWmXg) and the opening line by "Jamicia - Louisiana
   Southern Voice" (gKryUNZzRDpaLbPZPsQp, flow ZRC9CTCusHJpp7LMPKjb). Music terms 1.5: music in the account at the upgrade comes under the new plan. Voice
