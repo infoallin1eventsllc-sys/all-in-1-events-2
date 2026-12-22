@@ -1,69 +1,70 @@
-/* ad.html#v=first&look=bbq : ad 17, barbecue and Southern kitchens (Otis, 22 Dec 2026). Second version, his words: "change the music to Zydeco ... I don't want
-   to see the states or naming the states ... fun, family oriented ... Southern hospitality ... the African-American culture. With the food, the cuisine, the
-   music, the joy, the love, the rhythm of it all." A hand-stitched quilt: people dancing and cooking on top, a quilt band that two-steps, a stitched cloth
-   under it (fan quilting), enamel plates that hop. Scenes change as quilt squares turn over. Everything lands on the beat: BPM and BEATS set the clock.
-   Frames: bbqframes.sh. The first version (neon states, blues) is in git history, commit b3dd255. */
-TRADE.bbq={photo:'sky/photo.jpg',pos:'50% 55%',tag:'Smoked low and slow',svc:['Brisket','Ribs','Catering'],search:'barbecue near me',ad:['Hot, fresh','crawfish','tonight'],cta:'Order ahead',
-  leads:[['Family reunion','Catering for 120',96],['Dan W.','Two racks of ribs',84],['Nia B.','Sunday dinner for 12',73]],draft:'Hi! Yes, we can smoke brisket and ribs for 120 on Saturday. Would you like beans, slaw and cornbread with that?',job:'Line cook',
-  c:{bg:'#fff8ec',ink:'#2b1710',sub:'#785f4e',acc:'#c9341c',line:'#ecd9bf',soft:'#f7ead5'}};
+/* ad.html#v=first&look=bbq : ad 17, barbecue restaurant with a live band (Otis, 22 Dec 2026). Third version, his words: "warm, soulful, bluesy, zydeco ... we're
+   going to change the whole entire theme. Let's bring it back to a barbecue restaurant with a live band and people eating and having a good time."
+   A night at a barbecue joint: a lit roadside sign with changeable letters says what is on, the band and the tables play behind it, a checkered tablecloth along
+   the bottom, embers in the air, and pit smoke rolls through to change the scene. Everything lands on the beat: BPM and BEATS set the clock.
+   Frames: bbqframes.sh. Earlier versions in git history: neon states b3dd255, quilt 57da4ff. */
+TRADE.bbq={photo:'sky/photo.jpg',pos:'50% 55%',tag:'Smoked low and slow',svc:['Brisket','Ribs','Catering'],search:'barbecue near me',ad:['Hot ribs,','live band,','tonight'],cta:'Order ahead',
+  leads:[['Family reunion','Catering for 120',96],['Dan W.','Table for 10, band night',84],['Nia B.','Two racks of ribs',73]],draft:'Hi! Yes, we can smoke brisket and ribs for 120 on Saturday. Would you like beans, slaw and cornbread with that?',job:'Line cook',
+  c:{bg:'#fff8ec',ink:'#2b1710',sub:'#785f4e',acc:'#c9301b',line:'#ecd9bf',soft:'#f7ead5'}};
 function buildBbq(){
- const T=TRADE.bbq,BPM=126,B=60/BPM,BEATS={hook:8,web:8,ad:6,card:8,crm:8,hire:8,all:6},ORD=Object.keys(BEATS),LEAD=.36,CR=Q.get('cover');S.className='bbq';
- TL={lines:[],bpm:BPM};let t0=0;ORD.forEach(q=>{TL[q]=+t0.toFixed(3);TL.lines.push([+(t0+(q==='hook'?.2:.12)).toFixed(3),'z_'+q+'.mp3']);t0+=BEATS[q]*B});TL.cut=+t0.toFixed(3);
- const WD={hook:['Come on in,','y&rsquo;all!'],web:['Website'],ad:['Video','ad'],card:['Live','card'],crm:['Agent CRM'],hire:['Hiring portal'],all:['Pull up','a chair.']};
- const SUB={hook:'Food&rsquo;s hot. Music&rsquo;s jumping.',web:'Makes folks hungry.',ad:'They can almost taste it.',card:'Pass it around like a plate.',crm:'It drafts the reply. You say yes.',hire:'Grow the family.',all:'One call. One quote.'};
+ const T=TRADE.bbq,BPM=108,B=60/BPM,BEATS={hook:8,web:6,ad:6,card:6,crm:6,hire:6,all:6},ORD=Object.keys(BEATS),CR=Q.get('cover');S.className='bbq';
+ TL={lines:[],bpm:BPM};let t0=0;ORD.forEach(q=>{TL[q]=+t0.toFixed(3);TL.lines.push([+(t0+(q==='hook'?.2:.12)).toFixed(3),'j_'+q+'.mp3']);t0+=BEATS[q]*B});TL.cut=+t0.toFixed(3);
+ // the sign: big row, second row. hook: both rows are big and the second one lands with the band
+ const SG={hook:['RIBS HOT','BAND LIVE'],web:['WEBSITE','MAKES FOLKS HUNGRY'],ad:['VIDEO AD','PACKS THE HOUSE'],card:['LIVE CARD','GOES AROUND THE TABLE'],crm:['AGENT CRM','IT DRAFTS. YOU SAY YES.'],hire:['HIRING PORTAL','FIND YOUR CREW'],all:['FULL HOUSE','ONE CALL. ONE QUOTE.']};
  const ST={web:'Get a quote',ad:'Get a quote',card:'Get a quote',crm:'Live demo',hire:'Live demo'};
- const RED='#c9301b',GOLD='#f6ab1c',TEAL='#0f7f83',SKY='#9fd3cf',INDIGO='#22306e',GREEN='#3c7a35',BERRY='#a8255c',CREAM='#fff1d8',ORANGE='#ea6a1e';
- // cloth under each scene, its words, its shout colour
- const CL={hook:[RED,CREAM,GOLD],web:[TEAL,CREAM,GOLD],ad:[GOLD,'#7c1a0d',RED],card:[INDIGO,CREAM,GOLD],crm:[GREEN,CREAM,GOLD],hire:[BERRY,CREAM,GOLD],all:[RED,CREAM,GOLD]};
- // second picture in a scene: [folder, the beat it comes in on]
- const TWO={hook:['hook2',4],web:['web2',4],crm:['crm2',4]},LEN={hook:90,hook2:80,web:90,web2:80,ad:110,card:135,crm:90,crm2:80,hire:125,all:150};
- const PLT={hook:[[178,1640,300,1],[540,1700,340,3],[902,1640,300,5]],web:[[60,1800,230,4],[1020,1800,230,2]],ad:[[70,1770,250,1],[395,1790,220,5]],card:[[1010,1780,250,2],[690,1800,220,3]],crm:[[60,1800,230,3],[1020,1800,230,5]],hire:[[60,1800,230,6],[1020,1800,230,4]],all:[[60,1660,250,4],[300,1740,260,3],[560,1700,280,1],[820,1745,260,2],[1040,1655,250,5]]};
- // fan quilting, the stitch many church quilts are finished with
- const fan=(c)=>{let d='';for(let y=0;y<12;y++)for(let x=-1;x<9;x++)for(let r=1;r<6;r++)d+=`<path d="M${x*150+(y%2)*75} ${y*92-r*26+120}a${r*26} ${r*26} 0 0 1 ${r*26} ${r*26}"/>`;return `<svg class="a fan" width="1080" height="1060" viewBox="0 0 1080 1060"><g fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round">${d}</g></svg>`};
- S.innerHTML=ORD.map(q=>`<div class="a zs" data-id="${q}" style="--w:${CL[q][1]};--k:${CL[q][2]};background:${CL[q][0]}">${fan(CL[q][0]===GOLD?'rgba(124,26,13,.2)':'rgba(255,241,216,.17)')}<div class="a zf"><img class="f1">${TWO[q]?'<img class="f2">':''}</div>
-  ${PLT[q].map(p=>`<div class="a zp" style="width:${p[2]}px;height:${p[2]}px;left:${p[0]-p[2]/2}px;top:${p[1]-p[2]/2}px"><img src="sky/p${p[3]}.jpg"></div>`).join('')}<canvas class="a zb" width="1240" height="190"></canvas>
-  <div class="a tt">${WD[q].map(l=>`<div class="ln"><span>${l}</span></div>`).join('')}<p>${SUB[q]}</p></div><div class="a pr"></div>${ST[q]?`<div class="a pl">${ST[q]}</div>`:''}</div>`).join('')+`<canvas id="cv" class="a" width="1080" height="1920"></canvas><div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
- const sc={};S.querySelectorAll('.zs').forEach(e=>{const g=s=>e.querySelector(s);sc[e.dataset.id]={e,f1:g('.f1'),f2:g('.f2'),tt:g('.tt'),ln:[...e.querySelectorAll('.ln span')],p:g('.tt p'),pr:g('.pr'),pl:g('.pl'),pt:[...e.querySelectorAll('.zp')],bd:g('.zb').getContext('2d')}});
- if(CR)S.querySelectorAll('.zs').forEach(e=>{const f=e.querySelector('.zf');f.style.cssText='top:770px;height:1150px';f.querySelectorAll('img').forEach(i=>i.style.cssText='height:1150px;object-fit:cover;object-position:62% 50%');e.querySelector('.zb').style.top='690px';e.querySelector('.fan').style.top='0'});   // the cover: the dancers below, room for the name plate above
- const X=$('cv').getContext('2d'),fade=$('fade');
- // words: panels sit under a centred word, phones sit beside a two-line one
- const TP={hook:['c',1052,0],web:['c',1022,0],ad:['l',1040,70],card:['r',1040,70],crm:['c',1022,0],hire:['c',1022,0],all:['c',1052,0]};
- ORD.forEach(q=>{const [al,y]=TP[q],o=sc[q].tt,W=al==='c'?1080:620;o.style.cssText+=`;top:${y}px;width:${W}px;left:${al==='c'?0:al==='l'?20:440}px;text-align:center`;sc[q].ln.forEach(s=>{s.style.fontSize='100px';s.style.fontSize=Math.min(q==='hook'||q==='all'?178:al==='c'?164:190,(al==='c'?960:520)/s.getBoundingClientRect().width*100)+'px'})});
+ // what plays behind: [folder, beat it comes in on, first frame]. Speed and place of each clip below.
+ const CL={hook:[['ribs',0,1],['band',3,1],['fam',6,1]],web:[['smoker',0,1],['fam',3,34]],ad:[['sax',0,1]],card:[['porch',0,1]],crm:[['singer',0,1],['band',2,58]],hire:[['pit',0,1]],all:[['porch2',0,1],['toast',3,1]]};
+ const FPS={smoker:30},N={ribs:48,band:130,fam:90,smoker:120,sax:90,porch:90,porch2:60,singer:34,pit:95,toast:56};
+ const BOX={smoker:'left:0;top:-130px;width:1080px;height:1920px',sax:'left:250px;top:340px;width:900px;height:1600px;-webkit-mask:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(transparent 2%,#000 24%);-webkit-mask-composite:source-in'};
+ const IC={web:'<path d="M3 5h18v14H3zM3 9.500h18"/>',ad:'<path d="M8 5l11 7-11 7z" fill="#fff3d6"/>',card:'<path d="M7 3h10v18H7zM10 17.500h4"/>',crm:'<path d="M4 5h16v11H11l-5 4v-4H4z"/>',hire:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>'};
+ const row=(q,j)=>`<div class="rw" data-q="${q}" data-j="${j}">${[...SG[q][j]].map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('')}</div>`;
+ const clips=ORD.flatMap(q=>CL[q].map((c,i)=>({q,i,n:c[0],b:c[1],f0:c[2],last:i===CL[q].length-1})));
+ S.innerHTML=clips.map((c,i)=>`<div class="a ft ${BOX[c.n]?'':'fth'}" data-i="${i}" style="${BOX[c.n]||''}"><img></div>`).join('')+`<canvas id="tb" class="a" width="1080" height="474"></canvas><img id="em" class="a">`+
+  ORD.map(q=>`<div class="a sc" data-id="${q}"><div class="a pr"></div>${ST[q]?`<div class="a pl">${ST[q]}</div>`:''}${q==='hook'?'<div class="a big"><span>Let&rsquo;s fill</span><br><span>every table.</span></div>':''}${q==='all'?'<div class="a rail"></div>'+[['web','Website'],['ad','Video<br>ad'],['card','Live<br>card'],['crm','Agent<br>CRM'],['hire','Hiring<br>portal']].map((k,i)=>`<div class="a tk" style="left:${26+i*208}px"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff3d6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${IC[k[0]]}</svg></i><b>${k[1]}</b></div>`).join(''):''}</div>`).join('')+
+  `<div id="vl" class="a"></div><img class="a sm"><img class="a sm"><canvas id="li" class="a" width="1080" height="700"></canvas><div id="sg" class="a"><div class="bx"></div><div class="lb"><div class="rl" style="top:62%"></div><div class="rl" style="bottom:4px"></div>${ORD.map(q=>row(q,0)+row(q,1)).join('')}</div><canvas id="bu" class="a" width="1024" height="420" style="left:-30px;top:-8px"></canvas><div class="hd2">Tonight</div></div><div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
+ const F=[...S.querySelectorAll('.ft')].map((e,i)=>({e,im:e.querySelector('img'),...clips[i]})),sc={};S.querySelectorAll('.sc').forEach(e=>sc[e.dataset.id]={e,pr:e.querySelector('.pr'),pl:e.querySelector('.pl'),big:[...e.querySelectorAll('.big span')],tk:[...e.querySelectorAll('.tk')]});
+ // letters: as tall as the row allows, never wider than the light box; each tile sits a hair crooked, like a real sign
+ const RW={},rj=rnd(108),cx=document.createElement('canvas').getContext('2d');cx.font='200px L';const cm=cx.measureText('HE'),CAP=cm.actualBoundingBoxAscent/200;
+ S.querySelectorAll('.rw').forEach(e=>{const {q,j}=e.dataset,two=q==='hook',cap=two?100:+j?60:136,mid=two?(+j?206:80):(+j?229:100),sp=[...e.querySelectorAll('span')];e.style.fontSize='100px';let w=0;sp.forEach(s=>w+=s.getBoundingClientRect().width);const fs=Math.min(cap/CAP,816/w*100);sp.forEach(s=>{s.style.fontSize=fs+'px';s.style.margin='0 '+fs*.014+'px'});e.style.fontSize=fs+'px';
+  // the glyph box is not centred on its capitals, so find where the letters really sit and put their middle on the row
+  e.style.top='0px';e.style.lineHeight='1';const A=cx.measureText('H'),em=fs/200,box=(A.fontBoundingBoxAscent+A.fontBoundingBoxDescent)*em,base=fs/2-box/2+A.fontBoundingBoxAscent*em;e.style.top=(mid-(base-fs*CAP/2))+'px';e.style.color=+j?'#1c1310':'#b9170b';(RW[q]=RW[q]||[])[j]={e,sp:sp.map(s=>({s,y:(rj()-.5)*4,r:(rj()-.5)*2.2}))}});
+ const rails=S.querySelectorAll('.rl');
+ const fade=$('fade'),sg0=$('sg'),lb=S.querySelector('.lb'),em=$('em'),vl=$('vl'),sm=[...S.querySelectorAll('.sm')],hd=S.querySelector('.hd2'),X=$('li').getContext('2d'),BU=$('bu').getContext('2d'),TB=$('tb').getContext('2d');
+ if(CR){['sg','em'].forEach(i=>$(i).style.display='none');S.querySelectorAll('.fth').forEach(e=>e.style.top='730px');$('tb').style.top='1586px';S.querySelectorAll('.big,.pr,.pl').forEach(e=>e.style.display='none')}   // the cover: people at the table, room for the headline on top
  const P={web:hold(M.site(T),sc.web.pr),crm:hold(M.crm(T),sc.crm.pr),hire:hold(M.hire(T),sc.hire.pr),ad:hold(M.ad(T),sc.ad.pr),card:hold(M.card(T),sc.card.pr)};
- const w0=P.web.el;w0.querySelector('.book').textContent='Order online';w0.querySelectorAll('.svc small').forEach(e=>e.textContent='See photos and order');w0.querySelector('.hours em').textContent='11 to 9';
- P.card.el.querySelectorAll('.bts span')[1].textContent='Order';P.card.el.querySelector('.im').style.background='url(sky/catfish.jpg) 50% 50%/cover';
+ const w0=P.web.el;w0.querySelector('.book').textContent='Order online';w0.querySelectorAll('.svc small').forEach(e=>e.textContent='See photos and order');w0.querySelector('.hours span').textContent='Live band tonight';w0.querySelector('.hours em').textContent='6 to 9';
+ P.card.el.querySelectorAll('.bts span')[1].textContent='Order';P.card.el.querySelector('.im').style.background='url(sky/plate.jpg) 50% 50%/cover';
  const pf=el('<img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">');P.ad.el.querySelector('.im').appendChild(pf);
- const BASE={web:[540,1532,.86],crm:[540,1532,.86],hire:[540,1532,.86],ad:[820,1330,1.02],card:[262,1330,1.02]},PY={web:[540,1796],crm:[540,1796],hire:[540,1796],ad:[330,1540],card:[750,1540]};
- // ---- quilt squares, sewn once and reused ----
- const r=rnd(1865),PAL=[RED,GOLD,TEAL,INDIGO,GREEN,CREAM,ORANGE,BERRY,SKY],pick=(...n)=>{let c;do c=PAL[Math.floor(r()*PAL.length)];while(n.includes(c));return c},SQ=[];
- for(let k=0;k<18;k++){const c=document.createElement('canvas');c.width=c.height=216;const g=c.getContext('2d'),R=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)},Tq=(f,...p)=>{g.fillStyle=f;g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.fill()};const a=pick(),b=pick(a),d=pick(a,b);R(0,0,216,216,a);
-  const ty=k%6;if(ty===0){let i=0,x0=0,y0=0,x1=216,y1=216;while(x1-x0>50){const w=22+r()*8,f=[b,d,CREAM,a][Math.floor(i/1)%4];if(i%4===0){R(x0,y0,x1-x0,w,f);y0+=w}else if(i%4===1){R(x1-w,y0,w,y1-y0,f);x1-=w}else if(i%4===2){R(x0,y1-w,x1-x0,w,f);y1-=w}else{R(x0,y0,w,y1-y0,f);x0+=w}i++}R(x0,y0,x1-x0,y1-y0,RED)}   // log cabin, its red centre the hearth
-  else if(ty===1){for(let y=0;y<4;y++)for(let x=0;x<2;x++){const X0=x*108,Y0=y*54;R(X0,Y0,108,54,x+y&1?b:d);Tq(CREAM,[X0,Y0+54],[X0+54,Y0],[X0+108,Y0+54])}}   // flying geese
-  else if(ty===2){let x=0;while(x<216){const w=16+r()*30;R(x,0,w+1,216,pick());x+=w}}   // string piecing
-  else if(ty===3){for(let y=0;y<3;y++)for(let x=0;x<3;x++)R(x*72,y*72,72,72,(x+y)&1?b:d)}   // nine patch
-  else if(ty===4){R(0,0,216,216,CREAM);[[0,0],[1,0],[1,1],[0,1]].forEach(([x,y],i)=>{const cx=108,cy=108,f=i&1?b:d,q=x*216,s=y*216;Tq(f,[cx,cy],[q,s],[x?216:0,108]);Tq(i&1?d:b,[cx,cy],[q,s],[108,y?216:0])})}   // pinwheel
-  else{R(0,0,216,216,b);Tq(d,[108,8],[208,108],[108,208],[8,108]);Tq(CREAM,[108,50],[166,108],[108,166],[50,108])}
-  for(let i=0;i<900;i++){g.fillStyle=`rgba(${r()>.5?'255,255,255':'0,0,0'},${.03+.05*r()})`;const h=r()>.5;g.fillRect(r()*216,r()*216,h?8+r()*18:1,h?1:8+r()*18)}   // weave
-  g.strokeStyle='rgba(255,246,228,.85)';g.lineWidth=2.6;g.setLineDash([9,7]);g.strokeRect(9,9,198,198);g.setLineDash([]);const e=g.createLinearGradient(0,0,0,216);e.addColorStop(0,'rgba(255,255,255,.16)');e.addColorStop(.12,'rgba(255,255,255,0)');e.addColorStop(.88,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(40,10,0,.28)');g.fillStyle=e;g.fillRect(0,0,216,216);SQ.push(c)}
- const COL=5,ROW=9,CW=216,CH=214;
- const beat=t=>t/B,hop=(t,off=0)=>Math.abs(Math.sin(Math.PI*(beat(t)+off)/1)),sway=t=>Math.sin(Math.PI*beat(t)),kick=t=>Math.exp(-5.5*(beat(t)%1));
- cue(.02,'pop',-22);cue(B*2,'hit',-20);ORD.slice(1).forEach(q=>{cue(TL[q]-LEAD,'flip',-19);cue(TL[q]-LEAD+.12,'flip',-22);cue(TL[q]+.02,'pop',-20);if(ST[q])cue(TL[q]+3*B,'pop',-20)});cue(TL.crm+1.0,'type',-25);cue(TL.cut-.7,'riser',-24);
- let shown=new Map();const setF=async(im,u)=>{if(shown.get(im)===u)return;shown.set(im,u);im.src=u;await im.decode()};
- const file=(n,f)=>`sky/${n}/${String(Math.max(1,Math.min(LEN[n],Math.floor(f)+1))).padStart(4,'0')}.jpg`;
- // the band: quilt squares sewn in a row, sliding a little, every other one up on every other beat
- const band=(g,t)=>{g.clearRect(0,0,1240,190);const n=11,w=124,sl=(beat(t)*14)%w;for(let j=-1;j<n;j++){const id=j-Math.floor(beat(t)*14/w),up=((id%2)+2)%2,h=26*Math.max(0,Math.sin(Math.PI*(beat(t)+up)))*1,x=j*w+sl,y=46-h;g.save();g.shadowColor='rgba(30,8,0,.45)';g.shadowBlur=14;g.shadowOffsetY=9;g.translate(x+w/2,y+w/2);g.rotate((up?1:-1)*.05*sway(t));g.drawImage(SQ[((id*7)%18+18)%18],-w/2,-w/2,w,w);g.restore()}};
- renderFn=t=>{const jobs=[],zo=io(sg(t,TL.cut-.1,.5)),i=ORD.reduce((a,q,j)=>t>=TL[q]-LEAD&&j?j:a,0),id=ORD[i],pv=ORD[i-1],p0=i?t-(TL[id]-LEAD):9,TD=.72,moving=p0<TD&&i>0;X.clearRect(0,0,1080,1920);
-  // squares turning over: out of the corner, each one flips up to its patch, holds a breath, flips away
-  let open='';if(moving)for(let y=0;y<ROW;y++)for(let x=0;x<COL;x++){const cx=i&1?x:COL-1-x,d=(cx+y)*.021,u=(p0-d)/.4;if(u>=.5)open+=`M${x*CW} ${y*CH}h${CW}v${CH}h-${CW}z`;if(u<=0||u>=1)continue;const s=u<.34?back(u/.34):u<.62?1:1-ez((u-.62)/.38),v=Math.max(.001,Math.min(1.06,s));X.save();X.translate(x*CW+CW/2,y*CH+CH/2);X.shadowColor='rgba(20,5,0,.5)';X.shadowBlur=20;X.scale((x+y)&1?v:1.01,(x+y)&1?1.01:v);X.drawImage(SQ[(x*5+y*7+i*3)%18],-CW/2-1,-CH/2-1,CW+2,CH+2);X.restore()}
-  ORD.forEach(q=>{const o=sc[q],on=q===id||(moving&&q===pv);o.e.style.visibility=on?'visible':'hidden';o.e.style.zIndex=q===id?2:1;o.e.style.clipPath=q===id&&moving?`path('${open||'M0 0'}')`:'none';if(!on)return;
-   const a=TL[q],p=t-a,st=Math.max(0,a-LEAD),two=TWO[q],cutT=two?a+two[1]*B:1e9,s2=t>=cutT,punch=s2?t-cutT:p+LEAD,z=1.03+.018*kick(t)+.07*Math.exp(-7*Math.max(0,punch))+.02*sg(t,st,4);
-   jobs.push(setF(o.f1,file(q,(t-st)*30)));if(two){o.f2.style.visibility=s2&&on?'inherit':'hidden';jobs.push(setF(o.f2,file(two[0],(t-cutT)*30)))}
-   o.f1.style.transform=`scale(${z})`;if(o.f2)o.f2.style.transform=`scale(${z})`;band(o.bd,t);
-   o.ln.forEach((s,j)=>{const k=back(sg(p,j*B*(q==='hook'?2:1)*.5+(i?.0:.02),.34));s.style.opacity=CR?0:sg(p,j*B*(q==='hook'?2:1)*.5,.08);s.style.transform=`translateY(${46*(1-k)-9*hop(t,j*.5)}px) rotate(${(j&1?-1:1)*1.5*sway(t)}deg) scale(${.7+.3*k})`});
-   const kp=ez(sg(p,B*(q==='hook'||q==='all'?2:1.2),.3));o.p.style.opacity=CR?0:kp;o.p.style.transform=`translateY(${18*(1-kp)}px)`;
-   o.pt.forEach((e,j)=>{const k=back(sg(p,.08+j*B*.5,.42)),h=hop(t,j*.5);e.style.opacity=CR?0:sg(p,.05+j*B*.5,.08);e.style.transform=`translateY(${240*(1-k)-34*h}px) rotate(${(j&1?-1:1)*(7*sway(t)+2)}deg) scale(${1+.03*(1-h)},${1-.03*(1-h)})`});
-   if(o.pl){const k=back(sg(p,3*B,.36));o.pl.style.opacity=sg(p,3*B,.1);o.pl.style.transform=`translate(${PY[q][0]-o.pl.offsetWidth/2}px,${PY[q][1]-o.pl.offsetHeight/2}px) scale(${k*(1+.05*kick(t))}) rotate(${-1.6*sway(t)}deg)`}
-   const m=P[q];if(m){const [bx,by,bs]=BASE[q],k=back(sg(p,.06,.5));m.upd(Math.max(0,p),BEATS[q]*B);m.at(bx,by+260*(1-k)-7*hop(t),bs,(q==='ad'?3:q==='card'?-3:0)+.5*sway(t)+(1-k)*4,sg(p,.04,.12))}});
-  jobs.push(setF(pf,`sky/phone/${String(Math.max(1,Math.min(120,Math.floor((t-TL.ad)*30)+1))).padStart(4,'0')}.jpg`));
+ const BASE={web:[540,1512,.88],crm:[540,1512,.88],hire:[540,1512,.88],ad:[256,1256,1.04],card:[822,1256,1.04]},PY={web:[540,1794],crm:[540,1794],hire:[540,1794],ad:[756,1560],card:[322,1560]};
+ // ---- the table: a worn plank top, a red checkered cloth hanging off it that sways with the song ----
+ const wood=new Image();wood.src='sky/wood.jpg';const gc=document.createElement('canvas');gc.width=1400;gc.height=400;{const g=gc.getContext('2d'),s=54;g.fillStyle='#fff6e6';g.fillRect(0,0,1400,400);g.fillStyle='rgba(200,22,12,.70)';for(let x=0;x<1400;x+=s*2)g.fillRect(x,0,s,400);for(let y=0;y<400;y+=s*2)g.fillRect(0,y,1400,s);g.fillStyle='rgba(255,255,255,.10)';for(let x=0;x<1400;x+=4)g.fillRect(x,0,1,400);g.fillStyle='rgba(90,10,0,.08)';for(let y=0;y<400;y+=4)g.fillRect(0,y,1400,1)}
+ const beat=t=>t/B,kick=t=>Math.exp(-5*(beat(t)%1)),sway=t=>Math.sin(Math.PI*beat(t)/2);
+ const table=t=>{const g=TB;g.clearRect(0,0,1080,474);g.save();g.beginPath();g.rect(0,0,1080,58);g.clip();if(wood.complete)g.drawImage(wood,0,0,1500,300,-60,0,1200,60);let q=g.createLinearGradient(0,0,0,58);q.addColorStop(0,'rgba(255,196,120,.42)');q.addColorStop(.5,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=q;g.fillRect(0,0,1080,58);g.restore();
+  for(let x=0;x<1080;x+=5){const u=x/1080,a=Math.sin(u*31+.9*sway(t)+Math.sin(u*7)*1.6),b=Math.sin(u*31+.9*sway(t)+Math.sin(u*7)*1.6+1.1);g.drawImage(gc,100+x+a*13,0,5,390,x,58,5.6,416);const s=b*.5+.5;g.fillStyle=`rgba(40,4,0,${.10+.46*(1-s)})`;g.fillRect(x,58,5.6,416);if(b>.72){g.fillStyle=`rgba(255,214,150,${(b-.72)*.5})`;g.fillRect(x,58,5.6,416)}}
+  q=g.createLinearGradient(0,58,0,474);q.addColorStop(0,'rgba(20,4,0,.55)');q.addColorStop(.09,'rgba(20,4,0,0)');q.addColorStop(.5,'rgba(20,4,0,.12)');q.addColorStop(1,'rgba(14,3,0,.72)');g.fillStyle=q;g.fillRect(0,58,1080,416)};
+ // ---- string lights over the room and the running bulbs round the sign ----
+ const glow=(g,x,y,r,a,c='255,190,96')=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${c},${a})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)};
+ const lights=t=>{const g=X;g.clearRect(0,0,1080,700);[[-60,70,1140,30,150,8,0],[-90,190,1170,215,96,9,.5]].forEach(([x0,y0,x1,y1,d,n,ph],k)=>{const sw=5*sway(t+k),at=u=>[x0+(x1-x0)*u+sw*Math.sin(Math.PI*u),y0+(y1-y0)*u+4*d*u*(1-u)];g.strokeStyle='rgba(12,6,4,.95)';g.lineWidth=5;g.beginPath();for(let i=0;i<=40;i++){const [x,y]=at(i/40);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+   for(let i=0;i<n;i++){const [x,y]=at((i+.5)/n),on=.66+.34*Math.exp(-3.2*((beat(t)+ph+(i%2)*.5)%1));g.fillStyle='#1a100c';g.fillRect(x-7,y-2,14,16);g.globalCompositeOperation='lighter';glow(g,x,y+30,92,.42*on);glow(g,x,y+30,30,.95*on,'255,226,160');g.globalCompositeOperation='source-over';g.fillStyle=`rgba(255,244,214,${on})`;g.beginPath();g.ellipse(x,y+28,12,15,0,0,7);g.fill()}})};
+ const PT=[];{const x0=30,y0=34,w=964,h=346,r=26,st=39;const n1=Math.round(w/st),n2=Math.round(h/st);for(let i=0;i<=n1;i++)PT.push([x0+18+(w-36)*i/n1,y0+18]);for(let i=1;i<n2;i++)PT.push([x0+w-18,y0+18+(h-36)*i/n2]);for(let i=n1;i>=0;i--)PT.push([x0+18+(w-36)*i/n1,y0+h-18]);for(let i=n2-1;i>0;i--)PT.push([x0+18,y0+18+(h-36)*i/n2])}
+ const bulbs=t=>{const g=BU,s=Math.floor(beat(t)*4);g.clearRect(0,0,1024,420);PT.forEach(([x,y],i)=>{const on=((i-s)%4+4)%4,a=on===0?1:on===1?.62:.3;g.globalCompositeOperation='lighter';glow(g,x,y,26,.55*a);g.globalCompositeOperation='source-over';g.fillStyle=`rgb(${120+135*a},${74+158*a},${30+150*a})`;g.beginPath();g.arc(x,y,8,0,7);g.fill()})};
+ cue(.02,'pop',-22);cue(3*B,'hit',-19);cue(6*B,'pop',-19);ORD.slice(1).forEach(q=>{cue(TL[q]-.3,'whoosh',-23);cue(TL[q]-.02,'flip',-20);cue(TL[q]+.1,'pop',-21);if(ST[q])cue(TL[q]+3*B,'pop',-21)});cue(TL.crm+1.0,'type',-26);for(let i=0;i<5;i++)cue(TL.all+(.5+i*.5)*B,'flip',-20);cue(TL.cut-.7,'riser',-25);
+ const shown=new Map(),setF=async(im,u)=>{if(shown.get(im)===u)return;shown.set(im,u);im.src=u;await im.decode()},pad=n=>String(n).padStart(4,'0');
+ renderFn=t=>{const jobs=[],zo=io(sg(t,TL.cut-.1,.5)),i=ORD.reduce((a,q,j)=>t>=TL[q]&&j?j:a,0),id=ORD[i],p=t-TL[id],nx=ORD[i+1],toN=nx?TL[nx]-t:99;
+  F.forEach(c=>{const a=TL[c.q]+c.b*B,nxt=c.last?(ORD[ORD.indexOf(c.q)+1]?TL[ORD[ORD.indexOf(c.q)+1]]:99):TL[c.q]+CL[c.q][c.i+1][1]*B,on=t>=a-1e-6&&t<nxt-1e-6;c.e.style.visibility=on?'visible':'hidden';if(!on)return;const u=t-a;jobs.push(setF(c.im,`sky/${c.n}/${pad(Math.max(1,Math.min(N[c.n],c.f0+Math.floor(u*(FPS[c.n]||25)+1e-6))))}.jpg`));
+   c.e.style.transform=`scale(${1.02+.012*kick(t)+(c.i?.085*Math.exp(-8*u):.05*Math.exp(-4*u))+.012*u})`});
+  table(t);lights(t);if(!CR)bulbs(t);jobs.push(setF(em,`sky/embers/${pad(1+Math.floor(t*30)%760)}.jpg`));em.style.opacity=.75;
+  // smoke rolls up through the frame; the scene changes inside it
+  let sk=9;ORD.slice(1).forEach(q=>{const d=t-TL[q];if(d>-.5&&d<.72)sk=d});const k=sk>1?0:sk<0?io(1+sk/.5):1-io(sk/.72);vl.style.opacity=sk>1?0:.9*Math.max(0,1-Math.abs(sk+.0)/(sk<0?.2:.34));
+  sm.forEach((e,j)=>{e.style.visibility=k>0?'visible':'hidden';if(!k)return;const v=(sk+.5)/1.22;jobs.push(setF(e,`sky/smoke/${pad(Math.min(60,1+Math.floor((v*.8+j*.12)*58)))}.jpg`));e.style.opacity=k*(j?.85:1);e.style.transform=`translateY(${mix(j?1300:900,j?-1500:-1250,v)}px) scale(${(j?-1.25:1.2)},1.2)`});
+  // the sign swings a little; letters slide off and the next ones slide on
+  sg0.style.transform=`rotate(${.55*sway(t)}deg)`;hd.style.transform=`translateX(-50%) scale(${1+.035*kick(t)}) rotate(-2deg)`;lb.style.filter=`brightness(${.97+.06*kick(t)})`;rails[0].style.top=(id==='hook'?'52%':'69%');
+  ORD.forEach(q=>RW[q].forEach((r,j)=>{const on=q===id;r.e.style.visibility=on?'visible':'hidden';if(!on)return;const a=q==='hook'&&j?3*B:(q==='hook'?-.2:.02)+j*.16,out=nx?toN:9;r.sp.forEach((s,m)=>{const k=ez(sg(p,a+m*.026,.24)),o=out<.36?ez(sg(.36-out,(r.sp.length-m)*.008,.2)):0;s.s.style.opacity=Math.min(sg(p,a+m*.026,.05),1-sg(o,.6,.4));s.s.style.transform=`translate(${70*(1-k)-46*o}px,${s.y+(o?26*o*o:0)}px) rotate(${s.r+8*(1-k)-10*o}deg)`})}));
+  ORD.forEach(q=>{const o=sc[q],on=q===id;o.e.style.visibility=on?'visible':'hidden';if(!on){if(P[q])P[q].at(0,0,1,0,0);return}const ex=nx?1-ez(sg(toN,0,.3)):0;
+   if(o.pl){const k=back(sg(p,3*B,.36));o.pl.style.opacity=sg(p,3*B,.1)*(1-ex);o.pl.style.transform=`translate(${PY[q][0]-o.pl.offsetWidth/2}px,${PY[q][1]-o.pl.offsetHeight/2+80*ex}px) scale(${k*(1+.045*kick(t))})`}
+   o.big.forEach((s,j)=>{const a=(6+j*.5)*B,k=back(sg(p,a,.34));s.style.opacity=sg(p,a,.08)*(1-ex);s.style.transform=`translateY(${50*(1-k)-6*kick(t)}px) rotate(-2deg) scale(${.72+.28*k})`});
+   o.tk.forEach((s,j)=>{const a=(.5+j*.5)*B,k=back(sg(p,a,.36));s.style.opacity=sg(p,a,.06);s.style.transform=`translateY(${-60*(1-k)}px) rotate(${(j&1?-1:1)*(1.4*sway(t)+7*Math.exp(-4*Math.max(0,p-a))*Math.cos(9*Math.max(0,p-a)))}deg)`});
+   const m=P[q];if(m){const [bx,by,bs]=BASE[q],k=back(sg(p,.08,.5));m.upd(Math.max(0,p-.05),BEATS[q]*B);m.at(bx,by+320*(1-k)+260*ex*ex-5*kick(t),bs,(q==='ad'?-3:q==='card'?3:0)+(1-k)*4,sg(p,.06,.12))}});
+  jobs.push(setF(pf,`sky/phone/${pad(Math.max(1,Math.min(110,Math.floor((t-TL.ad)*30)+1)))}.jpg`));
   S.style.transform=`scale(${1+.06*zo})`;fade.style.opacity=zo;return Promise.all(jobs)};
 }
