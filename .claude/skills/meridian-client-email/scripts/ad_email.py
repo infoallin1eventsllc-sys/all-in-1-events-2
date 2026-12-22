@@ -6,11 +6,11 @@
 lead.json (never in git):
   {"business": "...", "location": "Katy, Texas", "to": "...", "greeting": "Hi Jordan,",
    "trade": "home|remodel|garden|cafe|salon|auto|other", "opener": "One true sentence about their business.",
-   "avoid": ["price-ink"], "ad": "optional: a fixed ad id",
+   "avoid": ["price-ink"], "had": ["price-auto-red"], "ad": "optional: a fixed ad id",
    "followup": "optional, for a follow-up: what they got before, e.g. the samples I made for Joe's Plumbing"}
 The ad is picked at random: two times in three one that shows that trade, otherwise one that suits anyone (Otis: "an ad
-that fits closely to their business. And we can randomly use these ads"). "avoid" lists the ad the lead just before got,
-and any this business already had, so neither is repeated.
+that fits closely to their business. And we can randomly use these ads"). "avoid" lists the ad the lead just before got.
+"had" lists the ads this business already received: it never gets the same ad again, not even in another color.
 Then: pictures.cjs, build_email.py, preview.cjs, diagnose.py, as for every email. Library: assets/ads.json.
 """
 import hashlib, json, os, random, subprocess, sys
@@ -18,9 +18,10 @@ KIT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHONE='281-882-9198'
 TRADE={'home':'a home service business','remodel':'a remodeling business','garden':'a landscaping business','cafe':'a food business','salon':'a salon','auto':'an auto shop'}
 
-def pick(ads,trade,avoid,fixed=None):
+def pick(ads,trade,avoid,fixed=None,had=()):
     if fixed: return next(a for a in ads if a['id']==fixed)
     pool=[a for a in ads if trade in a['trades'] or a['any']]
+    seen={a['title'] for a in ads if a['id'] in had}; pool=[a for a in pool if a['title'] not in seen] or [a for a in pool if a['id'] not in had] or pool
     fresh=[a for a in pool if a['id'] not in avoid] or pool
     own=[a for a in fresh if trade in a['trades']]; rest=[a for a in fresh if trade not in a['trades']]
     if own and (not rest or random.random()<2/3): return random.choice(own)
@@ -37,7 +38,7 @@ def fetch(ad,cache):
 def main():
     path=os.path.abspath(sys.argv[1]); base=os.path.dirname(path); L=json.load(open(path))
     ads=json.load(open(os.path.join(KIT,'assets','ads.json')))['ads']
-    trade=L.get('trade','other'); ad=pick(ads,trade,set(L.get('avoid',[])),L.get('ad'))
+    trade=L.get('trade','other'); ad=pick(ads,trade,set(L.get('avoid',[])),L.get('ad'),set(L.get('had',[])))
     video=fetch(ad,os.environ.get('ADS_CACHE',os.path.join(base,'..','_ads')))
     shows=TRADE.get(ad['shows'],'a small business')
     why=f"I picked this short ad for you because it shows what these tools look like for {shows}." if trade==ad['shows'] else "Here is a short ad that shows what these tools look like on the screen."

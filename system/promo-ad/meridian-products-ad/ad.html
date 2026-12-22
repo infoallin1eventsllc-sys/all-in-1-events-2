@@ -80,6 +80,13 @@
 .paper{background:#ec6a10}.paper #flm{background:#ec6a10}
 .paper .stamp{color:#f7f0e2;background:#14130f;border-color:#f7f0e2;box-shadow:0 0 0 5px #14130f,0 0 0 9px #f7f0e2,0 18px 30px rgba(0,0,0,.35)}
 .paper #band em{color:#ff7a2a}
+/* &look=paper&ink=red|blue|yellow|carbon: the same paper repainted (inkcolors.py), for the auto shop ad */
+.p-red,.p-red #flm{background:#d2121f}.p-blue,.p-blue #flm{background:#1257ea}.p-yellow,.p-yellow #flm{background:#ffc414}.p-carbon,.p-carbon #flm{background:#2b3038}
+.p-red,.p-blue,.p-carbon{color:#fff}
+:is(.p-red,.p-blue,.p-carbon) #idx u{background:rgba(255,255,255,.34)}:is(.p-red,.p-blue,.p-carbon) #idx u i{background:#fff}
+:is(.p-red,.p-blue,.p-carbon) .reg{background:linear-gradient(#fff,#fff) 50% 0/2px 100% no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 2px no-repeat}:is(.p-red,.p-blue,.p-carbon) .reg:after{border-color:#fff}
+.p-carbon #blk{background:#cf1420}.p-carbon #band{background:#cf1420;color:#fff}.p-carbon #band em{color:#fff}
+.p-red #band em{color:#ff4a55}.p-blue #band em{color:#6fa0ff}.p-yellow #band em{color:#ffc414}
 .shops{background:#14130f;color:#fbf6ea}.shops #flm{background:#14130f}
 .shops #shd{inset:-26px;background:linear-gradient(180deg,rgba(12,11,9,.5) 0%,rgba(12,11,9,.52) 36%,rgba(12,11,9,.14) 54%,rgba(12,11,9,.08) 84%,rgba(12,11,9,.4) 100%)}
 .shops #blk{display:none}
@@ -246,7 +253,7 @@ function buildDay(){
 
 /* =========================== 3. QUOTE FIRST =========================== */
 function buildFirst(){
- const T=TRADE[Q.get('trade')]||TRADE.garden,INK='#14130f',LOOK=Q.get('look')||'',INKC=LOOK==='ink'&&Q.get('ink')||'';TL=timeline('s',3.05,3.1);S.className='v3'+(LOOK?' lk '+LOOK:'')+(INKC?' i-'+INKC:'');
+ const T=TRADE[Q.get('trade')]||TRADE.garden,INK='#14130f',LOOK=Q.get('look')||'',INKC=(LOOK==='ink'||LOOK==='paper')&&Q.get('ink')||'';TL=timeline('s',3.05,3.1);S.className='v3'+(LOOK?' lk '+LOOK:'')+(INKC?(LOOK==='ink'?' i-':' p-')+INKC:'');if(LOOK==='paper'&&INKC)T.c.acc={red:'#cf1420',blue:'#1257ea',yellow:'#c8161d',carbon:'#d4202c'}[INKC];
  const HK=HOOK==='b'?['Five tools.','One','quote.']:['Know the','price','first.'];
  const BIG={web:'Website',ad:'Video ad',card:'Live card',crm:'Agent CRM',hire:'Hiring portal'};
  const SUB={web:'Built from your own photos.',ad:'Ready for every app.',card:'One tap to call or book.',crm:'It drafts the follow-ups. You approve.',hire:'Every applicant on one board.'};

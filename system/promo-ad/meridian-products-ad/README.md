@@ -143,7 +143,13 @@ Six patterns exist (sunset, emerald, coral, rainbow, violet, aqua); four built a
 (emerald), 3 blue and coral, 4 full color (rainbow). Build:
 `for i in 0 1 2 3; do python3 inkcolors.py SKY/ink INKS sunset $i/4 & done; wait`, then
 `INK=sunset LOOK=ink SKY=INKS PART=i/4 node render.cjs first 9x16 ...` (add `TRADE=home` for the home services ad),
-`first-calm.wav`, swarm ending, cover `--at 4.95`, Stomp Central. Not in `ads.json` until he picks.
+`first-calm.wav`, swarm ending, cover `--at 4.95`, Stomp Central. He took all four ("I like all 4 colors. Add them to the ads list for clients").
+
+**21 Dec, the auto shop ad in new colors.** Otis: "That orange background needs to change to different colors." The same
+paper repainted by `inkcolors.py` (red, blue, yellow, carbon with a red panel); buttons on the screens match. Build:
+`python3 inkcolors.py SKY/paper INKS red,blue,yellow,carbon`, then `TRADE=auto LOOK=paper INK=red SKY=INKS node render.cjs
+first 9x16 ...`, same voice, ending and cover time, Fashion Hip Hop Beat song. All paper frames must exist before a still
+renders (the page waits for frame 1). The orange auto ad is retired; the orange landscaping one (`price-paper`) stays.
 
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken

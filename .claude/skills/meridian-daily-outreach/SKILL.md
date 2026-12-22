@@ -82,14 +82,15 @@ a record, and for work a paying client orders.
    python3 $K/ad_email.py $W/<slug>/lead.json && node $K/pictures.cjs $W/<slug>/email.json && python3 $K/build_email.py $W/<slug>/email.json && node $K/preview.cjs $W/<slug>/email.json && python3 $K/diagnose.py $W/<slug>/email.json
    ```
    `trade` is one of home, remodel, garden, cafe, salon, auto, other (what each covers: `assets/ads.json`, `trades`). In
-   `avoid` put the ad the lead just before got and any ad this business already had. Two times in three the pick shows
+   `avoid` put the ad the lead just before got; in `had`, any ad this business already received (it never gets that ad
+   again, in any color). Two times in three the pick shows
    their trade; otherwise it is one that suits anyone. The five leads can be built at the same time.
 5. 0 FAIL and 0 HOLD, both previews and `check-1.jpg` looked at. No watermark: it is Meridian's own ad. No prices, no
    long dashes, no "sample" anywhere.
 6. Send Otis his copy (otis@meridianinterface.com, same subject, html and pictures) and read it back once.
 7. Save the email package to the page's asset store with each sha256 in `email_pkg`, as before. On the lead:
    `ad_id`, `ad_title` (title and look, for example "Know the price first (home services)"), `videos: {ad: <Drive url>}`,
-   `thumbs: {ad: "ads/<ad_id>.jpg"}`, `play: {ad: "ads/<ad_id>.mp4"}` (all ten are files of the page), `stage: waiting`,
+   `thumbs: {ad: "ads/<ad_id>.jpg"}`, `play: {ad: "ads/<ad_id>.mp4"}` (every ad in the list is a file of the page), `stage: waiting`,
    `copy_sent_at`, `copy_message_id`.
 8. System check: steps b, c, d and f below (d: "Other designs and upgrades" and the quote line). Write `system_check`.
 9. `meta/status.message`: "5 new businesses are in your inbox and below, each with one of your ads." Push one notice.
@@ -97,7 +98,7 @@ a record, and for work a paying client orders.
 **Follow-ups from January.** The leads emailed in December are due once January starts. At most 10 follow-ups a day beside
 the 5 new ones, oldest first, on the page as `followup_ready` with `ad_title`, `thumbs`, `play`. `lead.json` with
 `"followup": "the samples I made for <business>"` (December leads) or `"followup": "what Meridian Interface can build for
-<business>"` (January leads), and `avoid` holding the ad they already had. Otis's copy first, his tap sends it. One
+<business>"` (January leads), and `had` holding the ad they already received. Otis's copy first, his tap sends it. One
 follow-up per business, ever: a lead already at `followup_sent` gets no second one, it moves to the Facebook and
 Instagram list after 7 quiet days, with a message that points to an ad, not a sample.
 **A Fix tap:** change the words or pick another ad (`"ad": "<id>"` in lead.json). Never answer a Fix with a sample.

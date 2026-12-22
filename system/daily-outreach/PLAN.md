@@ -15,6 +15,7 @@ Samples for prospects ended on 21 Dec 2026. Nothing goes out for the rest of 202
 - [x] Random picker that fits the trade, ad email in the approved layout, diagnostic 0 FAIL, example copy in his inbox.
 - [x] Daily page shows a lead with its one ad, playing on the page.
 - [x] All ten ads approved ("Yes, I want to use all the ads").
+- [x] Four new ink colors approved and added; the orange auto shop ad replaced by red, blue, yellow and carbon (21 Dec).
 - [x] His digital card with a download QR code under the ad in every email.
 - [ ] His word on the example email with the QR code.
 - [ ] First run, 1 January: five businesses, copies to him, his taps.

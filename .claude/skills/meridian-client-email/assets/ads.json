@@ -131,6 +131,66 @@
    "sha256": "4186304c97975a2d95c1bcbb6d580950357a9b7570437afd8ade1109f0609c6d"
   },
   {
+   "id": "price-ink-sunset",
+   "title": "Know the price first",
+   "look": "Sunset ink, pink, orange and gold",
+   "shows": "garden",
+   "trades": [
+    "garden"
+   ],
+   "any": true,
+   "seconds": 32,
+   "song": "Stomp Central",
+   "drive_id": "1dMcPT2QybE_CrUabu81kHOtVGwT38F_K",
+   "url": "https://drive.google.com/file/d/1dMcPT2QybE_CrUabu81kHOtVGwT38F_K/view",
+   "sha256": "dcd3c1ee612d9c4b1ee6da5c5d16e318f240a54e8c66519abbf714bc18ebfb00"
+  },
+  {
+   "id": "price-ink-emerald",
+   "title": "Know the price first",
+   "look": "Green and gold ink",
+   "shows": "garden",
+   "trades": [
+    "garden"
+   ],
+   "any": true,
+   "seconds": 32,
+   "song": "Stomp Central",
+   "drive_id": "1VE0zc_LUgfpGtvJWMZfXaCBTTg_mp9Hz",
+   "url": "https://drive.google.com/file/d/1VE0zc_LUgfpGtvJWMZfXaCBTTg_mp9Hz/view",
+   "sha256": "810d4b24ab32585d2d663fecbd6c87cc225d403b3bd0976c13d573d62133677c"
+  },
+  {
+   "id": "price-ink-coral",
+   "title": "Know the price first",
+   "look": "Blue and coral ink",
+   "shows": "garden",
+   "trades": [
+    "garden"
+   ],
+   "any": true,
+   "seconds": 32,
+   "song": "Stomp Central",
+   "drive_id": "184qHjtI92ZSiWz_IYMyDgkqgZfdLEyjb",
+   "url": "https://drive.google.com/file/d/184qHjtI92ZSiWz_IYMyDgkqgZfdLEyjb/view",
+   "sha256": "c8f2279356ab1edb16326aa9d1d6d2d23368512be1a9ef9b43e58144b994f00e"
+  },
+  {
+   "id": "price-ink-rainbow",
+   "title": "Know the price first",
+   "look": "Full color ink, blue, violet, pink and orange",
+   "shows": "garden",
+   "trades": [
+    "garden"
+   ],
+   "any": true,
+   "seconds": 32,
+   "song": "Stomp Central",
+   "drive_id": "10eKOCBNc3psZ8H176tRxc3Y_6yTiF49g",
+   "url": "https://drive.google.com/file/d/10eKOCBNc3psZ8H176tRxc3Y_6yTiF49g/view",
+   "sha256": "b2d926502e1665f8b7de722953abe0f50f51ab73a81e81d7316a5d2d6f9c7fc7"
+  },
+  {
    "id": "price-paper",
    "title": "Know the price first",
    "look": "Orange paper",

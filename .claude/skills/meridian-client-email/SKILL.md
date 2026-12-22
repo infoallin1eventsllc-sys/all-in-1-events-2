@@ -17,7 +17,7 @@ fetches the stored video, checks it is the approved file and writes `email.json`
 Follow-ups: the same file with `"followup"`. Right after the ad comes his digital card with a QR code (`card_qr`, his
 words 21 Dec: "Use Otis Williams digital card, part of the email, and we need to have a QR code so they can download my
 business card"): the code and the "Save my card" button both open `meridianinterface.com/card/otis-williams.vcf`, his contact
-file with photo (`assets/otis-card-qr.png`). If that file ever moves, remake the code and scan it from the preview. The ten ads, who each one fits, their songs, Drive links and fingerprints:
+file with photo (`assets/otis-card-qr.png`). If that file ever moves, remake the code and scan it from the preview. The ads, who each one fits, their songs, Drive links and fingerprints:
 `assets/ads.json`. To add an ad: finish it (cover inside the file, song, -16 LUFS), `clientcopy.sh`, store it in the Drive
 folder "Meridian Ads for clients (2027)", share by link, add its entry, and put its .mp4 and .jpg on the daily page under `ads/`.
 Paid work for a client still uses the full layout below.

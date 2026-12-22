@@ -1,4 +1,4 @@
-// [INK=sunset|emerald|coral|rainbow|violet|aqua]  LOOK=ink in other colours (inkcolors.py makes the frames)
+// [INK=sunset|emerald|coral|rainbow|violet|aqua]  LOOK=ink in other colours (inkcolors.py makes the frames); with LOOK=paper: red|blue|yellow|carbon
 // [TRADE=home|salon|auto|remodel|cafe|garden]  whose business the mock-ups show
 // [LOOK=ink|paper|shops|wall SKY=<posterframes.sh output> for v=first]
 // [SKY=<skyframes.sh output> for v=day] [PART=0/4 renders one quarter, run four at once]
