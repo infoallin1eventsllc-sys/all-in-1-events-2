@@ -356,7 +356,7 @@ African American", and no states shown or named. Earlier looks: neon states b3dd
 - `LOOK=bbq` (`bbq.js`): a night at a barbecue joint. A lit roadside sign with changeable letters says what is on ("Tonight: RIBS HOT / BAND LIVE") and then
   names each product; the band and the tables play behind it; string lights on top, a red checkered tablecloth below, embers in the air. Pit smoke rolls up
   through the frame and the scene changes inside it.
-- Beat clock: `BPM=108` (what the picked song was asked for; measure the real file and change BPM if it differs), scene lengths in `BEATS`. Cut at 24.444 s.
+- Beat clock: `BPM=108` (what the picked song was asked for; measure the real file and change BPM if it differs), scene lengths in `BEATS`. Cut at 26.111 s.
 - Clips and the people rule: `bbqframes.sh`. The crops keep out everyone who is not African American: do not widen them. Font: Shrikhand (SIL Open Font License).
 - **Song picked by Otis: 4, "Sunday supper"** (instrumental, ElevenLabs iSoNHryMcVwnx5VSqsRz).
 - **Sound is not final.** The draft on the ads page has a stand-in beat and no voice. Waiting on Otis: the ElevenLabs account is on the free plan, whose
@@ -368,15 +368,17 @@ African American", and no states shown or named. Earlier looks: neon states b3dd
   (may have singing), 3 KtRFKEj0Mb1R5KIJ7Uve house party, 4 iSoNHryMcVwnx5VSqsRz Sunday supper (108 BPM), 5 OhnDbW0LsONChmxqUxZw parade; or real bands on
   PremiumBeat, Standard licence $59 for one web project: Eunice Two-Step (196 BPM), Crawdad Song (240), Liza Jane (183). Another tempo: set BPM in `bbq.js`, render again.
   Free libraries (Openverse, archive.org, ccMixter) searched: no zydeco that is safe to use.
-- Lines to record (Jamicia, eleven_v4), named `j_<scene>.mp3`, each must fit its scene: hook "The ribs are hot, and the band is live. Let's fill every table!" web "A
-  website that makes folks hungry." ad "A video ad that packs the house." card "A live card they pass around the table." crm "An agent drafts every reply. You just
-  say yes." hire "And a hiring portal, to find your crew." all "One call. One quote." ending "Meridian Interface. Call now, get your quote, and save us a plate!"
+- **Now (22 Dec, night): voice, no music**, at his word ("take that music off and it needs a voiceover"). Voice: Brian, a deep warm man's voice, made in vidIQ
+  (`nPczCjzI2devNBz1zQrb`, job job_4f554dd1-b3ef-4168-8f80-6739dd398fab, 14 credits, 0 left until 6 Jan 2027). Lines: `vo/j_*.mp3`. vidIQ's terms (effective
+  19 Oct 2026, section 14) allow content made there in "monetized and promotional content", with no active subscription needed. Mixed by `mix.py`, light effects only.
+- Scenes follow the voice: hook 9 beats, crm 8, the rest 6; "Let's fill every table" lands on beat 5.5. The song pick stays on file; nothing is added until he asks.
 ```
 ./bbqframes.sh WORK WORK/sky
 for i in 0 1 2 3; do PART=$i/4 LOOK=bbq SKY=WORK/sky node render.cjs first 9x16 FR/fr-bbq-9x16 all a & done; wait       # about 90 s
-CUT=24.444 END=6.6 FMTS=9x16 MAXRATE=6500k CRF=19 ../product-ads/crm/build.sh FR bbq mix.wav swarm OUT
-COVER=1 LOOK=bbq SKY=WORK/sky node render.cjs first 9x16 STILL 3.7 a
-cover.cjs OUT/<file>.mp4 --at 3.7 --still STILL/t03.70.jpg --headline "Fill every|table" --plate top --edge 800 --bake --maxrate 6500k
+BRAND=j_end BRAND_AT=0.8 END=6.6 python3 mix.py vo FR/fr-bbq-9x16/tl.json FR/fr-bbq-9x16/cues.json FR/end-swarm-bbq-9x16/cues.json SFX mix.wav
+CUT=26.111 END=6.6 FMTS=9x16 MAXRATE=6500k CRF=19 ../product-ads/crm/build.sh FR bbq mix.wav swarm OUT
+COVER=1 LOOK=bbq SKY=WORK/sky node render.cjs first 9x16 STILL 3.45 a
+cover.cjs OUT/<file>.mp4 --at 3.45 --still STILL/t03.45.jpg --headline "Fill every|table" --plate top --edge 800 --bake --maxrate 6500k
 ```
-- Draft: 31.6 s, H.264 High 4.1, -16 LUFS, page copy 8.6 MB (`-crf 22 -maxrate 2050k`; the Drive and Gmail connectors take about 7.5 MB, so the client copy must be
-  smaller). After the final sound and his yes: Drive, `ads.json` (add `price-bbq`, take out `price-auto-carbon`) and the daily page.
+- 33.2 s, H.264 High 4.1, about -15.6 LUFS, page copy 7.9 MB (`-crf 23 -maxrate 1750k`; the Drive and Gmail connectors take about 7.5 MB, so the client copy must be
+  smaller). After his yes: Drive, `ads.json` (add `price-bbq`, take out `price-auto-carbon`) and the daily page.
