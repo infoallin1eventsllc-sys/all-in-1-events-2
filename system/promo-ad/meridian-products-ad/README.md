@@ -96,6 +96,13 @@ CUT=27.8 END=5.8 FMTS=9x16 MAXRATE=3400k ../product-ads/crm/build.sh $FR day day
 Shown to him in 9x16 with voice and effects, no song yet. After his yes: song options, then the other shapes (day is
 only laid out for 9x16; the wide shape needs landscape versions of the skies).
 
+**22 Dec, the day ad's last words flow.** Otis: "at the end of the voiceover, when she says her last few words, it doesn't
+sound natural. It needs to flow better ... She needs to say something different and flow within the ad." Cause: "All day.
+One studio." and "Call now and get a quote at Meridian Interface." were two separate recordings of clipped phrases. Fix:
+one closing thought recorded as ONE take, starting with the last scene and running into the ending: `CLOSE=<file>` in
+`mix.py` replaces `d_all.mp3` and the brand line. The picture is untouched. Rule for every ad from now on: record the last
+scene and the closing line together, in full sentences, never as separate pieces.
+
 **21 Dec, the day ad's ending fixed.** Otis: "The voiceover at the end ends abruptly and this ends weird. It needs to be
 readjusted to end smoothly before the video ends." Measured: the last line was rushed (2.3 s for nine words) and then the
 ad was silent for almost 3 s; and the whole sound track sat 0.25 s early, because the mix began at the first word.
