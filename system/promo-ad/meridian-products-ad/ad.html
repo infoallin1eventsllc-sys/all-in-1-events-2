@@ -73,8 +73,6 @@
 .v3 #band{left:-80px;top:1500px;width:1240px;height:104px;background:#14130f;color:#f2ecdf;overflow:hidden;transform:rotate(-4deg)}
 .v3 #band div{position:absolute;left:0;top:14px;font:400 84px/1 L,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;letter-spacing:.02em}
 .v3 #band em{font-style:normal;color:#ff4a1c;margin:0 26px}
-.v3 .reg{width:34px;height:34px;margin:-17px 0 0 -17px;background:linear-gradient(#14130f,#14130f) 50% 0/2px 100% no-repeat,linear-gradient(#14130f,#14130f) 0 50%/100% 2px no-repeat;opacity:.55}
-.v3 .reg:after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid #14130f}
 /* v=first &look=ink|paper|shops|wall: licensed footage behind the poster (posterframes.sh; render.cjs with LOOK= and SKY=<frames folder>) */
 .lk #dots{display:none}.lk #flm{inset:-26px;overflow:hidden;background:#d8cebf}.lk #flm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .paper{background:#ec6a10}.paper #flm{background:#ec6a10}
@@ -84,14 +82,12 @@
 .p-red,.p-red #flm{background:#d2121f}.p-blue,.p-blue #flm{background:#1257ea}.p-yellow,.p-yellow #flm{background:#ffc414}.p-carbon,.p-carbon #flm{background:#2b3038}
 .p-red,.p-blue,.p-carbon{color:#fff}
 :is(.p-red,.p-blue,.p-carbon) #idx u{background:rgba(255,255,255,.34)}:is(.p-red,.p-blue,.p-carbon) #idx u i{background:#fff}
-:is(.p-red,.p-blue,.p-carbon) .reg{background:linear-gradient(#fff,#fff) 50% 0/2px 100% no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 2px no-repeat}:is(.p-red,.p-blue,.p-carbon) .reg:after{border-color:#fff}
 .p-carbon #blk{background:#cf1420}.p-carbon #band{background:#cf1420;color:#fff}.p-carbon #band em{color:#fff}
 .p-red #band em{color:#ff4a55}.p-blue #band em{color:#6fa0ff}.p-yellow #band em{color:#ffc414}
 .shops{background:#14130f;color:#fbf6ea}.shops #flm{background:#14130f}
 .shops #shd{inset:-26px;background:linear-gradient(180deg,rgba(12,11,9,.5) 0%,rgba(12,11,9,.52) 36%,rgba(12,11,9,.14) 54%,rgba(12,11,9,.08) 84%,rgba(12,11,9,.4) 100%)}
 .shops #blk{display:none}
 .shops #idx u{background:rgba(251,246,234,.3)}.shops #idx u i{background:#fbf6ea}
-.shops .reg{background:linear-gradient(#fbf6ea,#fbf6ea) 50% 0/2px 100% no-repeat,linear-gradient(#fbf6ea,#fbf6ea) 0 50%/100% 2px no-repeat}.shops .reg:after{border-color:#fbf6ea}
 .shops #band{background:#fbf6ea;color:#14130f}
 /* ink: the same light type and open panels as shops, over blue ink falling through water */
 .ink{--w:4,14,34;background:rgb(var(--w));color:#fff}.ink #flm{background:rgb(var(--w))}.ink #blk{display:none}
@@ -99,7 +95,6 @@
 /* &ink=sunset|emerald|coral|rainbow|violet|aqua: the same footage repainted (inkcolors.py) */
 .i-sunset{--w:28,7,22}.i-emerald{--w:3,20,15}.i-violet{--w:16,8,42}.i-coral{--w:6,18,41}.i-aqua{--w:4,22,28}.i-rainbow{--w:11,10,36}
 .ink #idx u{background:rgba(255,255,255,.32)}.ink #idx u i{background:#fff}
-.ink .reg{background:linear-gradient(#fff,#fff) 50% 0/2px 100% no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 2px no-repeat}.ink .reg:after{border-color:#fff}
 .ink #band{background:#fff;color:#0b1a33}.ink .big,.ink .sub{text-shadow:0 3px 26px rgba(var(--w),.55)}.ink #band .big,.ink .stamp{text-shadow:none}
 </style></head><body><div id="s"></div>
 <script src="kit.js"></script>
@@ -260,7 +255,6 @@ function buildFirst(){
  const ST={web:'Get a quote',ad:'Get a quote',card:'Get a quote',crm:'Live demo',hire:'Live demo'};
  const band='Websites<em>/</em>Video ads<em>/</em>Live cards<em>/</em>Agent CRM<em>/</em>Hiring portal<em>/</em>';
  S.innerHTML=`<div id="w" class="a" style="inset:0"><div id="dots" class="a"></div>
- ${[[60,246],[1020,246],[60,1760],[1020,1760]].map(p=>`<div class="a reg" style="left:${p[0]}px;top:${p[1]}px"></div>`).join('')}
  <div id="hk" class="a" style="left:60px;top:300px">${HK.map(l=>`<div class="big hl">${l}</div>`).join('')}</div>
  <div id="band" class="a"><div>${band+band+band}</div></div>
  <div id="idx" class="a"><span>01 / 05</span>${PID.map(()=>'<u><i></i></u>').join('')}</div>

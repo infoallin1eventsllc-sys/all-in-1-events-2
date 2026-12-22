@@ -172,6 +172,10 @@ paper repainted by `inkcolors.py` (red, blue, yellow, carbon with a red panel); 
 first 9x16 ...`, same voice, ending and cover time, Fashion Hip Hop Beat song. All paper frames must exist before a still
 renders (the page waits for frame 1). The orange auto ad is retired; the orange landscaping one (`price-paper`) stays.
 
+**22 Dec, the corner marks are gone.** Otis asked what the "4 symbols in each corner" meant (print registration marks,
+decoration only), then: "Remove the symbols". Taken out of `buildFirst` and the styles for every look. Do not put
+print marks or other unexplained symbols on an ad again. All twelve "Know the price first" client ads rebuilt.
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every
