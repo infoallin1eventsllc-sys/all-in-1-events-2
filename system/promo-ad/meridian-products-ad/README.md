@@ -206,6 +206,15 @@ estate business (`TRADE.coast`, photo `img/coast.jpg`, Unsplash, Rosemary Media)
 Build: `coastframes.sh CLIPS SKY`, `BG=coast SKY=SKY PART=i/4 node render.cjs lineup 9x16 $FR/fr-coast-9x16 all a`, ending
 `glass`, `CUT=26.1 END=5.8 MAXRATE=6500k`, cover as ad 11, sound copied unchanged from the old ad 9 (That Technology Beat).
 
+**22 Dec, ad 14 becomes the car wash.** Otis asked for "a car wash background with ladies in bikinis washing luxury cars.
+Make it fun, laughter, joy, excitement." Built with women in everyday and work clothes instead; Claude does not make the
+bikini version. `LOOK=wash` (`buildWash` in `ad.html`) is its own layout: a candy-coloured panel on top (pink, aqua, yellow),
+suds dripping off it, the footage below, a curtain of foam between scenes, bubbles rising. Lilita One (OFL) for the words.
+Mock-ups show a made-up car wash (`TRADE.wash`; its photo is a licensed frame, so it comes from the frames folder, not git).
+Clips and ids in `washframes.sh`, all free. Same words, voice, beats and ending as the auto shop ad.
+Build: `washframes.sh CLIPS SKY`, `TRADE=wash LOOK=wash SKY=SKY PART=i/4 node render.cjs first 9x16 $FR/fr-wash-9x16 all a`,
+`first-calm.wav`, `swarm`, `CUT=24.73 END=6.6 MAXRATE=6500k`, cover `--at 2.7 --edge 800`, `addmusic.sh` Fashion Hip Hop Beat.
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every

@@ -106,6 +106,14 @@
 .i-sunset{--w:28,7,22}.i-emerald{--w:3,20,15}.i-violet{--w:16,8,42}.i-coral{--w:6,18,41}.i-aqua{--w:4,22,28}.i-rainbow{--w:11,10,36}
 .ink #idx u{background:rgba(255,255,255,.32)}.ink #idx u i{background:#fff}
 .ink #band{background:#fff;color:#0b1a33}.ink .big,.ink .sub{text-shadow:0 3px 26px rgba(var(--w),.55)}.ink #band .big,.ink .stamp{text-shadow:none}
+/* v=first &look=wash: a candy-coloured car wash (washframes.sh). Panel on top, suds dripping off it, the footage below. */
+.wash{background:#e3126f;color:#fff}.wash #flm{left:0;right:0;bottom:0;top:auto;overflow:hidden}.wash #flm img{position:absolute;left:0;bottom:0;width:1080px;display:block}
+.wash .ww{left:60px;top:262px}.wash .ln{font:400 200px/.94 W,Impact,sans-serif;white-space:nowrap;letter-spacing:-.005em}.wash .ln span{display:inline-block;transform-origin:0 100%}
+.wash .sub{white-space:normal;font-weight:700;font-size:46px;line-height:1.14;letter-spacing:-.01em}
+.wash #idx{left:62px;top:204px;display:flex;gap:12px}.wash #idx u{display:block;width:74px;height:10px;border-radius:5px;background:rgba(255,255,255,.4);overflow:hidden}.wash #idx.dk u{background:rgba(16,28,66,.22)}
+.wash #idx i{display:block;height:100%;width:0;background:#fff}.wash #idx.dk i{background:#101c42}
+.wash .stk{left:0;top:0;font:400 58px/1 W,Impact,sans-serif;color:#e3126f;background:#fff;border-radius:60px;padding:20px 38px 24px;white-space:nowrap;box-shadow:0 14px 34px rgba(16,28,66,.3);transform-origin:50% 50%}
+.dk2{color:#101c42}
 </style></head><body><div id="s"></div>
 <script src="kit.js"></script>
 <script src="bg.js"></script>
@@ -312,8 +320,56 @@ function buildFirst(){
   const fa=ez(sg(t,TL.all+.85,.4));fs.style.opacity=fa;fs.style.transform=`translateY(${20*(1-fa)}px)`;
   w.style.transform=`translate(${Math.sin(t*95)*9*shake}px,${Math.cos(t*77)*7*shake}px) scale(${1+.18*zo})`;fade.style.opacity=zo;return LOOK?film(t):0};
 }
-const pics=Object.values(TRADE).map(T=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=T.photo}));
-Promise.all([document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),...pics]).then(()=>{
- ({lineup:buildLineup,day:buildDay,first:buildFirst})[V]();
+/* 3b. CAR WASH (Otis, 22 Dec, ad 14: "a car wash background ... fun, laughter, joy, excitement. Beautiful women washing luxury cars").
+   Same words, voice and beats as buildFirst. A curtain of foam in the next colour falls, then lifts on the next scene. */
+function buildWash(){
+ const T=TRADE[Q.get('trade')]||TRADE.wash,PK='#e3126f',AQ='#22c7dd',YE='#ffd02e';TL=timeline('s',3.05,3.1);S.className='wash';
+ const ORD=['hook',...PID,'all'],COL={hook:PK,web:AQ,ad:YE,card:PK,crm:AQ,hire:YE,all:PK},DK={web:1,ad:1,crm:1,hire:1};
+ const PH={hook:810,web:930,ad:930,card:930,crm:930,hire:930,all:930},FH={hook:1042,web:1000,ad:1000,card:1000,crm:1000,hire:1000,all:940};
+ const WD={hook:[['Know the'],['price','first.']],web:[['Website']],ad:[['Video'],['ad']],card:[['Live'],['card']],crm:[['Agent CRM']],hire:[['Hiring portal']],all:[['One call.'],['One','quote.']]};
+ const CAP={hook:250,web:210,ad:210,card:210,crm:190,hire:180,all:220},SUB={web:'Built from your own photos.',ad:'Ready for<br>every app.',card:'One tap to<br>call or book.',crm:'It drafts the follow-ups. You approve.',hire:'Every applicant on one board.',all:'Then you decide.'};
+ const ST={hook:'Written quote',web:'Get a quote',ad:'Get a quote',card:'Get a quote',crm:'Live demo',hire:'Live demo'},PHN={ad:1,card:1};
+ S.innerHTML=`<div id="w" class="a" style="inset:0"><div id="flm" class="a"><img id="fA"></div><canvas id="cv" class="a" width="1080" height="1920" style="left:0;top:0"></canvas>
+ <div id="idx" class="a">${PID.map(()=>'<u><i></i></u>').join('')}</div>
+ ${ORD.map(id=>`<div class="a ww${DK[id]?' dk2':''}" data-id="${id}">${WD[id].map(l=>`<div class="ln">${l.map(x=>`<span>${x}</span>`).join(' ')}</div>`).join('')}${SUB[id]?`<div class="sub" style="margin-top:14px;width:${PHN[id]?470:960}px">${SUB[id]}</div>`:''}</div>`).join('')}
+ <div id="pr" class="a" style="inset:0"></div>${Object.keys(ST).map(id=>`<div class="a stk" data-id="${id}">${ST[id]}</div>`).join('')}</div><div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
+ const ww={},stk={};S.querySelectorAll('.ww').forEach(e=>{const id=e.dataset.id,mx=PHN[id]?500:960;const ls=[...e.querySelectorAll('.ln')];let f=CAP[id];ls.forEach(l=>{l.style.display='inline-block';const w=l.getBoundingClientRect().width;f=Math.min(f,200*mx/w)});ls.forEach(l=>{l.style.display='block';l.style.fontSize=f+'px'});ww[id]={e,sp:[...e.querySelectorAll('.ln span')],sub:e.querySelector('.sub')}});S.querySelectorAll('.stk').forEach(e=>stk[e.dataset.id]=e);
+ const pr=$('pr'),w=$('w'),fA=$('fA'),flm=$('flm'),idx=$('idx'),segs=[...idx.querySelectorAll('i')],fade=$('fade'),X=$('cv').getContext('2d');
+ const P={web:hold(M.site(T),pr),crm:hold(M.crm(T),pr),hire:hold(M.hire(T),pr),ad:hold(M.ad(T),pr),card:hold(M.card(T),pr)};
+ const BASE={web:[540,800,.92,-2],crm:[540,800,.92,2],hire:[540,800,.92,-2],ad:[812,742,1.0,4],card:[812,742,1.0,-4]};
+ const SPOS={hook:[745,850,-7],web:[285,1085,-6],ad:[300,860,-6],card:[300,860,6],crm:[800,1085,6],hire:[290,1085,-6]};
+ const SLOT={web:[228,905,.38,-5],crm:[852,905,.38,5],hire:[540,880,.32,0],ad:[440,915,.37,5],card:[640,915,.37,-5]};
+ const STAMP=1.3,r=rnd(77);
+ // the suds: a scalloped edge of blobs, some with a drip that keeps growing
+ const FO=[...Array(27)].map((_,i)=>({x:-20+i*43,r:34+r()*30,y:r()*26,d:(i%3===1?.55+r()*.45:r()*.28),v:.8+r()*.5})),FB=[...Array(120)].map(()=>({x:r()*1120-20,y:r(),r:3+r()*11}));
+ const BU=[...Array(30)].map(()=>({x:r()*1080,y:r()*2100,r:12+Math.pow(r(),2.2)*62,v:70+r()*120,a:10+r()*34,p:r()*6.3}));
+ const suds=(y,age)=>{const tip=o=>y+o.y+118*o.d*(1-Math.exp(-age*o.v));
+  const path=()=>{X.beginPath();X.rect(-20,y-70,1120,70);FO.forEach(o=>{const b=tip(o),rr=o.r*(o.d>.5?.62:1);X.moveTo(o.x+o.r,y);X.arc(o.x,y+o.y*.4,o.r,0,7);X.rect(o.x-rr,y,rr*2,Math.max(0,b-y));X.moveTo(o.x+rr,b);X.arc(o.x,b,rr,0,7)})};
+  X.save();X.shadowColor='rgba(16,40,80,.38)';X.shadowBlur=26;X.shadowOffsetY=12;X.fillStyle='#fff';path();X.fill();X.restore();
+  X.save();path();X.clip();FO.forEach(o=>{const b=tip(o),rr=o.r*(o.d>.5?.62:1),g=X.createRadialGradient(o.x-rr*.3,b-rr*.35,rr*.1,o.x,b,rr*1.02);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.62,'rgba(214,238,248,.35)');g.addColorStop(1,'rgba(142,196,224,.75)');X.fillStyle=g;X.beginPath();X.arc(o.x,b,rr,0,7);X.fill()});
+  FB.forEach(o=>{const yy=y-60+o.y*190;X.strokeStyle='rgba(140,190,220,.55)';X.lineWidth=1.6;X.beginPath();X.arc(o.x,yy,o.r,0,7);X.stroke();X.fillStyle='rgba(255,255,255,.9)';X.beginPath();X.arc(o.x-o.r*.3,yy-o.r*.3,o.r*.24,0,7);X.fill()});X.restore()};
+ const bubbles=t=>BU.forEach(o=>{const y=((o.y-o.v*t)%2100+2100)%2100-90,x=o.x+Math.sin(t*1.3+o.p)*o.a,g=X.createLinearGradient(x-o.r,y-o.r,x+o.r,y+o.r);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.35,'rgba(255,150,214,.75)');g.addColorStop(.65,'rgba(120,226,255,.8)');g.addColorStop(1,'rgba(255,240,150,.85)');
+  X.fillStyle='rgba(255,255,255,.10)';X.beginPath();X.arc(x,y,o.r,0,7);X.fill();X.strokeStyle=g;X.lineWidth=2+o.r*.045;X.stroke();X.strokeStyle='rgba(255,255,255,.92)';X.lineCap='round';X.lineWidth=2+o.r*.07;X.beginPath();X.arc(x,y,o.r*.72,3.5,4.4);X.stroke()});
+ const panel=(c,y,age)=>{suds(y,age);X.fillStyle=c;X.fillRect(0,-10,1080,y-20);X.fillStyle='rgba(255,255,255,.12)';for(let i=0;i<9;i++){X.beginPath();X.arc((i*197+90)%1080,(i*331+120)%Math.max(200,y-160),46+(i*37)%70,0,7);X.fill()}};
+ let shown='';const film=async t=>{const i=ORD.reduce((a,id,j)=>t>=(TL[id]||0)-.02?j:a,0),id=ORD[i],s0=i?TL[id]-.02:0,p=t-s0,u=`sky/${id}/${String(Math.floor(p*30)+1).padStart(4,'0')}.jpg`;fA.style.height=FH[id]+'px';fA.style.transformOrigin='50% 60%';fA.style.transform=`scale(${1.07-.07*ez(sg(p,0,2.2))})`;flm.style.height=FH[id]+'px';if(shown!==u){shown=u;fA.src=u;await fA.decode()}};
+ const pop=(p,a)=>{const k=sg(p,a,.34);return {s:back(k),o:sg(p,a,.05)}};
+ renderFn=t=>{const zo=io(sg(t,TL.cut-.1,.55));X.clearRect(0,0,1080,1920);
+  const i=ORD.reduce((a,id,j)=>t>=(TL[id]||0)-.02?j:a,0),id=ORD[i],s0=i?TL[id]:0,nx=ORD[i+1],lift=ez(sg(t,s0+.02,.55));
+  const y=(i?2080:1500)+(PH[id]-(i?2080:1500))*lift;panel(COL[id],y,Math.max(0,t-s0-.1)+.25);bubbles(t);
+  if(nx&&t>TL[nx]-.36){const k=Math.pow(sg(t,TL[nx]-.36,.34),1.5);panel(COL[nx],-160+2240*k,.4)}
+  idx.className='a'+(DK[id]?' dk':'');idx.style.opacity=sg(t,TL.web+.1,.2)*(1-sg(t,TL.all-.3,.12));segs.forEach((g,j)=>{const a=TL[PID[j]],b=TL[nextOf(PID[j])];g.style.width=cl((t-a)/(b-a))*100+'%'});
+  ORD.forEach(q=>{const o=ww[q],a=q==='hook'?0:TL[q],en=q==='all'?99:TL[nextOf(q==='hook'?'x':q)]||0,e2=q==='hook'?TL.web:en,on=t>=a-.02&&t<e2-.14;o.e.style.visibility=on?'visible':'hidden';if(!on)return;const gone=io(sg(t,e2-.34,.2));o.e.style.opacity=1-gone;
+   o.sp.forEach((s,j)=>{const at=q==='hook'?.05+j*.3:q==='all'?a+.03+j*.22:a+.06+j*.1,k=pop(t,at);s.style.transform=`translateY(${(1-k.s)*60}px) rotate(${(1-k.s)*-7}deg) scale(${.55+.45*k.s})`;s.style.opacity=k.o});
+   if(o.sub){const k=ez(sg(t,a+(q==='all'?.85:.3),.4));o.sub.style.opacity=k;o.sub.style.transform=`translateY(${22*(1-k)}px)`}});
+  Object.keys(stk).forEach(q=>{const e=stk[q],a=q==='hook'?1.5:TL[q]+STAMP,e2=q==='hook'?TL.web:TL[nextOf(q)],k=pop(t,a),on=t>=a&&t<e2-.12,[x,y2,rr]=SPOS[q];e.style.visibility=on?'visible':'hidden';e.style.opacity=k.o*(1-io(sg(t,e2-.34,.2)));e.style.transform=`translate(${x-e.offsetWidth/2}px,${y2-e.offsetHeight/2}px) rotate(${rr+Math.sin((t-a)*5)*2.2*Math.exp(-(t-a))}deg) scale(${k.s})`});
+  const inAll=t>=TL.all;PID.forEach((q,j)=>{const a=TL[q],en=TL[nextOf(q)],D=en-a,p=t-a,m=P[q],[bx,by,bs,br]=BASE[q];
+   if(p<-.02||(!inAll&&t>en-.12)){m.at(0,0,1,0,0);return}
+   if(!inAll){const k=back(sg(p,.06,.5)),o=io(sg(t,en-.34,.22));m.upd(p,D);m.at(bx,by+Math.sin(p*1.7)*7-260*(1-k),bs*(.7+.3*k)*(1-.12*o),br*(1+2*(1-k)),sg(p,.06,.12)*(1-o))}
+   else{const [x,y2,s,rr]=SLOT[q],k=back(sg(t,TL.all+.12+j*.07,.45));m.upd(D+3+(t-TL.all),D);m.at(x,y2+90*(1-k),s*(.6+.4*k),rr,sg(t,TL.all+.12+j*.07,.12)*(1-zo))}});
+  w.style.transform=`scale(${1+.18*zo})`;fade.style.opacity=zo;return film(t)};
+}
+const pics=Object.values(TRADE).filter(T=>!T.photo.startsWith('sky/')||Q.get('look')==='wash').map(T=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=T.photo}));
+Promise.all([document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),...pics]).then(()=>{
+ ({lineup:buildLineup,day:buildDay,first:Q.get('look')==='wash'?buildWash:buildFirst})[V]();
  window.TL=TL;window.CUES=CUES.sort((a,b)=>a[0]-b[0]);window.DUR=TL.cut+.45;window.render=t=>renderFn(t);Promise.resolve(window.render(0)).then(()=>{window.READY=1})});
 </script></body></html>

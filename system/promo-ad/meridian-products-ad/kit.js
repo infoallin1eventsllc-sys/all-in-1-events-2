@@ -45,6 +45,9 @@ const TRADE={
  coast:{photo:'img/coast.jpg',pos:'40% 55%',tag:'Homes above the ocean',svc:['Homes','Tours','Selling'],search:'oceanfront homes near me',ad:['Wake up','to the','ocean'],cta:'Book a tour',
   leads:[['Maria G.','Oceanfront, 5 beds',96],['Dan W.','Selling a cliff home',84],['Priya S.','Second home',67]],draft:'Hi Maria, the cliff home you liked is open for a private tour Saturday at 11. Shall I hold that time for you?',job:'Listing agent',
   c:{bg:'#ffffff',ink:'#1b2228',sub:'#5f686e',acc:'#8c6a34',line:'#e8e4dc',soft:'#f7f4ee'}},
+ wash:{photo:'sky/photo.jpg',pos:'50% 40%',tag:'Shine that turns heads',svc:['Wash','Wax','Interior'],search:'car wash near me',ad:['Drive in','dirty, leave','shining'],cta:'Book a wash',
+  leads:[['Maria G.','Full detail, SUV',95],['Dan W.','Wash and wax',82],['Priya S.','Interior clean',68]],draft:'Hi Maria, a full detail on your SUV takes about three hours. We have Saturday at 10 open. Shall I save it for you?',job:'Wash crew',
+  c:{bg:'#ffffff',ink:'#16213d',sub:'#5a6480',acc:'#e3126f',line:'#e3e9f2',soft:'#f1f7fb'}},
  auto:{photo:'img/auto.jpg',pos:'62% 60%',tag:'Your car, looked after',svc:['Repair','Tires','Detailing'],search:'auto shop near me',ad:['In today,','back on','the road'],cta:'Book a bay',
   leads:[['Sam R.','Brakes squeal',94],['Lee K.','Full detail',79],['Nia B.','Oil change',58]],draft:'Hi Sam, squealing brakes are worth a look soon. We can check them tomorrow at 9. Does that work?',job:'Technician',
   c:{bg:'#ffffff',ink:'#1d2126',sub:'#5d666f',acc:'#c2410c',line:'#e6e8eb',soft:'#f5f6f7'}}
