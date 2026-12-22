@@ -81,7 +81,7 @@ a record, and for work a paying client orders.
    K=.claude/skills/meridian-client-email/scripts; export ADS_CACHE=$W/ads
    python3 $K/ad_email.py $W/<slug>/lead.json && node $K/pictures.cjs $W/<slug>/email.json && python3 $K/build_email.py $W/<slug>/email.json && node $K/preview.cjs $W/<slug>/email.json && python3 $K/diagnose.py $W/<slug>/email.json
    ```
-   `trade` is one of home, remodel, garden, cafe, salon, auto, other (what each covers: `assets/ads.json`, `trades`). In
+   `trade` is one of home, remodel, garden, cafe, salon, auto, events, other (what each covers: `assets/ads.json`, `trades`). In
    `avoid` put the ad the lead just before got; in `had`, any ad this business already received (it never gets that ad
    again, in any color). Two times in three the pick shows
    their trade; otherwise it is one that suits anyone. The five leads can be built at the same time.

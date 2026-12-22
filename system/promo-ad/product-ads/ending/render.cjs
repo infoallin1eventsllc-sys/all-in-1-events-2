@@ -10,5 +10,6 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
  await p.waitForFunction('window.READY',null,{timeout:30000});
  fs.writeFileSync(path.join(out,'cues.json'),JSON.stringify(await p.evaluate('window.CUES')));
  const dur=await p.evaluate('window.DUR');let ts;if(!which||which==='all'){ts=[];for(let i=0;i<Math.round(dur*30);i++)ts.push(i/30)}else ts=which.split(',').map(Number);
- for(let i=0;i<ts.length;i++){await p.evaluate(t=>window.render(t),ts[i]);await p.screenshot({path:path.join(out,which&&which!=='all'?`t${ts[i].toFixed(2)}.jpg`:`f${String(i).padStart(4,'0')}.jpg`),type:'jpeg',quality:93})}
+ const [pn,pc]=(process.env.PART||'0/1').split('/').map(Number),from=+(process.env.FROM||0);   // PART=0/4 .. 3/4: one of four at once, every 4th frame; FROM skips frames already made
+ for(let i=from+pn;i<ts.length;i+=pc){await p.evaluate(t=>window.render(t),ts[i]);await p.screenshot({path:path.join(out,which&&which!=='all'?`t${ts[i].toFixed(2)}.jpg`:`f${String(i).padStart(4,'0')}.jpg`),type:'jpeg',quality:93})}
  await b.close();srv.close();console.log('done',style,fmt,ts.length)})();

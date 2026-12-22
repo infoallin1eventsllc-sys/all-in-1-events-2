@@ -203,3 +203,12 @@ song in each app). Kit page with Save and Copy buttons: https://claude.ai/artifa
 - The page also says how to add a song in each app (keep the video's own sound up, the song at about a quarter), and that
   LinkedIn, X, regular YouTube and feed posts have no song picker: for those the song must be mixed into the file first.
 - No city, no prices in the captions. Nothing posted by Claude.
+
+## In the client ads package (22 Dec 2026)
+Otis: "I want to add an ad that I already did before. It's called the Event Planner ad. I want to add it to this package of ads."
+The Sunset Social ad (full-size 9:16 with the balloon clip, first opening), pictures and voice unchanged. Changed for client emails: the ending
+(preset `events`) now shows "Call now: 281-882-9198" and the web address, his 21 Dec wording for every Meridian ad; the "Event Package" cover is
+in the first half second; song "Let's Go Party" (Adobe Stock 1536841701, free) instead of the song he added in TikTok, which is not licensed for this.
+Built with `VOICE_END=27.59 addmusic.sh` (the ad pauses before its last line). 29.6 s, -16 LUFS. In `ads.json` as `event-package` (trade `events`),
+in the Drive ads folder, on the daily page and as ad 18 on the ads page. The email's words fit it: website, video ads, live card, flyers.
+The sample event is dated Saturday, January 16: it will look past after that day (an easy re-render with a later date).

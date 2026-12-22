@@ -7,6 +7,7 @@
   "cafe": "restaurants, bakeries, cafes, caterers, food trucks",
   "salon": "hair, barber, nails, spa, skin care, fitness studios",
   "auto": "repair, tires, detailing, car wash",
+  "events": "event planners, wedding and party planners, venues, party rentals, DJs, florists",
   "other": "everything else: only the ads marked any"
  },
  "ads": [
@@ -265,6 +266,33 @@
    "drive_id": "1xWcFHFJvTF0I21Co4vtg4_VFQU8G55zc",
    "url": "https://drive.google.com/file/d/1xWcFHFJvTF0I21Co4vtg4_VFQU8G55zc/view",
    "sha256": "d21b07d190e63b958c2a8c9ff6c70c070ef3464bc431393f9e7657fc1a433b09"
+  },
+  {
+   "id": "event-package",
+   "title": "Planning an event?",
+   "look": "Event planner version, pink with balloons, red carpet ending",
+   "shows": "events",
+   "trades": [
+    "events"
+   ],
+   "any": false,
+   "seconds": 30,
+   "song": "Let's Go Party",
+   "drive_id": "1XDoq6Zee8qgOuVyZNLBO67u9CYDbztPb",
+   "url": "https://drive.google.com/file/d/1XDoq6Zee8qgOuVyZNLBO67u9CYDbztPb/view",
+   "sha256": "4d89a0b4c5c271f213330db0f7847b97d4db51544509868d1e9a7a0a94bf4e52",
+   "email": {
+    "makes": "websites, video ads, live digital business cards and flyers",
+    "short": "websites, video ads, live cards and flyers",
+    "headline": "Your next event, one look everywhere.",
+    "bullets": [
+     "A website where guests see the details and save their spot.",
+     "Video ads sized for Reels, Stories and every feed.",
+     "A live digital card with your ad playing right on it.",
+     "Flyers with a code that opens it all."
+    ],
+    "order": "You do not need all four. Tell me the one or two that would help you most, and I will build those around your next event."
+   }
   }
  ]
 }

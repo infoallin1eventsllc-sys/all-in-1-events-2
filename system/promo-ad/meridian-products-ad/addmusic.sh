@@ -16,6 +16,7 @@ V=$1;SONG=$2;OUT=$3;TMP=$(mktemp -d)
 T=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
 # where the ad's own sound (voice and effects) ends
 VE=$(ffmpeg -nostdin -i "$V" -af "silencedetect=n=-50dB:d=0.3" -f null - 2>&1 | grep -o 'silence_start: [0-9.]*' | tail -1 | grep -o '[0-9.]*$' || true)
+VE=${VOICE_END:-$VE}   # VOICE_END=<second>: say it when the ad has a pause before its last line (the event ad), or the pause is taken for the end
 read A FS FD K <<<"$(python3 - "$T" "${VE:-0}" <<'EOF'
 import sys
 T=float(sys.argv[1]);ve=float(sys.argv[2])
