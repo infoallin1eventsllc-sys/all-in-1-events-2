@@ -348,3 +348,24 @@ cover.cjs OUT/<file>.mp4 --at 28.2 --headline "Your business,|all day" --plate t
 VOICE_END=33.0 ./addmusic.sh OUT/<file>-with-cover.mp4 WORK/song/513024159.wav day.mp4 && ./clientcopy.sh day.mp4 c-day.mp4
 ```
 - 34.9 s, H.264 High 4.1, -16.1 LUFS, 7.1 MB. On the ads page as ad 1. Drive, `ads.json` (`day`) and the daily page keep the old one until his yes.
+
+## Ad 17, Southern barbecue and blues (22 Dec 2026, evening)
+Otis: "Number 17 ad, I want to turn it to a ad for barbecue and Southern cuisine. Texas, Louisiana, Mississippi, Tennessee, cuisine. With Southern
+blues background for music." Then: "Make sure all the human people, woman or man or child, are African American."
+- `LOOK=bbq` (`bbq.js`): a smokehouse wall of charred wood. A neon sign of each state lights over that state's food: Texas brisket (website), Louisiana
+  crawfish (video ad), Mississippi catfish and the blues (live card), Tennessee ribs (Agent CRM), "Now hiring" (hiring portal), all four states and a
+  family at the table (one call, one quote). Scenes change with a burning edge. State shapes: `states.js`, made by `states-make.cjs` (US Census, public domain).
+- People: only clips their makers label African American (`bbqframes.sh`). The cook is lifted off a studio wall by `bbqcook.py`. A backyard lunch clip with
+  watermelon was left out on purpose. Keep both rules if this ad is ever changed.
+- Fonts: Alfa Slab One, Tilt Neon (SIL Open Font License). Voice and swarm ending unchanged. Song: "Delta Blues" 438224478, cut by `bbqsong.py` so the band
+  comes in as Texas lights up. It takes the place of the dark gray and red auto shop ad (`price-auto-carbon`) in the set.
+```
+./bbqframes.sh WORK WORK/sky
+for i in 0 1 2 3; do PART=$i/4 LOOK=bbq SKY=WORK/sky node render.cjs first 9x16 FR/fr-bbq-9x16 all a & done; wait       # about 100 s
+BRAND=brand_calm END=6.6 BRAND_AT=2.0 python3 mix.py vo FR/fr-bbq-9x16/tl.json FR/fr-bbq-9x16/cues.json FR/end-swarm-bbq-9x16/cues.json SFX mix.wav
+CUT=24.73 END=6.6 FMTS=9x16 MAXRATE=6500k CRF=19 ../product-ads/crm/build.sh FR bbq mix.wav swarm OUT
+COVER=1 LOOK=bbq SKY=WORK/sky node render.cjs first 9x16 STILL 23.1 a
+cover.cjs OUT/<file>.mp4 --at 23.1 --still STILL/t23.10.jpg --headline "Know the|price first" --plate top --edge 850 --bake --maxrate 6500k
+python3 bbqsong.py WORK/song/438224478.wav delta.wav; VOICE_END=30.05 ./addmusic.sh OUT/<file>-with-cover.mp4 delta.wav bbq.mp4; ./clientcopy.sh bbq.mp4 c-bbq.mp4
+```
+- 31.9 s, H.264 High 4.1, -16 LUFS, 7.0 MB. On the ads page as ad 17. After his yes: Drive, `ads.json` (add `price-bbq`, take out `price-auto-carbon`) and the daily page.
