@@ -328,3 +328,23 @@ the other presets keep the web address on the button). Body cuts: lineup 26.1, d
 - His pick of the three (or a mix: the look of one with the words of another).
 - For the pick: 4:5, 1:1 and 16:9 layouts, the second opening, a song, captions for each platform, then posting on his
   word and only on the account he names.
+
+## Ad 1, the Italian bakery by the sea (22 Dec 2026, evening)
+Otis: "Number one ad, I want to change the background into an older Tuscan era of cooking. Like Italy, beautiful environment, overlooking the ocean,
+romantic, bakery that bakes bread, cupcakes, danishes. Presenting a beautiful product to clients that they would love to eat. Simple but beautiful."
+- One place, one day (`tuscan.js`, `ad.html#v=day&bg=tuscan`): opens full screen on a baker's hands slicing a floured loaf ("while you're busy?"), the
+  camera rises to an old stone window above the sea, and the village outside goes from morning to noon, sunset and lit windows at night. One locked
+  4K shot of the village, its own sky cut away and the ad's earlier real skies put behind it. On an old wooden table: bread at 8, berry danish at 12,
+  cupcakes at 3, oil and croissants at 6, a candle at 9, a full basket at the end. The website, ad and card play real film of the same baking.
+- The village is Manarola (Ligurian coast), not Tuscany itself; the ad names no place. Sample business text is bakery text (TRADE.bakery).
+- Voice, timing and ending are the ones he already had (d_close.mp3, daylight). Song: "Italian (loopable)" 513024159, 74 bpm.
+- Sources and licences: `tuscanframes.sh`. Build:
+```
+./tuscanframes.sh WORK SKY
+for i in 0 1 2 3; do PART=$i/4 BG=tuscan SKY=WORK/sky node render.cjs day 9x16 FR/fr-tus-9x16 all a & done; wait      # about 90 s
+CLOSE=d_close.mp3 CLOSE_AT=24.5 END=5.5 python3 mix.py vo FR/fr-tus-9x16/tl.json FR/fr-tus-9x16/cues.json FR/end-daylight-tus-9x16/cues.json SFX mix.wav
+CUT=28.9 END=5.5 FMTS=9x16 MAXRATE=6500k CRF=19 ../product-ads/crm/build.sh FR tus mix.wav daylight OUT
+cover.cjs OUT/<file>.mp4 --at 28.2 --headline "Your business,|all day" --plate top --edge 540 --bake --maxrate 6500k
+VOICE_END=33.0 ./addmusic.sh OUT/<file>-with-cover.mp4 WORK/song/513024159.wav day.mp4 && ./clientcopy.sh day.mp4 c-day.mp4
+```
+- 34.9 s, H.264 High 4.1, -16.1 LUFS, 7.1 MB. On the ads page as ad 1. Drive, `ads.json` (`day`) and the daily page keep the old one until his yes.

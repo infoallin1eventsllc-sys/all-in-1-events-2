@@ -70,6 +70,29 @@
 .film #mo{opacity:.95}
 .film #sun{width:34px;height:34px;margin:-17px 0 0 -17px}
 .film .dot{box-shadow:0 0 0 4px rgba(255,255,255,.4)}
+/* ---------- v=day &bg=tuscan: an old stone bakery above the Italian sea (tuscan.js, tuscanframes.sh) ---------- */
+.tus{background:#1a100a;color:#fff}
+.tus #vw{left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:50% 40%}.tus .vv{position:absolute;inset:0}
+.tus .sk{position:absolute;left:0;top:-160px;width:1080px;height:1100px;object-fit:cover;object-position:50% 40%}
+.tus .ln{position:absolute;left:-12px;top:346px;width:1100px;-webkit-mask:url(sky/cut/landmask.png) 0 0/100% 100%}
+.tus #glo{left:-160px;top:-120px;width:1400px;height:1300px;mix-blend-mode:screen}
+.tus #ar{left:-138px;top:-100px;width:1296px;transform-origin:52% 45%}
+.tus #wsh{inset:0;background:radial-gradient(900px 900px at 14% 72%,rgba(255,150,50,.62),rgba(255,120,30,.2) 45%,transparent 72%);mix-blend-mode:screen}
+.tus #shd{inset:0;background:radial-gradient(560px 330px at 50% 23%,rgba(22,12,6,.56),rgba(22,12,6,.36) 55%,transparent),linear-gradient(180deg,rgba(20,10,4,.34),transparent 45%,transparent 60%,rgba(20,10,4,.5))}
+.tus #brd{left:-230px;top:-170px;width:1500px;height:2090px;transform-origin:45% 60%;-webkit-mask:linear-gradient(180deg,transparent 0,#000 160px)}.tus #hk:before{content:"";position:absolute;left:-90px;top:-96px;width:1080px;height:860px;background:linear-gradient(180deg,rgba(20,10,4,.72),rgba(20,10,4,.5) 60%,transparent);z-index:-1}
+.tus #tb{left:0;top:1400px;width:1080px;height:520px}.tus #tb img{position:absolute;left:-200px;top:0;width:1480px;height:560px}.tus #tb i{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,12,4,.5),rgba(24,12,4,.05) 30%,rgba(24,12,4,.0) 60%,rgba(24,12,4,.42))}
+.tus #beam{left:-40px;top:300px;width:1500px;height:1620px;mix-blend-mode:screen;filter:blur(46px)}.tus #beam i{position:absolute;inset:0;clip-path:polygon(18% 2%,44% 2%,74% 92%,18% 92%)}
+.tus #hk{left:90px;top:96px;width:900px;text-align:center}.tus #hk h1{font-size:104px}.tus #hk h1 span{margin:0 .11em}
+.tus #tm{left:0;width:1080px;top:224px;text-align:center}.tus #tm b{font-size:172px}.tus #tm i{font-size:46px;margin-left:14px}
+.tus #mo{left:0;width:1080px;top:398px;text-align:center;font-size:46px}
+.tus #pl{left:180px;width:720px;top:462px;text-align:center;font-size:54px;text-wrap:balance}
+.tus #fin{left:0;width:1080px;top:262px;text-align:center}.tus #fin i{font-size:54px}.tus #fin b{font-size:150px}
+.tus #hk,.tus #tm,.tus #mo,.tus #pl,.tus #fin{text-shadow:0 3px 30px rgba(24,10,2,.75),0 1px 4px rgba(24,10,2,.55)}
+.tus #pl b,.tus #hk b{background:linear-gradient(transparent 70%,rgba(226,132,60,.95) 70% 92%,transparent 92%)}
+.tus #moon{left:744px;top:196px;width:58px;height:58px;box-shadow:inset -12px -5px 0 #cfcab4,0 0 50px 12px rgba(240,236,214,.4)}
+.fo{left:0;top:0}.fo img{position:absolute;left:0;bottom:0;width:100%;transform-origin:50% 100%}.fo u{position:absolute;left:-3%;right:-3%;bottom:-16px;height:62px;border-radius:50%;background:radial-gradient(closest-side,rgba(18,8,2,.78),rgba(18,8,2,.4) 60%,transparent)}
+.flm{left:0;top:0;width:0;height:0}.flm b{position:absolute;left:-420px;top:-440px;width:840px;height:840px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,90,.62),rgba(255,150,50,.2) 45%,transparent);mix-blend-mode:screen}
+.flm i{position:absolute;left:-17px;top:-88px;width:34px;height:92px;border-radius:50% 50% 46% 46%/72% 72% 28% 28%;background:radial-gradient(60% 45% at 50% 74%,#fffbe6 30%,#ffd257 68%,#ff9a26);box-shadow:0 0 30px 12px rgba(255,190,80,.6);transform-origin:50% 100%}
 /* ---------- v=first: a printed poster. Big type, one stamp, "know the price first" ---------- */
 .v3{background:#f2ecdf;color:#14130f}
 .v3 #dots{inset:0;background-image:radial-gradient(rgba(20,19,15,.16) 1.5px,transparent 1.9px);background-size:17px 17px;-webkit-mask-image:linear-gradient(180deg,transparent 12%,#000 60%)}
@@ -144,6 +167,7 @@
 </style></head><body><div id="s"></div>
 <script src="kit.js"></script>
 <script src="bg.js"></script>
+<script src="tuscan.js"></script>
 <script>
 const S=document.getElementById('s'),$=id=>document.getElementById(id);let TL,CUES=[],renderFn;
 const cue=(t,n,g=-14)=>CUES.push([+t.toFixed(3),n,g]);
@@ -535,8 +559,8 @@ function buildWash(){
    else{const [x,y2,s,rr]=SLOT[q],k=back(sg(t,TL.all+.12+j*.07,.45));m.upd(D+3+(t-TL.all),D);m.at(x,y2+90*(1-k),s*(.6+.4*k),rr,sg(t,TL.all+.12+j*.07,.12)*(1-zo))}});
   w.style.transform=`scale(${1+.18*zo})`;fade.style.opacity=zo;return film(t)};
 }
-const pics=Object.values(TRADE).filter(T=>!T.photo.startsWith('sky/')||['wash','detail'].includes(Q.get('look'))).map(T=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=T.photo}));
-Promise.all([document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),document.fonts.load('20px G'),document.fonts.load('20px Z'),document.fonts.load('800 20px B'),...(Q.get('bg')==='niche'?Object.values(NICHE).filter(n=>n.T).map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=n.T.photo})):[]),...pics]).then(()=>{
- ({lineup:Q.get('bg')==='niche'?buildNiche:buildLineup,day:buildDay,first:({wash:buildWash,detail:buildDetail,trades:buildTrades})[Q.get('look')]||buildFirst})[V]();
+const pics=Object.values(TRADE).filter(T=>!T.photo.startsWith('sky/')||['wash','detail'].includes(Q.get('look'))||(T===TRADE.bakery&&Q.get('bg')==='tuscan')).map(T=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=T.photo}));
+Promise.all([document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),document.fonts.load('20px G'),document.fonts.load('20px Z'),document.fonts.load('800 20px B'),...(Q.get('bg')==='niche'?Object.values(NICHE).filter(n=>n.T).map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=n.T.photo})):[]),...pics,...(Q.get('bg')==='tuscan'?['basket','loaf','loaves','crois1','crois2','crois3','danish','slice','cup1','cup2','cup3','cup4','oil','candle','spread','arch','table'].map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='sky/cut/'+n+'.webp'})):[])]).then(()=>{
+ ({lineup:Q.get('bg')==='niche'?buildNiche:buildLineup,day:Q.get('bg')==='tuscan'?buildTuscan:buildDay,first:({wash:buildWash,detail:buildDetail,trades:buildTrades})[Q.get('look')]||buildFirst})[V]();
  window.TL=TL;window.CUES=CUES.sort((a,b)=>a[0]-b[0]);window.DUR=TL.cut+.45;window.render=t=>renderFn(t);Promise.resolve(window.render(0)).then(()=>{window.READY=1})});
 </script></body></html>
