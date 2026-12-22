@@ -1,0 +1,165 @@
+{
+ "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade.",
+ "trades": {
+  "home": "plumbing, heating and cooling, electrical, roofing, cleaning, pest control",
+  "remodel": "kitchens, baths, remodeling, flooring, painting, builders",
+  "garden": "landscaping, lawn care, tree service, pools",
+  "cafe": "restaurants, bakeries, cafes, caterers, food trucks",
+  "salon": "hair, barber, nails, spa, skin care, fitness studios",
+  "auto": "repair, tires, detailing, car wash",
+  "other": "everything else: only the ads marked any"
+ },
+ "ads": [
+  {
+   "id": "day",
+   "title": "A day in your business",
+   "look": "Morning to night skies",
+   "shows": "cafe",
+   "trades": [
+    "cafe"
+   ],
+   "any": true,
+   "seconds": 34,
+   "song": "Inspiring Motivational Delicate Background",
+   "drive_id": "1-VvDEkVazVrCl4viB04OMDCyyLdLV99-",
+   "url": "https://drive.google.com/file/d/1-VvDEkVazVrCl4viB04OMDCyyLdLV99-/view",
+   "sha256": "a8f013b1869c38a76be09d638d7d931c6e42029b2a39dc2d2946c3c63eca34b4"
+  },
+  {
+   "id": "lineup-ribbon",
+   "title": "Five tools. One studio.",
+   "look": "Blue light ribbon",
+   "shows": "remodel",
+   "trades": [
+    "remodel"
+   ],
+   "any": true,
+   "seconds": 32,
+   "song": "That Technology Beat",
+   "drive_id": "17N7enyt-h9AH0miPqxgiweARwMIWO8o-",
+   "url": "https://drive.google.com/file/d/17N7enyt-h9AH0miPqxgiweARwMIWO8o-/view",
+   "sha256": "f983a44d23cf074eb6d756c0fce8278260f20b793983132f559de5f8257c296d"
+  },
+  {
+   "id": "lineup-stage",
+   "title": "Five tools. One studio.",
+   "look": "Stage lights",
+   "shows": "remodel",
+   "trades": [
+    "remodel"
+   ],
+   "any": true,
+   "seconds": 32,
+   "song": "That Technology Beat",
+   "drive_id": "1-Ll6gBV0zTzLz6gFGGcZRKQf-xLFZP9L",
+   "url": "https://drive.google.com/file/d/1-Ll6gBV0zTzLz6gFGGcZRKQf-xLFZP9L/view",
+   "sha256": "5bc376ba747fdd51089f5c45008e5f6a860af61e155f3afacf5be31323e86af3"
+  },
+  {
+   "id": "lineup-street",
+   "title": "Five tools. One studio.",
+   "look": "Street lights at night",
+   "shows": "remodel",
+   "trades": [
+    "remodel"
+   ],
+   "any": true,
+   "seconds": 32,
+   "song": "That Technology Beat",
+   "drive_id": "1Hj_L--LNt1d0R0DNsJ68EGuU9gVn6bhx",
+   "url": "https://drive.google.com/file/d/1Hj_L--LNt1d0R0DNsJ68EGuU9gVn6bhx/view",
+   "sha256": "434ff30bfa1a57d4bfa52480c763bdd00086cf98988914488ee9529f8a71f748"
+  },
+  {
+   "id": "lineup-salon",
+   "title": "Five tools. One studio.",
+   "look": "Salon version, blue and purple ribbon",
+   "shows": "salon",
+   "trades": [
+    "salon"
+   ],
+   "any": false,
+   "seconds": 32,
+   "song": "Get into the groove",
+   "drive_id": "1_xsBXZ94ta1KsOvF2qChDH5tkvDygEj7",
+   "url": "https://drive.google.com/file/d/1_xsBXZ94ta1KsOvF2qChDH5tkvDygEj7/view",
+   "sha256": "a31d845b6c8a5d7778e7b5390831ac1e537d29f7faca498a8eb204769f6ef9c9"
+  },
+  {
+   "id": "price-home",
+   "title": "Know the price first",
+   "look": "Home services version, blue ink",
+   "shows": "home",
+   "trades": [
+    "home"
+   ],
+   "any": false,
+   "seconds": 32,
+   "song": "Stomp Central",
+   "drive_id": "1MZLPqd4gli288Gsgq43zq1piSKk3_Ge1",
+   "url": "https://drive.google.com/file/d/1MZLPqd4gli288Gsgq43zq1piSKk3_Ge1/view",
+   "sha256": "8451e8fe6e43cb5789e56bef84a97f63aa6f17ea0c2781eb6e61b159f67c4668"
+  },
+  {
+   "id": "price-auto",
+   "title": "Know the price first",
+   "look": "Auto shop version, orange paper",
+   "shows": "auto",
+   "trades": [
+    "auto"
+   ],
+   "any": false,
+   "seconds": 32,
+   "song": "Fashion Hip Hop Beat Lifestyle Music",
+   "drive_id": "1cMH1Bl1LrQfSnYuepTPyN8bi7gR9BvuO",
+   "url": "https://drive.google.com/file/d/1cMH1Bl1LrQfSnYuepTPyN8bi7gR9BvuO/view",
+   "sha256": "7393d36949c90883769f7fb30fc21eee7e31b62ed45ec8c5ebab40bda8508224"
+  },
+  {
+   "id": "price-ink",
+   "title": "Know the price first",
+   "look": "Blue ink",
+   "shows": "garden",
+   "trades": [
+    "garden"
+   ],
+   "any": true,
+   "seconds": 32,
+   "song": "Stomp Central",
+   "drive_id": "1MFOLjEGSh4mcblLvzeZi8rPHqDnA3rfD",
+   "url": "https://drive.google.com/file/d/1MFOLjEGSh4mcblLvzeZi8rPHqDnA3rfD/view",
+   "sha256": "4186304c97975a2d95c1bcbb6d580950357a9b7570437afd8ade1109f0609c6d"
+  },
+  {
+   "id": "price-paper",
+   "title": "Know the price first",
+   "look": "Orange paper",
+   "shows": "garden",
+   "trades": [
+    "garden"
+   ],
+   "any": true,
+   "seconds": 32,
+   "song": "Stomp Central",
+   "drive_id": "1mT_4cVmZlh51NgW7ACEYzJDGK759Om_i",
+   "url": "https://drive.google.com/file/d/1mT_4cVmZlh51NgW7ACEYzJDGK759Om_i/view",
+   "sha256": "e2bbd6431226724984174f9971237d38baa3b8f25161c83892f6d2ff527536d4"
+  },
+  {
+   "id": "price-shops",
+   "title": "Know the price first",
+   "look": "Real shop owners at work",
+   "shows": "garden",
+   "trades": [
+    "garden",
+    "cafe"
+   ],
+   "any": true,
+   "seconds": 32,
+   "song": "Stomp Central",
+   "drive_id": "1ZF5QC75N5s1r8qEDwRfe9IzdMe5ToeW4",
+   "url": "https://drive.google.com/file/d/1ZF5QC75N5s1r8qEDwRfe9IzdMe5ToeW4/view",
+   "sha256": "d4fab3bcffffea44889f08872d074be5c8a8f325e74e25a274ca349e7df5c4ef"
+  }
+ ]
+}

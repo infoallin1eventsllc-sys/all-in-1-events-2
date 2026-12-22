@@ -124,6 +124,18 @@ more honest than generated ones, it is free, and Higgsfield is worth it only for
   (parts 0 to 3 at once), `CUT=24.73 END=6.6 FMTS=9x16 MAXRATE=3200k ../product-ads/crm/build.sh $FR shops first-calm.wav swarm OUT`,
   `cover.cjs ... --at 5.4 --headline "Know the|price first" --plate top --edge 790 --bake --maxrate 3200k`, `addmusic.sh`.
 
+**21 Dec, the ads become the client mail.** Otis ended samples: from 1 January 2027 every new lead gets one of these ads.
+- All seven he had seen are used (day, price: shops, paper, ink; lineup: street, ribbon, stage). The three lineup files
+  were remixed: their sound ran 0.25 s early and the last line was the rushed take.
+- Three trade versions added with `TRADE=home|salon|auto` (`&trade=`; words in `kit.js`): home on blue ink with Stomp
+  Central, salon on the lineup's light ribbon with Get into the groove, auto on orange paper with Fashion Hip Hop Beat.
+  `TRADE=home LOOK=ink SKY=... node render.cjs first ...`; `TRADE=salon BG=ribbon node render.cjs lineup ...`. Covers taken
+  at 4.95 (price) so the website is not caught mid-scroll, and 25.2 (lineup).
+- Photos for those three: Unsplash licence (free, commercial use): technician 8RbiLgfqoqQ, salon jsuWg7IXx1k (cropped so
+  no product brand shows), headlight polish B7hVEFTFUWs; brightened. No faces.
+- `clientcopy.sh`: the copy a client opens, under 7.3 MB at full size. Library and picker: `meridian-client-email`
+  (`assets/ads.json`, `scripts/ad_email.py`).
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every

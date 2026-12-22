@@ -162,3 +162,10 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Order: the website first, then the ads.
 - The website change still needs his yes before it goes live (his 11 Dec rule). Draft and its state: `system/SESSION.md`.
 - Claude's reading, not his words: the daily outreach emails, which send samples to a business, are not named here and stay as they are until he says otherwise.
+
+## Samples have ended; every new lead gets an ad (21 Dec 2026)
+"Okay, I will no longer be making samples for customers from a written interface and emailing them. We're no longer doing that anymore. We're going to send these ads instead. So we'll still pull up the leads and we will add an ad to that lead that fits closely to their business. And we can randomly use these ads. There's no particular order on how to use the ads for the business. Every business needs an ad when the lead comes up. We will start doing this on the 1st of 2027. For the remainder of the year, we will not be doing any more samples. So do not start doing any samples in the mornings. We are done for the rest of the year. And when the year begins, we will start sending our clients these new ads." ("written interface" is how his dictation writes Meridian Interface.)
+- This replaces every earlier rule here about samples for prospects: website mockups, sample video ads, sample cards, watermarks, "two ads instead of a new site", "why you got a new website", and the sample part of the daily run. Those rules now apply only if he asks for a sample by name, or as quality standards for paid work.
+- Still in force for the ads: an email address for every lead, the approved email layout, the diagnostic, his copy first, his Send tap for each business, no prices, no one contacted twice, replies answered by him.
+- The ten ads and who each fits: `.claude/skills/meridian-client-email/assets/ads.json`. How a day runs: `meridian-daily-outreach`, "Morning run from 1 January 2027".
+- Claude's reading, not his words: follow-ups to businesses emailed in December are also held until January, and then carry an ad instead of samples. Replies are still checked for the rest of December.

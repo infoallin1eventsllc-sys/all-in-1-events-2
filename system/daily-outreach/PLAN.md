@@ -8,6 +8,16 @@ Goal: every workday, new businesses get a watermarked sample set (website, video
 card) and the approved client email, with Otis's only job being Send, Fix or Skip.
 No prospect data in this file or anywhere in git (the repository is public).
 
+## From 1 January 2027: ads, no samples (Otis, 21 Dec 2026)
+Samples for prospects ended on 21 Dec 2026. Nothing goes out for the rest of 2026; replies are still checked.
+- [x] Morning run stopped until Friday 1 January 2027, 4:37 a.m. Houston.
+- [x] Ten finished ads stored for client emails (seven he had seen, three trade versions: home services, salons, auto shops).
+- [x] Random picker that fits the trade, ad email in the approved layout, diagnostic 0 FAIL, example copy in his inbox.
+- [x] Daily page shows a lead with its one ad, playing on the page.
+- [ ] His word on the three trade versions and the example email.
+- [ ] First run, 1 January: five businesses, copies to him, his taps.
+The rest of this file describes the sample way it replaced.
+
 ## How a day runs (once built)
 1. Early morning, on its own: find new businesses that have an email address (never one
    already contacted), read their site, build the three samples, check them, store the

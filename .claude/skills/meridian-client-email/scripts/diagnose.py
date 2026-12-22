@@ -98,7 +98,7 @@ def main():
             if m: ok(-20<=float(m[-1])<=-12,f'{name}: sound level is comfortable',f'{m[-1]} LUFS, target about -16')
         dur=float(pr.get('format',{}).get('duration',0)); sheet=os.path.join(out,f'check-{n}.jpg')
         run(['ffmpeg','-v','error','-y','-i',tmp if got else local,'-vf',f'fps=6/{max(dur,1):.3f},scale=-2:300,tile=6x1','-frames:v','1',sheet])
-        rec('LOOK',f'{name}: open {sheet} and confirm the picture and the SAMPLE watermark on every frame')
+        rec('LOOK',f'{name}: open {sheet} and confirm the picture'+(' and the SAMPLE watermark on every frame' if c.get('watermark_note',True) else ' (Meridian\'s own ad: no watermark)'))
         if got: os.unlink(tmp)
     for s in vids:
         if drive_id(s['url']): rec('CHECK',f'{s["title"]}: Google blocks test browsers, so Otis\'s inbox copy is the playback test')

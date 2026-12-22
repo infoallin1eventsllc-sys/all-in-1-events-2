@@ -4450,3 +4450,10 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Otis asked for three new backgrounds and whether to use Adobe or Higgsfield. Recommended and used Adobe Stock (free); no Higgsfield use of any kind.
 - On https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ : 1 real owners at work, 2 orange paper, 3 blue ink (recommended; it replaced the sunlit wall, which he did not like). Not posted.
 - Waiting: background 1, 2 or 3 and song for this ad; day ad song (1 unless he says otherwise); lineup background 1, 2 or 3; yes or no on the quote form's confirmation email.
+
+### 21 Dec 2026 (evening): samples ended, ten ads ready for January
+- Otis ended samples for prospects for good; from 1 January 2027 each new lead gets a finished Meridian ad that fits it, picked at random (his words in CLAUDE.md).
+- Done: morning run stopped until Fri 1 Jan 2027, 4:37 a.m. Houston; hourly run only watches taps and replies until then; ten ads stored and checked (Drive folder "Meridian Ads for clients (2027)"); picker and ad email built (22 PASS, 0 FAIL); example copy sent to Otis only; daily page shows one ad per lead; runbooks rewritten.
+- The morning schedule is set to months 1 to 11: the first January run must set it back to every month (step 0 in the runbook).
+- Page: https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ (ten ads and the email). Waiting for his word on the three new trade versions and the example email.
+- HawkScan not run (no key, no running app).

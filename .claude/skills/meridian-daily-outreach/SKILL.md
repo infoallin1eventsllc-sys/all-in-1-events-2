@@ -1,6 +1,6 @@
 ---
 name: meridian-daily-outreach
-description: Run Meridian Interface's daily outreach machine. Use when a scheduled task says "morning run", "hourly run" or "Friday numbers", or when Otis asks to run, check, fix or change the daily outreach, the daily page, today's businesses, Send/Fix/Skip, the Facebook and Instagram list (it replaced the call list) or replies. Finds 5 new local businesses with an email address each workday, builds their watermarked samples, puts the approved email in Otis's inbox, and sends to a business only after his Send tap on the daily page.
+description: Run Meridian Interface's daily outreach machine. Use when a scheduled task says "morning run", "hourly run" or "Friday numbers", or when Otis asks to run, check, fix or change the daily outreach, the daily page, today's businesses, Send/Fix/Skip, the Facebook and Instagram list (it replaced the call list) or replies. Finds 5 new local businesses with an email address each workday, gives each one of the finished Meridian ads that fits it (from 1 January 2027; samples ended 21 Dec 2026), puts the approved email in Otis's inbox, and sends to a business only after his Send tap on the daily page.
 ---
 
 # Daily outreach run
@@ -56,7 +56,54 @@ in 5 days we can take them off the follow-up list"). The 5 days count only from 
   (reset when the month changes). Stop finding new leads at 1,150 and say so on the page.
 - A step refused by a safety check is never retried another way. Note it and carry on.
 
-## Morning run (workdays, before 7 a.m. Houston)
+## Samples have ended; ads from 1 January 2027 (Otis, 21 Dec 2026)
+"I will no longer be making samples for customers ... We're going to send these ads instead ... we will add an ad to that
+lead that fits closely to their business. And we can randomly use these ads ... Every business needs an ad when the lead
+comes up. We will start doing this on the 1st of 2027." This section wins over every line below that speaks of samples,
+website mockups, live cards for prospects, watermarks, verdicts on their site, or photo imports. Those lines stay only as
+a record, and for work a paying client orders.
+- **Until 1 January 2027:** no lead search, no samples, no follow-ups, no Facebook or Instagram list additions. The hourly
+  run checks taps and replies only.
+- **Never build a sample for a prospect again**, unless Otis asks for one by name.
+
+## Morning run from 1 January 2027 (ads, no samples)
+0. Before 1 January 2027 in Houston: end in one line. On the first January run, set the morning schedule back to every
+   month (`update_trigger` trig_01Qko9ry1AH6MiQqTKVF4Gx7, cron `CRON_TZ=America/Chicago 37 4 * * 1-5`; it was set to
+   months 1 to 11 only to skip the rest of December 2026).
+1. Read the page and `meta/status`. New month: reset `credits_used` to 0 and set `credits_month`. Stop at 1,150 credits.
+   The page's tools are `mcp__claude-artifacts__*` (slug 1eab4a84-0e3f-40d1-a399-f9a951f0a9d8; `db_write` needs `ifVersion`).
+2. **Find 5 businesses with an email address**, by the weekday's trade and area (list in the old Morning run, step 2).
+   Email first, on their own site or listing. Never one already in `leads` or in Gmail `in:sent`. Skip chains and startups.
+3. For each, read only what the email needs: name, city, phone, email, social links, and one true sentence about them for
+   `opener` (what they do or are known for, checked on their own page; never a criticism of their site).
+4. Write `lead.json` in the scratch folder and pick the ad:
+   ```bash
+   K=.claude/skills/meridian-client-email/scripts; export ADS_CACHE=$W/ads
+   python3 $K/ad_email.py $W/<slug>/lead.json && node $K/pictures.cjs $W/<slug>/email.json && python3 $K/build_email.py $W/<slug>/email.json && node $K/preview.cjs $W/<slug>/email.json && python3 $K/diagnose.py $W/<slug>/email.json
+   ```
+   `trade` is one of home, remodel, garden, cafe, salon, auto, other (what each covers: `assets/ads.json`, `trades`). In
+   `avoid` put the ad the lead just before got and any ad this business already had. Two times in three the pick shows
+   their trade; otherwise it is one that suits anyone. The five leads can be built at the same time.
+5. 0 FAIL and 0 HOLD, both previews and `check-1.jpg` looked at. No watermark: it is Meridian's own ad. No prices, no
+   long dashes, no "sample" anywhere.
+6. Send Otis his copy (otis@meridianinterface.com, same subject, html and pictures) and read it back once.
+7. Save the email package to the page's asset store with each sha256 in `email_pkg`, as before. On the lead:
+   `ad_id`, `ad_title` (title and look, for example "Know the price first (home services)"), `videos: {ad: <Drive url>}`,
+   `thumbs: {ad: "ads/<ad_id>.jpg"}`, `play: {ad: "ads/<ad_id>.mp4"}` (all ten are files of the page), `stage: waiting`,
+   `copy_sent_at`, `copy_message_id`.
+8. System check: steps b, c, d and f below (d: "Other designs and upgrades" and the quote line). Write `system_check`.
+9. `meta/status.message`: "5 new businesses are in your inbox and below, each with one of your ads." Push one notice.
+
+**Follow-ups from January.** The leads emailed in December are due once January starts. At most 10 follow-ups a day beside
+the 5 new ones, oldest first, on the page as `followup_ready` with `ad_title`, `thumbs`, `play`. `lead.json` with
+`"followup": "the samples I made for <business>"` (December leads) or `"followup": "what Meridian Interface can build for
+<business>"` (January leads), and `avoid` holding the ad they already had. Otis's copy first, his tap sends it. One
+follow-up per business, ever: a lead already at `followup_sent` gets no second one, it moves to the Facebook and
+Instagram list after 7 quiet days, with a message that points to an ad, not a sample.
+**A Fix tap:** change the words or pick another ad (`"ad": "<id>"` in lead.json). Never answer a Fix with a sample.
+**A reply that asks to see work for their business:** draft an answer for Otis; he decides what is built and quotes it.
+
+## Old morning run (samples; ended 21 Dec 2026, kept for the trade list, storage and checks)
 1. Read the page and `meta`. If yesterday's leads still wait, still add today's 5. If
    `meta/status.batch_ready_for` is today's date, today's 5 were found early: do not search;
    finish any of them still at `stage: building` (steps 3 to 8) and report.
@@ -198,7 +245,7 @@ g. Write `system_check: {result: pass|fail, at, summary}` on the lead (summary: 
    When Otis names a send time for a batch (7 Dec and 9 Dec 2026: "8 a.m."), set `send_not_before`
    on those leads, schedule one wake-up for that time, and at that time send every lead of the
    batch with a `pass` that he has not marked Fix or Skip, after steps b to d of the System check.
-2. `decision: fix`: rebuild what the note asks (samples and/or email), store new videos,
+2. `decision: fix`: rebuild what the note asks (from January: the words or the ad, never a sample), store new videos,
    new diagnostic, new copy to Otis, new package; `stage: waiting`, remove `decision`,
    `fix_count+1`, keep the note history in `findings` only if it is a finding.
 3. `decision: skip`: `stage: skip`.
@@ -210,7 +257,8 @@ g. Write `system_check: {result: pass|fail, at, summary}` on the lead (summary: 
    instagram_tidal-steady) and the Meridian Facebook Page's conversations (FACEBOOK_GET_PAGE_CONVERSATIONS,
    page 1483203828202922). A message from a lead's account that is not an automatic reply counts as a reply
    (same handling as an email reply). Read only; never send a DM from here.
-5. 7 days after `sent` with no reply: build the follow-up with meridian-client-email (same
+5. (From January 2027 follow-ups carry an ad: see "Follow-ups from January" above. The rest of this step is the old way.)
+   7 days after `sent` with no reply: build the follow-up with meridian-client-email (same
    samples, short intro "I sent these last week...", subject "Following up: <first subject>"),
    diagnostic, copy to Otis, package, `stage: followup_ready`. 7 days after `followup_sent`
    with no reply: `stage: social`. When Otis taps "Messaged" or says he sent it, set `social_sent_at` and

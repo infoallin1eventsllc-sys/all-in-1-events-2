@@ -9,6 +9,16 @@ Otis, 2 Dec 2026, after seeing the email for a Katy hair salon: "The way you set
 
 So every email to a prospect or client uses this layout, passes the diagnostic, and reaches Otis's own inbox before it reaches theirs.
 
+## New leads get an ad, not samples (from 1 January 2027)
+
+Otis, 21 Dec 2026: no more samples for prospects; every new lead gets one of the finished Meridian ads that fits its
+business. Write `lead.json`, run `scripts/ad_email.py /abs/lead/lead.json` (it picks the ad at random from the ones that fit,
+fetches the stored video, checks it is the approved file and writes `email.json`), then steps 3 to 7 below as always.
+Follow-ups: the same file with `"followup"`. The ten ads, who each one fits, their songs, Drive links and fingerprints:
+`assets/ads.json`. To add an ad: finish it (cover inside the file, song, -16 LUFS), `clientcopy.sh`, store it in the Drive
+folder "Meridian Ads for clients (2027)", share by link, add its entry, and put its .mp4 and .jpg on the daily page under `ads/`.
+Paid work for a client still uses the full layout below.
+
 ## The order, every time
 
 1. **Write `email.json`** for the business (copy `examples/email.json`). Keep it with the lead's other files, outside git: it holds prospect data.

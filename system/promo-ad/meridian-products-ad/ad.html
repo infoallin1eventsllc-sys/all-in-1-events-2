@@ -4,6 +4,7 @@
 /* ad.html#v=lineup|day|first&fmt=9x16&hook=a|b   (21 Dec 2026: three different looks for one ad, Otis picks one) */
 /* Otis picked v=lineup: it is laid out for 9x16, 4x5, 1x1 and 16x9 (LAY in buildLineup). day and first are 9x16 only. */
 /* v=day &sky=film puts licensed time-lapse skies behind it (skyframes.sh; render.cjs with SKY=<frames folder>). */
+/* &trade=home|salon|auto|remodel|cafe|garden: whose business the mock-ups show (default: remodel, cafe, garden). */
 /* v=first &look=ink|paper|shops|wall puts licensed footage behind the poster. */
 /* &bg=globe|ribbon|street|stage picks the lineup's background (bg.js); globe is the first one, with the meridian line. */
 .grp{left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
@@ -103,7 +104,7 @@ const wordsOf=s=>s.split(' ').map(w=>w==='|'?'<br>':`<span>${w}</span>`).join(''
 
 /* =========================== 1. LINEUP =========================== */
 function buildLineup(){
- const T=TRADE.remodel,ACC='#5b9bff';TL=timeline('l',3.1,3.3);S.className='v1';
+ const T=TRADE[Q.get('trade')]||TRADE.remodel,ACC='#5b9bff';TL=timeline('l',3.1,3.3);S.className='v1';
  const HK=HOOK==='b'?['Five tools. | One studio.','All built around <b class="k">your business</b>.']:['Running a business?','Here&rsquo;s everything it needs to <b class="k">get found</b>.'];
  const CAP={web:'Your <b class="k">number</b> on every screen.',ad:'Sized for <b class="k">every feed</b>.',card:'Your <b class="k">ad plays</b> right on it.',crm:'Agents do the busywork. <b class="k">You approve.</b>',hire:'<b class="k">Every applicant</b>, every step.',all:'One studio. <b class="k">Everywhere</b> your customers are.'};
  // Each shape has its own layout: the opening words (h), the list panel with its caption (t) and the product mock-ups (p)
@@ -165,7 +166,7 @@ function buildLineup(){
 
 /* =========================== 2. A DAY IN YOUR BUSINESS =========================== */
 function buildDay(){
- const T=TRADE.cafe,FILM=Q.get('sky')==='film';TL=timeline('d',3.3,3.2);S.className=FILM?'v2 film':'v2';
+ const T=TRADE[Q.get('trade')]||TRADE.cafe,FILM=Q.get('sky')==='film';TL=timeline('d',3.3,3.2);S.className=FILM?'v2 film':'v2';
  const HK=HOOK==='b'?'Your customers look for you <b>all day.</b>':'What if your business kept working <b>while you&rsquo;re busy?</b>';
  const TM={web:['8:00','AM'],ad:['12:00','PM'],card:['3:00','PM'],crm:['6:00','PM'],hire:['9:00','PM']};
  const MO={web:'A customer searches.',ad:'They scroll.',card:'You meet a customer.',crm:'Leads come in.',hire:'Applications arrive.'};
@@ -243,7 +244,7 @@ function buildDay(){
 
 /* =========================== 3. QUOTE FIRST =========================== */
 function buildFirst(){
- const T=TRADE.garden,INK='#14130f',LOOK=Q.get('look')||'';TL=timeline('s',3.05,3.1);S.className='v3'+(LOOK?' lk '+LOOK:'');
+ const T=TRADE[Q.get('trade')]||TRADE.garden,INK='#14130f',LOOK=Q.get('look')||'';TL=timeline('s',3.05,3.1);S.className='v3'+(LOOK?' lk '+LOOK:'');
  const HK=HOOK==='b'?['Five tools.','One','quote.']:['Know the','price','first.'];
  const BIG={web:'Website',ad:'Video ad',card:'Live card',crm:'Agent CRM',hire:'Hiring portal'};
  const SUB={web:'Built from your own photos.',ad:'Ready for every app.',card:'One tap to call or book.',crm:'It drafts the follow-ups. You approve.',hire:'Every applicant on one board.'};

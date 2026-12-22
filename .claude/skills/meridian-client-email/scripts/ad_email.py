@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""The email a new lead gets from 1 January 2027: one finished Meridian ad, no samples (Otis, 21 Dec 2026).
+
+  python3 ad_email.py /abs/lead/lead.json          writes email.json beside it and fetches the ad's video
+
+lead.json (never in git):
+  {"business": "...", "location": "Katy, Texas", "to": "...", "greeting": "Hi Jordan,",
+   "trade": "home|remodel|garden|cafe|salon|auto|other", "opener": "One true sentence about their business.",
+   "avoid": ["price-ink"], "ad": "optional: a fixed ad id",
+   "followup": "optional, for a follow-up: what they got before, e.g. the samples I made for Joe's Plumbing"}
+The ad is picked at random: two times in three one that shows that trade, otherwise one that suits anyone (Otis: "an ad
+that fits closely to their business. And we can randomly use these ads"). "avoid" lists the ad the lead just before got,
+and any this business already had, so neither is repeated.
+Then: pictures.cjs, build_email.py, preview.cjs, diagnose.py, as for every email. Library: assets/ads.json.
+"""
+import hashlib, json, os, random, subprocess, sys
+KIT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PHONE='281-882-9198'
+TRADE={'home':'a home service business','remodel':'a remodeling business','garden':'a landscaping business','cafe':'a food business','salon':'a salon','auto':'an auto shop'}
+
+def pick(ads,trade,avoid,fixed=None):
+    if fixed: return next(a for a in ads if a['id']==fixed)
+    pool=[a for a in ads if trade in a['trades'] or a['any']]
+    fresh=[a for a in pool if a['id'] not in avoid] or pool
+    own=[a for a in fresh if trade in a['trades']]; rest=[a for a in fresh if trade not in a['trades']]
+    if own and (not rest or random.random()<2/3): return random.choice(own)
+    return random.choice(rest)
+
+def fetch(ad,cache):
+    """The stored video, from Otis's Drive, checked against the approved file."""
+    os.makedirs(cache,exist_ok=True); f=os.path.join(cache,ad['id']+'.mp4')
+    good=lambda: os.path.isfile(f) and hashlib.sha256(open(f,'rb').read()).hexdigest()==ad['sha256']
+    if not good(): subprocess.run(['curl','-sS','-L','--max-time','180','-o',f,f"https://drive.usercontent.google.com/download?id={ad['drive_id']}&export=download"],check=True)
+    if not good(): sys.exit(f"{ad['id']}: the stored video is not the approved file")
+    return f
+
+def main():
+    path=os.path.abspath(sys.argv[1]); base=os.path.dirname(path); L=json.load(open(path))
+    ads=json.load(open(os.path.join(KIT,'assets','ads.json')))['ads']
+    trade=L.get('trade','other'); ad=pick(ads,trade,set(L.get('avoid',[])),L.get('ad'))
+    video=fetch(ad,os.environ.get('ADS_CACHE',os.path.join(base,'..','_ads')))
+    shows=TRADE.get(ad['shows'],'a small business')
+    why=f"I picked this short ad for you because it shows what these tools look like for {shows}." if trade==ad['shows'] else "Here is a short ad that shows what these tools look like on the screen."
+    biz=L['business']; subject=f"{biz}: a {ad['seconds']} second look at what we can build for you"
+    if len(subject)>88: subject=f"What we can build for {biz}"[:88]
+    c={'business':biz,'location':L.get('location',''),'to':L['to'],'ad_id':ad['id'],
+     'subject':subject,'reply_subject':f'Quote request from {biz}','campaign':'ads2027',
+     'headline':'More calls, less busywork. Here is how it looks.','greeting':L['greeting'],
+     'intro':['My name is Otis Williams. I own Meridian Interface, a Katy studio that builds websites, video ads, live digital business cards, an Agent CRM and a hiring portal for local businesses.',
+              (L['opener'].strip()+' ' if L.get('opener') else '')+why],
+     'quote_plain':f'Call now and get a quote at {PHONE}.','quote_bold':'Or reply and tell me what you would like, and I will send you a quote.',
+     'item_word':'Watch this first','watermark_note':False,
+     'samples':[{'title':ad['title'],'text':f"{ad['seconds']} seconds, best with the sound on. Tap the picture to watch it.",
+       'bullets':['A website built from your own photos, with your number on every screen.','Video ads sized for every app.','A live digital card: one tap to call or book.','An Agent CRM that drafts your follow-ups for you to approve, and a hiring portal that keeps every applicant on one board.'],
+       'button':'Watch the ad','url':ad['url'],'video':video,'frame_at':0.2,'image':'pic-ad.jpg','image_name':'meridian-interface-ad.jpg','alt':f"Watch the Meridian Interface ad: {ad['title']}"}],
+     'order_1':'You do not need all five. Tell me the one or two that would help you most, and I will build those around your business.',
+     'order_2':'Other designs and upgrades are available too. Tell me what you have in mind, and I will send you a quote for exactly that.',
+     'closing_title':'Ready for a quote?','closing_bold':f'Call me at {PHONE} or reply to this email, tell me what you need, and I will send you a quote.','closing_rest':'There is no obligation.',
+     'footer_note':'This is an advertisement from Meridian Interface. I found your business through its public website or listing. The business shown in the ad is an example. If you would rather not hear from me again, reply "no thanks" and I will not email you again.'}
+    if L.get('followup'):
+        c.update(subject=f'Following up: {biz}'[:88],headline='A quick follow-up, and a short ad for you.',
+         intro=[f"This is Otis Williams from Meridian Interface. I wrote to you a little while ago about {L['followup'].strip().rstrip('.')}.",
+                f"Here is a short ad that shows what my websites, video ads, live cards, Agent CRM and hiring portal look like{' for '+shows if trade==ad['shows'] else ' on the screen'}."])
+    json.dump(c,open(os.path.join(base,'email.json'),'w'),indent=1)
+    print(f"{biz}: ad {ad['id']} ({'fits the trade' if trade==ad['shows'] else 'suits anyone'})")
+if __name__=='__main__': main()

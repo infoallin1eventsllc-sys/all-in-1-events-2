@@ -33,7 +33,17 @@ const TRADE={
   c:{bg:'#fffaf2',ink:'#3a2418',sub:'#7a6252',acc:'#c8501e',line:'#eedfcb',soft:'#f8eedf'}},
  garden:{photo:'img/garden.jpg',pos:'50% 40%',tag:'Yards worth coming home to',svc:['Design','Planting','Care plans'],search:'landscaper near me',ad:['A yard','worth coming','home to'],cta:'Book a visit',
   leads:[['Alex L.','Backyard redesign',91],['Kim T.','Front beds',76],['Ravi P.','Care plan',62]],draft:'Hi Alex, thanks for the photos of your yard. I can walk it Tuesday at 9 and bring two design ideas. Sound good?',job:'Crew lead',
-  c:{bg:'#ffffff',ink:'#16261c',sub:'#55685b',acc:'#1f7a48',line:'#e1e9e3',soft:'#f1f6f2'}}
+  c:{bg:'#ffffff',ink:'#16261c',sub:'#55685b',acc:'#1f7a48',line:'#e1e9e3',soft:'#f1f6f2'}},
+ // added 21 Dec 2026 for the client ads (ad.html &trade=home|salon|auto)
+ home:{photo:'img/home.jpg',pos:'45% 50%',tag:'Heating, cooling and plumbing',svc:['Repair','Install','Tune-ups'],search:'ac repair near me',ad:['Fixed','right, the','first time'],cta:'Book a visit',
+  leads:[['Maria G.','AC not cooling',95],['Dan W.','Water heater',82],['Priya S.','Yearly tune-up',63]],draft:'Hi Maria, sorry to hear your AC is out. We can come by today between 2 and 4. Want me to put you down?',job:'Service tech',
+  c:{bg:'#ffffff',ink:'#12263f',sub:'#54657a',acc:'#1463c7',line:'#e1e8f1',soft:'#f2f6fb'}},
+ salon:{photo:'img/salon.jpg',pos:'40% 55%',tag:'Hair that feels like you',svc:['Cuts','Color','Styling'],search:'hair salon near me',ad:['Your chair','is ready','for you'],cta:'Book now',
+  leads:[['Alex L.','Color and cut',93],['Jo M.','Wedding party of 5',86],['Kim T.','Trim',61]],draft:'Hi Alex, yes, we have Thursday at 11 for color and a cut. Want me to hold that chair for you?',job:'Stylist',
+  c:{bg:'#ffffff',ink:'#231a2b',sub:'#6b6076',acc:'#8a3f9e',line:'#ebe4ef',soft:'#f8f4fa'}},
+ auto:{photo:'img/auto.jpg',pos:'62% 60%',tag:'Your car, looked after',svc:['Repair','Tires','Detailing'],search:'auto shop near me',ad:['In today,','back on','the road'],cta:'Book a bay',
+  leads:[['Sam R.','Brakes squeal',94],['Lee K.','Full detail',79],['Nia B.','Oil change',58]],draft:'Hi Sam, squealing brakes are worth a look soon. We can check them tomorrow at 9. Does that work?',job:'Technician',
+  c:{bg:'#ffffff',ink:'#1d2126',sub:'#5d666f',acc:'#c2410c',line:'#e6e8eb',soft:'#f5f6f7'}}
 };
 const NUM='555-0142';   // a number that cannot be real
 function theme(e,T){const c=T.c;e.style.cssText+=`;--mbg:${c.bg};--mink:${c.ink};--msub:${c.sub};--macc:${c.acc};--mline:${c.line};--msoft:${c.soft};--photo:url(${T.photo});--ppos:${T.pos}`;return e}
