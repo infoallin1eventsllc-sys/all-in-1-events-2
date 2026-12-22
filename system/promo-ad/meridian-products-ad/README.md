@@ -176,6 +176,15 @@ renders (the page waits for frame 1). The orange auto ad is retired; the orange 
 decoration only), then: "Remove the symbols". Taken out of `buildFirst` and the styles for every look. Do not put
 print marks or other unexplained symbols on an ad again. All twelve "Know the price first" client ads rebuilt.
 
+**22 Dec, the spotlight ad becomes a light show.** Otis, ad 11: "Let's keep the spotlight theme, but make the spotlight
+better. Effects. Let's make it more fun and appealing." New background `show` in `bg.js` (`stage` stays there, no longer
+used once he says yes): six moving lamps on a rig that hunt in the opening, then swing and lock on each product in its own
+colour (`SHOWC`: website blue, ad pink, card gold, CRM green, hiring violet; the list and caption match, `SHOWL`), on the
+song's 120 beats a minute; LED wall ripple, podium with chasing bulbs, sparks on each arrival, confetti for all five.
+Drawn in code, free. No strobe: slow colour changes, small brightness pulses. Fast to render (30 s for the whole ad).
+Build: `BG=show PART=i/4 node render.cjs lineup 9x16 $FR/fr-show-9x16 all a`, ending `glass`, `CUT=26.1 END=5.8 MAXRATE=4200k`,
+cover `--at 25.2 --headline "Five tools.|One studio." --plate top --edge 745`, sound copied unchanged from the old ad 11.
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every

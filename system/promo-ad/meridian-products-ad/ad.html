@@ -6,7 +6,7 @@
 /* v=day &sky=film puts licensed time-lapse skies behind it (skyframes.sh; render.cjs with SKY=<frames folder>). */
 /* &trade=home|salon|auto|remodel|cafe|garden: whose business the mock-ups show (default: remodel, cafe, garden). */
 /* v=first &look=ink|paper|shops|wall puts licensed footage behind the poster. */
-/* &bg=globe|ribbon|street|stage picks the lineup's background (bg.js); globe is the first one, with the meridian line. */
+/* &bg=globe|ribbon|street|stage|show picks the lineup's background (bg.js); globe is the first one, with the meridian line. */
 .grp{left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
 /* ---------- v=lineup: a dark studio with turning meridian lines, the five products as a lit list ---------- */
 .v1{background:#05080f;color:#fff}
@@ -28,6 +28,9 @@
 .th:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.7))}
 .th span{position:absolute;left:18px;bottom:16px;z-index:2;color:#fff;font:700 23px/1 H}
 .lab{font:700 25px/1 H;color:rgba(255,255,255,.78);text-align:center;width:200px;margin-left:-100px}
+/* &bg=show: the light show. The panel is darker and the words carry a shade, so the moving lights never fight them */
+.show #lp{background:linear-gradient(180deg,rgba(14,16,40,.80),rgba(14,16,40,.70));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.26),0 30px 60px rgba(0,0,0,.45)}
+.show #hk,.show #lc{text-shadow:0 2px 24px rgba(4,5,16,.75),0 1px 3px rgba(4,5,16,.5)}.show #hk b.k{color:#ff8ccb}.show #hk p{color:#fff;text-wrap:balance}
 /* ---------- v=day: one day in a business, the sky moves from sunrise to night ---------- */
 .v2 #hk{left:70px;top:520px;width:940px}
 .v2 #hk h1{font:400 112px/1.02 A,Georgia,serif;margin:0;letter-spacing:-.01em}
@@ -108,7 +111,7 @@ const wordsOf=s=>s.split(' ').map(w=>w==='|'?'<br>':`<span>${w}</span>`).join(''
 
 /* =========================== 1. LINEUP =========================== */
 function buildLineup(){
- const T=TRADE[Q.get('trade')]||TRADE.remodel,ACC='#5b9bff';TL=timeline('l',3.1,3.3);S.className='v1';
+ const T=TRADE[Q.get('trade')]||TRADE.remodel,SHOW=Q.get('bg')==='show',ACC0='#5b9bff';TL=timeline('l',3.1,3.3);S.className='v1'+(SHOW?' show':'');
  const HK=HOOK==='b'?['Five tools. | One studio.','All built around <b class="k">your business</b>.']:['Running a business?','Here&rsquo;s everything it needs to <b class="k">get found</b>.'];
  const CAP={web:'Your <b class="k">number</b> on every screen.',ad:'Sized for <b class="k">every feed</b>.',card:'Your <b class="k">ad plays</b> right on it.',crm:'Agents do the busywork. <b class="k">You approve.</b>',hire:'<b class="k">Every applicant</b>, every step.',all:'One studio. <b class="k">Everywhere</b> your customers are.'};
  // Each shape has its own layout: the opening words (h), the list panel with its caption (t) and the product mock-ups (p)
@@ -122,7 +125,7 @@ function buildLineup(){
  <div class="a grp" style="${grp('h')}"><div id="hk" class="a"><h1>${wordsOf(HK[0])}</h1><p>${HK[1]}</p></div></div>
  <div class="a grp" style="${grp('t')}"><div id="lp" class="a"><div class="cn"><b>1</b><i>/5</i></div><div class="cap">Built by one studio</div><div class="ls">${NAMES.map(n=>`<div class="li"><u></u><span>${n}</span></div>`).join('')}</div></div>
  <div id="lc" class="a">${[...PID,'all'].map(id=>`<div data-id="${id}">${CAP[id]}</div>`).join('')}</div></div>
- <div class="a grp" style="${grp('p')}"><div id="pr" class="a" style="inset:0"></div></div><div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
+ <div class="a grp" style="${grp('p')}"><div id="pr" class="a" style="inset:0"></div></div>${SHOW?`<canvas id="gf" class="a" width="${W}" height="${H}"></canvas>`:''}<div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
  const pr=$('pr'),g=$('gl').getContext('2d'),r=rnd(11);
  const dust=[...Array(80)].map(()=>({x:r()*W,y:r()*H,s:.7+r()*1.9,v:10+r()*26,a:.12+r()*.45}));
  const [PX,PY,PS]=LAY.p,GR=1350*Math.max(1,W/1080);   // the globe sits behind the product, wherever this shape puts it
@@ -133,7 +136,7 @@ function buildLineup(){
   g.shadowColor='rgba(120,180,255,.9)';g.shadowBlur=22;g.strokeStyle=`rgba(175,212,255,${al*.85})`;g.lineWidth=3;g.beginPath();g.moveTo(0,-R*1.1);g.lineTo(0,R*1.1);g.stroke();g.restore();
   for(const d of dust){const y=((d.y-d.v*t)%H+H)%H;g.fillStyle=`rgba(170,205,255,${d.a})`;g.beginPath();g.arc(d.x+Math.sin(t*.5+d.y)*10,y,d.s,0,7);g.fill()}
   const fy=H-130,fr=760*W/1080;gr=g.createRadialGradient(W/2,fy,0,W/2,fy,fr);gr.addColorStop(0,`rgba(70,130,255,${.26*al+.1})`);gr.addColorStop(1,'rgba(70,130,255,0)');g.save();g.scale(1,.42);g.translate(0,fy/.42-fy);g.fillStyle=gr;g.fillRect(0,0,W,H/.42+200);g.restore()}
- const BGK=Q.get('bg')||'globe',draw=BGK==='globe'?null:BGS[BGK](g,{W,H,gx:PX+540*PS,cy0:PY+1215*PS,PS,rnd});
+ const BGK=Q.get('bg')||'globe',draw=BGK==='globe'?null:BGS[BGK](g,{W,H,gx:PX+540*PS,cy0:PY+1215*PS,PS,rnd,front:SHOW?$('gf').getContext('2d'):null});
  const P={web:hold(M.site(T),pr),crm:hold(M.crm(T),pr),hire:hold(M.hire(T),pr)};
  const th1=el(`<div class="a th" style="width:270px;height:338px"><span>Feed</span></div>`),th2=el(`<div class="a th" style="width:270px;height:270px"><span>Square</span></div>`);[th1,th2].forEach(e=>{theme(e,T);pr.appendChild(e)});
  const lab=el(`<div class="a lab">Reels</div>`);pr.appendChild(lab);
@@ -153,10 +156,10 @@ function buildLineup(){
   const k2=ez(sg(t,1.25,.6));hp.style.transform=`translateY(${30*(1-k2)}px)`;hp.style.opacity=k2;
   const pi=back(sg(t,TL.web-.12,.55));lp.style.transform=`translateY(${-70*(1-pi)}px) scale(${.93+.07*pi})`;lp.style.opacity=sg(t,TL.web-.12,.22)*(1-zo);
   cn.textContent=Math.max(1,Math.min(5,cur+1));
-  lis.forEach((li,i)=>{const st=TL[PID[i]],lit=cur===i,done=cur>i,k=ez(sg(t,st,.3)),u=li.firstElementChild;
+  lis.forEach((li,i)=>{const ACC=SHOW?SHOWL[i]:ACC0,st=TL[PID[i]],lit=cur===i,done=cur>i,k=ez(sg(t,st,.3)),u=li.firstElementChild;
    li.style.opacity=done?.72:lit?1:.34;li.style.transform=`translateX(${lit?8*k:0}px) scale(${lit?1+.05*k:1})`;li.style.color=lit?ACC:'#fff';
-   u.innerHTML=done?TICK:'';u.style.background=done?'rgba(255,255,255,.92)':lit?ACC:'transparent';u.style.boxShadow=lit?`0 0 0 6px rgba(91,155,255,.22),0 0 26px 4px rgba(91,155,255,.7)`:done?'none':'inset 0 0 0 2.5px rgba(255,255,255,.45)'});
-  caps.forEach(c=>{const id=c.dataset.id,st=TL[id],en=id==='all'?TL.cut+1:TL[nextOf(id)],a=ez(sg(t,st+.12,.35)),o=sg(t,en-.22,.2);c.style.opacity=a*(1-o)*(1-zo);c.style.transform=`translateY(${18*(1-a)-12*o}px)`});
+   u.innerHTML=done?TICK:'';u.style.background=done?'rgba(255,255,255,.92)':lit?ACC:'transparent';u.style.boxShadow=lit?(SHOW?`0 0 0 6px ${ACC}38,0 0 26px 4px ${ACC}b3`:`0 0 0 6px rgba(91,155,255,.22),0 0 26px 4px rgba(91,155,255,.7)`):done?'none':'inset 0 0 0 2.5px rgba(255,255,255,.45)'});
+  caps.forEach((c,ci)=>{if(SHOW&&!c.dataset.k){c.dataset.k=1;c.querySelectorAll('b.k').forEach(b=>b.style.color=ci<5?SHOWL[ci]:'#ffc766')}const id=c.dataset.id,st=TL[id],en=id==='all'?TL.cut+1:TL[nextOf(id)],a=ez(sg(t,st+.12,.35)),o=sg(t,en-.22,.2);c.style.opacity=a*(1-o)*(1-zo);c.style.transform=`translateY(${18*(1-a)-12*o}px)`});
   PID.forEach((id,j)=>{const m=P[id],st=TL[id],en=TL[nextOf(id)],D=en-st,p=t-st,[bx,by,bs]=BASE[id];
    if(t<st-.02){m.at(0,0,1,0,0);return}
    if(!inAll||t<TL.all+.05+j*.07){const a=back(sg(p,0,.55)),o=io(sg(t,en-.3,.3));m.upd(p,D);m.at(bx-170*o,by+250*(1-a),bs*(.86+.14*a)*(1-.07*o),0,sg(p,0,.2)*(1-o))}

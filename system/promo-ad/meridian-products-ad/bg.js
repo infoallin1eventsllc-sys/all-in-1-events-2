@@ -1,4 +1,4 @@
-/* Backgrounds for the lineup ad: ad.html#v=lineup&bg=globe|ribbon|street|stage
+/* Backgrounds for the lineup ad: ad.html#v=lineup&bg=globe|ribbon|street|stage|show
    Otis, 21 Dec 2026, about the globe with the meridian line: "Let's go in a totally new direction and come up with a
    different background that fits the ad." Three new ones, all drawn in code (free), none with a globe or a meridian line.
    Each maker gets the canvas context g and o = {W,H, gx (product centre x), cy0 (product centre y at rest), PS (product
@@ -95,5 +95,71 @@ stage(g,o){const {W,H,gx,cy0,PS}=o,r=o.rnd(5),yf=Math.min(H-96*PS,cy0+478*PS);
   gr=g.createLinearGradient(0,yf,0,H);gr.addColorStop(0,'#111b40');gr.addColorStop(.5,'#080c1e');gr.addColorStop(1,'#03050a');g.fillStyle=gr;g.fillRect(0,yf,W,H-yf);
   g.save();g.globalCompositeOperation='lighter';g.translate(gx,yf);g.scale(1,.2);gr=g.createRadialGradient(0,(H-yf)*1.6,0,0,(H-yf)*1.6,700*PS);gr.addColorStop(0,`rgba(140,185,255,${.55*al})`);gr.addColorStop(.5,`rgba(70,120,255,${.18*al})`);gr.addColorStop(1,'rgba(70,120,255,0)');g.fillStyle=gr;g.fillRect(-W,0,W*2,(H-yf)*5);g.restore();
   gr=g.createLinearGradient(gx-900*PS,0,gx+900*PS,0);gr.addColorStop(0,'rgba(170,200,255,0)');gr.addColorStop(.5,`rgba(190,215,255,${.7*al})`);gr.addColorStop(1,'rgba(170,200,255,0)');g.fillStyle=gr;g.fillRect(0,yf-1.5*PS,W,3*PS);
-  gr=g.createRadialGradient(W/2,H*.52,Math.min(W,H)*.4,W/2,H*.52,Math.max(W,H)*.78);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=gr;g.fillRect(0,0,W,H)}}
+  gr=g.createRadialGradient(W/2,H*.52,Math.min(W,H)*.4,W/2,H*.52,Math.max(W,H)*.78);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=gr;g.fillRect(0,0,W,H)}},
+/* 4. The light show (Otis, 22 Dec 2026, about `stage`: "keep the spotlight theme, but make the spotlight better. Effects.
+   Let's make it more fun and appealing"). Six moving lamps on a rig hunt across a dark stage while the question is asked,
+   then swing and lock onto each product in that product's own colour, on the song's beat (BPM, 120 for That Technology
+   Beat). A lit podium with chasing bulbs, an LED wall that ripples, sparks on every arrival, confetti for all five.
+   SHOWC: one colour per product, as r,g,b; ad.html uses SHOWL (lighter) for the list and the caption. */
+show(g,o){const {W,H,gx,cy0,PS}=o,PI=Math.PI,r=o.rnd(41),BPM=120,yf=Math.min(H-96*PS,cy0+470*PS),cl=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)};
+ const MAIN=SHOWC,HK=['59,130,246','236,72,153','139,92,246','34,211,238','236,72,153','59,130,246'],ALL=['59,130,246','236,72,153','255,170,50','45,222,170','139,92,246','34,211,238'];
+ // one soft cone, white, tinted once per colour
+ const cone=document.createElement('canvas');cone.width=256;cone.height=768;{const q=cone.getContext('2d'),im=q.createImageData(256,768);
+  for(let y=0;y<768;y++){const v=y/767,hw=5+112*v,A=(.72*Math.pow(1-v,1.5)+.30*(1-v)+.17)*Math.min(1,(1-v)*7);for(let x=0;x<256;x++){const u=(x-127.5)/hw,k=Math.abs(u)>1.12?0:Math.exp(-u*u*2.6)*sm((1.12-Math.abs(u))*3.2)+.5*Math.exp(-u*u*26)*(1-v)*(1-v);const i=(y*256+x)*4;im.data[i]=im.data[i+1]=im.data[i+2]=255;im.data[i+3]=255*Math.min(1,A*k)}}q.putImageData(im,0,0)}
+ const tint=(src,c)=>{const k=document.createElement('canvas');k.width=src.width;k.height=src.height;const q=k.getContext('2d');q.drawImage(src,0,0);q.globalCompositeOperation='source-in';q.fillStyle=`rgb(${c})`;q.fillRect(0,0,k.width,k.height);return k};
+ const CC={},co=c=>CC[c]||(CC[c]=tint(cone,c));
+ const blob=document.createElement('canvas');blob.width=blob.height=128;{const q=blob.getContext('2d'),gr=q.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.22,'rgba(255,255,255,.5)');gr.addColorStop(.55,'rgba(255,255,255,.12)');gr.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=gr;q.fillRect(0,0,128,128)}
+ const BC={},bl=c=>BC[c]||(BC[c]=tint(blob,c));
+ // haze: soft holes that drift through the light, so the beams look like light in smoke
+ const fog=document.createElement('canvas');fog.width=fog.height=512;{const q=fog.getContext('2d');for(let i=0;i<70;i++){const x=r()*512,y=r()*512,R=40+r()*95,a=.10+r()*.20;for(const dx of[-512,0,512])for(const dy of[-512,0,512]){const gr=q.createRadialGradient(x+dx,y+dy,0,x+dx,y+dy,R);gr.addColorStop(0,`rgba(0,0,0,${a})`);gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(x+dx-R,y+dy-R,R*2,R*2)}}}
+ const hs=.5,BL=document.createElement('canvas');BL.width=W*hs;BL.height=Math.ceil(yf*hs);const b=BL.getContext('2d');
+ const N=W>1500?8:6,ry=74*Math.min(1,H/1500),LP=[...Array(N)].map((_,i)=>({x:W*(.075+.85*i/(N-1)),y:ry+30,p:r()*6,s:.8+r()*.5,q:(i-(N-1)/2)/((N-1)/2)}));
+ const gap=40*Math.max(.8,PS),LED=[];for(let y=ry+90;y<yf-20;y+=gap)for(let x=(W%gap)/2+gap/2-gap/2;x<=W+1;x+=gap)LED.push([x,y,r()]);
+ const pcol=['255,255,255','255,236,170'],sp=[...Array(260)].map((_,i)=>({d:i%2?1:-1,a:(r()+r()-1)*.42,v:820+r()*900,t:r()*.8,l:.55+r()*.6,w:2+r()*3.2,c:r()}));
+ const CF=['59,130,246','236,72,153','255,190,60','45,222,170','139,92,246','255,255,255'],conf=[...Array(120)].map((_,i)=>({x:r(),d:r()*1.5,v:330+r()*330,sw:20+r()*46,p:r()*6,w:9+r()*11,h:14+r()*12,sp:3+r()*7,c:CF[i%6]}));
+ const front=o.front,fc=[...Array(26)].map((_,i)=>({x:r(),d:r()*1.4,v:520+r()*360,sw:30+r()*60,p:r()*6,w:18+r()*14,h:26+r()*16,sp:3+r()*6,c:CF[i%6]}));
+ const paper=(q,f,T,y0,y1,al)=>{const y=y0+f.v*PS*T,x=f.x*W+Math.sin(T*2+f.p)*f.sw*PS;if(y<y0||y>y1)return;const k=Math.cos(T*f.sp+f.p);q.save();q.translate(x,y);q.rotate(f.p+T*f.sp*.35);q.globalAlpha=al*(.62+.38*Math.abs(k));q.fillStyle=`rgb(${f.c})`;q.fillRect(-f.w*PS/2,-f.h*PS*k/2,f.w*PS,f.h*PS*k);q.restore()};
+ return (t,s)=>{const cur=s.cur,since=Math.max(0,s.since),hook=cur<0,all=cur>4,beat=Math.exp(-((t*BPM/60)%1)*4.2),bar=Math.floor(t*BPM/60);
+  const A=hook?null:all?null:MAIN[cur],B=cur<=0?null:MAIN[Math.min(4,cur-1)],mixc=sm(since/.28),hit=hook?0:Math.exp(-since*2.1)*sm(since/.05),on=i=>hook?sm((t-.12-i*.13)/.1):1;
+  const col=i=>hook?[[HK[i%6],1]]:all?[[B,1-mixc],[ALL[i%6],mixc]]:cur===0?[[HK[i%6],1-mixc],[A,mixc]]:[[B,1-mixc],[A,mixc]],mc=all?'120,130,255':hook?'90,110,250':A;
+  // bump: how far the lamps swing off the product when a new one arrives; they are back on it after about 0.8 s
+  const bump=hook?1:sm(since/.16)*(1-sm((since-.16)/.62)),lv=hook?1:s.hook;
+  let gr=g.createLinearGradient(0,0,0,yf);gr.addColorStop(0,'#05060f');gr.addColorStop(.6,'#0a0c22');gr.addColorStop(1,'#10122e');g.fillStyle=gr;g.fillRect(0,0,W,yf);
+  // LED wall
+  const R=since*1500*PS,py=s.cy;for(const d of LED){const dx=d[0]-gx,dy=d[1]-py,D=Math.hypot(dx,dy),ring=hook?0:Math.exp(-Math.pow((D-R)/(95*PS),2))*Math.exp(-since*1.1),wv=.5+.5*Math.sin(D*.011/PS-t*3.1+d[2]*.8),a=.055+.10*wv*(.5+.5*beat)+.85*ring+(all?.14*wv:0);
+   g.fillStyle=`rgba(${all?ALL[(Math.floor(D/(170*PS))+bar)%6]:mc},${Math.min(.95,a)})`;const q=(2.6+3.4*ring+.8*wv)*Math.max(.8,PS);g.beginPath();g.arc(d[0],d[1],q,0,7);g.fill()}
+  // the glow behind the product
+  g.save();g.globalCompositeOperation='lighter';const GL=(1150+260*hit)*PS;for(const [c,w] of hook?[['70,90,240',1]]:all?[['110,100,255',1]]:cur===0?[[A,mixc]]:[[B,1-mixc],[A,mixc]]){g.globalAlpha=(hook?.32:.52+.10*beat+.45*hit)*w;g.drawImage(bl(c),gx-GL,s.cy-GL,GL*2,GL*2)}g.restore();g.globalAlpha=1;
+  // beams, drawn small, then thinned by the haze
+  b.setTransform(1,0,0,1,0,0);b.globalCompositeOperation='source-over';b.clearRect(0,0,BL.width,BL.height);b.setTransform(hs,0,0,hs,0,0);b.globalCompositeOperation='lighter';
+  const ang=[];LP.forEach((L,i)=>{const roam=hook?Math.sin(t*1.15*L.s+L.p)*.62+Math.sin(t*.7+i)*.2:Math.sin(t*2.2*L.s+L.p)*.62*bump+Math.sin(t*.9+L.p)*.035,
+    tx=gx+L.q*150*PS,ty=s.cy+150*PS,base=Math.atan2(tx-L.x,ty-L.y),fan=L.q*-.62+Math.sin(t*PI*.5+i*.9)*.24;let a=hook?base*.55+roam:base+roam;if(all)a=a+(fan-a)*sm(since/.5);else if(!hook&&s.hook>0)a+=Math.sin(t*1.15*L.s+L.p)*.3*s.hook;ang.push(a);
+    const len=Math.min(2100,(yf-L.y)/Math.max(.35,Math.cos(a)))*1.04,wd=(hook?430:all?380:470)*PS*(len/1500),pw=(hook?.80:all?.78+.22*beat:.66+.16*beat+.34*hit)*on(i)*(all&&(i+bar)%2?.72:1);
+    b.save();b.translate(L.x,L.y);b.rotate(-a);for(const [c,w] of col(i)){if(w<.01)continue;b.globalAlpha=Math.min(1,pw*w);b.drawImage(co(c),-wd/2,0,wd,len)}b.restore()});
+  b.setTransform(1,0,0,1,0,0);b.globalAlpha=.55;b.globalCompositeOperation='destination-out';const fs=560*Math.max(.7,PS),fx=(t*26)%fs,fy=(t*13)%fs;for(let x=-fs+fx*1;x<BL.width;x+=fs)for(let y=-fs+fy;y<BL.height;y+=fs)b.drawImage(fog,x,y,fs,fs);b.globalAlpha=1;
+  g.save();g.globalCompositeOperation='lighter';g.drawImage(BL,0,0,W,BL.height/hs);g.restore();
+  // the floor: glossy, it mirrors the light
+  gr=g.createLinearGradient(0,yf,0,H);gr.addColorStop(0,'#171a3c');gr.addColorStop(.55,'#0a0c1f');gr.addColorStop(1,'#04050d');g.fillStyle=gr;g.fillRect(0,yf,W,H-yf);
+  g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.55;g.translate(0,yf);g.scale(1,-1);g.drawImage(BL,0,BL.height*.62,BL.width,BL.height*.38,0,-(H-yf),W,H-yf);g.restore();
+  g.save();g.globalCompositeOperation='lighter';LP.forEach((L,i)=>{const x=L.x+Math.tan(ang[i])*(yf-L.y),rw=250*PS;for(const [c,w] of col(i)){g.globalAlpha=(.38+.3*hit+.12*beat)*w*on(i);g.drawImage(bl(c),x-rw,yf-14*PS,rw*2,110*PS)}});g.restore();g.globalAlpha=1;
+  // the podium, with bulbs that chase round its edge
+  const pyy=yf+44*PS,rx=430*PS,rr=50*PS,th=34*PS,up=hook?0:cur===0?sm(since/.4):1;if(up>0){g.save();g.translate(0,(1-up)*170*PS);g.globalAlpha=up;
+   g.fillStyle='#0b0d22';g.beginPath();g.ellipse(gx,pyy+th,rx,rr,0,0,PI);g.lineTo(gx-rx,pyy);g.ellipse(gx,pyy,rx,rr,0,PI,0,true);g.closePath();g.fill();
+   gr=g.createRadialGradient(gx,pyy,0,gx,pyy,rx);gr.addColorStop(0,`rgba(${mc},${.75+.25*hit})`);gr.addColorStop(.7,`rgba(${mc},.28)`);gr.addColorStop(1,`rgba(${mc},.12)`);g.fillStyle='#14173a';g.beginPath();g.ellipse(gx,pyy,rx,rr,0,0,7);g.fill();g.fillStyle=gr;g.fill();
+   g.globalCompositeOperation='lighter';g.strokeStyle=`rgba(${mc},.95)`;g.lineWidth=4*PS;g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.5*PS;g.stroke();
+   for(let k=0;k<23;k++){const an=PI*(k+.5)/23,x=gx+Math.cos(an)*rx,y=pyy+th*.56+Math.sin(an)*rr,li=(k+bar*1)%3===0?1:.28,c=all?ALL[k%6]:mc,q=(20+16*li)*PS;g.globalAlpha=up*(.35+.65*li);g.drawImage(bl(c),x-q,y-q,q*2,q*2);g.fillStyle=`rgba(255,255,255,${.35+.65*li})`;g.beginPath();g.arc(x,y,4.6*PS,0,7);g.fill()}
+   g.restore();g.globalAlpha=1}
+  // sparks from both sides of the podium when a product lands
+  if(!hook&&since<2){g.save();g.globalCompositeOperation='lighter';g.lineCap='round';{const k=sm(since/.06)*(1-sm((since-.55)/.5)),q=150*PS;g.globalAlpha=.8*k;for(const d of[-1,1]){g.drawImage(bl('255,225,170'),gx+d*rx*1.06-q,pyy-q,q*2,q*2)}g.globalAlpha=1}for(const q of sp){const T=since-q.t;if(T<0||T>q.l)continue;const x0=gx+q.d*rx*1.06,vx=(q.d*.10+q.a)*q.v*PS,vy=-Math.cos(q.a)*q.v*PS,G=1700*PS,X=x0+vx*T,Y=pyy+vy*T+.5*G*T*T,k=1-T/q.l,dx=vx*.028,dy=(vy+G*T)*.028;g.strokeStyle=q.c<.45?`rgba(255,240,200,${k})`:`rgba(${all?CF[Math.floor(q.c*12)%5]:mc},${k})`;g.lineWidth=q.w*PS*(.5+.7*k);g.beginPath();g.moveTo(X-dx,Y-dy);g.lineTo(X,Y);g.stroke()}g.restore()}
+  if(all){for(const f of conf)paper(g,f,since-f.d*.6,-40,yf+60*PS,.95);g.globalAlpha=1}
+  // the rig and its lamps
+  g.fillStyle='rgba(4,5,12,.85)';g.fillRect(0,0,W,ry-26);g.strokeStyle='#2a2f55';g.lineWidth=5;g.beginPath();g.moveTo(0,ry-26);g.lineTo(W,ry-26);g.moveTo(0,ry);g.lineTo(W,ry);g.stroke();g.lineWidth=2.5;g.beginPath();for(let x=-10;x<W+30;x+=32){g.moveTo(x,ry);g.lineTo(x+16,ry-26);g.lineTo(x+32,ry)}g.stroke();
+  LP.forEach((L,i)=>{const a=ang[i],k=on(i),q=Math.max(.72,Math.min(1,H/1500));g.save();g.translate(L.x,L.y);g.fillStyle='#1a1e3c';g.fillRect(-7*q,-34*q,14*q,16*q);g.rotate(-a);g.scale(q,q);g.fillStyle='#22274a';g.beginPath();g.roundRect(-27,-26,54,52,12);g.fill();g.fillStyle='#343a68';g.beginPath();g.roundRect(-27,-26,54,14,8);g.fill();g.fillStyle='#0c0e20';g.beginPath();g.ellipse(0,26,25,9,0,0,7);g.fill();
+   if(k>0){g.globalCompositeOperation='lighter';const f=(70+26*beat+60*hit);for(const [c,w] of col(i)){g.globalAlpha=w*k;g.drawImage(bl(c),-f,26-f,f*2,f*2)}g.globalAlpha=k;g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.ellipse(0,26,20,7,0,0,7);g.fill()}g.restore()});
+  // shade behind the words, and the edges
+  gr=g.createLinearGradient(0,H*.12,0,H*.46);const sh=hook?.52:.34;gr.addColorStop(0,'rgba(5,6,16,0)');gr.addColorStop(.18,`rgba(5,6,16,${sh})`);gr.addColorStop(.75,`rgba(5,6,16,${sh})`);gr.addColorStop(1,'rgba(5,6,16,0)');if(H>W){g.fillStyle=gr;g.fillRect(0,H*.12,W,H*.34)}
+  gr=g.createRadialGradient(W/2,H*.5,Math.min(W,H)*.5,W/2,H*.5,Math.max(W,H)*.72);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.36)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  // a few big pieces of confetti in front of the products, never over the words
+  if(front){front.clearRect(0,0,W,H);if(all)for(const f of fc)paper(front,f,since-f.d*.6,H>W?H*.39:-40,H+40,.92*sm(since/.2))}}}
 };
+const SHOWC=['59,130,246','236,72,153','255,168,46','34,214,170','147,97,255'],SHOWL=['#7db1ff','#ff8ccb','#ffc766','#5cebc6','#bda2ff','#ffffff'];
