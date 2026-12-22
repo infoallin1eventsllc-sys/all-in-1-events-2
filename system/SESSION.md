@@ -4461,3 +4461,7 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 ### 21 Dec 2026 (night): all ten ads approved, card and QR code in the ad email
 - Otis: use all the ads; put his digital card in the email with a QR code to download it after the ad; send a sample email. Done: `card_qr` in the builder, code scanned from both previews, live contact file answers 200 as a download, 22 PASS 0 FAIL, new example sent to Otis only. Older email layouts build byte for byte as before.
 - Waiting: his word on that example email. Nothing on the website was changed.
+
+### 21 Dec 2026 (night): the ink ad in four new color patterns
+- Otis: "I like the blue ink, but can we switch the color, different color patterns using the ink?" Built free by repainting the same footage (`inkcolors.py`): 1 sunset, 2 green and gold, 3 blue and coral, 4 full color. Full ads, same voice and song as the blue one, shown on top of https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ .
+- Waiting: which colors he wants (one, some or all), and whether they join or replace the blue one. Then: store in Drive, add to `ads.json`, the daily page's `ads/`. The home services ad also uses the blue ink. Still waiting too: his word on the example email with the QR code.
