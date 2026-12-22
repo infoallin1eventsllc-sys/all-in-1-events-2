@@ -1,4 +1,4 @@
-/* Backgrounds for the lineup ad: ad.html#v=lineup&bg=globe|ribbon|street|stage|show|rooms|coast
+/* Backgrounds for the lineup ad: ad.html#v=lineup&bg=globe|ribbon|street|stage|show|rooms|coast|niche
    Otis, 21 Dec 2026, about the globe with the meridian line: "Let's go in a totally new direction and come up with a
    different background that fits the ad." Three new ones, all drawn in code (free), none with a globe or a meridian line.
    Each maker gets the canvas context g and o = {W,H, gx (product centre x), cy0 (product centre y at rest), PS (product

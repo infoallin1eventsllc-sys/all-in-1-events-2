@@ -114,6 +114,15 @@
 .wash #idx i{display:block;height:100%;width:0;background:#fff}.wash #idx.dk i{background:#101c42}
 .wash .stk{left:0;top:0;font:400 58px/1 W,Impact,sans-serif;color:#e3126f;background:#fff;border-radius:60px;padding:20px 38px 24px;white-space:nowrap;box-shadow:0 14px 34px rgba(16,28,66,.3);transform-origin:50% 50%}
 .dk2{color:#101c42}
+/* v=lineup &bg=niche: hair, barber, nails, spa, skin care, fitness (nicheframes.sh). Soft paper on top, the trade in a big window below. */
+.nch{background:#f7e9df;color:#241a1c}.nch #pap{inset:0}.nch #win{left:0;top:480px;width:1080px;height:1440px;overflow:hidden;border-radius:76px 76px 0 0}.nch #win .f{position:absolute;inset:0;overflow:hidden}.nch #win img{position:absolute;inset:0;width:1080px;height:1440px;display:block}
+.nch #ring{border:9px solid #fff;box-sizing:border-box;box-shadow:0 24px 70px rgba(30,16,20,.4);left:0;top:0}
+.nch #st{left:60px;top:196px;width:960px;display:flex;gap:10px}.nch #st u{flex:1;height:9px;border-radius:5px;background:rgba(36,26,28,.16);overflow:hidden}.nch #st i{display:block;height:100%;width:0;border-radius:5px}
+.nch .tt{left:60px;top:232px;width:960px}.nch .tt h2{margin:0;font:400 128px/1.06 G,Georgia,serif;letter-spacing:-.012em;white-space:nowrap}.nch .tt h2 span{display:inline-block;transform-origin:0 100%}.nch .tt p{margin:8px 0 0;font:500 45px/1.2 H;letter-spacing:-.01em;white-space:nowrap}.nch .tt p b{font-weight:700}
+.nch .nt2{left:0;top:0;display:flex;align-items:center;gap:20px;background:#fff;border-radius:30px;padding:20px 34px 20px 22px;box-shadow:0 20px 50px rgba(30,16,20,.32);white-space:nowrap;transform-origin:50% 50%}
+.nch .nt2 em{flex:none;width:72px;height:72px;border-radius:22px;display:grid;place-items:center;color:#fff}.nch .nt2 em svg{width:42px;height:42px}
+.nch .nt2 b{display:block;font:700 35px/1.15 H}.nch .nt2 small{display:block;font:500 29px/1.2 H;color:#6a5c60;margin-top:3px}
+.nch .nt2.s{width:466px;box-sizing:border-box;gap:16px;padding:16px 18px;border-radius:26px}.nch .nt2.s em{width:62px;height:62px;border-radius:18px}.nch .nt2.s em svg{width:36px;height:36px}.nch .nt2.s b{font-size:31px}.nch .nt2.s small{font-size:26px}
 </style></head><body><div id="s"></div>
 <script src="kit.js"></script>
 <script src="bg.js"></script>
@@ -184,6 +193,54 @@ function buildLineup(){
   th2.style.transform=`translate(${mix(405,742,f)-170*oa}px,${mix(1110,1120,f)}px) rotate(${8*f}deg)`;th2.style.opacity=vis;
   lab.style.transform=`translate(${540-170*oa}px,${1730}px)`;lab.style.opacity=0;
   fade.style.opacity=zo*.9;return wait};
+}
+
+/* 1b. SIX TRADES (Otis, 22 Dec, ad 13: "Hair, barber, nails, spa, skin care, fitness studio. Let's make the background fit that ad to
+   show the client how we draw customers in to their particular niche"). A customer finds something on a phone; each trade then opens out of the
+   screen before it, with its own mock-up and a booking coming in. Same voice and beats as buildLineup. */
+const NICHE={
+ web:{n:'Hair salons',p:'#f7e7dc',a:'#a8481c',s:'<b>Website.</b> Your number on every screen.',bk:['Color and cut','Saturday at 10:00'],T:{photo:'sky/p-hair.jpg',pos:'60% 30%',tag:'Hair that turns heads',svc:['Cuts','Color','Styling']}},
+ ad:{n:'Barbershops',p:'#dfe7ea',a:'#1d5c78',s:'<b>Video ad.</b> Sized for every feed.',bk:['Fade and beard','Today at 4:30'],T:{photo:'sky/p-barber.jpg',pos:'50% 50%',ad:['Fresh cut,','sharp line,','no wait'],cta:'Book a chair'}},
+ card:{n:'Nail studios',p:'#fce3ea',a:'#c22562',s:'<b>Live card.</b> Your ad plays right on it.',bk:['Gel set','Friday at 1:00'],T:{photo:'sky/p-nails.jpg',pos:'60% 45%',tag:'Nails you will show off'}},
+ crm:{n:'Day spas',p:'#e2efe5',a:'#25704f',s:'<b>Agent CRM.</b> It drafts, you approve.',bk:['Massage for two','Sunday at 2:00'],T:{photo:'sky/p-spa.jpg',pos:'50% 50%',leads:[['Alex L.','Massage for two',95],['Jo M.','Spa day, party of 4',88],['Kim T.','Gift card',63]],draft:'Hi Alex, yes, we have Sunday at 2 open for two. Would you like me to hold that room for you?'}},
+ hire:{n:'Skin care studios',p:'#ebe5f5',a:'#6a46a8',s:'<b>Hiring portal.</b> Every applicant, every step.',bk:['First facial','Tuesday at 11:00'],T:{photo:'sky/p-skin.jpg',pos:'50% 40%',job:'Skin care specialist'}},
+ all:{n:'Fitness studios',p:'#ffefcb',a:'#c2410c',s:'One studio. <b>Everywhere</b> your customers are.'}};
+function buildNiche(){
+ TL=timeline('l',3.1,3.3);S.className='nch';const ORD=['hook',...PID,'all'],LEAD=.3,HP='#f3e6dd';
+ const IC={web:'<path d="M6 6l12 12M18 6L6 18"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/>',ad:'<path d="M8 3h8v18H8zM8 8l8-3M8 13l8-3M8 18l8-3"/>',card:'<path d="M9 21v-9h6v9zM10 12V8a2 2 0 0 1 4 0v4"/>',crm:'<path d="M12 20c-5-1-8-4-8-9 4 0 7 2 8 5 1-3 4-5 8-5 0 5-3 8-8 9zM12 16c-2-3-2-8 0-12 2 4 2 9 0 12"/>',hire:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',all:'<path d="M3 12h18M6 7v10M18 7v10M3 10v4M21 10v4"/>'};
+ const ico=(id)=>`<em style="background:${NICHE[id].a}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[id]}</svg></em>`;
+ const FIN=[['web','Hair salon','Color, Sat 10:00'],['ad','Barbershop','Fade, today 4:30'],['card','Nail studio','Gel set, Fri 1:00'],['crm','Day spa','For two, Sun 2:00'],['hire','Skin care','Facial, Tue 11:00'],['all','Fitness studio','Class, tonight 6:00']];
+ S.innerHTML=`<div id="pap" class="a"></div><div id="win" class="a"><div class="f"><img id="fA"></div><div class="f" id="fb"><img id="fB"></div><div id="ring" class="a"></div></div>
+ <div id="st" class="a">${PID.map(()=>'<u><i></i></u>').join('')}</div>
+ ${ORD.map(id=>`<div class="a tt" data-id="${id}"><h2>${(id==='hook'?'Running a business?':NICHE[id].n).split(' ').map(w=>`<span>${w}</span>`).join(' ')}</h2><p>${id==='hook'?'Here&rsquo;s everything it needs to <b>get found</b>.':NICHE[id].s}</p></div>`).join('')}
+ <div id="pr" class="a" style="inset:0"></div>
+ ${PID.map(id=>`<div class="a nt2" data-id="${id}">${ico(id)}<div><b>New booking</b><small>${NICHE[id].bk.join(', ')}</small></div></div>`).join('')}
+ ${FIN.map(f=>`<div class="a nt2 s fin">${ico(f[0])}<div><b>${f[1]}</b><small>${f[2]}</small></div></div>`).join('')}<div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
+ const tt={},nt={};S.querySelectorAll('.tt').forEach(e=>{const h=e.querySelector('h2'),q=e.querySelector('p');h.style.display=q.style.display='inline-block';const f=(x,b)=>{const w=x.getBoundingClientRect().width;if(w>960)x.style.fontSize=b*960/w+'px'};f(h,128);f(q,45);h.style.display=q.style.display='block';tt[e.dataset.id]={e,sp:[...h.querySelectorAll('span')],p:q}});S.querySelectorAll('.nt2[data-id]').forEach(e=>nt[e.dataset.id]=e);const fin=[...S.querySelectorAll('.fin')];
+ const pr=$('pr'),fA=$('fA'),fB=$('fB'),fb=$('fb'),ring=$('ring'),pap=$('pap'),segs=[...S.querySelectorAll('#st i')],st=$('st'),fade=$('fade'),win=$('win');
+ const TT=id=>({...TRADE.salon,...NICHE[id].T,c:{...TRADE.salon.c,acc:NICHE[id].a,ink:'#241a1c',soft:NICHE[id].p+'80'}});
+ const P={};PID.forEach(id=>P[id]=hold(M[{web:'site'}[id]||id](TT(id)),pr));
+ const BASE={web:[540,1500,.94],crm:[540,1530,.9],hire:[540,1510,.94],ad:[806,1400,1.04],card:[806,1400,1.04]};
+ const NP={web:[350,1170,-3],ad:[306,1735,-3],card:[330,1600,3],crm:[340,640,-3],hire:[340,1150,-3]};
+ const RC=id=>{if(id==='hook')return[372,655,250,440,40];const b=BASE[id],m=P[id];return[b[0],b[1]-480,m.w*b[2],m.h*b[2],id==='ad'||id==='card'?56:26]};   // the screen the next trade opens out of
+ let shown={};const setF=async(im,u)=>{if(shown[im.id]===u)return;shown[im.id]=u;im.src=u;await im.decode()};
+ const fr=(id,t)=>`sky/${id}/${String(Math.max(1,Math.floor((t-Math.max(0,(TL[id]||0)-LEAD))*30)+1)).padStart(4,'0')}.jpg`;
+ renderFn=t=>{const zo=io(sg(t,TL.cut-.1,.55)),i=ORD.reduce((a,id,j)=>t>=(TL[id]||0)-LEAD?j:a,0),id=ORD[i],pv=ORD[i-1],k=i?io(sg(t,TL[id]-LEAD,.62)):1;
+  const z=q=>1.06-.06*ez(sg(t,Math.max(0,(TL[q]||0)-LEAD),3));fB.style.transform=`scale(${z(id)})`;if(pv)fA.style.transform=`scale(${z(pv)*(1+.05*k)})`;
+  if(k<1){const [x,y,w,h,rr]=RC(pv),L=mix(x-w/2,0,k),R=mix(x+w/2,1080,k),Tp=mix(y-h/2,0,k),B=mix(y+h/2,1440,k),q=mix(rr,76,k);fb.style.clipPath=`inset(${Tp}px ${1080-R}px ${1440-B}px ${L}px round ${q}px)`;fb.style.opacity=sg(t,TL[id]-LEAD,.07);
+   ring.style.display='block';ring.style.transform=`translate(${L-4}px,${Tp-4}px)`;ring.style.width=R-L+8+'px';ring.style.height=B-Tp+8+'px';ring.style.borderRadius=q+4+'px';ring.style.opacity=sg(t,TL[id]-LEAD,.07)*(1-sg(k,.86,.14))}
+  else{fb.style.clipPath='none';fb.style.opacity=1;ring.style.display='none'}
+  const col=q=>q==='hook'?HP:NICHE[q].p;pap.style.background=i?`linear-gradient(90deg,${col(id)} ${(k*116-16).toFixed(1)}%,${col(pv)} ${(k*116).toFixed(1)}%)`:HP;
+  const cur=PID.indexOf(id);st.style.opacity=sg(t,TL.web-.1,.3)*(1-zo);segs.forEach((g,j)=>{const a=TL[PID[j]],b=TL[nextOf(PID[j])];g.style.width=cl((t-a)/(b-a))*100+'%';g.style.background=i?NICHE[id].a:'#241a1c'});
+  ORD.forEach((q,qi)=>{const o=tt[q],a=q==='hook'?0:TL[q]-.06,nx=ORD[qi+1],en=nx?TL[nx]-LEAD:99,on=t>=a&&t<en+.24;o.e.style.visibility=on?'visible':'hidden';if(!on)return;const out=io(sg(t,en,.22));o.e.style.opacity=1-out;o.e.style.transform=`translateY(${-26*out}px)`;
+   o.sp.forEach((s,j)=>{const kk=ez(sg(t,a+.05+j*(q==='hook'?.13:.08),.42));s.style.transform=`translateY(${54*(1-kk)}px)`;s.style.opacity=kk});const k2=ez(sg(t,a+(q==='hook'?1.25:.28),.45));o.p.style.opacity=k2;o.p.style.transform=`translateY(${22*(1-k2)}px)`});
+  PID.forEach(q=>{const a=TL[q],nx=TL[nextOf(q)],en=nx-LEAD,D=nx-a,p=t-a,m=P[q],[bx,by,bs]=BASE[q],e=nt[q];const on=p>=-.02&&t<en+.3;
+   if(!on){m.at(0,0,1,0,0);e.style.visibility='hidden';return}
+   const kk=back(sg(p,.02,.5)),o=io(sg(t,en+.02,.24));m.upd(p,D);m.at(bx,by+200*(1-kk)+Math.sin(p*1.5)*5,bs*(.88+.12*kk),0,sg(p,.02,.16)*(1-o));
+   const n0=.62,nk=back(sg(p,n0,.42)),[nx2,ny,nr]=NP[q];e.style.visibility=p>=n0?'visible':'hidden';e.style.opacity=sg(p,n0,.1)*(1-io(sg(t,en-.02,.2)));e.style.transform=`translate(${nx2-e.offsetWidth/2}px,${ny-e.offsetHeight/2+Math.sin(p*1.9)*5}px) rotate(${nr*nk}deg) scale(${.5+.5*nk})`});
+  fin.forEach((e,j)=>{const a=TL.all+.3+j*.17,kk=back(sg(t,a,.42));e.style.visibility=t>=a?'visible':'hidden';e.style.opacity=sg(t,a,.1)*(1-zo);e.style.transform=`translate(${j%2?554:60}px,${1310+Math.floor(j/2)*122+70*(1-kk)}px) scale(${.7+.3*kk})`});
+  win.style.transform=`scale(${1+.1*zo})`;fade.style.opacity=zo;
+  return Promise.all([setF(fB,fr(id,t)),k<1?setF(fA,fr(pv,t)):0])};
 }
 
 /* =========================== 2. A DAY IN YOUR BUSINESS =========================== */
@@ -369,7 +426,7 @@ function buildWash(){
   w.style.transform=`scale(${1+.18*zo})`;fade.style.opacity=zo;return film(t)};
 }
 const pics=Object.values(TRADE).filter(T=>!T.photo.startsWith('sky/')||Q.get('look')==='wash').map(T=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=T.photo}));
-Promise.all([document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),...pics]).then(()=>{
- ({lineup:buildLineup,day:buildDay,first:Q.get('look')==='wash'?buildWash:buildFirst})[V]();
+Promise.all([document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),document.fonts.load('20px G'),...(Q.get('bg')==='niche'?Object.values(NICHE).filter(n=>n.T).map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=n.T.photo})):[]),...pics]).then(()=>{
+ ({lineup:Q.get('bg')==='niche'?buildNiche:buildLineup,day:buildDay,first:Q.get('look')==='wash'?buildWash:buildFirst})[V]();
  window.TL=TL;window.CUES=CUES.sort((a,b)=>a[0]-b[0]);window.DUR=TL.cut+.45;window.render=t=>renderFn(t);Promise.resolve(window.render(0)).then(()=>{window.READY=1})});
 </script></body></html>

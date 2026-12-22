@@ -215,6 +215,16 @@ Clips and ids in `washframes.sh`, all free. Same words, voice, beats and ending 
 Build: `washframes.sh CLIPS SKY`, `TRADE=wash LOOK=wash SKY=SKY PART=i/4 node render.cjs first 9x16 $FR/fr-wash-9x16 all a`,
 `first-calm.wav`, `swarm`, `CUT=24.73 END=6.6 MAXRATE=6500k`, cover `--at 2.7 --edge 800`, `addmusic.sh` Fashion Hip Hop Beat.
 
+**22 Dec, ad 13 becomes six trades.** Otis: "Hair, barber, nails, spa, skin care, fitness studio. Let's make the background fit
+that ad to show the client how we draw customers in to their particular niche in business." `BG=niche` (`buildNiche` and `NICHE`
+in `ad.html`): a customer is delighted by her phone, then each trade opens out of the screen before it: hair (website), barber
+(video ad), nails (live card), spa (Agent CRM), skin care (hiring portal), fitness (the close, with a booking for all six).
+Each has its own soft paper colour, one accent, its own mock-up and a "New booking" (made-up examples, no real business).
+Headline type: Gloock (OFL). Clips and ids in `nicheframes.sh`, all free; mock-up pictures come from the frames folder, not git.
+Build: `nicheframes.sh CLIPS SKY`, `BG=niche SKY=SKY PART=i/4 node render.cjs lineup 9x16 $FR/fr-niche-9x16 all a`, ending
+`glass`, `CUT=26.1 END=5.8 MAXRATE=6500k`, cover `--at 0.9 --edge 690`, sound copied unchanged from the old salon ad (Get into
+the groove). The old ribbon version stays buildable (`TRADE=salon BG=ribbon`).
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every
