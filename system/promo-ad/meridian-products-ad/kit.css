@@ -5,6 +5,7 @@
 @font-face{font-family:L;src:url(fonts/league.woff2) format("woff2")}
 @font-face{font-family:W;src:url(fonts/lilita.woff2) format("woff2")}
 @font-face{font-family:G;src:url(fonts/gloock.woff2) format("woff2")}
+@font-face{font-family:B;src:url(fonts/barlow8.woff2) format("woff2")}
 @font-face{font-family:Z;src:url(fonts/cinzel5.woff2) format("woff2")}
 html,body{margin:0;background:#000;overflow:hidden}
 #s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:H,Arial,sans-serif}

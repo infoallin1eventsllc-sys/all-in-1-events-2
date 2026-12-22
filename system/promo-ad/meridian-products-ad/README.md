@@ -236,6 +236,17 @@ Clips and ids in `detailframes.sh`, all free. Same words, voice, beats and endin
 Build: `detailframes.sh CLIPS SKY`, then `TRADE=detail LOOK=detail SKY=SKY PART=i/4 node render.cjs first 9x16 $FR/fr-detail-9x16 all a`
 with i = 0 to 3, then as Ad 14; cover `--at 4.9 --headline "Know the|price first" --plate top`. Waiting for his yes.
 
+### Ad 12, six home trades (22 Dec 2026)
+Otis: "Make this fit the ad ... let the client know that we can produce content that they can use to draw their customers in for their
+particular niche. Let's make it professional and interactive." `LOOK=trades` (`buildTrades` and `TR6` in `ad.html`): a white screen with
+six trade buttons. A finger taps one and the footage, the product and the customer's message become that trade's: website for plumbing,
+video ad for heating and air, live card for electrical, Agent CRM for roofing, hiring portal for cleaning, pest control at the close, where
+all six return as a wall marked Booked. The finger also taps Call, Approve, and drags the applicant across the board.
+Clips and ids in `tradeframes.sh`, all free; the mock-up photos are frames of the same clips, so they stay out of git. Font Barlow (open licence).
+Same voice and ending. `taps.py` lays a soft tap (synthesised, ours) under each touch. Song: Stomp Central, as before.
+Build: `tradeframes.sh CLIPS SKY`, `LOOK=trades SKY=SKY PART=i/4 node render.cjs first 9x16 $FR/fr-trades-9x16 all a` (i = 0 to 3), `taps.py`
+on the mix, then as Ad 14; cover `--at 2.0 --headline "Know the|price first" --plate top --edge 560`. Waiting for his yes.
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every

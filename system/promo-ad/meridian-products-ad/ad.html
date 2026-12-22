@@ -132,6 +132,15 @@
 .dtl .pl{left:0;top:0;font:700 34px/1 H;color:#1a1408;background:linear-gradient(100deg,#c79f55,#f3dfae 45%,#cfa85c);border-radius:60px;padding:21px 40px 22px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.55);transform-origin:50% 50%}
 .dtl .mk{box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1.5px rgba(226,194,124,.55)}.dtl .hd{-webkit-box-reflect:below 5px linear-gradient(transparent 66%,rgba(0,0,0,.3))}
 .dtl .li5{left:0;top:1420px;width:1080px;text-align:center;font:500 40px/1.6 H;color:#f4ead6}
+/* v=first &look=trades: the six home trades as buttons a finger taps (tradeframes.sh). White, ink, one colour per trade. */
+.trd{background:#f6f8fa;color:#10243e}.trd .tt{left:0;width:1080px;text-align:center;top:208px}.trd .tt h2{font:800 124px/1 B,Arial,sans-serif;margin:0;letter-spacing:-.012em;white-space:nowrap}.trd .tt h2 span{display:inline-block}.trd .tt p{font:600 43px/1.2 H;margin:16px 0 0;color:#3d4f66;white-space:nowrap}
+.trd .dk{left:0;top:0;width:158px;height:158px;border-radius:30px;background:#fff;box-shadow:0 3px 0 #dce3ea,0 12px 26px rgba(16,36,62,.1);text-align:center;color:#10243e;overflow:hidden}.trd .dk svg,.trd .tl svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.trd .dk svg{width:72px;height:72px;display:block;margin:23px auto 9px;position:relative}.trd .dk b{font:700 27px/1 H;display:block;position:relative;white-space:nowrap}.trd .dk i{position:absolute;left:79px;top:79px;width:260px;height:260px;margin:-130px;border-radius:50%}
+.trd .scn{left:0;top:0;overflow:hidden;background:#dfe5ea}.trd .scn img{width:100%;height:100%;object-fit:cover;display:block}
+.trd .tl{left:0;top:0;height:78px;border-radius:0 26px 0 0;background:#fff;display:flex;align-items:center;gap:12px;padding:0 26px 0 20px;font:700 36px/1 H;white-space:nowrap}.trd .tl svg{width:44px;height:44px}
+.trd .bkd{left:0;top:0;height:66px;border-radius:40px;color:#fff;display:flex;align-items:center;gap:10px;padding:0 26px;font:700 32px/1 H;white-space:nowrap;box-shadow:0 8px 22px rgba(16,36,62,.3)}
+.trd #pr{z-index:8}.trd .ms{z-index:9;left:0;top:0;display:flex;align-items:flex-end;gap:14px;transform-origin:0 100%}.trd .ms i{flex:none;width:74px;height:74px;border-radius:50%;color:#fff;font:700 28px/74px H;text-align:center;font-style:normal;box-shadow:0 8px 20px rgba(16,36,62,.25)}.trd .ms div{background:#fff;border-radius:32px 32px 32px 8px;padding:22px 30px 24px;font:600 37px/1.24 H;color:#10243e;box-shadow:0 18px 44px rgba(16,36,62,.3)}
+.trd .pl{z-index:10;left:0;top:0;font:700 36px/1 H;border-radius:22px;padding:24px 38px 25px;white-space:nowrap;box-shadow:0 14px 34px rgba(16,36,62,.32)}
+.trd .fg{left:0;top:0;width:150px;height:150px}.trd .fg svg{position:absolute;left:0;top:0;width:150px;height:150px;filter:drop-shadow(0 10px 14px rgba(16,36,62,.38))}.trd .rp{left:0;top:0;width:200px;height:200px;margin:-100px;border-radius:50%;border:7px solid #fff;box-shadow:0 0 0 3px rgba(16,36,62,.35)}
 </style></head><body><div id="s"></div>
 <script src="kit.js"></script>
 <script src="bg.js"></script>
@@ -419,6 +428,65 @@ function buildDetail(){
   $('sh2').style.opacity=id==='all'?ez(sg(t,TL.all-LEAD,.7)):id==='hook'?.45:.45*(1-raw)*(pv==='hook'?1:0);const k5=ez(sg(t,TL.all+1.15,.6));l5.style.opacity=k5;l5.style.transform=`translateY(${20*(1-k5)}px)`;
   w.style.transform=`scale(${1+.08*zo})`;fade.style.opacity=zo;return Promise.all([setF(fB,fr(id,t)),raw<1&&pv?setF(fA,fr(pv,t)):0])};
 }
+/* 3d. SIX HOME TRADES (Otis, 22 Dec, ad 12: "the background fit the ad for this particular niche ... let the client know that we can produce content
+   that they can use to draw their customers in ... professional and interactive"). Six trade buttons; a finger taps one and the footage, the product and the
+   customer's message all become that trade's. Beats as buildFirst. */
+const TR6={
+ web:{n:'Plumbing',a:'#0b63ce',w:'plumbers',s:'A website made for plumbers.',m:['TB','No hot water. Can<br>you come today?'],T:{tag:'Hot water back today',svc:['Water heaters','Leaks','Drains'],cta:'Book a visit'},ic:'<path d="M12 3c4 4.8 6 7.9 6 11a6 6 0 0 1-12 0c0-3.100 2-6.200 6-11z"/><path d="M9.200 14.500a2.900 2.900 0 0 0 2.600 2.800"/>'},
+ ad:{n:'Heat and air',a:'#c9441a',w:'heating and cooling',s:'A video ad made for heating and cooling.',m:['KM','Saw your ad.<br>Our AC quit!'],T:{ad:['AC out?','We&rsquo;re on','the way'],cta:'Book a repair',tag:'Heating and cooling'},ic:'<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.600 4.800L12 7l2.400-2.200M9.600 19.200L12 17l2.400 2.200"/>'},
+ card:{n:'Electrical',a:'#a86b00',w:'electricians',s:'A live card made for electricians.',m:['RL','Got your card. Can<br>you add an outlet?'],T:{tag:'Licensed electrical work'},ic:'<path d="M13 2.500L5 13.500h6L10 21.500l9-12h-6.200z"/>'},
+ crm:{n:'Roofing',a:'#a8322a',w:'roofers',s:'Follow-ups for roofers. You approve.',m:['DW','Hail hit our roof.<br>Can you look?'],T:{leads:[['Dan W.','Hail damage',96],['Maria G.','New roof',88],['Priya S.','Small leak',71]],draft:'Hi Dan, sorry about the hail. We can be on your roof Tuesday at 9 and send you photos. Shall I book that?'},ic:'<path d="M2.500 12L12 4.500 21.500 12M5.500 10v9.500h13V10M8 13.500h8M8 16.500h8"/>'},
+ hire:{n:'Cleaning',a:'#0a7f76',w:'cleaning crews',s:'A hiring board for cleaning crews.',m:['JT','I clean homes.<br>Are you hiring?'],T:{job:'House cleaner'},ic:'<path d="M9 9h6v12H9zM10.500 9V5.500h4.500M15 5.500h2.500M10.500 5.500L8 7M19.800 4.200v.1M20.800 6.600v.1M19.800 9v.1"/>'},
+ all:{n:'Pest control',a:'#3d7a25',w:'pest control',ic:'<ellipse cx="12" cy="14" rx="4" ry="5.500"/><path d="M9.600 9.600a2.500 2.500 0 0 1 4.800 0M10 6.800L8.500 4.500M14 6.800l1.500-2.300M8 13H4M16 13h4M8.400 16.500L5 18.500M15.600 16.500l3.400 2M8.600 10.700L5.500 8.500M15.400 10.700l3.100-2.200"/>'}};
+function buildTrades(){
+ TL=timeline('s',3.05,3.1);S.className='trd';const ORD=['hook',...PID,'all'],K6=[...PID,'all'],LEAD=.34,DUR=.6,WIN=[0,690,1080,1240,44];
+ const WD={hook:['Know the','price first.'],web:['Website'],ad:['Video ad'],card:['Live card'],crm:['Agent CRM'],hire:['Hiring portal'],all:['One call.','One quote.']},ST={web:'Get a quote',ad:'Get a quote',card:'Get a quote',crm:'Live demo',hire:'Live demo'};
+ const svg=q=>`<svg viewBox="0 0 24 24">${TR6[q].ic}</svg>`,tile=j=>[24+(j%2)*528,590+Math.floor(j/2)*400,504,378,34];
+ S.innerHTML=`<div id="w" class="a" style="inset:0">${K6.map(q=>`<div class="a scn" id="s_${q}"><img id="i_${q}"></div>`).join('')}${K6.map(q=>`<div class="a tl" id="t_${q}" style="color:${TR6[q].a}">${svg(q)}<span style="color:#10243e">${TR6[q].n}</span></div>`).join('')}${K6.map(q=>`<div class="a bkd" id="k_${q}" style="background:${TR6[q].a}">${TICK}Booked</div>`).join('')}
+ ${ORD.map(q=>`<div class="a tt" data-id="${q}">${WD[q].map(l=>`<h2>${l.split(' ').map(x=>`<span>${x}</span>`).join(' ')}</h2>`).join('')}<p>${TR6[q]&&TR6[q].s||(q==='hook'?'Ads and websites made for your trade.':'Content that brings your customers in.')}</p></div>`).join('')}
+ ${K6.map(q=>`<div class="a dk" id="d_${q}"><i style="background:${TR6[q].a}"></i>${svg(q)}<b>${TR6[q].n}</b></div>`).join('')}<div id="pr" class="a" style="inset:0"></div>
+ ${PID.map(q=>`<div class="a ms" id="m_${q}"><i style="background:${TR6[q].a}">${TR6[q].m[0]}</i><div>${TR6[q].m[1]}</div></div><div class="a pl" id="p_${q}" style="background:${TR6[q].a};color:#fff">${ST[q]}</div>`).join('')}<div class="a pl" id="p_hook" style="background:#10243e;color:#fff">Written quote</div>
+ <div class="a rp" id="rp"></div><div class="a fg" id="fg"><svg viewBox="0 0 24 24"><path d="M8.600 13.200V4.300a1.700 1.700 0 0 1 3.400 0v5.600l6 1.300c1.300.3 2.100 1.500 1.900 2.800l-.8 4.700c-.3 1.700-1.700 2.900-3.400 2.900h-4.200c-1.100 0-2.100-.5-2.700-1.400l-4.300-5.900c-.9-1.200.6-2.700 1.800-1.900z" fill="#fff" stroke="#10243e" stroke-width="1.100" stroke-linejoin="round"/></svg></div></div><div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
+ const tt={};S.querySelectorAll('.tt').forEach(e=>{const q=e.querySelector('p');q.style.display='inline-block';const w=q.getBoundingClientRect().width;if(w>980)q.style.fontSize=43*980/w+'px';q.style.display='block';tt[e.dataset.id]={e,sp:[...e.querySelectorAll('h2 span')],p:q}});
+ const pr=$('pr'),w=$('w'),fg=$('fg'),rp=$('rp'),fade=$('fade'),TT=q=>({...TRADE.home,photo:`sky/p-${q}.jpg`,pos:'50% 22%',...TR6[q].T,c:{...TRADE.home.c,acc:TR6[q].a,ink:'#10243e'}});
+ const P={};PID.forEach(q=>P[q]=hold(M[q==='web'?'site':q](TT(q)),pr));PID.forEach(q=>{new Image().src=`sky/p-${q}.jpg`});
+ const BASE={web:[540,1555,.96],crm:[540,1560,.96],hire:[540,1634,.9],ad:[812,1420,1.06],card:[268,1420,1.06]},MS={web:[60,1075],ad:[52,1560],card:[508,1560],crm:[52,1085],hire:[52,1218]},PY={hook:1836,web:1838,crm:1842,hire:1872,ad:1818,card:1818},STAMP=1.3;
+ let shown={};const setF=async(im,u)=>{if(shown[im.id]===u)return;shown[im.id]=u;im.src=u;await im.decode()};
+ const T0=q=>q==='web'?0:TL[q]-LEAD,CNT={web:220,ad:160,card:160,crm:157,hire:160,all:150};const pp=(n,c)=>{n=n%(2*c-2);return n<c?n:2*c-2-n};
+ const fr=(q,t,small)=>`sky/${small?'t/':''}${q}/${String(1+(small?pp(Math.floor(t*30),CNT[q]):Math.min(CNT[q]-1,Math.max(0,Math.floor((t-T0(q))*30+1e-4))))).padStart(4,'0')}.jpg`;
+ const put=(q,[x,y,W,h,r],o=1,z=1)=>{const e=$('s_'+q);e.style.visibility=o>.001?'visible':'hidden';e.style.transform=`translate(${x}px,${y}px)`;e.style.width=W+'px';e.style.height=h+'px';e.style.borderRadius=r+'px';e.style.opacity=o;e.style.zIndex=z;$('i_'+q).style.objectPosition=q==='all'?'50% 6%':'50% 22%'};
+ const lerp=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)),dockX=j=>27+j*173.6,DY=496;
+ const mid=e=>{const r=e.getBoundingClientRect(),s=S.getBoundingClientRect();return[r.left-s.left+r.width/2,r.top-s.top+r.height/2]};
+ const CL=TL.all+1.25;   // the close: the last trade shrinks back into the wall of six
+ // Where the finger is: a list of taps [time, x, y or element]. It glides from one to the next and hides in long gaps.
+ const TAPS=[[TL.web-LEAD-.04,()=>[276,760]],[TL.web+1.75,()=>mid(P.web.el.querySelector('.stick span'))],...PID.slice(1).map((q,i)=>[TL[q]-LEAD-.04,()=>[dockX(i+1)+79,DY+84]]),[TL.card+1.75,()=>mid(P.card.el.querySelector('.bts span'))],[TL.hire-1.05+.08,()=>mid(P.crm.el.querySelector('.ok'))],[TL.all-LEAD-.04,()=>[dockX(5)+79,DY+84]]].sort((a,b)=>a[0]-b[0]);window.TAPS=TAPS.map(x=>x[0]);
+ const DRAG=[TL.hire+.95,TL.hire+Math.max(2,TL.all-TL.hire-2.1)];
+ renderFn=t=>{const zo=io(sg(t,TL.cut-.1,.55)),i=ORD.reduce((a,q,j)=>t>=(TL[q]||0)-LEAD?j:a,0),id=ORD[i],pv=ORD[i-1],k=i?io(sg(t,TL[id]-LEAD,DUR)):1,jobs=[];
+  const wall=id==='hook'||(id==='web'&&k<1)||t>=CL,ck=io(sg(t,CL,.6));
+  K6.forEach((q,j)=>{const lab=$('t_'+q),okb=$('k_'+q),im=$('i_'+q);let lo=0,R=tile(j);okb.style.visibility='hidden';
+   if(id==='hook'){const a=ez(sg(t,.12+j*.07,.5));put(q,[R[0],R[1]+60*(1-a),R[2],R[3],R[4]],a);lo=a;jobs.push(setF(im,fr(q,q==='web'?t:t+j*.7,q!=='web')))}
+   else if(id==='web'&&k<1&&t<CL){if(q==='web'){put(q,lerp(R,WIN,k),1,3);lo=1-sg(k,0,.3);jobs.push(setF(im,fr(q,t)))}else{put(q,[R[0],R[1]+70*k,R[2],R[3],R[4]],1-sg(k,0,.7));lo=1-sg(k,0,.4);jobs.push(setF(im,fr(q,t+j*.7,1)))}}
+   else if(t>=CL){if(q==='all'){put(q,lerp(WIN,R,ck),1,3);lo=sg(ck,.75,.25);jobs.push(setF(im,fr(q,t)))}else{const a=ez(sg(t,CL+.22+j*.05,.5));put(q,[R[0],R[1]+70*(1-a),R[2],R[3],R[4]],a);lo=a;jobs.push(setF(im,fr(q,t+j*.7,1)))}
+     const b=CL+.85+j*.16,o=back(sg(t,b,.34));okb.style.visibility=t>=b?'visible':'hidden';okb.style.transform=`translate(${R[0]+R[2]-okb.offsetWidth-18}px,${R[1]+18}px) scale(${o})`}
+   else if(q===id||(k<1&&q===pv)){const inn=q===id;if(k>=1)put(q,WIN,1,2);else{const g=Math.sin(Math.PI*k)*.05,x=inn?1110*(1-k):-1110*k;put(q,[x+1080*g,WIN[1]+1240*g*.6,1080*(1-2*g),1240,WIN[4]+18*Math.sin(Math.PI*k)],1,2)}jobs.push(setF(im,fr(q,t)))}
+   else put(q,WIN,0);
+   lab.style.visibility=lo>.01?'visible':'hidden';lab.style.opacity=lo;lab.style.zIndex=4;lab.style.transform=`translate(${R[0]}px,${R[1]+R[3]-78+(id==='hook'?60*(1-lo):0)}px)`;lab.style.borderBottomLeftRadius='34px';okb.style.zIndex=5});
+  // the six buttons
+  const dkO=ez(sg(t,TL.web-.16,.4))*(1-io(sg(t,CL-.02,.24)));K6.forEach((q,j)=>{const e=$('d_'+q),on=q===id?sg(t,TL[id]-LEAD-.02,.3):(q===pv?1-sg(t,TL[id]-LEAD-.02,.22):0),pr2=q===id?Math.sin(Math.PI*sg(t,TL[id]-LEAD-.08,.26)):0,a=ez(sg(t,TL.web-.2+j*.045,.4));e.style.visibility=dkO>.01?'visible':'hidden';e.style.opacity=dkO;e.style.transform=`translate(${dockX(j)}px,${DY+34*(1-a)}px) scale(${1-.09*pr2+.03*on})`;const f=e.querySelector('i');f.style.transform=`scale(${ez(on)})`;e.style.color=on>.45?'#fff':'#10243e';e.style.zIndex=6});
+  ORD.forEach((q,qi)=>{const o=tt[q],a=q==='hook'?0:TL[q]-.05,nx=ORD[qi+1],en=nx?TL[nx]-LEAD:99,on=t>=a&&t<en+.24;o.e.style.visibility=on?'visible':'hidden';if(!on)return;const out=io(sg(t,en,.22));o.e.style.opacity=1-out;o.e.style.transform=`translateX(${-40*out}px)`;o.e.style.top=(q==='hook'||q==='all'?178:236)+'px';
+   o.sp.forEach((s,j)=>{const at=q==='hook'?.05+j*.24:q==='all'?a+.07+j*.2:a+.04+j*.09,kk=ez(sg(t,at,.42));s.style.opacity=kk;s.style.transform=`translateY(${46*(1-kk)}px)`});const k2=ez(sg(t,a+(q==='hook'?1.2:q==='all'?1.5:.26),.42));o.p.style.opacity=k2;o.p.style.transform=`translateY(${18*(1-k2)}px)`});
+  PID.forEach(q=>{const a=TL[q],nx=TL[nextOf(q)],en=nx-LEAD,p=t-a,m=P[q],[bx,by,bs]=BASE[q],ms=$('m_'+q);if(p<-.02||t>=en+DUR){m.at(0,0,1,0,0);ms.style.visibility='hidden';return}
+   const kk=back(sg(p,.06,.5)),o=io(sg(t,en,DUR)),dx=-1110*o;m.upd(p,nx-a);m.at(bx+dx,by+190*(1-Math.min(1.04,kk)),bs*(.9+.1*kk),0,sg(p,.06,.16));
+   const nk=back(sg(p,.62,.4)),bp=ez(sg(p,.62,.2));ms.style.visibility=p>.62?'visible':'hidden';ms.style.opacity=bp;ms.style.transform=`translate(${MS[q][0]+dx}px,${MS[q][1]+Math.sin(p*1.8)*4}px) scale(${.5+.5*nk})`});
+  ['hook',...PID].forEach(q=>{const e=$('p_'+q),a=q==='hook'?1.5:TL[q]+STAMP,nx=q==='hook'?TL.web:TL[nextOf(q)],o=q==='hook'?io(sg(t,nx-LEAD,.2)):0,kk=back(sg(t,a,.36)),on=t>=a&&t<nx-LEAD+DUR,dx=q==='hook'?0:-1110*io(sg(t,nx-LEAD,DUR)),cx=q==='hook'?540:BASE[q][0];e.style.visibility=on?'visible':'hidden';e.style.opacity=sg(t,a,.1)*(1-o);e.style.transform=`translate(${cx-e.offsetWidth/2+dx}px,${PY[q]-e.offsetHeight/2}px) scale(${1.5-.5*kk})`});
+  // the finger
+  let n=TAPS.findIndex(x=>x[0]>t);if(n<0)n=TAPS.length;const nx=TAPS[n],pvT=TAPS[n-1];let pos=null,o=0,press=0;
+  if(nx){const to=nx[1](),gap=nx[0]-(pvT?pvT[0]:-9),d=Math.min(.75,gap-.12),k1=io(sg(t,nx[0]-d,d-.06)),from=gap<1.3&&pvT?(pvT.last||[to[0]+160,to[1]+300]):[to[0]+190,to[1]+330];if(t>=nx[0]-d){pos=lerp(from,to,k1);o=gap<1.3?1:sg(t,nx[0]-d,.2)}press=1-cl((nx[0]-t)/.09);if(t<nx[0]-.09)press=0;if(pos&&k1>.98)nx.last=to}
+  if(pvT){const s=t-pvT[0],L=pvT.last||pvT[1]();if(!pvT.last)pvT.last=L;if(!pos&&s<.55){pos=L;o=1-sg(s,.3,.25)}if(s<.14)press=Math.max(press,1-s/.14);const r=sg(s,0,.5);rp.style.visibility=s<.5?'visible':'hidden';rp.style.opacity=1-r;rp.style.transform=`translate(${L[0]}px,${L[1]}px) scale(${.25+.85*ez(r)})`}else rp.style.visibility='hidden';
+  for(const g of DRAG)if(t>g-.4&&t<g+.95){const q=P.hire.el.querySelector('.mv'),r=mid(q);pos=[r[0]+60,r[1]+8];o=sg(t,g-.4,.2)*(1-sg(t,g+.7,.25));press=t>g-.05&&t<g+.6?1:0}
+  fg.style.visibility=pos&&o>.01?'visible':'hidden';if(pos){fg.style.opacity=o;fg.style.zIndex=20;fg.style.transform=`translate(${pos[0]-64}px,${pos[1]-18}px) scale(${1-.13*press})`;fg.style.transformOrigin='64px 18px'}rp.style.zIndex=19;
+  w.style.transform=`scale(${1+.06*zo})`;fade.style.opacity=zo;return Promise.all(jobs)};
+}
 /* 3b. CAR WASH (Otis, 22 Dec, ad 14: "a car wash background ... fun, laughter, joy, excitement. Beautiful women washing luxury cars").
    Same words, voice and beats as buildFirst. A curtain of foam in the next colour falls, then lifts on the next scene. */
 function buildWash(){
@@ -468,7 +536,7 @@ function buildWash(){
   w.style.transform=`scale(${1+.18*zo})`;fade.style.opacity=zo;return film(t)};
 }
 const pics=Object.values(TRADE).filter(T=>!T.photo.startsWith('sky/')||['wash','detail'].includes(Q.get('look'))).map(T=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=T.photo}));
-Promise.all([document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),document.fonts.load('20px G'),document.fonts.load('20px Z'),...(Q.get('bg')==='niche'?Object.values(NICHE).filter(n=>n.T).map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=n.T.photo})):[]),...pics]).then(()=>{
- ({lineup:Q.get('bg')==='niche'?buildNiche:buildLineup,day:buildDay,first:({wash:buildWash,detail:buildDetail})[Q.get('look')]||buildFirst})[V]();
+Promise.all([document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),document.fonts.load('20px G'),document.fonts.load('20px Z'),document.fonts.load('800 20px B'),...(Q.get('bg')==='niche'?Object.values(NICHE).filter(n=>n.T).map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=n.T.photo})):[]),...pics]).then(()=>{
+ ({lineup:Q.get('bg')==='niche'?buildNiche:buildLineup,day:buildDay,first:({wash:buildWash,detail:buildDetail,trades:buildTrades})[Q.get('look')]||buildFirst})[V]();
  window.TL=TL;window.CUES=CUES.sort((a,b)=>a[0]-b[0]);window.DUR=TL.cut+.45;window.render=t=>renderFn(t);Promise.resolve(window.render(0)).then(()=>{window.READY=1})});
 </script></body></html>
