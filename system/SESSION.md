@@ -4487,5 +4487,6 @@ Otis: "Save everything. We'll continue tomorrow."
 
 ### 22 Dec 2026: the day ad's last words
 - Otis: her last few words in "A day in your business" do not sound natural; she should say something different that flows. Cause measured (a clipped line 90 Hz higher than the rest, joined to a second recording). Two new endings, each one continuous take, on top of https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ with a "Play just the ending" button. Files `/dayv/c-day-1.mp4` and `c-day-2.mp4` in the scratchpad; voices in `vo/`.
-- Waiting: ending 1 or 2. Until then the January list still holds the old day ad; swap it after his pick.
+- Then he named the line: drop "All day. One studio." and close the gap. One final version built (ending 1, matching words on screen, 1.9 s silence gone), the only day ad left on the page: `dayv/c-day-3.mp4` in the scratchpad. Waiting: his yes to it.
+- Until then the January list still holds the old day ad; swap it after his pick.
 - Hourly check 9:15 a.m.: no taps, no replies.

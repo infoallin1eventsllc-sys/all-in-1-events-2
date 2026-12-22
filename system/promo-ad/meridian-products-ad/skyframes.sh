@@ -13,5 +13,5 @@ cut card afternoon-841665478 0.0 1.4  170 "" "" &
 wait
 cut crm  sunset-571777436    0.0 1.7  200 "" "" &
 cut hire night-539347938     0.0 1.9  140 "" "eq=brightness=0.02:contrast=1.08" &
-cut all  pink-709773040      2.0 3.0  130 "" "" &
+cut all  pink-709773040      2.0 3.0  164 "" "" &
 wait

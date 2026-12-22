@@ -39,8 +39,8 @@
 .v2 #pl{left:72px;top:712px;width:900px;font:700 58px/1.12 H;letter-spacing:-.015em}
 .v2 #pl b,.v2 #hk b{font-weight:inherit;background:linear-gradient(transparent 68%,rgba(255,190,59,.95) 68% 92%,transparent 92%)}
 .v2 #fin{left:70px;top:470px;width:940px}
-.v2 #fin b{display:block;font:400 232px/.92 A,Georgia,serif;letter-spacing:-.02em}
-.v2 #fin i{display:block;font:700 66px/1 H;font-style:normal;margin-top:22px}
+.v2 #fin b{display:block;white-space:nowrap;margin-top:14px;font:400 184px/1 A,Georgia,serif;letter-spacing:-.02em}
+.v2 #fin i{display:block;font:700 62px/1 H;font-style:normal;white-space:nowrap}
 .v2 #sun{width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;left:0;top:0}
 .v2 #moon{left:812px;top:232px;width:76px;height:76px;border-radius:50%;background:#f6f2e2;box-shadow:inset -16px -6px 0 #cfcab4,0 0 50px 8px rgba(240,236,214,.35)}
 .v2 .dot{width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#ffbe3b;box-shadow:0 0 0 4px rgba(255,255,255,.55)}
@@ -175,7 +175,7 @@ function buildLineup(){
 
 /* =========================== 2. A DAY IN YOUR BUSINESS =========================== */
 function buildDay(){
- const T=TRADE[Q.get('trade')]||TRADE.cafe,FILM=Q.get('sky')==='film';TL=timeline('d',3.3,3.2);S.className=FILM?'v2 film':'v2';
+ const T=TRADE[Q.get('trade')]||TRADE.cafe,FILM=Q.get('sky')==='film';TL=timeline('d',3.3,4.3);S.className=FILM?'v2 film':'v2';
  const HK=HOOK==='b'?'Your customers look for you <b>all day.</b>':'What if your business kept working <b>while you&rsquo;re busy?</b>';
  const TM={web:['8:00','AM'],ad:['12:00','PM'],card:['3:00','PM'],crm:['6:00','PM'],hire:['9:00','PM']};
  const MO={web:'A customer searches.',ad:'They scroll.',card:'You meet a customer.',crm:'Leads come in.',hire:'Applications arrive.'};
@@ -196,7 +196,7 @@ function buildDay(){
  <svg class="a" width="1080" height="1920" style="left:0;top:0"><path id="h2" d="M0 1712 C260 1632 520 1700 760 1670 S1000 1650 1080 1690 L1080 1920 L0 1920Z"/></svg>
  <div id="hk" class="a"><h1>${HK.replace(/(<b>.*<\/b>)|(\S+)/g,(m,b,w)=>b?b.replace(/<b>(.*)<\/b>/,(x,inner)=>inner.split(' ').map(q=>`<span><b>${q}</b></span>`).join('')):`<span>${w}</span>`)}</h1></div>
  <div id="tm" class="a"><b></b><i></i></div><div id="mo" class="a"></div><div id="pl" class="a"></div>
- <div id="fin" class="a"><b>All day.</b><i>One studio.</i></div>
+ <div id="fin" class="a"><i>Your business keeps working,</i><b>all day long.</b></div>
  <div id="pr" class="a" style="inset:0"></div><div id="fade" class="a" style="inset:0;background:#fff;opacity:0"></div>`;
  let fA,fB,shown={};
  if(FILM){S.querySelectorAll('.shop').forEach(e=>e.style.display='none');['h1','h2','cl','stars','moon'].forEach(i=>$(i).style.display='none');$('sky').style.display='none';
@@ -219,7 +219,7 @@ function buildDay(){
   let i=0;order.forEach((id,j)=>{if(t>=TL[id]-.4)i=j});const A=K[order[Math.max(0,i-1)]],B=K[order[i]],k=i?io(sg(t,TL[order[i]]-.4,.9)):1,c=n=>lerpC(A[n],B[n],k),n=q=>mix(A[q],B[q],k);
   const zo=io(sg(t,TL.cut-.1,.55));
   // each clip starts 0.4 s before its scene and cross-fades over 0.9 s (k); the picture drifts in a little so it is never still
-  if(FILM){const at=id=>Math.floor((t-Math.max(0,TL[id]-.4))*30)+1,cap={hook:118,web:150,ad:135,card:170,crm:200,hire:140,all:130},id=order[i],pv=order[Math.max(0,i-1)];
+  if(FILM){const at=id=>Math.floor((t-Math.max(0,TL[id]-.4))*30)+1,cap={hook:118,web:150,ad:135,card:170,crm:200,hire:140,all:164},id=order[i],pv=order[Math.max(0,i-1)];
    await setF(fB,id,Math.min(cap[id],at(id)));fB.style.opacity=i?k:1;if(i&&k<1){await setF(fA,pv,Math.min(cap[pv],at(pv)));fA.style.opacity=1}else fA.style.opacity=0;
    fB.style.transform=`scale(${1.02+.012*(t-Math.max(0,TL[id]-.4))})`;fA.style.transform=`scale(${1.02+.012*(t-Math.max(0,TL[pv]-.4))})`}
   sky.style.background=`linear-gradient(180deg,${c(0)} 0%,${c(1)} 52%,${c(2)} 100%)`;S.style.color=FILM?'#fff':c(3);h1.setAttribute('fill',c(4));h2.setAttribute('fill',c(5));

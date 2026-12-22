@@ -109,6 +109,11 @@ Measured: "All day. One studio." sat at a median pitch of 290 Hz against about 2
   frame is held 0.6 s longer (repeat f0173.jpg to f0195).
 - 2 `vo/d_close_2.mp3`: "And that's your whole day, taken care of, by one studio. Call now, and get a quote at Meridian
   Interface." `CLOSE=d_close_2.mp3 CLOSE_AT=24.95 END=5.8`.
+**Final build (22 Dec, second note).** Otis: "she says, all day, one studio. That's the part that I'm talking about. Can she
+say something else different? And ... we need to close the gap." The old mix had 1.9 s of silence between the two pieces.
+The screen now says what she says ("Your business keeps working, / all day long."), the last scene is 4.3 s (was 3.2), the
+pink sky clip is cut to 164 frames, body cut 28.9. Build: `CLOSE=d_close.mp3 CLOSE_AT=24.5 END=5.5 mix.py`,
+`CUT=28.9 END=5.5 build.sh`. No silence over 0.3 s from her last line's first word to its last. 34.9 s with the cover.
 Cover `--at 5.7 --headline "Your business,|all day" --bake --maxrate 3400k`, song delicate-3s. After his pick: Drive, `ads.json`
 (`day`), daily page `ads/day.mp4`, review page.
 
