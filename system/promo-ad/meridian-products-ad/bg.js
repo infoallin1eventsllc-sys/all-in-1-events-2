@@ -1,10 +1,32 @@
-/* Backgrounds for the lineup ad: ad.html#v=lineup&bg=globe|ribbon|street|stage|show
+/* Backgrounds for the lineup ad: ad.html#v=lineup&bg=globe|ribbon|street|stage|show|rooms
    Otis, 21 Dec 2026, about the globe with the meridian line: "Let's go in a totally new direction and come up with a
    different background that fits the ad." Three new ones, all drawn in code (free), none with a globe or a meridian line.
    Each maker gets the canvas context g and o = {W,H, gx (product centre x), cy0 (product centre y at rest), PS (product
    scale), rnd} and returns draw(t, s), s = {cy (product centre y now), al (0.5 calm .. 1 opening), cur (-1 opening,
    0..4 product, 5 all five), since (seconds since this product or the all-five scene began), hook (1..0)}. */
 const BGS={
+/* Home showcase, for remodelers and builders (Otis, 22 Dec: "Remodelers and builders are all about showcasing their product.
+   Let's make it feel more like a showcase experience."). A remodel under way is wiped by a before and after slider into the
+   finished kitchen; after that every product opens a new finished room, like double doors. Licensed footage, roomframes.sh. */
+rooms(g,o){const {W,H}=o,L={},D=.8,S0=1.75,S1=3.05,cl=x=>Math.max(0,Math.min(1,x)),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+ const R=[['rough',0],['web',S0],...['ad','card','crm','hire','all'].map(i=>[i,TL[i]-.26])];
+ const im=async(id,t0,t)=>{const n=Math.max(1,Math.floor((t-t0)*30+1e-6)+1),u=`sky/${id}/${String(n).padStart(4,'0')}.jpg`;if(L[id]?.u===u)return L[id].i;const i=new Image;i.src=u;await i.decode();L[id]={u,i};return i};
+ const put=(i,p)=>{const s=1.015+.055*p;g.drawImage(i,W/2-W*s/2,H*.55-H*s*.55,W*s,H*s)};
+ const chip=(x,y,s,al,right)=>{g.save();g.globalAlpha=al;g.font='700 40px H';const w=g.measureText(s).width+56,X=right?x:x-w;g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.roundRect(X,y-37,w,74,37);g.fill();g.fillStyle='#1c1a17';g.textBaseline='middle';g.fillText(s,X+28,y+2);g.restore()};
+ return async(t,q)=>{let i=0;while(i<R.length-1&&t>=R[i+1][1])i++;const [id,t0]=R[i],nx=R[i+1]?.[1]??TL.cut+.5,A=await im(id,t0,t),age=t-t0;
+  put(A,cl(age/(nx-t0+.8)));
+  if(i===1&&age<S1-S0){const B=await im('rough',0,t),x=W*io(age/(S1-S0));g.save();g.beginPath();g.rect(x,0,W-x,H);g.clip();put(B,cl(t/3.4));g.restore()}
+  if(i>1&&age<D){const [pi,p0]=R[i-1],B=await im(pi,p0,t),k=io(age/D),dx=k*(W/2+40);g.fillStyle=`rgba(12,9,6,${.34*(1-k)})`;g.fillRect(0,0,W,H);
+   for(const sd of[-1,1]){g.save();g.translate(sd*dx,0);const e=g.createLinearGradient(W/2,0,W/2-sd*70,0);e.addColorStop(0,'rgba(10,7,4,.5)');e.addColorStop(1,'rgba(10,7,4,0)');g.fillStyle=e;g.fillRect(sd<0?W/2:W/2-70,0,70,H);
+    g.beginPath();g.rect(sd<0?-60:W/2,0,W/2+60,H);g.clip();put(B,1);g.fillStyle=`rgba(255,244,226,${.95*cl(age/.12)})`;g.fillRect(sd<0?W/2-7:W/2,0,7,H);g.restore()}}
+  // shade: behind the opening words, then a light one that lets the product stand off the room
+  let s=g.createLinearGradient(0,0,0,960);s.addColorStop(0,`rgba(14,11,8,${.72*q.hook+.05})`);s.addColorStop(.62,`rgba(14,11,8,${.55*q.hook+.04})`);s.addColorStop(1,'rgba(14,11,8,0)');g.fillStyle=s;g.fillRect(0,0,W,960);
+  s=g.createRadialGradient(W/2,1220,240,W/2,1220,900);s.addColorStop(0,`rgba(20,15,10,${.14*(1-q.hook)})`);s.addColorStop(1,'rgba(20,15,10,.03)');g.fillStyle=s;g.fillRect(0,0,W,H);
+  // the before and after slider
+  const c=t<S0?0:io((t-S0)/(S1-S0)),x=W*c,y=1250,out=1-cl((t-S1+.12)/.2);
+  if(t<S1+.1){const a=cl((t-1.0)/.3)*out;if(t>=S0){g.save();g.globalAlpha=out;g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=26;g.fillStyle='#fff';g.fillRect(x-4,0,8,H);g.beginPath();g.arc(x,y,46,0,7);g.fill();g.shadowBlur=0;g.strokeStyle='#ad5a12';g.lineWidth=7;g.lineCap=g.lineJoin='round';for(const d of[-1,1]){g.beginPath();g.moveTo(x+d*12,y-14);g.lineTo(x+d*26,y);g.lineTo(x+d*12,y+14);g.stroke()}g.restore()}
+   chip(Math.max(70,x+76),y,'Before',a*(1-cl((x-W+300)/90)),true);if(t>=S0)chip(x-76,y,'After',out*cl((x-210)/90),false)}
+ }},
 /* 1. Light ribbons: silk bands in the colours of the Meridian mark (blue to violet), flowing behind the product. */
 ribbon(g,o){const {W,H,gx,PS}=o,PI=Math.PI;
  const RB=[{off:-30,A:150,k:.0040,sp:.50,wd:330,ph:0,tilt:-.17,n:70,c:['37,99,235','59,130,246','139,92,246']},

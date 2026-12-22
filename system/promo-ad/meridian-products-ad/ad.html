@@ -6,7 +6,7 @@
 /* v=day &sky=film puts licensed time-lapse skies behind it (skyframes.sh; render.cjs with SKY=<frames folder>). */
 /* &trade=home|salon|auto|remodel|cafe|garden: whose business the mock-ups show (default: remodel, cafe, garden). */
 /* v=first &look=ink|paper|shops|wall puts licensed footage behind the poster. */
-/* &bg=globe|ribbon|street|stage|show picks the lineup's background (bg.js); globe is the first one, with the meridian line. */
+/* &bg=globe|ribbon|street|stage|show|rooms picks the lineup's background (bg.js); globe is the first one, with the meridian line. */
 .grp{left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
 /* ---------- v=lineup: a dark studio with turning meridian lines, the five products as a lit list ---------- */
 .v1{background:#05080f;color:#fff}
@@ -28,6 +28,10 @@
 .th:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.7))}
 .th span{position:absolute;left:18px;bottom:16px;z-index:2;color:#fff;font:700 23px/1 H}
 .lab{font:700 25px/1 H;color:rgba(255,255,255,.78);text-align:center;width:200px;margin-left:-100px}
+/* &bg=rooms: the home showcase, for remodelers and builders. Finished rooms (roomframes.sh, SKY=<frames>), a white panel and dark words, one oak accent */
+.rooms{background:#cfc9c0}.rooms #hk{top:286px}.rooms #hk h1{font-size:101px;white-space:nowrap}.rooms #hk p{margin-top:24px;font-size:58px;color:#fff;text-wrap:balance}.rooms #hk{text-shadow:0 2px 26px rgba(12,10,8,.55),0 1px 3px rgba(12,10,8,.4)}.rooms #hk b.k{color:#ffc27a}
+.rooms #lp{background:rgba(255,255,255,.95);color:#1c1a17;box-shadow:0 26px 60px rgba(30,22,12,.34)}.rooms #lp .cap{color:#6a635a}.rooms .li u{color:#fff}
+.rooms #lc{top:622px}.rooms #lc span{display:inline-block;background:rgba(255,255,255,.95);color:#1c1a17;border-radius:24px;padding:11px 30px 13px;font-size:44px;font-weight:600;box-shadow:0 16px 36px rgba(30,22,12,.26)}.rooms #lc b.k{color:#ad5a12}
 /* &bg=show: the light show. The panel is darker and the words carry a shade, so the moving lights never fight them */
 .show #lp{background:linear-gradient(180deg,rgba(14,16,40,.80),rgba(14,16,40,.70));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.26),0 30px 60px rgba(0,0,0,.45)}
 .show #hk,.show #lc{text-shadow:0 2px 24px rgba(4,5,16,.75),0 1px 3px rgba(4,5,16,.5)}.show #hk b.k{color:#ff8ccb}.show #hk p{color:#fff;text-wrap:balance}
@@ -111,7 +115,7 @@ const wordsOf=s=>s.split(' ').map(w=>w==='|'?'<br>':`<span>${w}</span>`).join(''
 
 /* =========================== 1. LINEUP =========================== */
 function buildLineup(){
- const T=TRADE[Q.get('trade')]||TRADE.remodel,SHOW=Q.get('bg')==='show',ACC0='#5b9bff';TL=timeline('l',3.1,3.3);S.className='v1'+(SHOW?' show':'');
+ const T=TRADE[Q.get('trade')]||TRADE.remodel,SHOW=Q.get('bg')==='show',ROOMS=Q.get('bg')==='rooms',ACC0=ROOMS?'#ad5a12':'#5b9bff',INKC=ROOMS?'#1c1a17':'#fff';TL=timeline('l',3.1,3.3);S.className='v1'+(SHOW?' show':ROOMS?' rooms':'');
  const HK=HOOK==='b'?['Five tools. | One studio.','All built around <b class="k">your business</b>.']:['Running a business?','Here&rsquo;s everything it needs to <b class="k">get found</b>.'];
  const CAP={web:'Your <b class="k">number</b> on every screen.',ad:'Sized for <b class="k">every feed</b>.',card:'Your <b class="k">ad plays</b> right on it.',crm:'Agents do the busywork. <b class="k">You approve.</b>',hire:'<b class="k">Every applicant</b>, every step.',all:'One studio. <b class="k">Everywhere</b> your customers are.'};
  // Each shape has its own layout: the opening words (h), the list panel with its caption (t) and the product mock-ups (p)
@@ -124,7 +128,7 @@ function buildLineup(){
  S.innerHTML=`<canvas id="gl" class="a" width="${W}" height="${H}"></canvas>
  <div class="a grp" style="${grp('h')}"><div id="hk" class="a"><h1>${wordsOf(HK[0])}</h1><p>${HK[1]}</p></div></div>
  <div class="a grp" style="${grp('t')}"><div id="lp" class="a"><div class="cn"><b>1</b><i>/5</i></div><div class="cap">Built by one studio</div><div class="ls">${NAMES.map(n=>`<div class="li"><u></u><span>${n}</span></div>`).join('')}</div></div>
- <div id="lc" class="a">${[...PID,'all'].map(id=>`<div data-id="${id}">${CAP[id]}</div>`).join('')}</div></div>
+ <div id="lc" class="a">${[...PID,'all'].map(id=>`<div data-id="${id}">${ROOMS?`<span>${CAP[id]}</span>`:CAP[id]}</div>`).join('')}</div></div>
  <div class="a grp" style="${grp('p')}"><div id="pr" class="a" style="inset:0"></div></div>${SHOW?`<canvas id="gf" class="a" width="${W}" height="${H}"></canvas>`:''}<div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
  const pr=$('pr'),g=$('gl').getContext('2d'),r=rnd(11);
  const dust=[...Array(80)].map(()=>({x:r()*W,y:r()*H,s:.7+r()*1.9,v:10+r()*26,a:.12+r()*.45}));
@@ -149,16 +153,16 @@ function buildLineup(){
  renderFn=t=>{
   const inAll=t>=TL.all,cur=inAll?5:PID.reduce((a,id,i)=>t>=TL[id]?i:a,-1),hook=1-io(sg(t,TL.web-.55,.4));
   const zo=io(sg(t,TL.cut-.1,.55));
-  if(draw)draw(t,{cy:PY+mix(1215,1340,hook)*PS,al:mix(.5,1,hook)+(inAll?.25:0),cur,hook,since:cur<0?9:t-(inAll?TL.all:TL[PID[cur]])});
-  else bg(t,mix(1215,1340,hook),mix(680,540,hook),mix(.5,1,hook)+(inAll?.25:0));
+  const wait=draw?draw(t,{cy:PY+mix(1215,1340,hook)*PS,al:mix(.5,1,hook)+(inAll?.25:0),cur,hook,since:cur<0?9:t-(inAll?TL.all:TL[PID[cur]])}):0;
+  if(!draw)bg(t,mix(1215,1340,hook),mix(680,540,hook),mix(.5,1,hook)+(inAll?.25:0));
   hk.style.opacity=hook;hk.style.transform=`translateY(${-90*(1-hook)}px)`;
   hw.forEach((w,i)=>{const k=ez(sg(t,.12+i*.13,.5));w.style.transform=`translateY(${46*(1-k)}px)`;w.style.opacity=k});
   const k2=ez(sg(t,1.25,.6));hp.style.transform=`translateY(${30*(1-k2)}px)`;hp.style.opacity=k2;
   const pi=back(sg(t,TL.web-.12,.55));lp.style.transform=`translateY(${-70*(1-pi)}px) scale(${.93+.07*pi})`;lp.style.opacity=sg(t,TL.web-.12,.22)*(1-zo);
   cn.textContent=Math.max(1,Math.min(5,cur+1));
   lis.forEach((li,i)=>{const ACC=SHOW?SHOWL[i]:ACC0,st=TL[PID[i]],lit=cur===i,done=cur>i,k=ez(sg(t,st,.3)),u=li.firstElementChild;
-   li.style.opacity=done?.72:lit?1:.34;li.style.transform=`translateX(${lit?8*k:0}px) scale(${lit?1+.05*k:1})`;li.style.color=lit?ACC:'#fff';
-   u.innerHTML=done?TICK:'';u.style.background=done?'rgba(255,255,255,.92)':lit?ACC:'transparent';u.style.boxShadow=lit?(SHOW?`0 0 0 6px ${ACC}38,0 0 26px 4px ${ACC}b3`:`0 0 0 6px rgba(91,155,255,.22),0 0 26px 4px rgba(91,155,255,.7)`):done?'none':'inset 0 0 0 2.5px rgba(255,255,255,.45)'});
+   li.style.opacity=done?(ROOMS?.8:.72):lit?1:ROOMS?.5:.34;li.style.transform=`translateX(${lit?8*k:0}px) scale(${lit?1+.05*k:1})`;li.style.color=lit?ACC:INKC;
+   u.innerHTML=done?TICK:'';u.style.background=done?(ROOMS?INKC:'rgba(255,255,255,.92)'):lit?ACC:'transparent';u.style.boxShadow=ROOMS?(lit?`0 0 0 6px ${ACC}2e`:done?'none':'inset 0 0 0 2.5px rgba(28,26,23,.45)'):lit?(SHOW?`0 0 0 6px ${ACC}38,0 0 26px 4px ${ACC}b3`:`0 0 0 6px rgba(91,155,255,.22),0 0 26px 4px rgba(91,155,255,.7)`):done?'none':'inset 0 0 0 2.5px rgba(255,255,255,.45)'});
   caps.forEach((c,ci)=>{if(SHOW&&!c.dataset.k){c.dataset.k=1;c.querySelectorAll('b.k').forEach(b=>b.style.color=ci<5?SHOWL[ci]:'#ffc766')}const id=c.dataset.id,st=TL[id],en=id==='all'?TL.cut+1:TL[nextOf(id)],a=ez(sg(t,st+.12,.35)),o=sg(t,en-.22,.2);c.style.opacity=a*(1-o)*(1-zo);c.style.transform=`translateY(${18*(1-a)-12*o}px)`});
   PID.forEach((id,j)=>{const m=P[id],st=TL[id],en=TL[nextOf(id)],D=en-st,p=t-st,[bx,by,bs]=BASE[id];
    if(t<st-.02){m.at(0,0,1,0,0);return}
@@ -168,7 +172,7 @@ function buildLineup(){
   th1.style.transform=`translate(${mix(405,70,f)-170*oa}px,${mix(1080,1010,f)}px) rotate(${-8*f}deg)`;th1.style.opacity=vis;
   th2.style.transform=`translate(${mix(405,742,f)-170*oa}px,${mix(1110,1120,f)}px) rotate(${8*f}deg)`;th2.style.opacity=vis;
   lab.style.transform=`translate(${540-170*oa}px,${1730}px)`;lab.style.opacity=0;
-  fade.style.opacity=zo*.9};
+  fade.style.opacity=zo*.9;return wait};
 }
 
 /* =========================== 2. A DAY IN YOUR BUSINESS =========================== */

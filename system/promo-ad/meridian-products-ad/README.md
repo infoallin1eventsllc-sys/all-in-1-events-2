@@ -185,6 +185,16 @@ Drawn in code, free. No strobe: slow colour changes, small brightness pulses. Fa
 Build: `BG=show PART=i/4 node render.cjs lineup 9x16 $FR/fr-show-9x16 all a`, ending `glass`, `CUT=26.1 END=5.8 MAXRATE=4200k`,
 cover `--at 25.2 --headline "Five tools.|One studio." --plate top --edge 745`, sound copied unchanged from the old ad 11.
 
+**22 Dec, ad 10 becomes a home showcase for remodelers and builders.** Otis: "I don't think that background fits that
+theme ... Remodelers and builders are all about showcasing their product. Let's make it feel more like a showcase
+experience." `BG=rooms` replaces the light ribbons: a remodel under way, wiped by a before and after slider into the
+finished kitchen; then each product opens a new room like double doors (bath, staircase, living room, a new house frame
+for hiring, terrace and pool for all five). White panel, dark words, one oak accent (`.rooms` in `ad.html`). Adobe Stock
+free collection, clips and ids in `roomframes.sh`; take the wide clips in 4K, the phone-shape crop uses a third of them.
+Build: `roomframes.sh CLIPS SKY`, `BG=rooms SKY=SKY PART=i/4 node render.cjs lineup 9x16 $FR/fr-rooms-9x16 all a`, ending
+`glass`, `CUT=26.1 END=5.8 MAXRATE=5200k`, cover as ad 11, sound copied unchanged from the old ad 10. Rule: when an ad is
+"best for" one trade, its background shows that trade's own world.
+
 ## The five products, in every version
 Websites, video ads, live digital business cards, the Agent CRM dashboard, the Hiring portal. What each does is taken
 from meridianinterface.com as it read on 21 Dec (number and booking on every screen; ads from your own photos in every

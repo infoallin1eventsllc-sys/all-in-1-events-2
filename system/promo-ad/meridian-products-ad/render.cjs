@@ -1,8 +1,8 @@
 // [INK=sunset|emerald|coral|rainbow|violet|aqua]  LOOK=ink in other colours (inkcolors.py makes the frames); with LOOK=paper: red|blue|yellow|carbon
 // [TRADE=home|salon|auto|remodel|cafe|garden]  whose business the mock-ups show
 // [LOOK=ink|paper|shops|wall SKY=<posterframes.sh output> for v=first]
-// [SKY=<skyframes.sh output> for v=day] [PART=0/4 renders one quarter, run four at once]
-// [BG=globe|ribbon|street|stage|show] node render.cjs <v: lineup|day|first> <fmt> <outdir> [t,t,t | all] [hook a|b]    frames at 30 fps as JPEG; writes cues.json and tl.json beside them
+// [SKY=<skyframes.sh output> for v=day, <roomframes.sh output> for BG=rooms] [PART=0/4 renders one quarter, run four at once]
+// [BG=globe|ribbon|street|stage|show|rooms] node render.cjs <v: lineup|day|first> <fmt> <outdir> [t,t,t | all] [hook a|b]    frames at 30 fps as JPEG; writes cues.json and tl.json beside them
 const http=require('http'),fs=require('fs'),path=require('path');let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}
 const [v,fmt,out,which,hook]=process.argv.slice(2);const ROOT=__dirname;const MIME={html:'text/html',js:'text/javascript',css:'text/css',woff2:'font/woff2',png:'image/png',jpg:'image/jpeg',webp:'image/webp'};
 const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]);const f=process.env.SKY&&u.startsWith('/sky/')?path.join(process.env.SKY,u.slice(5)):path.join(ROOT,u);fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':MIME[f.split('.').pop()]||'application/octet-stream'});r.end(b)})});
