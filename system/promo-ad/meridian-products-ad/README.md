@@ -364,6 +364,10 @@ rhythm of it all." Still in force: "Make sure all the human people ... are Afric
   Already made on the account, not downloaded or used: two 40 s zydeco takes (flow OkU9ofv66wWaWfZEWmXg) and the opening line by "Jamicia - Louisiana
   Southern Voice" (gKryUNZzRDpaLbPZPsQp, flow ZRC9CTCusHJpp7LMPKjb). Music terms 1.5: music in the account at the upgrade comes under the new plan. Voice
   lines made on the free plan do not, so voice is recorded again after the upgrade.
+- Song choices given to Otis on 22 Dec (he picks): five 40 s ElevenLabs takes in flow OkU9ofv66wWaWfZEWmXg, 1 mZ2sL7RVLB415gCFf5gs and 2 0MMvLo6ikLA7GancrMHP two-step
+  (may have singing), 3 KtRFKEj0Mb1R5KIJ7Uve house party, 4 iSoNHryMcVwnx5VSqsRz Sunday supper (108 BPM), 5 OhnDbW0LsONChmxqUxZw parade; or real bands on
+  PremiumBeat, Standard licence $59 for one web project: Eunice Two-Step (196 BPM), Crawdad Song (240), Liza Jane (183). Another tempo: set BPM in `bbq.js`, render again.
+  Free libraries (Openverse, archive.org, ccMixter) searched: no zydeco that is safe to use.
 - Lines to record (Jamicia, eleven_v4), named `z_<scene>.mp3`, each must fit its scene: hook "Come on in, y'all! Food's hot, and the music's jumpin'!" web "A website that
   makes folks hungry." ad "A video ad they can almost taste." card "A live card that gets passed around like a plate." crm "An agent drafts every reply.
   You just say yes." hire "And a hiring portal, to grow the family." all "One call. One quote." ending "Meridian Interface. Call now, get your quote, and save us a plate!"
