@@ -4471,3 +4471,16 @@ Otis: "let's close the gap on it, make a preview site... I would like to see a p
 - Ink: sunset, green and gold, blue and coral, full color added beside the blue one. Auto shop: orange retired (out of `ads.json` and both pages; the old file is still in his Drive folder), replaced by red, blue, yellow, and carbon with red, same voice and song. `ads.json` now has 17; all 17 Drive links answer 206 with the approved bytes; a test auto email passed the diagnostic (22 PASS, 0 FAIL, 0 HOLD), not sent.
 - Picker: new `had` list, so a business never gets the same ad again in another color.
 - He has not yet seen the four auto colors; the landscaping ad still has an orange paper version (`price-paper`). Waiting: any auto color he wants out, and his word on the example email with the QR code.
+
+### 21 Dec 2026 (end of day): START HERE next session
+Otis: "Save everything. We'll continue tomorrow."
+- Everything is saved: code and notes in git; 17 finished client ads in Drive "Meridian Ads for clients (2027)" and on the daily page; voice mixes, song cuts and the review page source in his private "Meridian Work Files" folder as "2027 client ads - voice, songs, page.tar.gz" (README inside; needed to rebuild or recolor an ad if the workspace is gone; backgrounds come back from Adobe Stock by the ids in `posterframes.sh`).
+- Ads page: https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ
+- Waiting on Otis, most important first:
+  1. The example ad email with his card and QR code (in his inbox): right for clients from 1 January?
+  2. The four auto shop colors: keep all, or drop any?
+  3. The landscaping ad on orange paper (`price-paper`): keep, or recolor?
+  4. Two quote-form functions (`intake`, `notify-owner`): yes or no to putting the quote wording live.
+  5. Posting Meridian's own ad: "Not yet" so far; needs his word and the account.
+- His own to-dos: the 6 Facebook and Instagram messages on the daily page; VG Electrical.
+- Runs by itself: hourly check of taps and replies on workdays; no samples and no follow-ups until Fri 1 Jan 2027, 4:37 a.m. Houston, when the first five ad emails are prepared for his tap.
