@@ -382,3 +382,11 @@ cover.cjs OUT/<file>.mp4 --at 3.45 --still STILL/t03.45.jpg --headline "Fill eve
 ```
 - 33.2 s, H.264 High 4.1, about -15.6 LUFS, page copy 7.9 MB (`-crf 23 -maxrate 1750k`; the Drive and Gmail connectors take about 7.5 MB, so the client copy must be
   smaller). After his yes: Drive, `ads.json` (add `price-bbq`, take out `price-auto-carbon`) and the daily page.
+
+### Ad 17, professional wording (23 Dec 2026, waiting for the new recording)
+Otis: "the voiceover needs to be more professional about what he's talking about when it comes to the products ... when he says the digital card, it needs to state
+what it actually does. Is play your commercial or ad on the card ... I like his voice, but what he's saying needs to be accurate to what the product does. No slang."
+- New lines: `vo/j_script.json` (same voice, Brian). The mp3 files `vo/j_*.mp3` are still the OLD words until they are recorded again (14 vidIQ credits; the free 20 open
+  at midnight UTC). After recording: set `BEATS` in `bbq.js` so each scene holds its line plus about 0.4 s, then build as above with the new `tl.json` cut time as `CUT`.
+- The sign says what each product does (Digital card: "Plays your commercial"), with "Meridian Interface" on its plate over the products and "Tonight" over the restaurant.
+- The card's screen plays a commercial (`sky/cardad`), and the card is larger. The hiring scene shows a head cook reading a tablet, not a girl at a grill.

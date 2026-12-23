@@ -4524,3 +4524,4 @@ Otis: "Let's save everything and pick up tomorrow."
   8. Posting Meridian's own ad: "Not yet" so far.
 - His own to-dos: the six Facebook and Instagram messages on the daily page; VG Electrical.
 - Runs by itself: the hourly check of taps and replies; the first January ad emails are prepared Fri 1 Jan 2027, 4:37 a.m. Houston.
+- 23 Dec 2026, Ad 17: Otis likes Brian's voice but wants professional, accurate product lines and no slang; the digital card must say it plays the client's commercial. New script (`meridian-products-ad/vo/j_script.json`), sign wording, a commercial playing on the card and a head cook in the hiring scene are built. The recording waits for vidIQ's free daily credits (midnight UTC, 14 needed, 6 left), then render, mix, cover, ads page. The page still shows the old wording until then.

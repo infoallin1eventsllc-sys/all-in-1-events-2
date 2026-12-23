@@ -3,24 +3,24 @@
    A night at a barbecue joint: a lit roadside sign with changeable letters says what is on, the band and the tables play behind it, a checkered tablecloth along
    the bottom, embers in the air, and pit smoke rolls through to change the scene. Everything lands on the beat: BPM and BEATS set the clock.
    Frames: bbqframes.sh. Earlier versions in git history: neon states b3dd255, quilt 57da4ff. */
-TRADE.bbq={photo:'sky/photo.jpg',pos:'50% 55%',tag:'Smoked low and slow',svc:['Brisket','Ribs','Catering'],search:'barbecue near me',ad:['Hot ribs,','live band,','tonight'],cta:'Order ahead',
+TRADE.bbq={photo:'sky/photo.jpg',pos:'50% 55%',tag:'Slow-smoked barbecue',svc:['Brisket','Ribs','Catering'],search:'barbecue near me',ad:['Hot ribs,','live band,','tonight'],cta:'Order ahead',
   leads:[['Family reunion','Catering for 120',96],['Dan W.','Table for 10, band night',84],['Nia B.','Two racks of ribs',73]],draft:'Hi! Yes, we can smoke brisket and ribs for 120 on Saturday. Would you like beans, slaw and cornbread with that?',job:'Line cook',
   c:{bg:'#fff8ec',ink:'#2b1710',sub:'#785f4e',acc:'#c9301b',line:'#ecd9bf',soft:'#f7ead5'}};
 function buildBbq(){
- const T=TRADE.bbq,BPM=108,B=60/BPM,BEATS={hook:9,web:6,ad:6,card:6,crm:8,hire:6,all:6},ORD=Object.keys(BEATS),CR=Q.get('cover');S.className='bbq';
+ const T=TRADE.bbq,BPM=108,B=60/BPM,BEATS={hook:9,web:9,ad:9,card:14,crm:11,hire:9,all:6},ORD=Object.keys(BEATS),CR=Q.get('cover');S.className='bbq';
  TL={lines:[],bpm:BPM};let t0=0;ORD.forEach(q=>{TL[q]=+t0.toFixed(3);TL.lines.push([+(t0+(q==='hook'?.2:.12)).toFixed(3),'j_'+q+'.mp3']);t0+=BEATS[q]*B});TL.cut=+t0.toFixed(3);
  // the sign: big row, second row. hook: both rows are big and the second one lands with the band
- const SG={hook:['RIBS HOT','BAND LIVE'],web:['WEBSITE','MAKES FOLKS HUNGRY'],ad:['VIDEO AD','PACKS THE HOUSE'],card:['LIVE CARD','GOES AROUND THE TABLE'],crm:['AGENT CRM','IT DRAFTS. YOU SAY YES.'],hire:['HIRING PORTAL','FIND YOUR CREW'],all:['FULL HOUSE','ONE CALL. ONE QUOTE.']};
+ const SG={hook:['BARBECUE','LIVE MUSIC'],web:['WEBSITE','MENU. PHOTOS. ORDERS.'],ad:['VIDEO AD','FOR EVERY PLATFORM'],card:['DIGITAL CARD','PLAYS YOUR COMMERCIAL'],crm:['AGENT CRM','IT DRAFTS. YOU APPROVE.'],hire:['HIRING PORTAL','EVERY APPLICANT. ONE BOARD.'],all:['FULL HOUSE','ONE CALL. ONE QUOTE.']};
  const ST={web:'Get a quote',ad:'Get a quote',card:'Get a quote',crm:'Live demo',hire:'Live demo'};
  // what plays behind: [folder, beat it comes in on, first frame]. Speed and place of each clip below.
- const CL={hook:[['ribs',0,1],['band',3,1],['fam',5.5,1]],web:[['smoker',0,1],['fam',3,34]],ad:[['sax',0,1]],card:[['porch',0,1]],crm:[['singer',0,1],["band",2,44]],hire:[['pit',0,1]],all:[['porch2',0,1],['toast',3,1]]};
- const FPS={smoker:30},N={ribs:48,band:130,fam:90,smoker:120,sax:90,porch:90,porch2:60,singer:34,pit:95,toast:56};
+ const CL={hook:[['ribs',0,1],['band',3,1],['fam',5.5,1]],web:[['smoker',0,1],['fam',3,34]],ad:[['sax',0,1]],card:[['porch',0,1],['fam',8,1]],crm:[['singer',0,1],["band",2,44]],hire:[['cook',0,1]],all:[['porch2',0,1],['toast',3,1]]};
+ const FPS={smoker:30,cook:20},N={ribs:48,band:130,fam:150,smoker:180,sax:150,porch:140,porch2:60,singer:34,cook:98,toast:56};
  const BOX={smoker:'left:0;top:-130px;width:1080px;height:1920px',sax:'left:250px;top:340px;width:900px;height:1600px;-webkit-mask:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(transparent 2%,#000 24%);-webkit-mask-composite:source-in'};
  const IC={web:'<path d="M3 5h18v14H3zM3 9.500h18"/>',ad:'<path d="M8 5l11 7-11 7z" fill="#fff3d6"/>',card:'<path d="M7 3h10v18H7zM10 17.500h4"/>',crm:'<path d="M4 5h16v11H11l-5 4v-4H4z"/>',hire:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>'};
  const row=(q,j)=>`<div class="rw" data-q="${q}" data-j="${j}">${[...SG[q][j]].map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('')}</div>`;
  const clips=ORD.flatMap(q=>CL[q].map((c,i)=>({q,i,n:c[0],b:c[1],f0:c[2],last:i===CL[q].length-1})));
  S.innerHTML=clips.map((c,i)=>`<div class="a ft ${BOX[c.n]?'':'fth'}" data-i="${i}" style="${BOX[c.n]||''}"><img></div>`).join('')+`<canvas id="tb" class="a" width="1080" height="474"></canvas><img id="em" class="a">`+
-  ORD.map(q=>`<div class="a sc" data-id="${q}"><div class="a pr"></div>${ST[q]?`<div class="a pl">${ST[q]}</div>`:''}${q==='hook'?'<div class="a big"><span>Let&rsquo;s fill</span><br><span>every table.</span></div>':''}${q==='all'?'<div class="a rail"></div>'+[['web','Website'],['ad','Video<br>ad'],['card','Live<br>card'],['crm','Agent<br>CRM'],['hire','Hiring<br>portal']].map((k,i)=>`<div class="a tk" style="left:${26+i*208}px"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff3d6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${IC[k[0]]}</svg></i><b>${k[1]}</b></div>`).join(''):''}</div>`).join('')+
+  ORD.map(q=>`<div class="a sc" data-id="${q}"><div class="a pr"></div>${ST[q]?`<div class="a pl">${ST[q]}</div>`:''}${q==='hook'?'<div class="a big"><span>Let&rsquo;s fill</span><br><span>every table.</span></div>':''}${q==='all'?'<div class="a rail"></div>'+[['web','Website'],['ad','Video<br>ad'],['card','Digital<br>card'],['crm','Agent<br>CRM'],['hire','Hiring<br>portal']].map((k,i)=>`<div class="a tk" style="left:${26+i*208}px"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff3d6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${IC[k[0]]}</svg></i><b>${k[1]}</b></div>`).join(''):''}</div>`).join('')+
   `<div id="vl" class="a"></div><img class="a sm"><img class="a sm"><canvas id="li" class="a" width="1080" height="700"></canvas><div id="sg" class="a"><div class="bx"></div><div class="lb"><div class="rl" style="top:62%"></div><div class="rl" style="bottom:4px"></div>${ORD.map(q=>row(q,0)+row(q,1)).join('')}</div><canvas id="bu" class="a" width="1024" height="420" style="left:-30px;top:-8px"></canvas><div class="hd2">Tonight</div></div><div id="fade" class="a" style="inset:0;background:#05080f;opacity:0"></div>`;
  const F=[...S.querySelectorAll('.ft')].map((e,i)=>({e,im:e.querySelector('img'),...clips[i]})),sc={};S.querySelectorAll('.sc').forEach(e=>sc[e.dataset.id]={e,pr:e.querySelector('.pr'),pl:e.querySelector('.pl'),big:[...e.querySelectorAll('.big span')],tk:[...e.querySelectorAll('.tk')]});
  // letters: as tall as the row allows, never wider than the light box; each tile sits a hair crooked, like a real sign
@@ -33,9 +33,12 @@ function buildBbq(){
  if(CR){['sg','em'].forEach(i=>$(i).style.display='none');S.querySelectorAll('.fth').forEach(e=>e.style.top='730px');$('tb').style.top='1586px';S.querySelectorAll('.big,.pr,.pl').forEach(e=>e.style.display='none')}   // the cover: people at the table, room for the headline on top
  const P={web:hold(M.site(T),sc.web.pr),crm:hold(M.crm(T),sc.crm.pr),hire:hold(M.hire(T),sc.hire.pr),ad:hold(M.ad(T),sc.ad.pr),card:hold(M.card(T),sc.card.pr)};
  const w0=P.web.el;w0.querySelector('.book').textContent='Order online';w0.querySelectorAll('.svc small').forEach(e=>e.textContent='See photos and order');w0.querySelector('.hours span').textContent='Live band tonight';w0.querySelector('.hours em').textContent='6 to 9';
- P.card.el.querySelectorAll('.bts span')[1].textContent='Order';P.card.el.querySelector('.im').style.background='url(sky/plate.jpg) 50% 50%/cover';
+ P.card.el.querySelectorAll('.bts span')[1].textContent='Order';P.card.el.querySelector('.im').style.background='#111';
+ // the card plays the restaurant's commercial: ribs, band, family table, with the ad's own words on it
+ const cv=P.card.el.querySelector('.cv'),cf=el('<img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'),cw=el('<div style="position:absolute;left:20px;right:12px;bottom:76px;z-index:2;color:#fff;font:700 36px/1.02 H;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.75)"><span style="display:block"></span></div>'),cs=cw.firstChild;
+ P.card.el.querySelector('.im').appendChild(cf);cv.insertBefore(cw,cv.querySelector('.lv'));const CW=['Hot ribs.','Live band.','Your table is ready.'],CB=[0,55,105],CN=165;
  const pf=el('<img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">');P.ad.el.querySelector('.im').appendChild(pf);
- const BASE={web:[540,1512,.88],crm:[540,1512,.88],hire:[540,1512,.88],ad:[256,1256,1.04],card:[822,1256,1.04]},PY={web:[540,1794],crm:[540,1794],hire:[540,1794],ad:[756,1560],card:[322,1560]};
+ const BASE={web:[540,1512,.88],crm:[540,1512,.88],hire:[540,1512,.88],ad:[256,1256,1.04],card:[768,1262,1.26]},PY={web:[540,1794],crm:[540,1794],hire:[540,1794],ad:[756,1560],card:[276,1560]};
  // ---- the table: a worn plank top, a red checkered cloth hanging off it that sways with the song ----
  const wood=new Image();wood.src='sky/wood.jpg';const gc=document.createElement('canvas');gc.width=1400;gc.height=400;{const g=gc.getContext('2d'),s=54;g.fillStyle='#fff6e6';g.fillRect(0,0,1400,400);g.fillStyle='rgba(200,22,12,.70)';for(let x=0;x<1400;x+=s*2)g.fillRect(x,0,s,400);for(let y=0;y<400;y+=s*2)g.fillRect(0,y,1400,s);g.fillStyle='rgba(255,255,255,.10)';for(let x=0;x<1400;x+=4)g.fillRect(x,0,1,400);g.fillStyle='rgba(90,10,0,.08)';for(let y=0;y<400;y+=4)g.fillRect(0,y,1400,1)}
  const beat=t=>t/B,kick=t=>Math.exp(-5*(beat(t)%1)),sway=t=>Math.sin(Math.PI*beat(t)/2);
@@ -64,7 +67,9 @@ function buildBbq(){
    if(o.pl){const k=back(sg(p,3*B,.36));o.pl.style.opacity=sg(p,3*B,.1)*(1-ex);o.pl.style.transform=`translate(${PY[q][0]-o.pl.offsetWidth/2}px,${PY[q][1]-o.pl.offsetHeight/2+80*ex}px) scale(${k*(1+.045*kick(t))})`}
    o.big.forEach((s,j)=>{const a=(5.5+j*.7)*B,k=back(sg(p,a,.34));s.style.opacity=sg(p,a,.08)*(1-ex);s.style.transform=`translateY(${50*(1-k)-6*kick(t)}px) rotate(-2deg) scale(${.72+.28*k})`});
    o.tk.forEach((s,j)=>{const a=(.5+j*.5)*B,k=back(sg(p,a,.36));s.style.opacity=sg(p,a,.06);s.style.transform=`translateY(${-60*(1-k)}px) rotate(${(j&1?-1:1)*(1.4*sway(t)+7*Math.exp(-4*Math.max(0,p-a))*Math.cos(9*Math.max(0,p-a)))}deg)`});
-   const m=P[q];if(m){const [bx,by,bs]=BASE[q],k=back(sg(p,.08,.5));m.upd(Math.max(0,p-.05),BEATS[q]*B);m.at(bx,by+320*(1-k)+260*ex*ex-5*kick(t),bs,(q==='ad'?-3:q==='card'?3:0)+(1-k)*4,sg(p,.06,.12))}});
-  jobs.push(setF(pf,`sky/phone/${pad(Math.max(1,Math.min(110,Math.floor((t-TL.ad)*30)+1)))}.jpg`));
+   const m=P[q];if(m){const [bx,by,bs]=BASE[q],k=back(sg(p,.08,.5));m.upd(Math.max(0,p-.05),BEATS[q]*B);if(q==='card'||q==='ad')m.el.querySelector('.pg i').style.width=cl(p/(BEATS[q]*B))*100+'%';m.at(bx,by+320*(1-k)+260*ex*ex-5*kick(t),bs,(q==='ad'?-3:q==='card'?3:0)+(1-k)*4,sg(p,.06,.12))}});
+  {const n=Math.max(0,Math.floor((t-TL.card)*25))%CN,j=n>=CB[2]?2:n>=CB[1]?1:0,k=ez(sg((n-CB[j])/25,.08,.3));cs.textContent=CW[j];cs.style.opacity=k;cs.style.transform=`translateY(${16*(1-k)}px)`;jobs.push(setF(cf,`sky/cardad/${pad(n+1)}.jpg`))}
+  hd.textContent=id==='hook'||id==='all'?'Tonight':'Meridian Interface';hd.style.fontSize=id==='hook'||id==='all'?'':'50px';
+  jobs.push(setF(pf,`sky/phone/${pad(Math.max(1,Math.min(150,Math.floor((t-TL.ad)*30)+1)))}.jpg`));
   S.style.transform=`scale(${1+.06*zo})`;fade.style.opacity=zo;return Promise.all(jobs)};
 }
