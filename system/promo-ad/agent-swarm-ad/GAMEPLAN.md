@@ -194,3 +194,9 @@ good morning, Dominic. And then he says, pull up the swarm ad. Then the ad shows
   the CRM ad cropped `crop=720:405:0:130`, second screen his logo. Join as in `film.sh`, CRM sound starts at 13.0 s so Sarah begins as the screens wake.
 - Not made: two stills (bed; living room from behind) in the new clothes, then clip 1 (5 s) and clip 2 (8 s). Unity on the shirt front, and on the back too if he likes it (scene 2 is filmed
   from behind). The AI's line can be voiced as Sarah so it is the same woman as the ad. Asked: his yes to open Higgsfield and make the two stills. December price 1.5 credits.
+
+## New stills made (23 Dec, on his tap "Make the two pictures"), waiting for his approval
+- Higgsfield gpt_image_2_6, 9:16, 1k, quality low, edited from still A2 and still B: 0.75 each, 1.5 credits (balance 3,000.16 to 2,998.66). Medium is 1 credit each now; low was clean, so no need.
+- A3 bed: job 5a3bdacf-cdfc-48ff-ac4d-8e5b7a56902d (`film-src/still-A3-unity.jpg`, UNITY on the chest). B3 screens: job 2d318fb7-33a9-412f-8205-e772a782b4ca
+  (`film-src/still-B3-unity.jpg`, UNITY across the back). Same man, white shoes and rooms; both 752x1344. On the page above.
+- Clip prices quoted today (seedance_2_5, 720p, 9:16): bed 5 s = 35, screens with the three lines 8 s = 56, total 91. Needs his yes to the stills AND to the 91 before anything is made.
