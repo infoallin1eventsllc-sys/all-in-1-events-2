@@ -7,7 +7,7 @@ TRADE.bbq={photo:'sky/photo.jpg',pos:'50% 55%',tag:'Slow-smoked barbecue',svc:['
   leads:[['Family reunion','Catering for 120',96],['Dan W.','Table for 10, band night',84],['Nia B.','Two racks of ribs',73]],draft:'Hi! Yes, we can smoke brisket and ribs for 120 on Saturday. Would you like beans, slaw and cornbread with that?',job:'Line cook',
   c:{bg:'#fff8ec',ink:'#2b1710',sub:'#785f4e',acc:'#c9301b',line:'#ecd9bf',soft:'#f7ead5'}};
 function buildBbq(){
- const T=TRADE.bbq,BPM=108,B=60/BPM,BEATS={hook:9,web:9,ad:9,card:14,crm:11,hire:9,all:6},ORD=Object.keys(BEATS),CR=Q.get('cover');S.className='bbq';
+ const T=TRADE.bbq,BPM=126,B=60/BPM,BEATS={hook:10,web:10,ad:10,card:16,crm:13,hire:11,all:8},ORD=Object.keys(BEATS),CR=Q.get('cover');S.className='bbq';
  TL={lines:[],bpm:BPM};let t0=0;ORD.forEach(q=>{TL[q]=+t0.toFixed(3);TL.lines.push([+(t0+(q==='hook'?.2:.12)).toFixed(3),'j_'+q+'.mp3']);t0+=BEATS[q]*B});TL.cut=+t0.toFixed(3);
  // the sign: big row, second row. hook: both rows are big and the second one lands with the band
  const SG={hook:['BARBECUE','LIVE MUSIC'],web:['WEBSITE','MENU. PHOTOS. ORDERS.'],ad:['VIDEO AD','FOR EVERY PLATFORM'],card:['DIGITAL CARD','PLAYS YOUR COMMERCIAL'],crm:['AGENT CRM','IT DRAFTS. YOU APPROVE.'],hire:['HIRING PORTAL','EVERY APPLICANT. ONE BOARD.'],all:['FULL HOUSE','ONE CALL. ONE QUOTE.']};

@@ -390,3 +390,6 @@ what it actually does. Is play your commercial or ad on the card ... I like his 
   at midnight UTC). After recording: set `BEATS` in `bbq.js` so each scene holds its line plus about 0.4 s, then build as above with the new `tl.json` cut time as `CUT`.
 - The sign says what each product does (Digital card: "Plays your commercial"), with "Meridian Interface" on its plate over the products and "Tonight" over the restaurant.
 - The card's screen plays a commercial (`sky/cardad`), and the card is larger. The hiring scene shows a head cook reading a tablet, not a girl at a grill.
+- **Song: Otis picked number 4, "Big Blues Band Background" (Adobe Stock 346968137, free, licensed)**, 23 Dec: "let's do number 4, Big Blues Band." 126.0 BPM; cut from 4.187 s so a
+  downbeat falls on the first frame (`-ss 4.187 -c:a pcm_s16le`). `BPM=126` in `bbq.js`, so scenes change on its beat. `BEATS` are estimates until the voice is recorded.
+  Lay it under the voice with `addmusic.sh` as the last sound step.
