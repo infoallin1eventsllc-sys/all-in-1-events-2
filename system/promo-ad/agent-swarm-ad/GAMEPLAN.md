@@ -200,3 +200,13 @@ good morning, Dominic. And then he says, pull up the swarm ad. Then the ad shows
 - A3 bed: job 5a3bdacf-cdfc-48ff-ac4d-8e5b7a56902d (`film-src/still-A3-unity.jpg`, UNITY on the chest). B3 screens: job 2d318fb7-33a9-412f-8205-e772a782b4ca
   (`film-src/still-B3-unity.jpg`, UNITY across the back). Same man, white shoes and rooms; both 752x1344. On the page above.
 - Clip prices quoted today (seedance_2_5, 720p, 9:16): bed 5 s = 35, screens with the three lines 8 s = 56, total 91. Needs his yes to the stills AND to the 91 before anything is made.
+
+## Both clips made and the ad joined (23 Dec, on his "Make both clips for 91"), waiting for his review
+- seedance_2_5, omni_reference, start_image, 720p 9:16, audio on: bed 5 s job 093dcbb2-8d19-4e3b-820b-f92fa7bea406 (35), talk 8 s job a1eb41c8-a2d6-4fae-8a5e-ab87bec52eda (56, bed still added as
+  image reference for his face and shirt front). 91 credits, balance 2,907.66. Files `film-src/clip1-unity.mp4`, `clip2-unity.mp4`. UNITY stays right in both.
+- The clip was prompted with only Dominic speaking and a silent gap. Checked with an offline word checker (pocketsphinx with a small word grammar): 2.8 to 3.6 s "Good morning, Meridian", 6.1 to 7.1 s
+  "Pull up the swarm ad". The AI's line is Sarah on vidIQ, `film-src/voice/sarah-good-morning-dominic.mp3`, 1 vidIQ credit. (A `dialogue` job costs 1 credit per 100 characters; `script` costs 14 at least.)
+- CRM body and ending rendered fresh at 1080 (dashboard branch `claude/realestate-remodel-templates`, `public/` as `demo/`). Ending preset `crmcall`: "Call now and get a quote.", the site, button 281-882-9198.
+  `ending.html` now keeps the cursor off a phone number (it covered the last digits on the short button).
+- Join: `merge-crm.sh`. 40.4 s + 0.5 s cover, -16.0 LUFS. Cover: second 4.55, "Good morning,|Meridian" (`cover-dominic-9x16.jpg`).
+- On the page above; the 1080 master is that page's file `master-1080.mp4`. 720 copy in his private Drive folder. Nothing posted; other shapes not built.

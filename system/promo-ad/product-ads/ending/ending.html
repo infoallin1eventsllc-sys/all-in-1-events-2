@@ -32,9 +32,9 @@ const V=FMT==='16x9';const U={'9x16':1,'4x5':.9,'1x1':.8,'16x9':.74}[FMT];   // 
 const stackTop=h=>FMT==='9x16'?285:Math.round((H-h)/2);   // 9x16: start under the app's top bar, end above its caption area (y 1250)
 const CY={'9x16':760,'4x5':640,'1x1':540,'16x9':540}[FMT];
 const PROD={hiring:['Hiring','Portal'],events:['Event','Package'],products:['Get a','Quote']}[PRESET]||['Agent','CRM'];   // the product named at the end
-const [LINE1,LINE2]={hiring:['Every applicant, every step, in one place.','Each step is sent to the software you use.'],events:['A website, video ads, a live card and flyers.','<b>meridianinterface.com</b>'],products:['Websites, video ads, live cards, CRM and hiring.','<b>meridianinterface.com</b>']}[PRESET]||['Agents score leads and draft follow-ups.','You approve. Nothing sends without you.'];
-const PILL={products:'Call now: 281-882-9198',events:'Call now: 281-882-9198'}[PRESET]||'meridianinterface.com';   // the blue button's words
-const AGN={realestate:['Lead Responder','Buyer Matchmaker','Showing Scheduler','Offer Watch','Past-client Nurturer'],remodel:['Lead Responder','Inspection Scheduler','Quote Follow-up','Job Schedule Watch','Review Collector'],hiring:['Careers page','Applications','Pipeline board','Stage history','Webhooks'],events:['Website','Video ads','Live card','Flyers','Social posts'],products:['Websites','Video ads','Live cards','Agent CRM','Hiring portal']}[PRESET];
+const [LINE1,LINE2]={hiring:['Every applicant, every step, in one place.','Each step is sent to the software you use.'],events:['A website, video ads, a live card and flyers.','<b>meridianinterface.com</b>'],crmcall:['Call now and get a quote.','<b>meridianinterface.com</b>'],products:['Websites, video ads, live cards, CRM and hiring.','<b>meridianinterface.com</b>']}[PRESET]||['Agents score leads and draft follow-ups.','You approve. Nothing sends without you.'];
+const PILL={crmcall:'281-882-9198',products:'Call now: 281-882-9198',events:'Call now: 281-882-9198'}[PRESET]||'meridianinterface.com';   // the blue button's words
+const AGN={crmcall:['Lead Responder','Buyer Matchmaker','Showing Scheduler','Offer Watch','Past-client Nurturer'],realestate:['Lead Responder','Buyer Matchmaker','Showing Scheduler','Offer Watch','Past-client Nurturer'],remodel:['Lead Responder','Inspection Scheduler','Quote Follow-up','Job Schedule Watch','Review Collector'],hiring:['Careers page','Applications','Pipeline board','Stage history','Webhooks'],events:['Website','Video ads','Live card','Flyers','Social posts'],products:['Websites','Video ads','Live cards','Agent CRM','Hiring portal']}[PRESET];
 const COL=['#5b8def','#9b7bf0','#3ecf8e','#f08a4b','#ec6aa8'];
 const CUR='<svg width="30" height="40" viewBox="0 0 15 21"><path d="M1 1 L1 17.5 L5.4 13.6 L8.3 20 L10.8 18.9 L8 12.6 L14 12.6 Z" fill="FILL" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const cursor=(name,col)=>{const g=el('div',{left:0,top:0,willChange:'transform'},CUR.replace('FILL',col));
@@ -150,7 +150,7 @@ const textBlock=(y0,t0)=>{   // y0 = top of the wordmark line, t0 = when the wor
   h1i.style.transform=`translateY(${(1-ez((t-.5)/.55))*110}%)`;
   sub.style.opacity=cl((t-.95)/.35);sub.style.transform=`translateY(${(1-ez((t-.95)/.5))*24}px)`;
   const tap=t>2.3&&t<2.48;const pp=back((t-1.35)/.45);pill.style.opacity=cl((t-1.35)/.15);pill.style.transform=`translateX(-50%) scale(${(.6+.4*pp)*(tap?.94:1)})`;
-  const pr=pill.getBoundingClientRect(),px=pr.left+pr.width*.72,py=pr.top+pr.height*.55,k=ez((t-1.6)/.7);
+  const pr=pill.getBoundingClientRect(),num=/\d{4}$/.test(PILL),px=num?pr.right-26*U:pr.left+pr.width*.72,py=pr.top+pr.height*(num?.66:.55),k=ez((t-1.6)/.7);   // a phone number stays uncovered: the cursor taps the button's right end
   you.style.opacity=cl((t-1.6)/.2);you.style.transform=`translate(${lerp(W*.92,px,k)}px,${lerp(H*.98,py,k)}px) scale(${tap?.85:1})`;
   ring.style.opacity=t>2.33?cl(1-(t-2.33)/.6):0;ring.style.transform=`translate(${px-60}px,${py-60}px) scale(${.2+ez((t-2.33)/.6)})`}};
 const rnd=(s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(20261214);
