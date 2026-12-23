@@ -172,3 +172,14 @@ and see what it sounds like. If I like it, I'll keep it. If I don't, we'll go wi
   28 vidIQ credits (122 of 150 left). Light echo and a soft room tone under it. Files in `film-src/think/`.
 - Preview page with the three readings: see the artifact link in SESSION notes below. Music on these previews is the first score.
 - The current film (before this intro) stays saved as it was; nothing was overwritten. New-outfit idea is on hold, nothing generated for it.
+
+# 23 Dec 2026: merge the bed clip with the newer Agent CRM ad (waiting on Otis's changes)
+Otis: "I would like to merge two things. My [Higgsfield] swarm clip with the guy getting out the bed, talking to the AI. I want to merge that with my CRM agent ad ...
+And I want to change the way the guy looks, what clothes he's wearing. But I want to make it one after I make some changes."
+- All pieces on one page: https://claude.ai/artifact/4wkb3sUbi5566zqGwb3EUY (clip1, clip2, the real estate Agent CRM ad with the glass ending from Drive, the 42 s December film).
+- Order: his changes to the man and clothes first, then the merge. Nothing generated, Higgsfield not opened.
+- A new look means new stills and both clips again. December prices: stills 0.75 each, clip 1 (5 s) 35, clip 2 (8 s) 56, about 93 credits with two stills.
+  Ask him before opening Higgsfield, even for a fresh quote; stills approved before any clip.
+- The clothes in both clips carry cannabis strain names: tell him, it can trip ad review.
+- Suggested line for him to say: "Good morning, Meridian. Who needs a call back today?" (his answer pending).
+- Which CRM ad ending he wants is assumed (glass); confirm. Bed 5 + talk 8 + screens 3 + ad 27 = about 43 s; he has said long ads lose people, so offer a tighter cut.
