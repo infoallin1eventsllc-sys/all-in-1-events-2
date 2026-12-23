@@ -183,3 +183,14 @@ And I want to change the way the guy looks, what clothes he's wearing. But I wan
 - The clothes in both clips carry cannabis strain names: tell him, it can trip ad review.
 - Suggested line for him to say: "Good morning, Meridian. Who needs a call back today?" (his answer pending).
 - Which CRM ad ending he wants is assumed (glass); confirm. Bed 5 + talk 8 + screens 3 + ad 27 = about 43 s; he has said long ads lose people, so offer a tighter cut.
+
+## His changes (23 Dec, midday) and the rough cut
+Otis: "same man, new clothing. A black t-shirt that says Unity on it. Regular black jeans. Keep the shoes the same. When he says good morning to a Meridian, the AI says to him,
+good morning, Dominic. And then he says, pull up the swarm ad. Then the ad shows. Then we go to the ending ... swarm ad ending with the cursors going around the logo."
+- Lines: Dominic "Good morning, Meridian." / AI "Good morning, Dominic." / Dominic "Pull up the swarm ad." The man's name is Dominic.
+- Ending: `swarm` (C) with the aurora M, which already exists on the real estate CRM ad (Drive 1ascpKSdcsbNhgNHN1pYMNuqYjmaBWpo8, 27.4 s, 720 preview). The final needs the 1080 frames re-rendered
+  and "Call now and get a quote" with the number on the ending (21 Dec rule; `ending.html` has a call-now preset), plus a baked cover.
+- Rough cut on the page above, 40.4 s: old clip1 5 s + old clip2 8 s (tagged OLD CLIP) + screens 2.3 s + CRM ad from 2.1 s. Screens shot: `s3.html` / `render3.cjs` with `s3/sw/` =
+  the CRM ad cropped `crop=720:405:0:130`, second screen his logo. Join as in `film.sh`, CRM sound starts at 13.0 s so Sarah begins as the screens wake.
+- Not made: two stills (bed; living room from behind) in the new clothes, then clip 1 (5 s) and clip 2 (8 s). Unity on the shirt front, and on the back too if he likes it (scene 2 is filmed
+  from behind). The AI's line can be voiced as Sarah so it is the same woman as the ad. Asked: his yes to open Higgsfield and make the two stills. December price 1.5 credits.
