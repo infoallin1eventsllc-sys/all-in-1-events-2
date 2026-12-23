@@ -218,3 +218,12 @@ Otis: "When he walks into the room and see the two big screens, the AI screens, 
   sound onto the glass, behind him, with glow. The near glass by his face carries the logo from 5.9 s. Output `film-src/clip2-unity-logo.mp4` (1080).
 - Wide shot `s3-logo.html`: both screens open with the logo (`dark.html`), the big one flashes to the CRM ad at 0.45 s, the second keeps the logo.
 - For about a second (clip 5.0 to 5.9 s) the camera is turning and no screen is in full view. Page and master updated; the first cut stays in Drive.
+
+## Approved and made ready for every app: the hero campaign (23 Dec)
+Otis: "I like the video in the ad. Prepare for all social media platforms. I'll extract the hero campaign." (Claude's reading of the last part: this is Meridian's lead ad. Check with him if he meant something else.)
+- Campaign page (private): https://claude.ai/artifact/3TbU4eG8F7njpS9w19gHe8, slug `13e8db2b-ca2b-4d01-b550-4740ee0033c1`: four shapes to play, a caption per app with a copy button, AI label and cover notes.
+  Full-quality files on that page: `master-9x16.mp4`, `master-4x5.mp4`, `master-1x1.mp4`, `master-16x9.mp4` (23 to 31 MB). Phone copies, covers and `captions.srt` in his private Drive folder `1KORfpH7A_pZ4_cuytBWCZ101R_6qUxkL`.
+- `formats/`: `pan.py` (Dominic's clips cut for each shape, the crop follows him; 16:9 is full picture, no side fill), `s3f.html` + `render3f.cjs` (wide shot per shape), CRM and ending rendered natively with
+  `product-ads/crm/render.cjs` and `product-ads/ending/render.cjs` (`crmcall`, MARK=aurora), `join.sh` (same timeline, approved sound copied untouched), `bake.sh` (covers). All 40.9 s with the cover, -15.9 LUFS.
+- Run the three bakes one after another in the background: about a minute each; side by side they pass two minutes.
+- Nothing posted. Posting needs his word for each named account. Known: Instagram @meridianinterface, the Meridian Interface Facebook page. LinkedIn account not named; TikTok sign-in @kingcali415 to confirm.

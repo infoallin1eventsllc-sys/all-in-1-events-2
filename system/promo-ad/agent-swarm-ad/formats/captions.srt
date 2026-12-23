@@ -1,0 +1,11 @@
+1
+00:00:08,250 --> 00:00:09,400
+Good morning, Meridian.
+
+2
+00:00:09,600 --> 00:00:11,000
+Meridian AI: Good morning, Dominic.
+
+3
+00:00:11,550 --> 00:00:12,900
+Pull up the swarm ad.
