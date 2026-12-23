@@ -143,6 +143,13 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Known right accounts: Instagram @meridianinterface (never big_cali415), the Meridian Interface Facebook page. LinkedIn: not his own profile; the right one is not named yet. TikTok: the sign-in is @kingcali415; confirm it with him before treating it as the Meridian account.
 - Claude's reading, not his words: the connections' limits (LinkedIn posts only as the member, TikTok only as an inbox draft) are told to him before he is asked to sign in, and again before posting.
 
+## Prompt library for every session (22 Dec 2026)
+"I want to set up these prompts to be able to be used in any session." Said about 943 design prompts collected from Sergey Glov's public Instagram and Telegram (36 websites, 159 website videos, 662 video ads and reels, 33 pictures and slides).
+- When designing a website, video ad or social post, look for a starting prompt for that trade with the `prompt-library` skill (his own account skill; it has a search script).
+- If that skill is not in the session: the same data is on his private page, slug `fd7510fe-9b1d-4512-bcc0-420860247641` (read `websites.json` or `videos.json` with the artifact tools), and packed in his private Drive work folder as "prompt-library.skill" (id `1CEziv9qVT_F5mcGPoll0Frcdrlryu3tT`). Unpack it into the scratchpad and run `scripts/find.py`.
+- Fit a prompt to the real business first: client's own facts, no real brands, no invented reviews or prices. Video and picture prompts need paid tools, so his yes to the job and cost comes first.
+- Never commit the prompts to this public repo, repost them or sell them. Page: https://claude.ai/artifact/YJHRoGUhCv7pW7amTjnbTn
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.
