@@ -210,3 +210,11 @@ good morning, Dominic. And then he says, pull up the swarm ad. Then the ad shows
   `ending.html` now keeps the cursor off a phone number (it covered the last digits on the short button).
 - Join: `merge-crm.sh`. 40.4 s + 0.5 s cover, -16.0 LUFS. Cover: second 4.55, "Good morning,|Meridian" (`cover-dominic-9x16.jpg`).
 - On the page above; the 1080 master is that page's file `master-1080.mp4`. 720 copy in his private Drive folder. Nothing posted; other shapes not built.
+
+## Second cut: his logo on the AI's screens (23 Dec, afternoon)
+Otis: "When he walks into the room and see the two big screens, the AI screens, it should have the Meridian interface logo on that screen ... so it shows who he's interacting with."
+- Done in the edit, no Higgsfield credits. `screens/`: `matte.py` cuts Dominic out of every frame (ISNet model packed in the npm package @imgly/background-removal-node 1.4.5), `track.py` follows the four corners
+  of both screens (corners read by eye every 8 frames, then locked onto the glowing edges; result `t.json`), `comp.py` lays `art.html` (aurora M + MERIDIAN INTERFACE) and a voice line that follows Sarah's
+  sound onto the glass, behind him, with glow. The near glass by his face carries the logo from 5.9 s. Output `film-src/clip2-unity-logo.mp4` (1080).
+- Wide shot `s3-logo.html`: both screens open with the logo (`dark.html`), the big one flashes to the CRM ad at 0.45 s, the second keeps the logo.
+- For about a second (clip 5.0 to 5.9 s) the camera is turning and no screen is in full view. Page and master updated; the first cut stays in Drive.
