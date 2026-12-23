@@ -4508,3 +4508,19 @@ Otis: "Save everything. We'll continue tomorrow."
 - 22 Dec 2026 (night), Ad 17 third version at his request: a barbecue restaurant with a live band and people eating, his song pick "Sunday supper" (song 4). Lit roadside sign, checkered cloth, pit smoke between scenes, 108 BPM (`meridian-products-ad/bbq.js`, README "Ad 17"). On the ads page as a DRAFT (version 1797975757-09c5) with a stand-in beat and no voice: the real song and the Louisiana voice wait on the ElevenLabs paid plan and their word on business use.
 - 22 Dec 2026 (night), Ad 17: music off, voiceover on, at his word. Brian (vidIQ, 14 credits, 0 left until 6 Jan), eight lines in `meridian-products-ad/vo/j_*.mp3`; scenes re-timed to the voice. On the ads page. Waiting: his listen and his yes, then Drive, `ads.json`, daily page. Found on the way: vidIQ's terms allow its voices in ads (section 14), so Sarah's lines for the other client ads could be made there instead of the ElevenLabs free plan (about 14 credits a script; 150 a month).
 - 22 Dec 2026, IMPORTANT before 1 January: the ElevenLabs account looks to be on the free plan (its own messages say "free generations"; the plan check is refused, so not confirmed), and ElevenLabs says free-plan voice may not be used for business. The Sarah voice lines in the client ads were made on this account. Starter ($1 the first month until 29 Dec 2026, then $6) carries business rights; voice lines have to be recorded again after the upgrade, music already in the account comes under the new plan (music terms 1.5). Asked Otis. If he upgrades: re-record the lines of every client ad, then rebuild the sound (the pictures stay).
+
+### 22 Dec 2026 (end of day): START HERE next session
+Otis: "Let's save everything and pick up tomorrow."
+- Saved: code, voice lines and notes in git. The ten new ads waiting for his yes (1, 9, 10, 11, 12, 13, 14, 15, 17, 18), plus the song files for Ads 1, 15 and 17, are in his private "Meridian Work Files" folder, subfolder "2026-12-22 - New client ads waiting for Otis's yes" (id `1Da96vhcRbAHfetlX3fCl2tyeWz5wni7X`; never share it). All but 17 are the finished client copies; Ad 17 is a smaller copy of the version on the ads page. After a yes, upload that ad to the shared "Meridian Ads for clients (2027)" folder, then `ads.json` and the daily page, as noted per ad above. Until then the January list still holds the old versions.
+- Prompt library: 943 design prompts, private page, packed as the skill `prompt-library` (CLAUDE.md, "Prompt library for every session"). Otis says the skill is saved; this session could not see it in his skill list, so check in a new session. If it is missing, use the Drive copy.
+- Waiting on Otis, most important first:
+  1. Yes or change on each of Ads 1, 9 to 15, 17 and 18: https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ
+  2. Voice rights before 1 January: Sarah's lines were made on the ElevenLabs free plan (no business use). Paid ElevenLabs plan, or re-record on vidIQ.
+  3. The example ad email with his card and QR code: right for clients from 1 January?
+  4. Ad 8 on orange paper: keep or recolor? The auto shop colors: keep all?
+  5. Event planners in the January daily search: yes or no?
+  6. The two quote-form functions (`intake`, `notify-owner`): yes or no to going live.
+  7. Google Stitch: add it as a custom connector now, or wait for Google's own?
+  8. Posting Meridian's own ad: "Not yet" so far.
+- His own to-dos: the six Facebook and Instagram messages on the daily page; VG Electrical.
+- Runs by itself: the hourly check of taps and replies; the first January ad emails are prepared Fri 1 Jan 2027, 4:37 a.m. Houston.
