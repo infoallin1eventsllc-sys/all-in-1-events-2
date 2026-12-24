@@ -226,4 +226,6 @@ Otis: "I like the video in the ad. Prepare for all social media platforms. I'll 
 - `formats/`: `pan.py` (Dominic's clips cut for each shape, the crop follows him; 16:9 is full picture, no side fill), `s3f.html` + `render3f.cjs` (wide shot per shape), CRM and ending rendered natively with
   `product-ads/crm/render.cjs` and `product-ads/ending/render.cjs` (`crmcall`, MARK=aurora), `join.sh` (same timeline, approved sound copied untouched), `bake.sh` (covers). All 40.9 s with the cover, -15.9 LUFS.
 - Run the three bakes one after another in the background: about a minute each; side by side they pass two minutes.
-- Nothing posted. Posting needs his word for each named account. Known: Instagram @meridianinterface, the Meridian Interface Facebook page. LinkedIn account not named; TikTok sign-in @kingcali415 to confirm.
+- Posted 24 Dec on his yes (below). Any other account needs his word first. Known: Instagram @meridianinterface, the Meridian Interface Facebook page. LinkedIn account not named; TikTok sign-in @kingcali415 to confirm.
+- Posted 24 Dec 2026, 7:13 a.m. Houston, tall master, on his "yes": Instagram @meridianinterface https://www.instagram.com/reel/DhVSNVaOdRv/ (media 18237880339327384, `cover_url` + `is_ai_generated` true)
+  and the Meridian Interface Facebook page https://www.facebook.com/reel/1032984809880516/ (cover set as preferred thumbnail). Both read back. The Facebook tool has no AI label field; he turns it on in the app.
