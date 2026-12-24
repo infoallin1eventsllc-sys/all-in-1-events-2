@@ -383,13 +383,14 @@ cover.cjs OUT/<file>.mp4 --at 3.45 --still STILL/t03.45.jpg --headline "Fill eve
 - 33.2 s, H.264 High 4.1, about -15.6 LUFS, page copy 7.9 MB (`-crf 23 -maxrate 1750k`; the Drive and Gmail connectors take about 7.5 MB, so the client copy must be
   smaller). After his yes: Drive, `ads.json` (add `price-bbq`, take out `price-auto-carbon`) and the daily page.
 
-### Ad 17, professional wording (23 Dec 2026, waiting for the new recording)
+### Ad 17, professional wording and song (recorded and built 23 Dec 2026, evening; waiting for his yes)
 Otis: "the voiceover needs to be more professional about what he's talking about when it comes to the products ... when he says the digital card, it needs to state
 what it actually does. Is play your commercial or ad on the card ... I like his voice, but what he's saying needs to be accurate to what the product does. No slang."
-- New lines: `vo/j_script.json` (same voice, Brian). The mp3 files `vo/j_*.mp3` are still the OLD words until they are recorded again (14 vidIQ credits; the free 20 open
-  at midnight UTC). After recording: set `BEATS` in `bbq.js` so each scene holds its line plus about 0.4 s, then build as above with the new `tl.json` cut time as `CUT`.
+- New lines: `vo/j_script.json`, recorded as `vo/j_*.mp3` (Brian, vidIQ job job_ce1eda01-db86-4499-91f7-5e2d2763c97e, 14 credits). Every word checked.
+- `BEATS` now 11, 11, 9, 15, 12, 9, 7 at 126 BPM, cut at 35.238 s; "Let's fill" lands on beat 7, "every table" on 8.3. Built as above with `CUT=35.238`, cover still at 3.72.
+  42.4 s, -16.0 LUFS, fades out. Song laid with `VOICE_END=39.9 addmusic.sh`. On the ads page (`price-bbq`) and in his private Drive folder; not in the client list until he says yes.
 - The sign says what each product does (Digital card: "Plays your commercial"), with "Meridian Interface" on its plate over the products and "Tonight" over the restaurant.
 - The card's screen plays a commercial (`sky/cardad`), and the card is larger. The hiring scene shows a head cook reading a tablet, not a girl at a grill.
 - **Song: Otis picked number 4, "Big Blues Band Background" (Adobe Stock 346968137, free, licensed)**, 23 Dec: "let's do number 4, Big Blues Band." 126.0 BPM; cut from 4.187 s so a
-  downbeat falls on the first frame (`-ss 4.187 -c:a pcm_s16le`). `BPM=126` in `bbq.js`, so scenes change on its beat. `BEATS` are estimates until the voice is recorded.
+  downbeat falls on the first frame (`-ss 4.187 -c:a pcm_s16le`). `BPM=126` in `bbq.js`, so scenes change on its beat.
   Lay it under the voice with `addmusic.sh` as the last sound step.
