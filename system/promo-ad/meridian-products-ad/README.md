@@ -394,3 +394,29 @@ what it actually does. Is play your commercial or ad on the card ... I like his 
 - **Song: Otis picked number 4, "Big Blues Band Background" (Adobe Stock 346968137, free, licensed)**, 23 Dec: "let's do number 4, Big Blues Band." 126.0 BPM; cut from 4.187 s so a
   downbeat falls on the first frame (`-ss 4.187 -c:a pcm_s16le`). `BPM=126` in `bbq.js`, so scenes change on its beat.
   Lay it under the voice with `addmusic.sh` as the last sound step.
+
+## Ad 3, "You made the clothes. Now, let's get them seen.": clothing brands and accessories (27 Dec 2026, waiting for his yes)
+Otis: "Number 3, add. Let's target clothing brands. And accessories that go with clothing. That's what type of background that it needs to let the client or customer
+know how to market their brand." It takes the place of the blue ink ad as number 3 on the ads page; `price-ink` stays in the client list until his yes.
+- `LOOK=fashion` (`fashion.js`): a boutique rail runs through the whole ad. Each scene is a look on a hanger; the camera flicks along the rail and pushes in. A paper swing tag on a
+  red thread names each product. Clothes, bags, jewelry, watches, sunglasses and shoes. Display type Bodoni Moda (SIL Open Font License). One accent: cherry red.
+- Clips and ids: `fashionframes.sh` (Adobe Stock free collection, licensed 27 Dec). No swimwear or underwear shots. All mock-ups are a made-up "Your Business".
+- Ad research (Meta Ad Library, "clothing brand marketing", 0 credits): longest runner speaks straight to the owner, "If you own a clothing brand, you know the struggles of staying
+  current" (837 days, video); next, custom hats for a clothing line (220 days, video); how to launch a clothing brand (189 days, video). Idea taken: open by speaking to the maker.
+- New voice lines, Sarah in vidIQ (`EXAVITQu4vr4xnSDxMaL`, job job_7adbd347-b6a3-4c3e-9cd8-0e38a1c15b82, 14 credits, 17 left; business use allowed): `vo/c_*.mp3`, words in `vo/c_script.json`.
+  The last scene and the closing line are one recording (`CLOSE=c_close.mp3`); the words Clothing, Bags, Jewelry, Shoes land on their pictures (`WD` in `fashion.js`).
+- 126 beats a minute, `BEATS` 8, 10, 11, 11, 11, 9, 13, cut 34.762 s. Songs, all free and licensed, each started so its full beat comes in as the website arrives (4.31 s in the finished file):
+  1 Runway 2244550419 from 41.405 s (126, scenes change on its beat), 2 House Fashion Show 676139631 from 30.595 s (110), 3 Luxury House 429391694 from 14.235 s (110). If he picks 2 or 3, set BPM to 110,
+  adjust `BEATS` and render again so the cuts land on the beat.
+- `addmusic.sh` reports MUSIC EXIT FAIL on songs 1 and 2: false alarm. It reads gaps between drum hits as a cut; the gain on the song itself falls smoothly to the last 0.15 s (measured).
+```
+./fashionframes.sh WORK WORK/sky
+for i in 0 1 2 3; do PART=$i/4 LOOK=fashion SKY=WORK/sky node render.cjs first 9x16 FR/fr-fashion-9x16 all a & done; wait       # about 60 s
+CLOSE=c_close.mp3 END=6.6 python3 mix.py vo FR/fr-fashion-9x16/tl.json FR/fr-fashion-9x16/cues.json FR/end-swarm-fashion-9x16/cues.json SFX mix.wav
+CUT=34.762 END=6.6 FMTS=9x16 MAXRATE=6500k CRF=19 ../product-ads/crm/build.sh FR fashion mix.wav swarm OUT
+COVER=1 LOOK=fashion SKY=WORK/sky node render.cjs first 9x16 STILL 2.9 a
+cover.cjs OUT/<file>.mp4 --at 2.9 --still STILL/t02.90.jpg --headline "Get your|brand seen" --bake --maxrate 6500k
+VOICE_END=38.3 ./addmusic.sh OUT/<file>-with-cover.mp4 song-from-its-start.wav ad3.mp4 && ./clientcopy.sh ad3.mp4 c-ad3.mp4
+```
+- 41.9 s, H.264 High 4.1, -16.0 LUFS, client copy 7.1 MB. After his yes and song: Drive, `ads.json` (new trade `fashion`: clothing brands, boutiques, jewelry, bags, shoes; decide with him
+  whether `price-ink` stays), daily page. Clothing brands are not in the January daily search yet: ask him.
