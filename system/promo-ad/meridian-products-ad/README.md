@@ -593,3 +593,5 @@ Numbers 19 and 20 on the ads page. Ad 18 (six events) and Ad 9 (California coast
 - Checks: strips of both ads from cover to ending looked at; H.264 High 4.1, 1080x1920, 30.6 s and 46.8 s, about 7.1 MB, 0 decode errors, -16.0 to -17.4 LUFS, peaks -1.5 dB or lower, "music exit ok"
   (estate song 2 first peaked at -0.9 dB and was lowered 1.2 dB). Measured, not heard. The ads page reached its 256 MB limit: nine older files it no longer played were taken off (yard and fit `-c1` to `-c3`, and the
   versions of `price-fashion`, `event-package` and `lineup-coast` before the Liquid Blob ending). The next additions need room first.
+- **Ad 19's song is chosen (28 Dec, his words: "Song 1 Summer Chilling").** The page plays that version only (`a/event-citrus.mp4`). The finished email-size file is in his private Drive work folder,
+  `1s1ICLx97R_p8vgoJJ9uVst8yE21DQs4E` (sha256 ef56dbd8...41a6), not shared. Not in the client list until he says so; ask whether it replaces ad 18 (`event-package`) there or joins it.
