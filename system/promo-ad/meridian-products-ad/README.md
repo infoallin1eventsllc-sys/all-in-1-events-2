@@ -600,5 +600,5 @@ Numbers 19 and 20 on the ads page. Ad 18 (six events) and Ad 9 (California coast
   `1jdAmewpLZ1480jlS0KTXp2DQmDI4o1dE`, not shared. Next: record `vo/r_script.json` when vidIQ has credits (after ads 6 and 7), rebuild to the voice with this song, then ask for the client list.
 - **Ad 6's song is chosen (28 Dec, his words: "Ad 6 Burst of Sunshine"):** song 3, "Burst Of Sunshine" (676139893, `BPM` 125). The page plays that version only (`a/price-yard-lb3.mp4`). Use it for the rebuild
   with Brian's voice. Voice order when vidIQ has credits: ad 6, ad 7, ad 20.
-- **Ad 7's song is open again (28 Dec).** He picked "Active Sport", then said "That was the wrong song I chose." (Claude's reading: Ad 7, his last pick.) All three songs are back on the page; do not mix the
-  final ad 7 with "Active Sport" unless he picks it again.
+- **Ad 7's song is chosen (28 Dec, his words: "Ad 7 Sport Trap"):** song 2, "Sport Trap" (506610450, `BPM` 75, from 20.9 s). He first picked "Active Sport" and took it back ("That was the wrong song I chose."). The page
+  plays `a/price-fit-lb2.mp4`; the other two files stay stored there, unlinked, until the ad is finished. Use Sport Trap for the rebuild with Sarah's voice.
