@@ -596,3 +596,5 @@ Numbers 19 and 20 on the ads page. Ad 18 (six events) and Ad 9 (California coast
 - **Ad 19's song is chosen (28 Dec, his words: "Song 1 Summer Chilling").** The page plays that version only (`a/event-citrus.mp4`). The finished email-size file is in his private Drive work folder,
   `1s1ICLx97R_p8vgoJJ9uVst8yE21DQs4E` (sha256 ef56dbd8...41a6), not shared.
 - **In the client list since 28 Dec** ("Add Ad 19 next to Ad 18"), beside `event-package`: shared copy `1KqP1fAaDOMm1mtgK1w7vss-t-0CWxFnJ` in the client ads folder, `ads.json` id `event-citrus`.
+- **Ad 20's song is chosen (28 Dec, his words: "Song 1 Inspiring Hopeful").** The page plays that version only (`a/price-estate.mp4`). The music-only file is kept in his private Drive work folder,
+  `1jdAmewpLZ1480jlS0KTXp2DQmDI4o1dE`, not shared. Next: record `vo/r_script.json` when vidIQ has credits (after ads 6 and 7), rebuild to the voice with this song, then ask for the client list.
