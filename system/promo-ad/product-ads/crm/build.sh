@@ -5,7 +5,7 @@
 set -e
 FR=$1;NAME=$2;MIX=$3;ST=$4;OUT=$5
 CUT=${CUT:-20.8}; XF=0.4; TOT=$(python3 -c "print($CUT+${END:-5.8})"); TRIM=$(python3 -c "print($CUT+$XF)")   # CUT: where the ad body hands over to the ending (22.6 for the hiring ad)
-TR=fade; [ "$ST" = daylight ] && TR=circleopen      # the bright ending opens out of the dark ad
+TR=fade; case "$ST" in daylight|liquid) TR=circleopen;; esac      # a bright ending opens out of the dark ad
 mk(){ ffmpeg -nostdin -v error -y -framerate 30 -i $FR/fr-$NAME-$1/f%04d.jpg -framerate 30 -i $FR/end-$ST-$NAME-$1/f%04d.jpg -i $MIX -filter_complex "
 [0:v]trim=0:$TRIM,setpts=PTS-STARTPTS,setsar=1,format=yuv420p,settb=AVTB[f];
 [1:v]setpts=PTS-STARTPTS,setsar=1,format=yuv420p,settb=AVTB[e];

@@ -171,3 +171,13 @@ Otis picked numbers 7 (Liquid Blob) and 8 (Quantum) from the Higgsfield samples,
   10.1 s, 0 decode errors, Higgsfield's own sound untouched (-14.0 LUFS).
 - As an ad ending: cut from about 6.0 s, and check the sound where it joins. Not yet put on any ad. A standalone post needs its baked cover.
 - Number 8 (Quantum, 60 credits) is not approved.
+
+## Liquid Blob as the ending of longer ads (28 Dec 2026)
+Otis: "Use on Ads 6 and 7", then "And use it on add number 3. Add number 9. Add number 18." (numbers as on his ads page: 3 clothing brands, 6 landscaping,
+7 gyms, 9 California coast, 18 event planner).
+- `liquid/adend.py` cuts it to 5.8 s: from the drops melting together to the held logo and website, Higgsfield's frames one for one at 30 fps. "Video ads" and
+  "Live cards" are taken out, because each ad has just shown them. `liquid/cues.json` holds the effects. `crm/build.sh` opens it as a circle (`liquid`).
+- `meridian-products-ad/liquidend.sh <ad> <work dir>` builds each ad from its rendered frames; `buildlook.sh` takes it with `ENDST=liquid END=5.8`.
+- Voice: the ending shows no phone number, so "Call now" is trimmed. `vo/brand_quote.mp3` is Sarah's calm take from "get" on ("Get a quote at Meridian Interface.");
+  `vo/c_close_short.mp3` is ad 3's closing recording up to "we can help you market it." The scripts of ads 6 and 7 now close with the same line. Claude's choice, told to Otis.
+
