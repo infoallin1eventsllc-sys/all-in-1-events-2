@@ -59,6 +59,7 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Sample videos for emails live in his Google Drive, folder "Meridian Samples", shared "anyone with the link"; the email links open Drive's viewer (he tested it on his iPhone, 3 Dec). Move to his own storage (Cloudflare) at about 50 to 100 clients.
 - Every business gets its own look: different layout, type, colours, images and motion per niche (3 Dec: "I don't want everything to look identical. I want different styles for different niches"). Never reuse the previous lead's design.
 - From January 2027 the search also looks for clothing brands, staffing agencies and businesses that have just opened (28 Dec 2026, his yes to "Add to January search"). Claude's reading, not his words: still 5 a day, three from the weekday's usual trades, one staffing agency or clothing brand, one new business.
+- Also from January 2027: real estate agents, custom home builders and event planners (28 Dec 2026, his "Yes" when asked). Claude's reading, not his words: still 5 a day; the one staffing or clothing place each day now rotates over four kinds (Mon staffing, Tue clothing, Wed real estate or builders, Thu event planners, Fri the one with fewest).
 - Plan and checklist: `system/daily-outreach/PLAN.md`. Runbook: the `meridian-daily-outreach` skill.
 
 ## System check before anything goes out, and Otis checks first (3 Dec 2026)

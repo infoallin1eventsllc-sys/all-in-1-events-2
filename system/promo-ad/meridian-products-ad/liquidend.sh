@@ -1,9 +1,9 @@
 #!/bin/bash
 # Puts the Liquid Blob ending (Higgsfield's logo ad, website only, 5.8 s; ../product-ads/ending/liquid) on a finished ad body, 9:16.
-# use: liquidend.sh <ad: fashion|coast|event|yard|fit> <work dir>
+# use: liquidend.sh <ad: fashion|coast|event|yard|fit|citrus|estate> <work dir>
 # <work dir>/fr/fr-<name>-9x16 = the ad's rendered frames with tl.json and cues.json; <work dir>/fr/end-liquid = the ending frames with cues.json;
 # <work dir>/song/<ad>[-1..3].wav; <work dir>/still/<ad>.jpg = the cover still. The voice ends on "Get a quote at Meridian Interface."
-# (brand_quote.mp3: brand_calm.mp3 from "get" on), because this ending shows no phone number. yard and fit: song only until their voices are recorded.
+# (brand_quote.mp3: brand_calm.mp3 from "get" on), because this ending shows no phone number. yard, fit and estate: song only until their voices are recorded.
 set -e
 A=$1;W=$2;P=$(cd $(dirname $0) && pwd);SK=$(cd $P/../../../.claude/skills && pwd);SFX=$SK/meridian-prospect-samples/assets/sfx;E=$W/fr/end-liquid;cd $P
 export END=5.8 BRAND=brand_quote BRAND_AT=1.9;MR=6500k;MO=;SONGS=$A
@@ -13,6 +13,8 @@ case $A in
  event) N=sx;CUT=22.866667;HL="Event Package";C="--at 21.6 --plate top --shift 50 --edge 505";;
  yard) N=yard;CUT=42.5;HL="Win the|whole street";C="--at 1.3 --shift -560";MR=4500k;MO=1;SONGS="yard-1 yard-2 yard-3";;
  fit) N=fit;CUT=41.25;HL="Fill your|classes";C="--at 39.6";MR=4500k;MO=1;SONGS="fit-1 fit-2 fit-3";;
+ citrus) N=citrus;CUT=24.25;HL="Event Package";C="--at 23.6 --plate top --edge 560";MR=4500k;STILL=$W/still/citrus.jpg;SONGS="citrus-1 citrus-2 citrus-3";;
+ estate) N=estate;CUT=40.5;HL="Open more|doors";C="--at 3.6";MR=4500k;STILL=$W/still/estate.jpg;MO=1;SONGS="estate-1 estate-2 estate-3";;
 esac
 F=$W/fr/fr-$N-9x16;ln -sfn $E $W/fr/end-liquid-$N-9x16
 case $A in
@@ -24,6 +26,7 @@ t=json.load(open(sys.argv[1]));t['lines'][-1][1]='c_close_short.mp3';json.dump(t
 EOF
    python3 mix.py vo $W/$A-tl.json $F/cues.json $E/cues.json $SFX $W/$A.wav;;
  coast) python3 mix.py vo $F/tl.json $F/cues.json $E/cues.json $SFX $W/$A.wav;;
+ citrus) BRAND=../../meridian-products-ad/vo/brand_quote python3 mix.py ../event-package-ad/vo $F/tl.json $F/cues.json $E/cues.json $SFX $W/$A.wav;;
  *) ffmpeg -nostdin -v error -y -f lavfi -t $(python3 -c "print($CUT+$END)") -i anullsrc=r=48000:cl=stereo $W/$A.wav;;
 esac
 CUT=$CUT FMTS=9x16 MAXRATE=$MR CRF=19 ../product-ads/crm/build.sh $W/fr $N $W/$A.wav liquid $W/out

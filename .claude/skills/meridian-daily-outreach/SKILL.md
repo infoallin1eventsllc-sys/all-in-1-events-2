@@ -75,11 +75,13 @@ a record, and for work a paying client orders.
 2. **Find 5 businesses with an email address**, in the area of the old Morning run, step 2. The day's five (Otis, 28 Dec 2026, "Add to
    January search", after ads 3, 4 and 5 joined the client list; the split is Claude's reading, change it when he says so):
    - three from the weekday's usual trades (list in the old Morning run, step 2);
-   - one of the day's added kind: Monday and Wednesday a staffing or temp agency or a recruiter (trade `staffing`); Tuesday and Thursday a
-     clothing brand, boutique, or bag, jewelry or shoe shop (trade `fashion`); Friday whichever of the two has had fewer leads so far;
+   - one of the day's added kind (four kinds since 28 Dec 2026, when Otis answered "Yes" to adding real estate, home builders and event planners; the split
+     is Claude's reading): Monday a staffing or temp agency or a recruiter (trade `staffing`); Tuesday a clothing brand, boutique, or bag, jewelry or shoe
+     shop (trade `fashion`); Wednesday a real estate agent or small brokerage (trade `realestate`) or, every other week, a custom home builder (trade
+     `remodel`); Thursday an event or party planner (trade `events`); Friday whichever of the four has had fewest leads so far;
    - one business of any kind that has just opened (trade `new`): its own site or listing, or a chamber ribbon cutting, shows it opened
      within about the last twelve months. Its `opener` says so only as far as that page does (for example "You opened your bakery this fall.").
-   When one of these two cannot be found with an email address, fill the place from the weekday's usual trades and say so in `meta/status.message`.
+   When one of these cannot be found with an email address, fill the place from the weekday's usual trades and say so in `meta/status.message`.
    Email first, on their own site or listing. Never one already in `leads` or in Gmail `in:sent`. Skip chains, franchises, national
    staffing firms and venture-funded tech startups; a newly opened local business is wanted, not skipped.
 3. For each, read only what the email needs: name, city, phone, email, social links, and one true sentence about them for

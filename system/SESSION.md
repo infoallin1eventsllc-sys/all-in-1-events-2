@@ -4559,3 +4559,7 @@ Otis: "Let's save everything and pick up tomorrow."
   his private Drive work folder, ids in CLAUDE.md. Not yet on any ad; waiting for which ads get it.
 - 28 Dec, about 1 p.m.: the Liquid Blob ending is on ads 3, 6, 7, 9 and 18 on the ads page (his picks), closing line "Get a quote at Meridian Interface." because the
   ending shows no phone number. In the client list since 28 Dec on his "Use new versions" (3, 9, 18). Ads 6 and 7 get their voices tonight at 6:05 with the same ending.
+- 28 Dec, about 1:30 p.m.: Otis sent the pink "Event Package" cover: "Yes, we can do one for real estate ... let's update the whole thing and add the new ending logo for both of them." Built: **Ad 19, event planner
+  "Citrus Supper"** (`look=citrus`, voice in, three songs to pick) and **Ad 20, real estate "You open doors"** (`look=estate`, music only until its voice is recorded; words in `vo/r_script.json`). Both end on the Liquid Blob logo.
+  On the ads page, not in the client list: waiting for his songs and his yes. Details: `meridian-products-ad/README.md`, last section. His "Yes" also answered the search question: the January search now looks for real estate,
+  builders and event planners (daily-outreach skill, morning run step 2).

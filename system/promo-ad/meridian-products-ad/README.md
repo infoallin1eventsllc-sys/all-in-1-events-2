@@ -572,3 +572,22 @@ Both are built like ads 3, 4 and 5 (the five products, one scene each, then four
   Not in the client list (`ads.json`): that waits for the voice and his yes.
 - The disk filled while the 4K clips came down and six files were cut short; they were finished after room was made (raw clips of finished ads deleted from the
   scratch folder: they can be downloaded again). Each file's size was checked against the server's before any frame was cut.
+
+## Event planner "Citrus Supper" and real estate (28 Dec 2026; previews, songs to pick; not in the client list)
+Otis, with a picture of the pink "Event Package" cover: "Yes, we can do one for real estate. Here's my event planner. Add. On the event planner ad, let's update the background. Oh, let's update
+the whole thing and add the new ending logo for both of them." Claude's reading: a new real estate ad, and the pink balloon event ad redone from top to bottom, both with the Liquid Blob ending.
+Numbers 19 and 20 on the ads page. Ad 18 (six events) and Ad 9 (California coast) stay as they are.
+- **Ad 19, `look=citrus` (`citrus.js`, frames `citrusframes.sh`, page id `event-citrus`).** One made-up event, "Citrus Supper" by "Poppy Events", from lemons and a set table to sparklers on a roof. No pink,
+  no balloons: lemon yellow, bright blue, cream; Caprasimo (open licence, `fonts/caprasimo.woff2`, family CP). Scenes tear along a slanted, toothed line like a ticket; each piece is named on a yellow
+  ticket (1 of 4 to 4 of 4). **The voice is in it:** Sarah's own event lines (`../event-package-ad/vo`), closing on "Get a quote at Meridian Interface." (`brand_quote.mp3`). Same four pieces and order as before
+  (website, video ads, live card, flyers), so the `email` block of `event-package` fits it. 24.25 s + ending. The date on the pieces is Saturday, May 15 (2027).
+- **Ad 20, `look=estate` (`estate.js`, frames `estateframes.sh`, page id `price-estate`).** "You open doors for everyone else. Now, let's open a few for you." Each full-screen clip swings open like a door to
+  show the next; each of the five products hangs from a house key as a red, house-shaped key tag. DM Serif Display (open licence, `fonts/dmserif.woff2`, family DS), white, ink navy, one red. 40.5 s + ending.
+  **Voice not recorded** (vidIQ had 9 credits): the words are in `vo/r_script.json` (Brian). When recorded: set `BEATS` and the `WD` times in `estate.js` to the lines, render again, and take `MO=1` off the estate line
+  of `liquidend.sh` with `CLOSE=r_close.mp3`, as for ads 6 and 7. The wording names no kind of buyer (fair housing).
+- Build: `<x>frames.sh <work> <work>/sky`, four `PART` renders into `<work>/fr/fr-<look>-9x16`, `COVER=1` still at 23.6 (citrus) and 3.6 (estate), then `liquidend.sh citrus|estate <work>`.
+- Songs (Adobe Stock free audio, licensed 28 Dec, each cut to start on a beat; chosen by name, tempo and loudness, not by ear): ad 19: 1 "Summer Chilling" 545964068, 2 "Balearic Sea" 470629857,
+  3 "Happy Summer Latin" 513024137 (a 13 s loop). Ad 20: 1 "Inspiring Hopeful" 481021514, 2 "The Signs Of Progress" 511566807, 3 "Inspiring Motivational Optimistic Upbeat Corporate" 413928220.
+  Not used: "Nu-Disco Theme" 353741668 (clipped at its source).
+- The clips came from Adobe Stock's free collection; ids are at the top of the two frame scripts. The preview-picture host (ftcdn.net) is blocked here, so clips are picked from their own HD copies.
+
