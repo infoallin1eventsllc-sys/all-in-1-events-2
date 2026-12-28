@@ -590,4 +590,6 @@ Numbers 19 and 20 on the ads page. Ad 18 (six events) and Ad 9 (California coast
   3 "Happy Summer Latin" 513024137 (a 13 s loop). Ad 20: 1 "Inspiring Hopeful" 481021514, 2 "The Signs Of Progress" 511566807, 3 "Inspiring Motivational Optimistic Upbeat Corporate" 413928220.
   Not used: "Nu-Disco Theme" 353741668 (clipped at its source).
 - The clips came from Adobe Stock's free collection; ids are at the top of the two frame scripts. The preview-picture host (ftcdn.net) is blocked here, so clips are picked from their own HD copies.
-
+- Checks: strips of both ads from cover to ending looked at; H.264 High 4.1, 1080x1920, 30.6 s and 46.8 s, about 7.1 MB, 0 decode errors, -16.0 to -17.4 LUFS, peaks -1.5 dB or lower, "music exit ok"
+  (estate song 2 first peaked at -0.9 dB and was lowered 1.2 dB). Measured, not heard. The ads page reached its 256 MB limit: nine older files it no longer played were taken off (yard and fit `-c1` to `-c3`, and the
+  versions of `price-fashion`, `event-package` and `lineup-coast` before the Liquid Blob ending). The next additions need room first.
