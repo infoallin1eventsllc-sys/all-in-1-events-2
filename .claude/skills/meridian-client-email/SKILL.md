@@ -23,6 +23,7 @@ folder "Meridian Ads for clients (2027)", share by link, add its entry, and put 
 Three ads go only to their own kind of business (added 28 Dec 2026 on his word): `price-fashion` (trade `fashion`), `price-staffing` (`staffing`) and
 `price-startup` (`new`, a business that has just opened). No other trade gets them at random.
 `lineup-coast` (California coast homes, 28 Dec 2026) goes only to real estate (`realestate`) and builders or remodelers (`remodel`).
+Event planners (`events`) have two ads since 28 Dec 2026: `event-package` and `event-citrus`. Same words, different look; a business that had one never gets the other.
 Paid work for a client still uses the full layout below.
 
 ## The order, every time

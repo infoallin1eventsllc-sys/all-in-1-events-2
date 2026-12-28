@@ -573,7 +573,7 @@ Both are built like ads 3, 4 and 5 (the five products, one scene each, then four
 - The disk filled while the 4K clips came down and six files were cut short; they were finished after room was made (raw clips of finished ads deleted from the
   scratch folder: they can be downloaded again). Each file's size was checked against the server's before any frame was cut.
 
-## Event planner "Citrus Supper" and real estate (28 Dec 2026; previews, songs to pick; not in the client list)
+## Event planner "Citrus Supper" and real estate (28 Dec 2026; ad 19 finished and in the client list, ad 20 still a preview)
 Otis, with a picture of the pink "Event Package" cover: "Yes, we can do one for real estate. Here's my event planner. Add. On the event planner ad, let's update the background. Oh, let's update
 the whole thing and add the new ending logo for both of them." Claude's reading: a new real estate ad, and the pink balloon event ad redone from top to bottom, both with the Liquid Blob ending.
 Numbers 19 and 20 on the ads page. Ad 18 (six events) and Ad 9 (California coast) stay as they are.
@@ -594,4 +594,5 @@ Numbers 19 and 20 on the ads page. Ad 18 (six events) and Ad 9 (California coast
   (estate song 2 first peaked at -0.9 dB and was lowered 1.2 dB). Measured, not heard. The ads page reached its 256 MB limit: nine older files it no longer played were taken off (yard and fit `-c1` to `-c3`, and the
   versions of `price-fashion`, `event-package` and `lineup-coast` before the Liquid Blob ending). The next additions need room first.
 - **Ad 19's song is chosen (28 Dec, his words: "Song 1 Summer Chilling").** The page plays that version only (`a/event-citrus.mp4`). The finished email-size file is in his private Drive work folder,
-  `1s1ICLx97R_p8vgoJJ9uVst8yE21DQs4E` (sha256 ef56dbd8...41a6), not shared. Not in the client list until he says so; ask whether it replaces ad 18 (`event-package`) there or joins it.
+  `1s1ICLx97R_p8vgoJJ9uVst8yE21DQs4E` (sha256 ef56dbd8...41a6), not shared.
+- **In the client list since 28 Dec** ("Add Ad 19 next to Ad 18"), beside `event-package`: shared copy `1KqP1fAaDOMm1mtgK1w7vss-t-0CWxFnJ` in the client ads folder, `ads.json` id `event-citrus`.

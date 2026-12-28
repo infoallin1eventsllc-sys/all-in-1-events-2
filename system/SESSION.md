@@ -4563,4 +4563,4 @@ Otis: "Let's save everything and pick up tomorrow."
   "Citrus Supper"** (`look=citrus`, voice in, three songs to pick) and **Ad 20, real estate "You open doors"** (`look=estate`, music only until its voice is recorded; words in `vo/r_script.json`). Both end on the Liquid Blob logo.
   On the ads page, not in the client list: waiting for his songs and his yes. Details: `meridian-products-ad/README.md`, last section. His "Yes" also answered the search question: the January search now looks for real estate,
   builders and event planners (daily-outreach skill, morning run step 2).
-- 28 Dec, 2:15 p.m.: Ad 19 is finished with "Summer Chilling" (his pick). Still waiting: his yes to put it in the client list (replace or join ad 18), and a song for ad 20.
+- 28 Dec, 2:15 p.m.: Ad 19 is finished with "Summer Chilling" (his pick). In the client list beside ad 18 on his word ("Add Ad 19 next to Ad 18"): 22 ads. Test email not sent. Still waiting: a song for ad 20 and its voice.

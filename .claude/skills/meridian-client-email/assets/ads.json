@@ -1,5 +1,5 @@
 {
- "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners). 28 Dec 2026: the salon ad (lineup-salon, ribbon, Get into the groove) was replaced by lineup-niche (six trades, Lounge Soul) on his word. 28 Dec 2026, on his word (\"Use new versions\"): price-fashion and event-package replaced by the versions with the Liquid Blob ending, and lineup-street by lineup-coast (California coast homes; real estate and builders only).",
+ "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners). 28 Dec 2026: the salon ad (lineup-salon, ribbon, Get into the groove) was replaced by lineup-niche (six trades, Lounge Soul) on his word. 28 Dec 2026, on his word (\"Use new versions\"): price-fashion and event-package replaced by the versions with the Liquid Blob ending, and lineup-street by lineup-coast (California coast homes; real estate and builders only). 28 Dec 2026, on his word (\"Add Ad 19 next to Ad 18\"): event-citrus added beside event-package. The two share a title because they say the same words, so a business that had one never gets the other.",
  "trades": {
   "home": "plumbing, heating and cooling, electrical, roofing, cleaning, pest control",
   "remodel": "kitchens, baths, remodeling, flooring, painting, builders",
@@ -286,6 +286,33 @@
    "drive_id": "1yex9Mj9gzbZDbraF08Wb6i_EnaHQlFTe",
    "url": "https://drive.google.com/file/d/1yex9Mj9gzbZDbraF08Wb6i_EnaHQlFTe/view",
    "sha256": "be191e2945f8828b44cd047c36a3fd79edd1f19299f1e16c4f70ea42a121b2a5",
+   "email": {
+    "makes": "websites, video ads, live digital business cards and flyers",
+    "short": "websites, video ads, live cards and flyers",
+    "headline": "Your next event, one look everywhere.",
+    "bullets": [
+     "A website where guests see the details and save their spot.",
+     "Video ads sized for Reels, Stories and every feed.",
+     "A live digital card with your ad playing right on it.",
+     "Flyers with a code that opens it all."
+    ],
+    "order": "You do not need all four. Tell me the one or two that would help you most, and I will build those around your next event."
+   }
+  },
+  {
+   "id": "event-citrus",
+   "title": "Planning an event?",
+   "look": "Event planner version, Citrus Supper, lemon yellow and blue, Liquid Blob ending",
+   "shows": "events",
+   "trades": [
+    "events"
+   ],
+   "any": false,
+   "seconds": 31,
+   "song": "Summer Chilling",
+   "drive_id": "1KqP1fAaDOMm1mtgK1w7vss-t-0CWxFnJ",
+   "url": "https://drive.google.com/file/d/1KqP1fAaDOMm1mtgK1w7vss-t-0CWxFnJ/view",
+   "sha256": "ef56dbd81710cc713f9022709d364c51873d8102354912a15a1bd3ac9e6141a6",
    "email": {
     "makes": "websites, video ads, live digital business cards and flyers",
     "short": "websites, video ads, live cards and flyers",
