@@ -493,7 +493,7 @@ Each goes only to its own kind of business (`any` is false). Checks: each Drive 
 a test email built for each (to his own address, not sent): 22 PASS, 0 FAIL, 0 HOLD; in 3,000 random picks per trade no other trade got one of the three.
 The January daily search looks for those three kinds of business too (his yes, 28 Dec; `meridian-daily-outreach`, January section, step 2).
 
-## Ad 13, new music (28 Dec 2026, three songs to hear, waiting for his pick)
+## Ad 13, new music (28 Dec 2026, song picked, waiting for his yes to the client list)
 Otis: "Add 13. Let's update the music." (Ad 13 is the salons and studios ad, `BG=niche`; its sound was still the old salon ad's, with "Get into the groove".)
 - The voice and effects were mixed again without music, with the niche picture's own effect cues: `END=5.8 BRAND_AT=1.7 mix.py vo FR/fr-niche-9x16/tl.json
   FR/fr-niche-9x16/cues.json FR/end-glass-niche-9x16/cues.json SFX mix13.wav`, laid under the finished picture half a second in (the cover). The voice
@@ -504,4 +504,6 @@ Otis: "Add 13. Let's update the music." (Ad 13 is the salons and studios ad, `BG
 - Not used: "Lounge House" (429391165): its kick made the fade step down by 10 dB, so `addmusic.sh` failed its ending check.
 - Checks: all three H.264 High 4.1, 1080x1920, 32.4 s, -16.0 to -16.1 LUFS, 0 decode errors, first frame is the cover (0.991), "music exit ok".
   The songs were chosen by name, tempo and loudness curve, not by ear.
+- Song picked (Otis, 28 Dec 2026: "Song 2 Lounge Soul"): "Smooth Upbeat Lounge Soul" (Adobe 487400332). The ads page shows ad 13 with that song only.
+  Client copy sha256 `3c06fb37cc48e524ee160878421c31e2f076f2dffcdcc40843ac7952c261a183`, in his private Drive folder of ads waiting for his yes.
 - The client list still holds the older salon ad (`lineup-salon`, ribbon); ad 13 itself waits for his yes.
