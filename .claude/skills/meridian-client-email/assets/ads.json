@@ -1,5 +1,5 @@
 {
- "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners). 28 Dec 2026: the salon ad (lineup-salon, ribbon, Get into the groove) was replaced by lineup-niche (six trades, Lounge Soul) on his word. 28 Dec 2026, on his word (\"Use new versions\"): price-fashion and event-package replaced by the versions with the Liquid Blob ending, and lineup-street by lineup-coast (California coast homes; real estate and builders only). 28 Dec 2026, on his word (\"Add Ad 19 next to Ad 18\"): event-citrus added beside event-package. The two share a title because they say the same words, so a business that had one never gets the other.",
+ "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners). 28 Dec 2026: the salon ad (lineup-salon, ribbon, Get into the groove) was replaced by lineup-niche (six trades, Lounge Soul) on his word. 28 Dec 2026, on his word (\"Use new versions\"): price-fashion and event-package replaced by the versions with the Liquid Blob ending, and lineup-street by lineup-coast (California coast homes; real estate and builders only). 28 Dec 2026, on his word (\"Add Ad 19 next to Ad 18\"): event-citrus added beside event-package. The two share a title because they say the same words, so a business that had one never gets the other. 28 Dec 2026, on his word (\"Swap in new Ad 11\"): lineup-stage replaced by lineup-arena.",
  "trades": {
   "home": "plumbing, heating and cooling, electrical, roofing, cleaning, pest control",
   "remodel": "kitchens, baths, remodeling, flooring, painting, builders",
@@ -46,19 +46,19 @@
    "sha256": "f983a44d23cf074eb6d756c0fce8278260f20b793983132f559de5f8257c296d"
   },
   {
-   "id": "lineup-stage",
+   "id": "lineup-arena",
    "title": "Five tools. One studio.",
-   "look": "Stage lights",
+   "look": "Arena show: a night stadium concert, Liquid Blob ending",
    "shows": "remodel",
    "trades": [
     "remodel"
    ],
    "any": true,
    "seconds": 32,
-   "song": "That Technology Beat",
-   "drive_id": "1-Ll6gBV0zTzLz6gFGGcZRKQf-xLFZP9L",
-   "url": "https://drive.google.com/file/d/1-Ll6gBV0zTzLz6gFGGcZRKQf-xLFZP9L/view",
-   "sha256": "5bc376ba747fdd51089f5c45008e5f6a860af61e155f3afacf5be31323e86af3"
+   "song": "Don't Slow Down",
+   "drive_id": "1PvqT6lZIi259oSU2Om1zofdZZzZRvuOB",
+   "url": "https://drive.google.com/file/d/1PvqT6lZIi259oSU2Om1zofdZZzZRvuOB/view",
+   "sha256": "e63c07d84786a2632ca65c8f4be697fb8c15142d91d6e884091bf64d347bb04b"
   },
   {
    "id": "lineup-coast",

@@ -182,6 +182,7 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - 28 Dec 2026: the salon ad in the list was replaced by the new salons and studios ad with the song Lounge Soul (his words: "Replace salon ad"). Still twenty-one ads.
 - 28 Dec 2026, "Use new versions": the clothing brand ad (`price-fashion`) and the event planner ad (`event-package`) in the list are now the versions with the Liquid Blob ending, and the California coast ad (`lineup-coast`) took the place of the street lights ad. Still twenty-one ads. Claude's reading, not his words: the coast ad goes only to real estate, custom home builders and remodelers.
 - 28 Dec 2026, "Add Ad 19 next to Ad 18": the new event planner ad (`event-citrus`, lemon yellow and blue, his song Summer Chilling, Liquid Blob ending) joined `event-package` in the list: twenty-two ads. Both go only to event planners, picked at random; they say the same words, so a business that had one never gets the other.
+- 28 Dec 2026, "Swap in new Ad 11": the arena show (`lineup-arena`, a night stadium concert, his song Don't Slow Down, Liquid Blob ending) took the place of the stage lights ad (`lineup-stage`). Still twenty-two ads; any kind of business may get it, like the one it replaced.
 - Claude's reading, not his words: follow-ups to businesses emailed in December are also held until January, and then carry an ad instead of samples. Replies are still checked for the rest of December.
 
 ## The Liquid Blob logo ad: website only, no phone number (28 Dec 2026)
