@@ -491,4 +491,4 @@ Otis: "Add Ads 3, 4 and 5". Stored in his Drive folder "Meridian Ads for clients
 - `price-startup`, trade `new`, 48 s, "Upbeat Happy Pop", Drive `1acibbw1UwoVOn0cMLxpZOLXduQc386PD`
 Each goes only to its own kind of business (`any` is false). Checks: each Drive file answers 206 video/mp4 to an iPhone and matches the approved file;
 a test email built for each (to his own address, not sent): 22 PASS, 0 FAIL, 0 HOLD; in 3,000 random picks per trade no other trade got one of the three.
-Not done: those three kinds of business are not in the January daily search; that waits for his word.
+The January daily search looks for those three kinds of business too (his yes, 28 Dec; `meridian-daily-outreach`, January section, step 2).

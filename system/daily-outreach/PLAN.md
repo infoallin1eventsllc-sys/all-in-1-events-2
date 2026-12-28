@@ -60,6 +60,7 @@ The rest of this file describes the sample way it replaced.
 
 ## Decisions (Otis, 3 Dec 2026)
 - [x] 5 businesses a workday; local trades in Katy and Houston, rotated.
+- [x] From January 2027: of the five, one staffing agency or clothing brand and one business that has just opened (28 Dec 2026; runbook, January section, step 2).
 - [x] Higgsfield: standing yes for the free parts on sample work only (sandbox to read
       sites, storage for sample videos and the songs). Credits still asked every time.
 - [x] Search cap: 1,200 Firecrawl credits a month.

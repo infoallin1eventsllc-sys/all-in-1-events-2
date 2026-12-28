@@ -72,8 +72,16 @@ a record, and for work a paying client orders.
    months 1 to 11 only to skip the rest of December 2026).
 1. Read the page and `meta/status`. New month: reset `credits_used` to 0 and set `credits_month`. Stop at 1,150 credits.
    The page's tools are `mcp__claude-artifacts__*` (slug 1eab4a84-0e3f-40d1-a399-f9a951f0a9d8; `db_write` needs `ifVersion`).
-2. **Find 5 businesses with an email address**, by the weekday's trade and area (list in the old Morning run, step 2).
-   Email first, on their own site or listing. Never one already in `leads` or in Gmail `in:sent`. Skip chains and startups.
+2. **Find 5 businesses with an email address**, in the area of the old Morning run, step 2. The day's five (Otis, 28 Dec 2026, "Add to
+   January search", after ads 3, 4 and 5 joined the client list; the split is Claude's reading, change it when he says so):
+   - three from the weekday's usual trades (list in the old Morning run, step 2);
+   - one of the day's added kind: Monday and Wednesday a staffing or temp agency or a recruiter (trade `staffing`); Tuesday and Thursday a
+     clothing brand, boutique, or bag, jewelry or shoe shop (trade `fashion`); Friday whichever of the two has had fewer leads so far;
+   - one business of any kind that has just opened (trade `new`): its own site or listing, or a chamber ribbon cutting, shows it opened
+     within about the last twelve months. Its `opener` says so only as far as that page does (for example "You opened your bakery this fall.").
+   When one of these two cannot be found with an email address, fill the place from the weekday's usual trades and say so in `meta/status.message`.
+   Email first, on their own site or listing. Never one already in `leads` or in Gmail `in:sent`. Skip chains, franchises, national
+   staffing firms and venture-funded tech startups; a newly opened local business is wanted, not skipped.
 3. For each, read only what the email needs: name, city, phone, email, social links, and one true sentence about them for
    `opener` (what they do or are known for, checked on their own page; never a criticism of their site).
 4. Write `lead.json` in the scratch folder and pick the ad:
