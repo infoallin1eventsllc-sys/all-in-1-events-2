@@ -405,18 +405,18 @@ know how to market their brand." It takes the place of the blue ink ad as number
   current" (837 days, video); next, custom hats for a clothing line (220 days, video); how to launch a clothing brand (189 days, video). Idea taken: open by speaking to the maker.
 - New voice lines, Sarah in vidIQ (`EXAVITQu4vr4xnSDxMaL`, job job_7adbd347-b6a3-4c3e-9cd8-0e38a1c15b82, 14 credits, 17 left; business use allowed): `vo/c_*.mp3`, words in `vo/c_script.json`.
   The last scene and the closing line are one recording (`CLOSE=c_close.mp3`); the words Clothing, Bags, Jewelry, Shoes land on their pictures (`WD` in `fashion.js`).
-- 126 beats a minute, `BEATS` 8, 10, 11, 11, 11, 9, 13, cut 34.762 s. Songs, all free and licensed, each started so its full beat comes in as the website arrives (4.31 s in the finished file):
-  1 Runway 2244550419 from 41.405 s (126, scenes change on its beat), 2 House Fashion Show 676139631 from 30.595 s (110), 3 Luxury House 429391694 from 14.235 s (110). If he picks 2 or 3, set BPM to 110,
-  adjust `BEATS` and render again so the cuts land on the beat.
-- `addmusic.sh` reports MUSIC EXIT FAIL on songs 1 and 2: false alarm. It reads gaps between drum hits as a cut; the gain on the song itself falls smoothly to the last 0.15 s (measured).
+- **Song: Otis picked number 3, "Luxury House" (Adobe Stock 429391694, free, licensed)**, 27 Dec: "song # 3." 110 beats a minute, so the ad was re-timed to it: `BEATS` 7, 9, 10, 10, 10, 8, 12,
+  cut 36.0 s, every scene change on its beat. The song starts at 14.227 s so its full beat (18.545 s) comes in as the website arrives (4.32 s in the finished file).
+  Not picked: 1 Runway 2244550419, 2 House Fashion Show 676139631 (that first version, at 126, is commit 3d85b5b).
+- `addmusic.sh` can report MUSIC EXIT FAIL on dance songs: it reads the gaps between drum hits as a cut. Compare the finished sound with the song itself before believing it.
 ```
 ./fashionframes.sh WORK WORK/sky
 for i in 0 1 2 3; do PART=$i/4 LOOK=fashion SKY=WORK/sky node render.cjs first 9x16 FR/fr-fashion-9x16 all a & done; wait       # about 60 s
 CLOSE=c_close.mp3 END=6.6 python3 mix.py vo FR/fr-fashion-9x16/tl.json FR/fr-fashion-9x16/cues.json FR/end-swarm-fashion-9x16/cues.json SFX mix.wav
-CUT=34.762 END=6.6 FMTS=9x16 MAXRATE=6500k CRF=19 ../product-ads/crm/build.sh FR fashion mix.wav swarm OUT
-COVER=1 LOOK=fashion SKY=WORK/sky node render.cjs first 9x16 STILL 2.9 a
-cover.cjs OUT/<file>.mp4 --at 2.9 --still STILL/t02.90.jpg --headline "Get your|brand seen" --bake --maxrate 6500k
-VOICE_END=38.3 ./addmusic.sh OUT/<file>-with-cover.mp4 song-from-its-start.wav ad3.mp4 && ./clientcopy.sh ad3.mp4 c-ad3.mp4
+CUT=36.0 END=6.6 FMTS=9x16 MAXRATE=6500k CRF=19 ../product-ads/crm/build.sh FR fashion mix.wav swarm OUT
+COVER=1 LOOK=fashion SKY=WORK/sky node render.cjs first 9x16 STILL 2.4 a
+cover.cjs OUT/<file>.mp4 --at 2.4 --still STILL/t02.40.jpg --headline "Get your|brand seen" --bake --maxrate 6500k
+VOICE_END=39.2 ./addmusic.sh OUT/<file>-with-cover.mp4 song-from-14.227s.wav ad3.mp4 && ./clientcopy.sh ad3.mp4 c-ad3.mp4
 ```
-- 41.9 s, H.264 High 4.1, -16.0 LUFS, client copy 7.1 MB. After his yes and song: Drive, `ads.json` (new trade `fashion`: clothing brands, boutiques, jewelry, bags, shoes; decide with him
+- 43.1 s, H.264 High 4.1, -16.0 LUFS, client copy 7.1 MB. After his yes: Drive, `ads.json` (new trade `fashion`: clothing brands, boutiques, jewelry, bags, shoes; decide with him
   whether `price-ink` stays), daily page. Clothing brands are not in the January daily search yet: ask him.
