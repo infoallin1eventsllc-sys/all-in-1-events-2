@@ -4564,3 +4564,4 @@ Otis: "Let's save everything and pick up tomorrow."
   On the ads page, not in the client list: waiting for his songs and his yes. Details: `meridian-products-ad/README.md`, last section. His "Yes" also answered the search question: the January search now looks for real estate,
   builders and event planners (daily-outreach skill, morning run step 2).
 - 28 Dec, 2:15 p.m.: Ad 19 is finished with "Summer Chilling" (his pick). In the client list beside ad 18 on his word ("Add Ad 19 next to Ad 18"): 22 ads. Test email not sent. Ad 20: song chosen, "Inspiring Hopeful"; still needs its voice (Brian, about 14 vidIQ credits, after ads 6 and 7), then his yes for the client list.
+- 28 Dec, about 2:30 p.m.: Ad 6 song chosen, "Burst of Sunshine" (song 3). Ad 7 still needs a song. Voices tonight at 6:05 in the order 6, 7, 20, as far as the credits go.
