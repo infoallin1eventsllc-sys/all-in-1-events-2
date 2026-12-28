@@ -453,3 +453,30 @@ VOICE_END=44.7 ./addmusic.sh OUT/<file>-with-cover.mp4 song.wav ad4.mp4 && ./cli
 ```
 - After his yes and song: Drive, `ads.json` (new trade `staffing`: staffing and temp agencies, recruiters; decide with him whether `price-ink-sunset` stays), daily page.
   Staffing agencies are not in the January daily search yet: ask him.
+
+## Ad 5, "You started the business. Now, let's get it noticed.": entrepreneurs and new business owners (28 Dec 2026, three songs to hear, waiting for his pick)
+Otis: "Ad number 5. Let's make that one for entrepreneurs and new business owners."
+- Look (`LOOK=startup`, `startup.js`, `startupframes.sh`): a phone feed of people who just opened. Every scene is a full-screen clip and the feed swipes up to the
+  next one on the beat, with a yellow ground showing in the gaps. A yellow shop-door sign drops in on its cord and names each product. It opens on a CLOSED sign
+  being turned to OPEN. Made to look unlike ad 3 (clothes rail) and ad 4 (badge rail): no rail, no far view, Fraunces 900 (open licence, family `FR`), one accent.
+- Voice (Sarah, vidIQ, 14 credits; files `vo/e_*.mp3`): "You started the business. Now, let's get it noticed." / "Your website tells people who you are, what you
+  offer, and how to reach you." / "Your video ad introduces your business, sized for every platform." / "Your digital card plays your commercial, and saves your
+  contact with one tap." / "Your Agent CRM tracks your first leads, and drafts each follow-up. You approve every one." / "And when you are ready to grow, your
+  hiring portal keeps every applicant on one board." / "A shop. A studio. A food truck. An online store. Whatever you are starting, we can help you market it.
+  Call Meridian Interface now, and get your quote."
+- Clock: 120 beats a minute. BEATS hook 9, web 11, ad 10, card 10, crm 14, hire 12, all 16; cut 41.0 s, ending 6.6 s, cover 0.5 s: 48.1 s.
+- Clips (Adobe Stock free collection, licensed 28 Dec; ids and crops in `startupframes.sh`): sign turned to OPEN, owner at her shop door, baker, florist,
+  bakery owner, florist taking an order by phone, man at a laptop, OPEN sign, potter, food truck, online seller, owner in an apron.
+  A head near the top of a clip gets room for the sign with `up2` (the top rows stretched and blurred), never a mirror of the head.
+- The mock-ups show a new bakery (website, card) and the florist (video ad); the leads and the draft are worded for any new business.
+- Ad research (Meta Ad Library, 0 credits): the longest-running ads aimed at business owners open on the owner's own situation, so the hook speaks to
+  "you started the business".
+- Build: `startupframes.sh WORK WORK/sky`, then `LOOK=startup SKY=WORK/sky node render.cjs first 9x16 FR/fr-startup-9x16 all a` (four parts), `CLOSE=e_close.mp3
+  END=6.6 mix.py`, `CUT=41.0 END=6.6 build.sh FR startup`, cover (`--at 3.4 --headline "Just opened?|Get noticed"`, `COVER=1` still), `VOICE_END=44.15 addmusic.sh`.
+- Songs to hear (Adobe Stock free audio, each set to 120 so the beat lands on the swipes and its full beat starts as the website arrives):
+  1 "Upbeat Happy Pop" (519158851, from 10.806 s, 122 to 120), 2 "Inspiring Corporate Motivational Music Summer Happy" (736749418, from 2.936 s, 122 to 120),
+  3 "Uplifting Pop" (519151048, from 13.575 s, 115 to 120).
+- Checks: stills of every scene over three rounds and a 30-frame strip of the finished file; all three files H.264 High 4.1, 1080x1920, 48.1 s, -16.0 LUFS,
+  0 decode errors, first frame is the cover (0.995), "music exit ok"; drum hits on the half-second grid (song 2: 2 ms, song 3: 16 ms before a 17 ms nudge,
+  song 1: hits at 5.0, 5.5, 6.0 s). The voice lines were matched to their files by length, not listened to.
+- On the ads page it took slot 5 from the green and gold ink ad, which stays in the client list. Not in the client list until he says yes.

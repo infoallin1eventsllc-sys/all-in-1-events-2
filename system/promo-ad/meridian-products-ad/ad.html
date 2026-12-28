@@ -103,6 +103,20 @@
 .staff .mt{top:-60px;width:196px;height:350px;transform-origin:50% 0;z-index:40;opacity:0;filter:drop-shadow(0 12px 16px rgba(14,26,51,.38))}.staff .mt>i{position:absolute;left:84px;top:0;width:28px;height:140px;background:linear-gradient(90deg,#c63d0c 0 26%,#f2541b 26% 84%,#ff7a45 84%)}
 .staff .mt>div{position:absolute;left:0;top:116px;width:196px;height:206px;background:linear-gradient(170deg,#ffffff,#eef1f6);border-radius:22px;text-align:center;color:#0e1a33}.staff .mt u{position:absolute;left:60px;top:16px;width:76px;height:16px;border-radius:8px;background:#c9d0da;box-shadow:inset 0 2px 4px rgba(14,26,51,.35)}.staff .mt b{position:absolute;left:0;right:0;top:52px;height:140px;display:grid;place-content:center;font:800 54px/.96 BS,sans-serif;text-transform:uppercase}
 .staff .mk{box-shadow:0 34px 70px rgba(8,14,30,.45)}
+/* ---------- v=first &look=startup: a new business's feed with shop-door signs (startup.js, startupframes.sh) ---------- */
+@font-face{font-family:FR;font-weight:900;src:url(fonts/fraunces9.woff2) format("woff2")}
+.start{background:#ffc21a;overflow:hidden}.start .pn{left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#111;visibility:hidden;box-shadow:0 30px 60px rgba(70,45,0,.32)}.start .pn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.start .st{left:0;top:0;width:1080px;height:780px;z-index:31;opacity:0;background:linear-gradient(rgba(12,9,5,.8),rgba(12,9,5,.5) 48%,rgba(12,9,5,0))}.start .sh{left:0;top:1040px;width:1080px;height:880px;z-index:33;opacity:0;background:linear-gradient(rgba(12,9,5,0),rgba(12,9,5,.74) 60%,rgba(12,9,5,.86))}
+.start .hw,.start .wd{left:0;width:1080px;text-align:center;color:#fff;font:900 150px/1.02 FR,serif;letter-spacing:-.02em;z-index:32;text-shadow:0 4px 30px rgba(0,0,0,.45)}.start .hw{top:108px}.start .hw span,.start .big span{display:block;opacity:0;white-space:nowrap}.start .wd{top:150px;opacity:0;color:#ffc21a}
+.start .big{left:0;width:1080px;text-align:center;color:#fff;font:900 150px/1.03 FR,serif;letter-spacing:-.02em;z-index:34;text-shadow:0 4px 30px rgba(0,0,0,.45)}.start .b1{top:1420px}.start .b2{top:1290px;line-height:1.06}.start .b1 span:last-child{color:#ffc21a}
+.start .pr{inset:0;z-index:35}.start #fade{z-index:60}
+.start .tg{top:-40px;width:620px;height:570px;transform-origin:50% 54px;z-index:40;visibility:hidden;filter:drop-shadow(0 22px 26px rgba(30,20,0,.45))}.start .tg svg,.start .mt svg{position:absolute;left:0;top:0}
+.start .tg .pa{position:absolute;left:0;top:206px;width:620px;height:330px;background:linear-gradient(170deg,#ffcf45,#ffc21a 45%,#f7b400);border-radius:30px;text-align:center;color:#171512}.start .tg .pa::after{content:"";position:absolute;inset:14px;border:5px solid #171512;border-radius:20px}
+.start .tg b{position:absolute;left:50%;top:62px;height:130px;transform:translateX(-50%);font:900 120px/130px FR,serif;letter-spacing:-.02em;white-space:nowrap}.start .tg span{position:absolute;left:50%;transform:translateX(-50%);top:216px;font:600 40px/1.1 H;color:#3a3020;white-space:nowrap}
+.start .tg em{position:absolute;right:-30px;top:500px;z-index:2;font:700 40px/1 H;font-style:normal;color:#ffc21a;background:#171512;border-radius:40px;padding:19px 32px 21px;white-space:nowrap;opacity:0}
+.start .mt{top:-28px;width:196px;height:340px;transform-origin:50% 40px;z-index:40;opacity:0;filter:drop-shadow(0 12px 16px rgba(30,20,0,.42))}.start .mt>div{position:absolute;left:0;top:126px;width:196px;height:196px;background:linear-gradient(170deg,#ffcf45,#ffc21a 45%,#f7b400);border-radius:20px;text-align:center;color:#171512}
+.start .mt>div::after{content:"";position:absolute;inset:8px;border:3px solid #171512;border-radius:13px}.start .mt b{position:absolute;inset:0;display:grid;place-content:center;font:900 39px/1.03 FR,serif;letter-spacing:-.01em}
+.start .mk{box-shadow:0 34px 70px rgba(20,14,0,.45)}
 /* ---------- v=first &look=bbq: a barbecue restaurant with a live band (bbq.js, bbqframes.sh) ---------- */
 @font-face{font-family:Shri;src:url(fonts/shrikhand.woff2) format("woff2")}
 .bbq{background:radial-gradient(120% 60% at 50% 42%,#4a2110 0,#241009 46%,#120705 100%)}.bbq .ft{left:0;overflow:hidden;visibility:hidden;transform-origin:50% 45%}.bbq .ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -217,7 +231,7 @@
 </style></head><body><div id="s"></div>
 <script src="kit.js"></script>
 <script src="bg.js"></script>
-<script src="tuscan.js"></script><script src="bbq.js"></script><script src="fashion.js"></script><script src="staffing.js"></script>
+<script src="tuscan.js"></script><script src="bbq.js"></script><script src="fashion.js"></script><script src="staffing.js"></script><script src="startup.js"></script>
 <script>
 const S=document.getElementById('s'),$=id=>document.getElementById(id);let TL,CUES=[],renderFn;
 const cue=(t,n,g=-14)=>CUES.push([+t.toFixed(3),n,g]);
@@ -610,7 +624,7 @@ function buildWash(){
   w.style.transform=`scale(${1+.18*zo})`;fade.style.opacity=zo;return film(t)};
 }
 const pics=Object.values(TRADE).filter(T=>!T.photo.startsWith('sky/')||['wash','detail'].includes(Q.get('look'))||(T===TRADE.bakery&&Q.get('bg')==='tuscan')).map(T=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=T.photo}));
-Promise.all([document.fonts.load('700 20px D'),document.fonts.load('800 20px BS'),document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),document.fonts.load('20px G'),document.fonts.load('20px Z'),document.fonts.load('20px Shri'),document.fonts.load('800 20px B'),...(Q.get('bg')==='niche'?Object.values(NICHE).filter(n=>n.T).map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=n.T.photo})):[]),...pics,...(Q.get('bg')==='tuscan'?['basket','loaf','loaves','crois1','crois2','crois3','danish','slice','cup1','cup2','cup3','cup4','oil','candle','spread','arch','table'].map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='sky/cut/'+n+'.webp'})):[])]).then(()=>{
- ({lineup:Q.get('bg')==='niche'?buildNiche:buildLineup,day:Q.get('bg')==='tuscan'?buildTuscan:buildDay,first:({wash:buildWash,detail:buildDetail,trades:buildTrades,bbq:buildBbq,fashion:buildFashion,staffing:buildStaffing})[Q.get('look')]||buildFirst})[V]();
+Promise.all([document.fonts.load('700 20px D'),document.fonts.load('800 20px BS'),document.fonts.load('900 20px FR'),document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),document.fonts.load('20px G'),document.fonts.load('20px Z'),document.fonts.load('20px Shri'),document.fonts.load('800 20px B'),...(Q.get('bg')==='niche'?Object.values(NICHE).filter(n=>n.T).map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=n.T.photo})):[]),...pics,...(Q.get('bg')==='tuscan'?['basket','loaf','loaves','crois1','crois2','crois3','danish','slice','cup1','cup2','cup3','cup4','oil','candle','spread','arch','table'].map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='sky/cut/'+n+'.webp'})):[])]).then(()=>{
+ ({lineup:Q.get('bg')==='niche'?buildNiche:buildLineup,day:Q.get('bg')==='tuscan'?buildTuscan:buildDay,first:({wash:buildWash,detail:buildDetail,trades:buildTrades,bbq:buildBbq,fashion:buildFashion,staffing:buildStaffing,startup:buildStartup})[Q.get('look')]||buildFirst})[V]();
  window.TL=TL;window.CUES=CUES.sort((a,b)=>a[0]-b[0]);window.DUR=TL.cut+.45;window.render=t=>renderFn(t);Promise.resolve(window.render(0)).then(()=>{window.READY=1})});
 </script></body></html>
