@@ -153,3 +153,17 @@ One ending, `#style=strike`, `MARK=electric`, 6.6 s, built in code (free; no gen
   0 decode errors, -18.0 LUFS, peak -3.7 dB. Measured, not heard.
 - Sample page (strike on top, the three clean ones and today's below): https://claude.ai/artifact/UF3yAbADPHo6JpFWGRje2V
 - Waiting on Otis: his verdict. No ad rebuilt yet.
+
+## Liquid Blob, made in Higgsfield (28 Dec 2026)
+Otis picked numbers 7 (Liquid Blob) and 8 (Quantum) from the Higgsfield samples, was told 60 credits each, and said:
+"Okay, let's start with number 7 and see what happens." One run, 60 credits, job `432f2dc3-63a5-4e21-a700-2f515978f15e`
+(Marketing Studio preset `f6761a1d-6832-497c-8456-9776d7338138`), his current mark in the approved `spectrum` colors, about 13 minutes.
+- Came back 1440x2560, 24 fps, 10.1 s, with music. The motion and logo are good; it spelled "Websites" as "Webtites" and stretched the M
+  about 4% taller.
+- Repaired free, files in `liquid/`: `fix.py` rebuilds the word from its own letters (frames 19 to 54), `end.html` + `end.cjs` lay the real
+  logo over theirs, glide it up and bring in "Call now and get a quote", 281-882-9198 and meridianinterface.com (all above the
+  Reels caption area), `join.py` blends the two. Frames in `f/` (from the job's MP4), result in `o/`.
+- Final: H.264 High 1080x1920, 24 fps, 10.7 s, 0 decode errors, -16.5 LUFS, peak -2.9 dB. Measured, not heard.
+- On top of https://claude.ai/artifact/3xH9g8GxYmXy3DC1CyZoSn, next to the untouched original. The video is not in this repo.
+- Waiting on Otis: his approval before it is used anywhere, and whether to run number 8 (another 60 credits). A standalone post needs
+  its baked cover first.

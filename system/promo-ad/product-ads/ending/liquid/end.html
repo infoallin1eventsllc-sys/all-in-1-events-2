@@ -1,0 +1,14 @@
+<style>@font-face{font-family:H;src:url(fonts/hanken-grotesk-var-latin.woff2);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:rgb(251,247,241);overflow:hidden;font-family:H;color:#0f172a;position:relative}
+#g{position:absolute;inset:0}#m{position:absolute;left:271.5px;top:624px;width:536.25px;transform-origin:50% 0}
+#n{position:absolute;left:0;width:1080px;text-align:center;top:1226px;font:800 64.7px/1 H;letter-spacing:.2em;text-indent:.2em;white-space:nowrap}
+#b{position:absolute;top:966px;height:100px;left:50%;border-radius:50px;background:#c2126f;overflow:hidden}
+#b span{position:absolute;left:50%;top:0;transform:translateX(-50%);line-height:98px;font-weight:750;font-size:44px;color:#fff;white-space:nowrap}
+.t{position:absolute;left:0;width:1080px;text-align:center;font-variant-numeric:tabular-nums}
+#p{top:1098px;font-weight:850;font-size:104px;line-height:1;letter-spacing:-.01em}#w{top:1218px;font-weight:650;font-size:46px;line-height:1}</style>
+<div id=g><img id=m src="../logo/mark-spectrum.png"><div id=n>MERIDIAN INTERFACE</div></div>
+<div id=b><span>Call now and get a quote</span></div><div id=p class=t>281-882-9198</div><div id=w class=t>meridianinterface.com</div>
+<script>const $=i=>document.getElementById(i),c=x=>Math.max(0,Math.min(1,x)),io=x=>(x=c(x))<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,ez=x=>1-Math.pow(1-c(x),3),bk=x=>{x=c(x);const s=1.5;return 1+(s+1)*Math.pow(x-1,3)+s*Math.pow(x-1,2)};
+window.render=t=>{const k=io(t/.7);$('g').style.transform='translateY('+(-372*k)+'px)';$('m').style.transform='scaleY('+(1.03-.03*k)+')';
+const r=bk((t-.5)/.3),w=bk((t-.72)/.42);$('b').style.width=(100+(560-100)*w)+'px';$('b').style.transform='translateX(-50%) scale('+Math.max(0,r)+')';$('b').firstChild.style.opacity=ez((t-.92)/.2);
+[['p',1.0],['w',1.18]].forEach(([i,a])=>{const e=ez((t-a)/.35);$(i).style.opacity=e;$(i).style.transform='translateY('+(28*(1-e))+'px)'})}</script>

@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all([0,1,2,3].map(async k=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/end.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+for(let i=172;i<=256;i++){if(i%4!==k)continue;await p.evaluate(t=>render(t),(i-174)/24);await p.screenshot({path:`e/${i}.png`})}}));await b.close()})()
