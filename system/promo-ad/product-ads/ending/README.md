@@ -165,5 +165,9 @@ Otis picked numbers 7 (Liquid Blob) and 8 (Quantum) from the Higgsfield samples,
   Reels caption area), `join.py` blends the two. Frames in `f/` (from the job's MP4), result in `o/`.
 - Final: H.264 High 1080x1920, 24 fps, 10.7 s, 0 decode errors, -16.5 LUFS, peak -2.9 dB. Measured, not heard.
 - On top of https://claude.ai/artifact/3xH9g8GxYmXy3DC1CyZoSn, next to the untouched original. The video is not in this repo.
-- Waiting on Otis: his approval before it is used anywhere, and whether to run number 8 (another 60 credits). A standalone post needs
-  its baked cover first.
+- 28 Dec, later: Otis approved Higgsfield's version over the cleaned-up one, with meridianinterface.com added and no phone number
+  (his words and the Drive file ids: CLAUDE.md, "The Liquid Blob logo ad"). `spell.py` corrects only the word at full size; `site.py` + `site.html`
+  fade the website in at 6.9 s and set the whole picture 188 px of 2560 higher, clear of the Reels caption area. H.264 High 4.1, 1080x1920, 24 fps,
+  10.1 s, 0 decode errors, Higgsfield's own sound untouched (-14.0 LUFS).
+- As an ad ending: cut from about 6.0 s, and check the sound where it joins. Not yet put on any ad. A standalone post needs its baked cover.
+- Number 8 (Quantum, 60 credits) is not approved.

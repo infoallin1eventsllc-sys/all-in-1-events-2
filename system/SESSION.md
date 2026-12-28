@@ -4555,3 +4555,5 @@ Otis: "Let's save everything and pick up tomorrow."
 - He approved number 7 only. Run once, repaired in code (misspelled word, real logo, contact lines). Details, job id and page:
   `system/promo-ad/product-ads/ending/README.md`, "Liquid Blob". Number 8 (Quantum, 60 credits) is not approved yet.
 - Lesson: these presets take about 13 minutes and can misspell on-screen words; check every word before showing him.
+- Later the same day he approved it: Higgsfield's version with meridianinterface.com, no phone number; the phone version is saved. Three files in
+  his private Drive work folder, ids in CLAUDE.md. Not yet on any ad; waiting for which ads get it.
