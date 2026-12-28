@@ -395,7 +395,7 @@ what it actually does. Is play your commercial or ad on the card ... I like his 
   downbeat falls on the first frame (`-ss 4.187 -c:a pcm_s16le`). `BPM=126` in `bbq.js`, so scenes change on its beat.
   Lay it under the voice with `addmusic.sh` as the last sound step.
 
-## Ad 3, "You made the clothes. Now, let's get them seen.": clothing brands and accessories (27 Dec 2026, waiting for his yes)
+## Ad 3, "You made the clothes. Now, let's get them seen.": clothing brands and accessories (27 Dec 2026; in the client list since 28 Dec)
 Otis: "Number 3, add. Let's target clothing brands. And accessories that go with clothing. That's what type of background that it needs to let the client or customer
 know how to market their brand." It takes the place of the blue ink ad as number 3 on the ads page; `price-ink` stays in the client list until his yes.
 - `LOOK=fashion` (`fashion.js`): a boutique rail runs through the whole ad. Each scene is a look on a hanger; the camera flicks along the rail and pushes in. A paper swing tag on a
@@ -421,7 +421,7 @@ VOICE_END=39.2 ./addmusic.sh OUT/<file>-with-cover.mp4 song-from-14.227s.wav ad3
 - 43.1 s, H.264 High 4.1, -16.0 LUFS, client copy 7.1 MB. After his yes: Drive, `ads.json` (new trade `fashion`: clothing brands, boutiques, jewelry, bags, shoes; decide with him
   whether `price-ink` stays), daily page. Clothing brands are not in the January daily search yet: ask him.
 
-## Ad 4, "You fill the jobs. Now, let's fill your pipeline.": staffing agencies (28 Dec 2026, song picked, waiting for his yes to the client list)
+## Ad 4, "You fill the jobs. Now, let's fill your pipeline.": staffing agencies (28 Dec 2026, song picked; in the client list since 28 Dec)
 Otis: "I want to make number 4 add. Make it for staffing agencies. explain what Meridian products can do for their particular niche in business."
 It takes the place of the sunset ink ad as number 4 on the ads page; `price-ink-sunset` stays in the client list until his yes.
 - `LOOK=staffing` (`staffing.js`, built from `fashion.js`): a rail of staff ID badges runs through the whole ad. Each scene is a badge on an orange lanyard; the camera flicks along
@@ -454,7 +454,7 @@ VOICE_END=44.7 ./addmusic.sh OUT/<file>-with-cover.mp4 song.wav ad4.mp4 && ./cli
 - After his yes and song: Drive, `ads.json` (new trade `staffing`: staffing and temp agencies, recruiters; decide with him whether `price-ink-sunset` stays), daily page.
   Staffing agencies are not in the January daily search yet: ask him.
 
-## Ad 5, "You started the business. Now, let's get it noticed.": entrepreneurs and new business owners (28 Dec 2026, song picked, waiting for his yes to the client list)
+## Ad 5, "You started the business. Now, let's get it noticed.": entrepreneurs and new business owners (28 Dec 2026, song picked; in the client list since 28 Dec)
 Otis: "Ad number 5. Let's make that one for entrepreneurs and new business owners."
 - Look (`LOOK=startup`, `startup.js`, `startupframes.sh`): a phone feed of people who just opened. Every scene is a full-screen clip and the feed swipes up to the
   next one on the beat, with a yellow ground showing in the gaps. A yellow shop-door sign drops in on its cord and names each product. It opens on a CLOSED sign
@@ -482,3 +482,13 @@ Otis: "Ad number 5. Let's make that one for entrepreneurs and new business owner
 - Song picked (Otis, 28 Dec 2026: "Song 1 Happy Pop"): 1, "Upbeat Happy Pop" (Adobe 519158851). The ads page shows Ad 5 with that song only. Private Drive copy
   id `12imgnW-c4tiJRu-p5XtJL1HSKC_TithE` (sha256 `6bc43e0e1f5855cacb94c242fd367a188c474d0c319f67fcaac39ac956ad4c2f`).
 - On the ads page it took slot 5 from the green and gold ink ad, which stays in the client list. Not in the client list until he says yes.
+
+## Ads 3, 4 and 5 in the client list (28 Dec 2026)
+Otis: "Add Ads 3, 4 and 5". Stored in his Drive folder "Meridian Ads for clients (2027)", shared by link, and added to
+`.claude/skills/meridian-client-email/assets/ads.json` (21 ads) and to the daily page under `ads/`:
+- `price-fashion`, trade `fashion`, 43 s, "Luxury House", Drive `1QnNvbW7HGq5Xi0c87wFMab-BJO8vAIsV`
+- `price-staffing`, trade `staffing`, 49 s, "Upbeat Electronic Corporate", Drive `1-A2hjp6eOOr5RmFdvWCYe7JNxIAlG4mX`
+- `price-startup`, trade `new`, 48 s, "Upbeat Happy Pop", Drive `1acibbw1UwoVOn0cMLxpZOLXduQc386PD`
+Each goes only to its own kind of business (`any` is false). Checks: each Drive file answers 206 video/mp4 to an iPhone and matches the approved file;
+a test email built for each (to his own address, not sent): 22 PASS, 0 FAIL, 0 HOLD; in 3,000 random picks per trade no other trade got one of the three.
+Not done: those three kinds of business are not in the January daily search; that waits for his word.

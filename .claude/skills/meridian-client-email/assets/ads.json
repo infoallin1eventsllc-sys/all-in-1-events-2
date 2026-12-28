@@ -1,5 +1,5 @@
 {
- "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade.",
+ "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners).",
  "trades": {
   "home": "plumbing, heating and cooling, electrical, roofing, cleaning, pest control",
   "remodel": "kitchens, baths, remodeling, flooring, painting, builders",
@@ -8,6 +8,9 @@
   "salon": "hair, barber, nails, spa, skin care, fitness studios",
   "auto": "repair, tires, detailing, car wash",
   "events": "event planners, wedding and party planners, venues, party rentals, DJs, florists",
+  "fashion": "clothing brands, boutiques, bags, jewelry, shoes",
+  "staffing": "staffing and temp agencies, recruiters",
+  "new": "a business that has just opened, of any kind: shops, studios, food trucks, online stores",
   "other": "everything else: only the ads marked any"
  },
  "ads": [
@@ -293,6 +296,51 @@
     ],
     "order": "You do not need all four. Tell me the one or two that would help you most, and I will build those around your next event."
    }
+  },
+  {
+   "id": "price-fashion",
+   "title": "You made the clothes. Now, let's get them seen.",
+   "look": "Clothing brand version, a rail of looks",
+   "shows": "fashion",
+   "trades": [
+    "fashion"
+   ],
+   "any": false,
+   "seconds": 43,
+   "song": "Luxury House",
+   "drive_id": "1QnNvbW7HGq5Xi0c87wFMab-BJO8vAIsV",
+   "url": "https://drive.google.com/file/d/1QnNvbW7HGq5Xi0c87wFMab-BJO8vAIsV/view",
+   "sha256": "4ca08f2fd752047cb89ff272513aabe160273f07d0283b3e1c92787ad7d163e3"
+  },
+  {
+   "id": "price-staffing",
+   "title": "You fill the jobs. Now, let's fill your pipeline.",
+   "look": "Staffing agency version, a rail of staff badges",
+   "shows": "staffing",
+   "trades": [
+    "staffing"
+   ],
+   "any": false,
+   "seconds": 49,
+   "song": "Upbeat Electronic Corporate",
+   "drive_id": "1-A2hjp6eOOr5RmFdvWCYe7JNxIAlG4mX",
+   "url": "https://drive.google.com/file/d/1-A2hjp6eOOr5RmFdvWCYe7JNxIAlG4mX/view",
+   "sha256": "c3d4e4e300340260bbca6834bfb76a376204e9c2ae20e79d17d93c97bb2f0317"
+  },
+  {
+   "id": "price-startup",
+   "title": "You started the business. Now, let's get it noticed.",
+   "look": "New business version, a feed of owners who just opened, yellow door signs",
+   "shows": "new",
+   "trades": [
+    "new"
+   ],
+   "any": false,
+   "seconds": 48,
+   "song": "Upbeat Happy Pop",
+   "drive_id": "1acibbw1UwoVOn0cMLxpZOLXduQc386PD",
+   "url": "https://drive.google.com/file/d/1acibbw1UwoVOn0cMLxpZOLXduQc386PD/view",
+   "sha256": "6bc43e0e1f5855cacb94c242fd367a188c474d0c319f67fcaac39ac956ad4c2f"
   }
  ]
 }

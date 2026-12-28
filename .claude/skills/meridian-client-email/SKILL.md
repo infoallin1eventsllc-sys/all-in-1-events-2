@@ -20,6 +20,8 @@ business card"): the code and the "Save my card" button both open `meridianinter
 file with photo (`assets/otis-card-qr.png`). If that file ever moves, remake the code and scan it from the preview. The ads, who each one fits, their songs, Drive links and fingerprints:
 `assets/ads.json`. To add an ad: finish it (cover inside the file, song, -16 LUFS), `clientcopy.sh`, store it in the Drive
 folder "Meridian Ads for clients (2027)", share by link, add its entry, and put its .mp4 and .jpg on the daily page under `ads/`.
+Three ads go only to their own kind of business (added 28 Dec 2026 on his word): `price-fashion` (trade `fashion`), `price-staffing` (`staffing`) and
+`price-startup` (`new`, a business that has just opened). No other trade gets them at random.
 Paid work for a client still uses the full layout below.
 
 ## The order, every time
