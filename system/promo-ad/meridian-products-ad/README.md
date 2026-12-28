@@ -603,7 +603,7 @@ Numbers 19 and 20 on the ads page. Ad 18 (six events) and Ad 9 (California coast
 - **Ad 7's song is chosen (28 Dec, his words: "Ad 7 Sport Trap"):** song 2, "Sport Trap" (506610450, `BPM` 75, from 20.9 s). He first picked "Active Sport" and took it back ("That was the wrong song I chose."). The page
   plays `a/price-fit-lb2.mp4`; the other two files stay stored there, unlinked, until the ad is finished. Use Sport Trap for the rebuild with Sarah's voice.
 
-## Ad 11 becomes the arena show (28 Dec 2026; preview, song to pick; not in the client list)
+## Ad 11 becomes the arena show (28 Dec 2026; finished with song 1, "Don't Slow Down", his pick; not in the client list)
 Otis: "I do like the concept on add 11, but I want to update it and make it more dynamic, more of a spectacle." then "and also give it the new ending." The light show idea stays (one colour per product, lights that lock on
 each one, Sarah's same lines); the small stage becomes a night stadium with a camera that flies. `ad.html#v=lineup&bg=arena`, `arena.js`, frames `arenaframes.sh` + `arenamask.py`, page id `lineup-show`.
 - One 3D world drawn on canvas (camera, arches of light, rig and floor beams, lasers, 3,400 lights in the stands, about 3,500 people), product screens hung in it, and real parts from Adobe Stock's free collection: the crowd's hands
