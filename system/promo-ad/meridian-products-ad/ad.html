@@ -38,6 +38,18 @@
 /* &bg=show: the light show. The panel is darker and the words carry a shade, so the moving lights never fight them */
 .show #lp{background:linear-gradient(180deg,rgba(14,16,40,.80),rgba(14,16,40,.70));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.26),0 30px 60px rgba(0,0,0,.45)}
 .show #hk,.show #lc{text-shadow:0 2px 24px rgba(4,5,16,.75),0 1px 3px rgba(4,5,16,.5)}.show #hk b.k{color:#ff8ccb}.show #hk p{color:#fff;text-wrap:balance}
+/* ---------- v=lineup &bg=arena: the light show grown into a night stadium (arena.js, arenaframes.sh) ---------- */
+.ar{background:#04050d;color:#fff;isolation:isolate}
+.led{position:relative;font-family:BS;font-weight:800;text-transform:uppercase;line-height:.84;letter-spacing:.012em;white-space:nowrap;text-align:center}
+.led i{position:absolute;inset:0;font-style:normal;opacity:.75;filter:blur(20px)}.led b{position:relative;display:block;padding-bottom:.02em;font-weight:800;filter:brightness(1.12);-webkit-mask:radial-gradient(circle,#000 46%,rgba(0,0,0,.52) 62%) 0 0/8px 8px;mask:radial-gradient(circle,#000 46%,rgba(0,0,0,.52) 62%) 0 0/8px 8px}
+.ar #hk{left:0;top:300px;width:1080px;transform-origin:50% 70%}.ar #hk .led+.led{margin-top:14px}.ar #hk p{margin:44px auto 0;width:860px;text-align:center;font:700 66px/1.12 H;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 3px 30px #04050d,0 0 60px #04050d,0 2px 5px rgba(4,5,13,.8)}.ar #hk p b{color:#ffd27a}
+.ar #sg{left:40px;top:118px;width:1000px;height:372px;border-radius:26px;background:radial-gradient(circle,rgba(150,165,255,.13) 26%,transparent 30%) 0 0/8px 8px,rgba(5,6,17,.84);box-shadow:0 0 0 3px rgba(190,200,255,.28),0 0 0 11px rgba(9,10,24,.95),0 30px 70px rgba(0,0,0,.6);transform-origin:50% 0}
+.ar .lamps{position:absolute;left:0;right:0;top:26px;display:flex;justify-content:center;gap:34px}.ar .lamps u{width:26px;height:26px;border-radius:50%}
+.ar .tt{position:absolute;left:0;right:0;top:72px;height:300px}.ar .tt .led{height:198px;display:grid;place-items:center}.ar .tt p{margin:16px 0 0;text-align:center;font:700 52px/1.1 H;letter-spacing:-.015em}.ar .tt p b{color:var(--k)}
+.ar #cw{left:0;top:0;width:1080px;height:1920px;mix-blend-mode:multiply;transform-origin:50% 0}.ar #hz{inset:0;mix-blend-mode:screen}.ar #fl{inset:0;background:radial-gradient(760px 620px at 50% 58%,#fff,rgba(190,215,255,.55) 45%,transparent);mix-blend-mode:screen;opacity:0}
+.scrn:before{content:"";position:absolute;inset:-9px;border-radius:30px;background:#0a0c1a;box-shadow:0 0 0 3px rgba(var(--g),.95),0 0 60px 10px rgba(var(--g),.6),0 0 190px 40px rgba(var(--g),.4)}.scrn:has(.ph):before{border-radius:66px}
+.scrn .bk{position:absolute;inset:0;border-radius:58px;background:linear-gradient(150deg,#3a3e55,#12141f 60%,#262a3e);opacity:0;z-index:9}.scrn .bk i{position:absolute;right:34px;top:34px;width:96px;height:96px;border-radius:30px;background:#0b0c14;box-shadow:inset 0 0 0 3px #454a66}
+.tiles{position:absolute;inset:0;display:grid;grid-template:repeat(4,1fr)/repeat(6,1fr)}.tiles i{background:radial-gradient(circle,rgba(190,220,255,.75) 26%,transparent 32%) 0 0/10px 10px,linear-gradient(135deg,#2f7bff,#123a9c);box-shadow:inset 0 0 0 2px rgba(200,225,255,.45);backface-visibility:hidden}
 /* ---------- v=day: one day in a business, the sky moves from sunrise to night ---------- */
 .v2 #hk{left:70px;top:520px;width:940px}
 .v2 #hk h1{font:400 112px/1.02 A,Georgia,serif;margin:0;letter-spacing:-.01em}
@@ -280,7 +292,7 @@
 </style></head><body><div id="s"></div>
 <script src="kit.js"></script>
 <script src="bg.js"></script>
-<script src="tuscan.js"></script><script src="bbq.js"></script><script src="fashion.js"></script><script src="staffing.js"></script><script src="startup.js"></script><script src="yard.js"></script><script src="fit.js"></script><script src="estate.js"></script><script src="citrus.js"></script>
+<script src="tuscan.js"></script><script src="bbq.js"></script><script src="fashion.js"></script><script src="staffing.js"></script><script src="startup.js"></script><script src="yard.js"></script><script src="fit.js"></script><script src="estate.js"></script><script src="citrus.js"></script><script src="arena.js"></script>
 <script>
 const S=document.getElementById('s'),$=id=>document.getElementById(id);let TL,CUES=[],renderFn;
 const cue=(t,n,g=-14)=>CUES.push([+t.toFixed(3),n,g]);
@@ -674,6 +686,6 @@ function buildWash(){
 }
 const pics=Object.values(TRADE).filter(T=>!T.photo.startsWith('sky/')||['wash','detail'].includes(Q.get('look'))||(T===TRADE.bakery&&Q.get('bg')==='tuscan')).map(T=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=T.photo}));
 Promise.all([document.fonts.load('700 20px D'),document.fonts.load('800 20px BS'),document.fonts.load('900 20px FR'),document.fonts.load('20px YS'),document.fonts.load('20px AN'),document.fonts.load('20px DS'),document.fonts.load('20px CP'),document.fonts.load('700 20px H'),document.fonts.load('500 20px H'),document.fonts.load('20px A'),document.fonts.load('20px L'),document.fonts.load('20px W'),document.fonts.load('20px G'),document.fonts.load('20px Z'),document.fonts.load('20px Shri'),document.fonts.load('800 20px B'),...(Q.get('bg')==='niche'?Object.values(NICHE).filter(n=>n.T).map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=n.T.photo})):[]),...pics,...(Q.get('bg')==='tuscan'?['basket','loaf','loaves','crois1','crois2','crois3','danish','slice','cup1','cup2','cup3','cup4','oil','candle','spread','arch','table'].map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='sky/cut/'+n+'.webp'})):[])]).then(()=>{
- ({lineup:Q.get('bg')==='niche'?buildNiche:buildLineup,day:Q.get('bg')==='tuscan'?buildTuscan:buildDay,first:({wash:buildWash,detail:buildDetail,trades:buildTrades,bbq:buildBbq,fashion:buildFashion,staffing:buildStaffing,startup:buildStartup,yard:typeof buildYard==='function'&&buildYard,fit:typeof buildFit==='function'&&buildFit,estate:typeof buildEstate==='function'&&buildEstate,citrus:typeof buildCitrus==='function'&&buildCitrus})[Q.get('look')]||buildFirst})[V]();
+ ({lineup:Q.get('bg')==='niche'?buildNiche:Q.get('bg')==='arena'?buildArena:buildLineup,day:Q.get('bg')==='tuscan'?buildTuscan:buildDay,first:({wash:buildWash,detail:buildDetail,trades:buildTrades,bbq:buildBbq,fashion:buildFashion,staffing:buildStaffing,startup:buildStartup,yard:typeof buildYard==='function'&&buildYard,fit:typeof buildFit==='function'&&buildFit,estate:typeof buildEstate==='function'&&buildEstate,citrus:typeof buildCitrus==='function'&&buildCitrus})[Q.get('look')]||buildFirst})[V]();
  window.TL=TL;window.CUES=CUES.sort((a,b)=>a[0]-b[0]);window.DUR=TL.cut+.45;window.render=t=>renderFn(t);Promise.resolve(window.render(0)).then(()=>{window.READY=1})});
 </script></body></html>

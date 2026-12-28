@@ -602,3 +602,17 @@ Numbers 19 and 20 on the ads page. Ad 18 (six events) and Ad 9 (California coast
   with Brian's voice. Voice order when vidIQ has credits: ad 6, ad 7, ad 20.
 - **Ad 7's song is chosen (28 Dec, his words: "Ad 7 Sport Trap"):** song 2, "Sport Trap" (506610450, `BPM` 75, from 20.9 s). He first picked "Active Sport" and took it back ("That was the wrong song I chose."). The page
   plays `a/price-fit-lb2.mp4`; the other two files stay stored there, unlinked, until the ad is finished. Use Sport Trap for the rebuild with Sarah's voice.
+
+## Ad 11 becomes the arena show (28 Dec 2026; preview, song to pick; not in the client list)
+Otis: "I do like the concept on add 11, but I want to update it and make it more dynamic, more of a spectacle." then "and also give it the new ending." The light show idea stays (one colour per product, lights that lock on
+each one, Sarah's same lines); the small stage becomes a night stadium with a camera that flies. `ad.html#v=lineup&bg=arena`, `arena.js`, frames `arenaframes.sh` + `arenamask.py`, page id `lineup-show`.
+- One 3D world drawn on canvas (camera, arches of light, rig and floor beams, lasers, 3,400 lights in the stands, about 3,500 people), product screens hung in it, and real parts from Adobe Stock's free collection: the crowd's hands
+  and phones (a cut-out laid over with "multiply"), two columns of real flame, one firework, a sky of fireworks. No Higgsfield, no credits. No strobe: two soft flashes, everything else swells.
+- A showstopper for each: opening = phone lights and one lamp after another, the camera rushes over the crowd, lights out; website = flames, the wall flips over tile by tile; video ad = the phone drops in spinning, lasers;
+  live card = rises spinning out of the stage in gold sparks; Agent CRM = 360 drones circle the screen and draw a check mark when the draft is approved; hiring = follow spots on the crowd, streamers when Jordan is hired;
+  all five = camera pulls back, fireworks, confetti. The sign on top is an LED board (Big Shoulders, dot mask); five lamps on it count the products, in place of the old list.
+- Build: `arenaframes.sh <work> <work>/sky`; four `BG=arena SKY=<work>/sky PART=i/4 node render.cjs lineup 9x16 <work>/fr/fr-arena-9x16 all a` (about 6 minutes); `COVER=1 ... 24.4` to `<work>/still/arena.jpg`; `SFX=<sounds> liquidend.sh arena <work>`.
+  Sounds that are not the kit's own (concert crowd, cheer, fireworks) are Adobe Stock free audio and are not kept in git.
+- Songs: 1 "Don't Slow Down (instrumental)" 2244551675 (130 a minute) and 2 "Sport Cyberpunk Synthwave" 481021555, both cut so the drop lands as the stage lights up (4.59 s into the file); 3 "That Technology Beat", the song ad 11 had.
+  Looked at and not used: "Dynamic Beat" 513024354 and "Uplifting Dance" 432788623, both clipped at their source. Always measure the original recording: a turned-down or resampled cut hides the clipping from `addmusic.sh`'s song check.
+
