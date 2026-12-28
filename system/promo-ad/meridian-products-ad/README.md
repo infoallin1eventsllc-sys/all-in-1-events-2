@@ -554,12 +554,20 @@ Both are built like ads 3, 4 and 5 (the five products, one scene each, then four
   (render four parts, `mix.py`, `build.sh` with `CUT` from `tl.json` and `END=6.6`, cover, `addmusic.sh`, `clientcopy.sh`).
 - Songs to choose from (Adobe Stock free audio, licensed 28 Dec; each cut so a beat falls as the picture starts after the cover):
   ad 6: 1 "Happy Positive Acoustic" (481021303, 120 a minute), 2 "Peaceful Picking" (676139767, 140), 3 "Burst Of Sunshine" (676139893, 125).
-  ad 7: 1 "Not Bad (Sport Energy)" (462873841, 128), 2 "Upbeat Catchy Hip-Hop" (413928474, 93), 3 "Drive Indie Rock" (593906651, 120).
+  ad 7: 1 "Active Sport" (511567099, 138), 2 "Sport Trap" (506610450, 75, from 20.9 s so its full beat arrives with the website scene), 3 "Drive Indie Rock" (593906651, 120).
   Not used: "Inspired Workflow" (676139661) on ad 6 and "Trap Beat" (346968159) on ad 7: their sparse beats made the fade step down, so `addmusic.sh` failed its
   ending check. The songs were chosen by name, tempo and loudness curve, not by ear.
 - Checks on the six previews: every scene looked at with the real clips before the full render (and four crops fixed: a cleaner aerial for "the whole street",
   the card man clear of the phone, the rope clip clear of wall lettering, the class clip on its faces); a 13-frame strip of each ad from cover to ending looked at;
   H.264 High 4.1, 1080x1920, 30 fps, yuv420p, 49.6 s and 48.4 s, 7.0 to 7.1 MB, -16.0 to -16.5 LUFS, 0 decode errors, "music exit ok" on all six.
+- **The first previews popped and clicked (Otis, 28 Dec: "All the songs have a popping sound... a popping, clicking through the music").** Cause: with no voice the
+  mix held only the effects (-26 LUFS), so `addmusic.sh`'s plain gain to -16 LUFS lifted everything 8 dB too far and all six files peaked near +8.7 dB: clipping.
+  It was the mix, not the video or the songs. Two gym songs were also clipped at their source ("Not Bad (Sport Energy)" 462873841: a third of its peaks flat at
+  full scale; "Upbeat Catchy Hip-Hop" 413928474 and "Trap Beat" 346968159 nearly so) and were replaced. Fixes in `addmusic.sh`: `MUSIC_ONLY=1` (a preview before
+  the voice: the song alone at -16 LUFS, no effects), the gain is held back where peaks would pass -1.5 dB, and the script now stops on a clipped song
+  ("SONG FAIL") or a finished file that peaks above -1 dB ("PEAK FAIL"). The six previews after the fix: -16.0 to -16.1 LUFS, peaks -0.9 to -5.5 dB, no sample at
+  full scale, no click-like jump in the waveform (a scan of every 0.1 s). The finished ads with a voice were never affected (ad 5 -0.9 dB, ad 13 -1.7 dB).
+  On the page the six files have new names (`price-yard-c1..c3`, `price-fit-c1..c3`) so no browser plays an old copy.
 - On the ads page as numbers 6 and 7 with "Pick the song" (the two ink colour ads that held those numbers stay in the client list and their files stay on the page).
   Not in the client list (`ads.json`): that waits for the voice and his yes.
 - The disk filled while the 4K clips came down and six files were cut short; they were finished after room was made (raw clips of finished ads deleted from the
