@@ -1,8 +1,9 @@
 {
- "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners). 28 Dec 2026: the salon ad (lineup-salon, ribbon, Get into the groove) was replaced by lineup-niche (six trades, Lounge Soul) on his word.",
+ "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners). 28 Dec 2026: the salon ad (lineup-salon, ribbon, Get into the groove) was replaced by lineup-niche (six trades, Lounge Soul) on his word. 28 Dec 2026, on his word (\"Use new versions\"): price-fashion and event-package replaced by the versions with the Liquid Blob ending, and lineup-street by lineup-coast (California coast homes; real estate and builders only).",
  "trades": {
   "home": "plumbing, heating and cooling, electrical, roofing, cleaning, pest control",
   "remodel": "kitchens, baths, remodeling, flooring, painting, builders",
+  "realestate": "real estate agents and brokers, custom homes, high-end builders, interior design",
   "garden": "landscaping, lawn care, tree service, pools",
   "cafe": "restaurants, bakeries, cafes, caterers, food trucks",
   "salon": "hair, barber, nails, spa, skin care, fitness studios",
@@ -60,19 +61,20 @@
    "sha256": "5bc376ba747fdd51089f5c45008e5f6a860af61e155f3afacf5be31323e86af3"
   },
   {
-   "id": "lineup-street",
+   "id": "lineup-coast",
    "title": "Five tools. One studio.",
-   "look": "Street lights at night",
-   "shows": "remodel",
+   "look": "California coast homes, Liquid Blob ending",
+   "shows": "realestate",
    "trades": [
+    "realestate",
     "remodel"
    ],
-   "any": true,
+   "any": false,
    "seconds": 32,
    "song": "That Technology Beat",
-   "drive_id": "1Hj_L--LNt1d0R0DNsJ68EGuU9gVn6bhx",
-   "url": "https://drive.google.com/file/d/1Hj_L--LNt1d0R0DNsJ68EGuU9gVn6bhx/view",
-   "sha256": "434ff30bfa1a57d4bfa52480c763bdd00086cf98988914488ee9529f8a71f748"
+   "drive_id": "1lspS_PAB_753TDt9A6BZlZk2Cq5A39aI",
+   "url": "https://drive.google.com/file/d/1lspS_PAB_753TDt9A6BZlZk2Cq5A39aI/view",
+   "sha256": "62665f67fb1c5bc7a9d3891d3bb60324dc4a2523072fe2556622bab1363db339"
   },
   {
    "id": "lineup-niche",
@@ -273,17 +275,17 @@
   {
    "id": "event-package",
    "title": "Planning an event?",
-   "look": "Event planner version, pink with balloons, red carpet ending",
+   "look": "Event planner version, six kinds of events, Liquid Blob ending",
    "shows": "events",
    "trades": [
     "events"
    ],
    "any": false,
-   "seconds": 30,
+   "seconds": 29,
    "song": "Let's Go Party",
-   "drive_id": "1XDoq6Zee8qgOuVyZNLBO67u9CYDbztPb",
-   "url": "https://drive.google.com/file/d/1XDoq6Zee8qgOuVyZNLBO67u9CYDbztPb/view",
-   "sha256": "4d89a0b4c5c271f213330db0f7847b97d4db51544509868d1e9a7a0a94bf4e52",
+   "drive_id": "1yex9Mj9gzbZDbraF08Wb6i_EnaHQlFTe",
+   "url": "https://drive.google.com/file/d/1yex9Mj9gzbZDbraF08Wb6i_EnaHQlFTe/view",
+   "sha256": "be191e2945f8828b44cd047c36a3fd79edd1f19299f1e16c4f70ea42a121b2a5",
    "email": {
     "makes": "websites, video ads, live digital business cards and flyers",
     "short": "websites, video ads, live cards and flyers",
@@ -300,17 +302,17 @@
   {
    "id": "price-fashion",
    "title": "You made the clothes. Now, let's get them seen.",
-   "look": "Clothing brand version, a rail of looks",
+   "look": "Clothing brand version, a rail of looks, Liquid Blob ending",
    "shows": "fashion",
    "trades": [
     "fashion"
    ],
    "any": false,
-   "seconds": 43,
+   "seconds": 42,
    "song": "Luxury House",
-   "drive_id": "1QnNvbW7HGq5Xi0c87wFMab-BJO8vAIsV",
-   "url": "https://drive.google.com/file/d/1QnNvbW7HGq5Xi0c87wFMab-BJO8vAIsV/view",
-   "sha256": "4ca08f2fd752047cb89ff272513aabe160273f07d0283b3e1c92787ad7d163e3"
+   "drive_id": "1a-RBlJj7IdDo08OZCSVH_QgBNZFElaqu",
+   "url": "https://drive.google.com/file/d/1a-RBlJj7IdDo08OZCSVH_QgBNZFElaqu/view",
+   "sha256": "78bc9fd96b0bea39eb8f45bab1bb9b8032a92eb9263840eada281b9c93b84b7d"
   },
   {
    "id": "price-staffing",

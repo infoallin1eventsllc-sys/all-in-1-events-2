@@ -5,7 +5,7 @@
 
 lead.json (never in git):
   {"business": "...", "location": "Katy, Texas", "to": "...", "greeting": "Hi Jordan,",
-   "trade": "home|remodel|garden|cafe|salon|auto|events|fashion|staffing|new|other", "opener": "One true sentence about their business.",
+   "trade": "home|remodel|realestate|garden|cafe|salon|auto|events|fashion|staffing|new|other", "opener": "One true sentence about their business.",
    "avoid": ["price-ink"], "had": ["price-auto-red"], "ad": "optional: a fixed ad id",
    "followup": "optional, for a follow-up: what they got before, e.g. the samples I made for Joe's Plumbing"}
 The ad is picked at random: two times in three one that shows that trade, otherwise one that suits anyone (Otis: "an ad
@@ -16,7 +16,7 @@ Then: pictures.cjs, build_email.py, preview.cjs, diagnose.py, as for every email
 import hashlib, json, os, random, subprocess, sys
 KIT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHONE='281-882-9198'
-TRADE={'home':'a home service business','remodel':'a remodeling business','garden':'a landscaping business','cafe':'a food business','salon':'a salon','auto':'an auto shop','events':'an event','fashion':'a clothing brand','staffing':'a staffing agency','new':'a new business'}
+TRADE={'home':'a home service business','remodel':'a remodeling business','realestate':'a real estate business','garden':'a landscaping business','cafe':'a food business','salon':'a salon','auto':'an auto shop','events':'an event','fashion':'a clothing brand','staffing':'a staffing agency','new':'a new business'}
 
 # An ad that does not show the five tools says so in the email (the event planner ad shows a website, video ads, a live card and flyers).
 FIVE={'makes':'websites, video ads, live digital business cards, an Agent CRM and a hiring portal','short':'websites, video ads, live cards, Agent CRM and hiring portal',

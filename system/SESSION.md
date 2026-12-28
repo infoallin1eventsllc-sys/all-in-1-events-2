@@ -4558,4 +4558,4 @@ Otis: "Let's save everything and pick up tomorrow."
 - Later the same day he approved it: Higgsfield's version with meridianinterface.com, no phone number; the phone version is saved. Three files in
   his private Drive work folder, ids in CLAUDE.md. Not yet on any ad; waiting for which ads get it.
 - 28 Dec, about 1 p.m.: the Liquid Blob ending is on ads 3, 6, 7, 9 and 18 on the ads page (his picks), closing line "Get a quote at Meridian Interface." because the
-  ending shows no phone number. Client list not changed: waiting for his yes. Ads 6 and 7 get their voices tonight at 6:05 with the same ending.
+  ending shows no phone number. In the client list since 28 Dec on his "Use new versions" (3, 9, 18). Ads 6 and 7 get their voices tonight at 6:05 with the same ending.

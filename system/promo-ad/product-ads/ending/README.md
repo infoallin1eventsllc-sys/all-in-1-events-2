@@ -185,4 +185,7 @@ Otis: "Use on Ads 6 and 7", then "And use it on add number 3. Add number 9. Add 
   flat tops, "music exit ok". Measured, not heard. Page files end in `-lb`; the versions before stay stored on the page but are not linked.
 - Ad 9's song ("That Technology Beat") touches full scale at its source, so `addmusic.sh` refused it; kept with `SONG_OK=1` because he picked it and it was already on the ad.
 - Do not edit a build script while it runs: bash reads it as it goes, and ad 3 stopped halfway for that reason.
-- Not changed: the client list (`ads.json`) and Drive still hold ad 3 with the old ending and the older ads 9 and 18. Waiting for his yes.
+- In the client list since 28 Dec (Otis: "Use new versions"), still 21 ads: `price-fashion` Drive `1a-RBlJj7IdDo08OZCSVH_QgBNZFElaqu`, `event-package`
+  `1yex9Mj9gzbZDbraF08Wb6i_EnaHQlFTe`, `lineup-coast` `1lspS_PAB_753TDt9A6BZlZk2Cq5A39aI` (took the place of `lineup-street`; trades `realestate`, new, and `remodel` only).
+  On the daily page under `ads/`. Checks: each Drive file answers 206 video/mp4 to an iPhone and matches the approved bytes; a test email each (not sent) 22 PASS, 0 FAIL,
+  0 HOLD; in 3,000 picks per trade no other trade got one of the three. The older files were left in Drive, unused.

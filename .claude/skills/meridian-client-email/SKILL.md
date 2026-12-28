@@ -22,6 +22,7 @@ file with photo (`assets/otis-card-qr.png`). If that file ever moves, remake the
 folder "Meridian Ads for clients (2027)", share by link, add its entry, and put its .mp4 and .jpg on the daily page under `ads/`.
 Three ads go only to their own kind of business (added 28 Dec 2026 on his word): `price-fashion` (trade `fashion`), `price-staffing` (`staffing`) and
 `price-startup` (`new`, a business that has just opened). No other trade gets them at random.
+`lineup-coast` (California coast homes, 28 Dec 2026) goes only to real estate (`realestate`) and builders or remodelers (`remodel`).
 Paid work for a client still uses the full layout below.
 
 ## The order, every time
