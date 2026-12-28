@@ -1,5 +1,5 @@
 {
- "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners).",
+ "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners). 28 Dec 2026: the salon ad (lineup-salon, ribbon, Get into the groove) was replaced by lineup-niche (six trades, Lounge Soul) on his word.",
  "trades": {
   "home": "plumbing, heating and cooling, electrical, roofing, cleaning, pest control",
   "remodel": "kitchens, baths, remodeling, flooring, painting, builders",
@@ -75,19 +75,19 @@
    "sha256": "434ff30bfa1a57d4bfa52480c763bdd00086cf98988914488ee9529f8a71f748"
   },
   {
-   "id": "lineup-salon",
+   "id": "lineup-niche",
    "title": "Five tools. One studio.",
-   "look": "Salon version, blue and purple ribbon",
+   "look": "Salons and studios version: hair, barber, nails, spa, skin care and fitness, each with a booking",
    "shows": "salon",
    "trades": [
     "salon"
    ],
    "any": false,
    "seconds": 32,
-   "song": "Get into the groove",
-   "drive_id": "1_xsBXZ94ta1KsOvF2qChDH5tkvDygEj7",
-   "url": "https://drive.google.com/file/d/1_xsBXZ94ta1KsOvF2qChDH5tkvDygEj7/view",
-   "sha256": "a31d845b6c8a5d7778e7b5390831ac1e537d29f7faca498a8eb204769f6ef9c9"
+   "song": "Smooth Upbeat Lounge Soul",
+   "drive_id": "14sklRBuvux6szv3h7q5M_m5yHPT1KOfw",
+   "url": "https://drive.google.com/file/d/14sklRBuvux6szv3h7q5M_m5yHPT1KOfw/view",
+   "sha256": "3c06fb37cc48e524ee160878421c31e2f076f2dffcdcc40843ac7952c261a183"
   },
   {
    "id": "price-home",
