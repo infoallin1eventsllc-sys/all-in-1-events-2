@@ -180,4 +180,9 @@ Otis: "Use on Ads 6 and 7", then "And use it on add number 3. Add number 9. Add 
 - `meridian-products-ad/liquidend.sh <ad> <work dir>` builds each ad from its rendered frames; `buildlook.sh` takes it with `ENDST=liquid END=5.8`.
 - Voice: the ending shows no phone number, so "Call now" is trimmed. `vo/brand_quote.mp3` is Sarah's calm take from "get" on ("Get a quote at Meridian Interface.");
   `vo/c_close_short.mp3` is ad 3's closing recording up to "we can help you market it." The scripts of ads 6 and 7 now close with the same line. Claude's choice, told to Otis.
-
+- Built and on the ads page (28 Dec): ad 3 42.3 s, ad 9 32.4 s, ad 18 29.2 s (voice, song, effects); ads 6 48.8 s and 7 47.6 s, three songs each, music only until
+  their voices are recorded. Email-size copies 7.1 MB, 0 decode errors, strips from cover to ending looked at, -16 to -17.2 LUFS, peaks -1.4 dB or lower, no
+  flat tops, "music exit ok". Measured, not heard. Page files end in `-lb`; the versions before stay stored on the page but are not linked.
+- Ad 9's song ("That Technology Beat") touches full scale at its source, so `addmusic.sh` refused it; kept with `SONG_OK=1` because he picked it and it was already on the ad.
+- Do not edit a build script while it runs: bash reads it as it goes, and ad 3 stopped halfway for that reason.
+- Not changed: the client list (`ads.json`) and Drive still hold ad 3 with the old ending and the older ads 9 and 18. Waiting for his yes.
