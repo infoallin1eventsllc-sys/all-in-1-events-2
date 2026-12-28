@@ -500,7 +500,8 @@ product screens. Each shape has its own layout (`LY` in `startup.js`); the first
   4.1, 30 fps, AAC 48 kHz, 48.1 s, -16.0 LUFS, 0 decode errors, opens on its cover (0.997), faststart, "music exit ok", 24 to 28 MB.
 - Posting kit page (private): https://claude.ai/artifact/LtiDR7SVwVVAYVov4YQAmt (slug `a115f743-daaa-4c94-9a46-fc1d34eea417`): each video, its cover, the words
   for each app, Save and Copy buttons (downloads capability; the Save buttons need his tap, not tried from here). The same eight files were sent to him in the chat.
-- Nothing is posted. Posting needs his word and the named account each time.
+- Posted 28 Dec 2026 on his word, tall version: Instagram @meridianinterface https://www.instagram.com/reel/DhfiYOTBeC5/ and the Meridian Interface
+  Facebook page https://www.facebook.com/reel/1201527302256290/ . Other platforms: not posted. Any further post needs his word and the named account.
 
 
 ## Ads 3, 4 and 5 in the client list (28 Dec 2026)
