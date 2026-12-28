@@ -421,7 +421,7 @@ VOICE_END=39.2 ./addmusic.sh OUT/<file>-with-cover.mp4 song-from-14.227s.wav ad3
 - 43.1 s, H.264 High 4.1, -16.0 LUFS, client copy 7.1 MB. After his yes: Drive, `ads.json` (new trade `fashion`: clothing brands, boutiques, jewelry, bags, shoes; decide with him
   whether `price-ink` stays), daily page. Clothing brands are not in the January daily search yet: ask him.
 
-## Ad 4, "You fill the jobs. Now, let's fill your pipeline.": staffing agencies (28 Dec 2026, waiting for his yes and song pick)
+## Ad 4, "You fill the jobs. Now, let's fill your pipeline.": staffing agencies (28 Dec 2026, song picked, waiting for his yes to the client list)
 Otis: "I want to make number 4 add. Make it for staffing agencies. explain what Meridian products can do for their particular niche in business."
 It takes the place of the sunset ink ad as number 4 on the ads page; `price-ink-sunset` stays in the client list until his yes.
 - `LOOK=staffing` (`staffing.js`, built from `fashion.js`): a rail of staff ID badges runs through the whole ad. Each scene is a badge on an orange lanyard; the camera flicks along
@@ -436,6 +436,7 @@ It takes the place of the sunset ink ad as number 4 on the ads page; `price-ink-
   Ads to agency owners speak to the daily load ("Between filling caregiver shifts, managing schedules...", 39 days). Idea taken: name the roles, and speak to both sides of the business.
 - Voice: Brian in vidIQ (`nPczCjzI2devNBz1zQrb`, 14 credits, 23 left; business use allowed): `vo/w_*.mp3`, words in `vo/w_script.json`. The closing line is one recording
   (`CLOSE=w_close.mp3`); Warehouse, Healthcare, Office, Hospitality land on their badges (`WD`), and "Call Meridian Interface now" starts as the ending arrives.
+- **Song: Otis picked number 1, "Upbeat Electronic Corporate" (Adobe Stock 462873852, free, licensed)**, 28 Dec: "Use #1 song. Electronic Corporate." The page shows that version only.
 - 120 beats a minute, `BEATS` 8, 12, 10, 10, 14, 13, 16, cut 41.5 s. Three songs for him to hear, all free and licensed, all cut to the same beat so no re-timing is needed:
   1 "Upbeat Electronic Corporate" 462873852 (from 13.49 s; its full beat comes in as the website arrives), 2 "Energetic Motivate Funk" 487400178 (from 11.985 s),
   3 "Upbeat Pop Background" 481020657 (118 a minute, played 1.7 percent faster to match, from 7.871 s after the speed change).
