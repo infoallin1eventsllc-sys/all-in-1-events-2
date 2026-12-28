@@ -9,7 +9,7 @@ A=$1;W=$2;P=$(cd $(dirname $0) && pwd);SK=$(cd $P/../../../.claude/skills && pwd
 export END=5.8 BRAND=brand_quote BRAND_AT=1.9;MR=6500k;MO=;SONGS=$A
 case $A in
  fashion) N=fashion;CUT=36.0;HL="Get your|brand seen";C="--at 2.9";;
- coast) N=coast;CUT=26.1;HL="Five tools.|One studio.";C="--at 25.2 --plate top --edge 745";;
+ coast) export SONG_OK=1;N=coast;CUT=26.1;HL="Five tools.|One studio.";C="--at 25.2 --plate top --edge 745";;
  event) N=sx;CUT=22.866667;HL="Event Package";C="--at 21.6 --plate top --shift 50 --edge 505";;
  yard) N=yard;CUT=42.5;HL="Win the|whole street";C="--at 1.3 --shift -560";MR=4500k;MO=1;SONGS="yard-1 yard-2 yard-3";;
  fit) N=fit;CUT=41.25;HL="Fill your|classes";C="--at 39.6";MR=4500k;MO=1;SONGS="fit-1 fit-2 fit-3";;

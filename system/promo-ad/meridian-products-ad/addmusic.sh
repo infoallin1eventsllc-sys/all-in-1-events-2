@@ -9,6 +9,7 @@
 # The whole mix is set to -16 LUFS with a fixed gain, no limiter. The picture is copied untouched.
 # The script ends by measuring the last seconds and stops with an error if the song is cut instead of faded.
 # It also stops if the finished sound peaks above -1 dB (clipping, heard as popping and clicking). The gain to -16 LUFS is held back where peaks would pass that.
+# SONG_OK=1: a song Otis has already picked and heard on this ad is kept when only its peaks touch full scale (That Technology Beat).
 # MUSIC_ONLY=1: for a preview made before the voice exists. The ad's own sound is left out and the song alone is set to -16 LUFS. Found 28 Dec 2026:
 #   without a voice the mix held only effects, the plain gain to -16 lifted it 8 dB too far, and every preview clipped (Otis: "a popping, clicking through the music").
 #
@@ -32,8 +33,9 @@ EOF
 )"
 # a song whose own master is clipped (samples stuck at full scale) crackles however it is mixed: refuse it
 python3 - "$(ffmpeg -nostdin -t 70 -i "$SONG" -af astats=metadata=0:measure_perchannel=none:measure_overall=Flat_factor+Peak_count -f null - 2>&1 | grep -E 'Flat factor|Peak count' | grep -o '[0-9.]*$' | tr '\n' ' ')" <<'EOF2'
-import sys
+import sys,os
 flat,count=[float(x) for x in sys.argv[1].split()]
+if os.environ.get('SONG_OK') and flat<0.02: print(f'song kept: Otis picked it and it is on this ad already ({count:.0f} samples at full scale)');sys.exit()
 if flat>0.02 or count>1000: sys.exit(f'SONG FAIL: this song is clipped at its source (flat factor {flat}, {count:.0f} samples at full scale). Use another song.')
 print('song master ok')
 EOF2
