@@ -108,4 +108,30 @@ Sample page (private to him): https://claude.ai/artifact/UF3yAbADPHo6JpFWGRje2V 
   A sample clip with sound: `python3 sample.py <style> <frames dir> out.mp4`.
 - Checked: 13-frame strips of each in 9:16; one still of each in 16:9, 1:1 and 4:5 (all fit; the poster is tight at the bottom in 1:1).
   Sample clips: H.264 High 1080x1920, 6.6 s, 0 decode errors, -18 LUFS, peaks -4.3 to -4.5 dB. Measured, not heard.
-- Waiting on Otis: which he likes, what to change, and which ads get which ending. No ad has been rebuilt with a new ending yet.
+- **Declined.** Otis, the same day: "I don't like any of them." Do not offer `dawn`, `poster` or `gilt` again; the code stays only as a record.
+
+## Second round: three clean logo endings (28 Dec 2026)
+After declining the three above he asked whether Higgsfield could do it (answer: two logo templates in its Marketing Studio, or animate
+his M with a video model, 10 credits a clip on Kling 3.0 Turbo or 80 on Seedance 2.6; nothing was generated), then sent a reel to try
+first, free: "let's see if this video that has taste can help close the gap before we charge any credits ... I'm not trying to use their
+logos or take anything from anyone ... see if we can use some of these effects to make it better for Meridian interface."
+The reel is "60 Elegant Wordmark Logo Animation" (youtu.be/A4yMGXWNoQE, 5:54, sixty designers' logo animations). I could not play it
+here (YouTube is blocked from the workspace); I looked at its 72 still preview frames, one every 5 seconds, so the style is seen and
+the exact motion is inferred. What they share, and what the first round lacked: one flat colour, nothing on screen but the logo, and
+the logo's own parts do the moving, one idea each. Ideas only; no logo, drawing or lettering of theirs is used.
+
+Same sample page, updated: https://claude.ai/artifact/UF3yAbADPHo6JpFWGRje2V
+
+| Style | Ground | What moves | Logo colour |
+|---|---|---|---|
+| `line` (A. White) | white | The meridian line draws down, the M opens out of it, the name rises letter by letter from behind a mask. | his original mark (no `MARK`) |
+| `bar` (B. Black) | near-black | A blue dot stretches into a bar, the bar wipes away to leave the name, the dot hops up and becomes the M. | `MARK=electric` |
+| `lockup` (C. Blue) | Meridian blue | The M spins in big, steps left, and the name slides out from behind it in two lines. | `MARK=ivory` |
+
+- No glow, dust, rays, button or cursor. Words: MERIDIAN INTERFACE (Hanken Grotesk 800, 0.2em, the brand wordmark), then
+  "Call now and get a quote", 281-882-9198, meridianinterface.com. The products line is gone from these three.
+- 6.6 s each, so they drop into built ads like the others. Render: `node render.cjs <site dir> line 9x16 <out> all products`,
+  `MARK=electric ... bar`, `MARK=ivory ... lockup`; sample clip with `sample.py`.
+- Checked: 20-frame strips of each in 9:16 and one still each in 16:9, 1:1 and 4:5 (all fit). Sample clips: H.264 High 1080x1920,
+  6.6 s, 0 decode errors, -18.0 LUFS, peak -4.8 dB. Measured, not heard.
+- Waiting on Otis: his verdict on these, and whether to still try Higgsfield (needs his yes to the job and cost). No ad rebuilt yet.
