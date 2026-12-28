@@ -6,6 +6,7 @@
   glass:    dark fluid light, the five agent cursors fly in and click the mark into place, flat on the ad (no tile), a shine across the mark,
             wordmark scrambles in, "Agent CRM", the You cursor taps the website button.
   swarm, ident: the two big endings (6.6 s), described above their code.
+  dawn, poster, gilt (28 Dec 2026): three endings in three colour worlds, described above their code.
   daylight: bright paper ground (a hard cut away from the dark ad), split type AGENT / CRM, the lockup flat on the page (no card),
             the meridian line draws down to it and on below it, the website button.
   15 Dec 2026, Otis on A and B: "the logo needs to lay flat on the ad, not in a frame". No tile, card, border or box around the logo.
@@ -378,6 +379,115 @@ if(STYLE==='premiere'){
   txt(e)};
  window.CUES=[[.05,'whoosh'],[.2,'riser'],...FL.filter(f=>f.t<TR-.1).filter((f,i)=>i%2===0).map(f=>[f.t,'shutter']),[TR,'hit'],[TR,'crowd'],[TR+.02,'flash'],[TR+.3,'shine'],
   ...FW.map(f=>[f.t,'firework']),[TR+.12,'shutter'],[TR+.5,'shutter'],[2.45,'whoosh'],[3.3,'pop'],[4.28,'pop']];
+}
+
+// ===== 28 Dec 2026, three endings that are opposites of each other (Otis: "3 different ones ... different colors, different variations.
+// I don't want all my ads to end the same"). All 6.6 s with the same beats as swarm (mark at 1.72, words from 2.05, button 3.4, tap 4.38),
+// so any of them drops into an ad that was built with swarm, voice and all.
+//   dawn:   bright and warm. First light rises behind the mark, rays open, ink words, a coral button.      MARK=sunrise
+//   poster: loud and flat. Cream, red and black blocks slam in, the name in huge capitals, a black bar, a black button.  MARK=ivory
+//   gilt:   black and gold. A globe's meridian draws itself round a gold mark, gold dust, an outlined button.     MARK=gold
+const textBlockC=(y0,t0,o)=>{   // the shared words with their own colours: o = {wm,h1,grad,sub,pill,pillfg,shadow,border,ring,you,weight,fill}
+ const WORD='MERIDIAN INTERFACE';
+ const wm=el('div',{left:0,width:W+'px',textAlign:'center',top:y0+'px',font:`700 ${Math.round(34*U)}px/1 I,sans-serif`,color:o.wm,whiteSpace:'nowrap'});
+ const ls=[...WORD].map(ch=>{const s=document.createElement('span');s.textContent=ch===' '?'\u00a0':ch;s.style.display='inline-block';wm.appendChild(s);return s});
+ const h1=el('div',{left:0,width:W+'px',textAlign:'center',top:(y0+62*U)+'px',font:`${o.weight||800} ${Math.round(128*U)}px/1 H,sans-serif`,letterSpacing:'-.02em',color:o.h1,overflow:'hidden',height:Math.round(152*U)+'px'});
+ const h1i=el('div',{left:0,width:'100%',top:0},PROD[0]+` <span style="background:${o.grad};-webkit-background-clip:text;color:transparent">`+PROD[1]+'</span>',h1);
+ const sub=el('div',{left:0,width:W+'px',textAlign:'center',top:(y0+232*U)+'px',font:`500 ${Math.round(32*U)}px/1.45 I,sans-serif`,color:o.sub},LINE1+'<br>'+LINE2);
+ const pill=el('div',{left:'50%',top:(y0+354*U)+'px',background:o.pill,color:o.pillfg,font:`700 ${Math.round(34*U)}px/1 I,sans-serif`,padding:`${Math.round(22*U)}px ${Math.round(42*U)}px`,borderRadius:'999px',whiteSpace:'nowrap',boxShadow:o.shadow||'none',border:o.border||'0'},PILL);
+ const ring=el('div',{left:0,top:0,width:'120px',height:'120px',borderRadius:'50%',border:'3px solid '+o.ring,opacity:0});
+ const you=cursor('You',o.you);
+ return e=>{const t=e-t0;
+  wm.style.letterSpacing=lerp(.16,.36,ez(t/1.6))+'em';wm.style.textIndent=lerp(.16,.36,ez(t/1.6))+'em';
+  ls.forEach((s,j)=>{const k=ez((t-j*.028)/.4);s.style.opacity=k;s.style.transform=`translateY(${(1-k)*26*U}px)`});
+  h1i.style.transform=`translateY(${(1-ez((t-.5)/.55))*110}%)`;
+  sub.style.opacity=cl((t-.95)/.35);sub.style.transform=`translateY(${(1-ez((t-.95)/.5))*24}px)`;
+  const tap=t>2.3&&t<2.48;const pp=back((t-1.35)/.45);pill.style.opacity=cl((t-1.35)/.15);pill.style.transform=`translateX(-50%) scale(${(.6+.4*pp)*(tap?.94:1)})`;
+  if(o.fill){const f=t>2.33;pill.style.background=f?o.fill[0]:o.pill;pill.style.color=f?o.fill[1]:o.pillfg}
+  const pr=pill.getBoundingClientRect(),num=/\d{4}$/.test(PILL),px=num?pr.right-26*U:pr.left+pr.width*.72,py=pr.top+pr.height*(num?.66:.55),k=ez((t-1.6)/.7);
+  you.style.opacity=cl((t-1.6)/.2);you.style.transform=`translate(${lerp(W*.92,px,k)}px,${lerp(H*.98,py,k)}px) scale(${tap?.85:1})`;
+  ring.style.opacity=t>2.33?cl(1-(t-2.33)/.6):0;ring.style.transform=`translate(${px-60}px,${py-60}px) scale(${.2+ez((t-2.33)/.6)})`}};
+const shine=(x,y,w,h)=>el('div',{left:x+'px',top:y+'px',width:w+'px',height:h+'px',WebkitMaskImage:`url(${MARK})`,WebkitMaskSize:'100% 100%',background:'linear-gradient(105deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%)',backgroundSize:'300% 100%',backgroundRepeat:'no-repeat'});
+
+if(STYLE==='dawn'){
+ window.DUR=6.6;S.style.background='#fff6ea';document.body.style.background='#fff6ea';
+ const LW=Math.round(420*U),LH=Math.round(LW*333/342),GT=stackTop(LH+500*U),cx=W/2,cy=GT+LH/2,TB=1.72;
+ // first light: three soft glows that come up from below the frame and keep drifting
+ const glow=[['#ffb469',.95,-.28,.55],['#ff7fa6',.62,.32,.75],['#9ccbff',.5,.02,-.55]].map(([c,o,dx,dy])=>({e:el('div',{left:0,top:0,width:W*1.5+'px',height:W*1.5+'px',borderRadius:'50%',background:`radial-gradient(circle, ${c} 0%, transparent 60%)`,opacity:o,filter:'blur(30px)'}),dx,dy}));
+ const sun=el('div',{width:LW*1.7+'px',height:LW*1.7+'px',left:cx-LW*.85+'px',top:cy-LW*.85+'px',borderRadius:'50%',background:'radial-gradient(circle,#ffffff 0%,#fff0d2 36%,rgba(255,205,140,.6) 56%,transparent 70%)'});
+ const NR=28,rays=[];for(let i=0;i<NR;i++)rays.push(el('div',{left:0,top:0,height:Math.round((i%2?3:6)*U)+'px',borderRadius:'4px',background:'linear-gradient(90deg,rgba(255,150,80,0),rgba(255,132,64,.8))',transformOrigin:'0 50%'}));
+ const mark=el('img',{width:LW+'px',height:LH+'px',left:cx-LW/2+'px',top:GT+'px',filter:`drop-shadow(0 ${Math.round(22*U)}px ${Math.round(34*U)}px rgba(214,84,60,.35))`});mark.src=MARK;
+ const sw=shine(cx-LW/2,GT,LW,LH);
+ const txt=textBlockC(GT+LH+52*U,2.05,{wm:'#0f172a',h1:'#0f172a',grad:'linear-gradient(90deg,#ff7a18,#ec4899)',sub:'#475569',pill:'linear-gradient(90deg,#ff7a18,#ff4f6d)',pillfg:'#fff',shadow:'0 14px 36px rgba(255,100,60,.42)',ring:'#ff9a62',you:'#0f172a'});
+ render=e=>{
+  const rise=ez(e/2.2);
+  glow.forEach((g,i)=>{g.e.style.transform=`translate(${cx-W*.75+g.dx*W+Math.sin(e*.4+i*2)*40}px,${lerp(H*1.1,cy-W*.75+g.dy*W,rise)+Math.cos(e*.3+i)*30}px)`});
+  const k=ez((e-.35)/1.35);sun.style.opacity=cl((e-.3)/.5);sun.style.transform=`translateY(${(1-k)*H*.3}px) scale(${.55+.45*k+.02*Math.sin(e*1.2)})`;
+  rays.forEach((r,i)=>{const a=i/NR*Math.PI*2+e*.045,g=ez((e-TB+.12-(i%4)*.05)/.8),d=LW*.62,len=(i%2?.34:.52)*LW*g*(1+.06*Math.sin(e*2+i));
+   const sn=Math.sin(a),room=sn>.05?Math.max(0,(GT+LH+18*U-(cy+sn*d))/sn):1e9;   // a rising sun: no ray runs down into the words
+   r.style.width=Math.min(len,room)+'px';r.style.opacity=cl((e-TB+.12)/.3)*(.55+.35*Math.sin(e*1.4+i*1.7)**2);r.style.transform=`translate(${cx+Math.cos(a)*d}px,${cy+Math.sin(a)*d}px) rotate(${a}rad)`});
+  const m=ez((e-1.0)/.85);mark.style.opacity=sw.style.opacity=cl((e-1.05)/.45);mark.style.transform=sw.style.transform=`translateY(${(1-m)*80*U}px) scale(${.9+.1*m})`;
+  sw.style.backgroundPosition=`${lerp(150,-50,io((e-TB-.05)/.85))}% 0`;
+  txt(e)};
+ window.CUES=[[.15,'whoosh'],[.3,'riser'],[TB,'shine'],[2.55,'whoosh'],[3.4,'pop'],[4.38,'pop']];
+}
+
+if(STYLE==='poster'){
+ window.DUR=6.6;const RED='#ff451a',INK='#0b0b0c',CR='#fff3df';S.style.background=INK;document.body.style.background=RED;   // the page behind is red, so the shake shows no edge
+ const TB=1.72,MX=Math.round((V?150:84)*U),CW=V?Math.round(W*.52):W-2*MX,X0=V?Math.round((W-CW)/2):MX;   // one left-set column, like a printed poster
+ const LW=Math.round(280*U),LH=Math.round(LW*333/342),Y0=stackTop(1040*U);
+ // three blocks slam in one after another: cream from the left, red from the right, then red takes the frame
+ const b1=el('div',{inset:0,background:CR,transformOrigin:'0 50%'}),b2=el('div',{inset:0,background:RED,transformOrigin:'100% 50%'});
+ const band=el('div',{left:0,top:0,width:W+'px',height:Math.round(Y0+LH*.5)+'px',background:INK,transformOrigin:'50% 0'});   // a black field behind the top half of the mark, so the cream mark stands on black and red
+ const mark=el('img',{width:LW+'px',height:LH+'px',left:X0+'px',top:Y0+'px',filter:`drop-shadow(0 ${Math.round(16*U)}px 0 rgba(11,11,12,.28))`});mark.src=MARK;
+ const side=el('div',{left:(X0+LW+34*U)+'px',top:(Y0+LH*.5+26*U)+'px',width:(CW-LW-34*U)+'px',font:`700 ${Math.round(33*U)}px/1.24 I,sans-serif`,color:INK},LINE1);
+ const w1=el('div',{left:X0+'px',top:(Y0+LH+34*U)+'px',font:`800 ${Math.round(170*U)}px/.92 H,sans-serif`,letterSpacing:'-.01em',color:INK,whiteSpace:'nowrap'}),w2=el('div',{left:X0+'px',top:0,font:`800 ${Math.round(150*U)}px/.92 H,sans-serif`,letterSpacing:'-.01em',color:CR,whiteSpace:'nowrap'});
+ const sp=(d,t)=>[...t].map(ch=>{const s=document.createElement('span');s.textContent=ch;s.style.display='inline-block';d.appendChild(s);return s});const L1=sp(w1,'MERIDIAN'),L2=sp(w2,'INTERFACE');
+ const bar=el('div',{left:0,top:0,width:(X0+CW)+'px',height:Math.round(138*U)+'px',background:INK,transformOrigin:'0 50%'});
+ const bt=el('div',{left:X0+'px',top:0,font:`800 ${Math.round(98*U)}px/${Math.round(138*U)}px H,sans-serif`,letterSpacing:'-.01em',color:CR,whiteSpace:'nowrap'},(PROD[0]+' '+PROD[1]).toUpperCase(),bar);
+ const url=el('div',{left:X0+'px',top:0,font:`700 ${Math.round(38*U)}px/1 I,sans-serif`,color:INK,whiteSpace:'nowrap'},LINE2.replace(/<\/?b>/g,''));
+ const pill=el('div',{left:X0+'px',top:0,background:INK,color:CR,font:`700 ${Math.round(36*U)}px/1 I,sans-serif`,padding:`${Math.round(24*U)}px ${Math.round(40*U)}px`,borderRadius:Math.round(10*U)+'px',whiteSpace:'nowrap',transformOrigin:'0 50%'},PILL);
+ const ring=el('div',{left:0,top:0,width:'120px',height:'120px',borderRadius:'50%',border:'4px solid '+CR,opacity:0}),you=cursor('You',INK);
+ window.INIT=()=>{const fit=(d,px)=>{d.style.fontSize=px+'px';d.style.fontSize=Math.min(px*1.6,px*CW/d.getBoundingClientRect().width)+'px'};fit(w1,170*U);fit(w2,150*U);
+  let y=Y0+LH+34*U;w1.style.top=y+'px';y+=w1.getBoundingClientRect().height+4*U;w2.style.top=y+'px';y+=w2.getBoundingClientRect().height+30*U;bar.style.top=y+'px';y+=138*U+34*U;url.style.top=y+'px';y+=38*U+30*U;pill.style.top=y+'px'};
+ render=e=>{
+  b1.style.transform=`scaleX(${io((e-.06)/.3)})`;b2.style.transform=`scaleX(${io((e-.5)/.3)})`;band.style.transform=`scaleY(${io((e-.95)/.3)})`;
+  // the mark drops in and lands hard: the frame shakes once
+  const m=back((e-TB+.16)/.3);mark.style.opacity=cl((e-TB+.16)/.06);mark.style.transform=`translateY(${-(1-m)*260*U}px) rotate(${-8*(1-m)}deg)`;
+  const z=e>TB?Math.exp(-11*(e-TB)):0;S.style.transform=`translate(${9*z*Math.sin((e-TB)*95)}px,${8*z*Math.cos((e-TB)*80)}px)`;
+  side.style.opacity=cl((e-TB-.1)/.25);side.style.transform=`translateX(${(1-ez((e-TB-.1)/.4))*40}px)`;
+  L1.forEach((s,j)=>{const k=back((e-2.05-j*.045)/.26);s.style.opacity=cl((e-2.05-j*.045)/.05);s.style.transform=`translateY(${(1-k)*70*U}px)`});
+  L2.forEach((s,j)=>{const k=back((e-2.4-j*.04)/.26);s.style.opacity=cl((e-2.4-j*.04)/.05);s.style.transform=`translateY(${(1-k)*70*U}px)`});
+  bar.style.transform=`scaleX(${io((e-2.6)/.34)})`;bt.style.opacity=cl((e-2.82)/.12);bt.style.transform=`translateX(${(1-ez((e-2.78)/.3))*-60}px)`;
+  url.style.opacity=cl((e-3.1)/.25);
+  const tap=e>4.35&&e<4.53,pp=back((e-3.4)/.4);pill.style.opacity=cl((e-3.4)/.1);pill.style.transform=`scale(${(.6+.4*pp)*(tap?.95:1)})`;
+  const pr=pill.getBoundingClientRect(),px=pr.right-26*U,py=pr.top+pr.height*.66,k=ez((e-3.65)/.7);
+  you.style.opacity=cl((e-3.65)/.2);you.style.transform=`translate(${lerp(W*.92,px,k)}px,${lerp(H*.98,py,k)}px) scale(${tap?.85:1})`;
+  ring.style.opacity=e>4.38?cl(1-(e-4.38)/.6):0;ring.style.transform=`translate(${px-60}px,${py-60}px) scale(${.2+ez((e-4.38)/.6)})`};
+ window.CUES=[[.04,'whoosh'],[.48,'whoosh'],[.93,'whoosh'],[TB,'hit'],[2.05,'type'],[2.6,'whoosh'],[3.4,'pop'],[4.38,'pop']];
+}
+
+if(STYLE==='gilt'){
+ window.DUR=6.6;S.style.background='#060608';document.body.style.background='#060608';const GOLD='#e6b54a',PALE='#f7e3a8';
+ const LW=Math.round(400*U),LH=Math.round(LW*333/342),GT=stackTop(LH+500*U)+Math.round(20*U),cx=W/2,cy=GT+LH/2,TB=1.72,R=LW*.8;
+ el('div',{inset:0,background:`radial-gradient(70% 46% at 50% ${Math.round(cy/H*100)}%,rgba(230,181,74,.2),rgba(230,181,74,.05) 55%,transparent 100%)`});
+ // gold dust: slow specks that drift upward the whole time
+ const cv=el('canvas',{left:0,top:0});cv.width=W;cv.height=H;const g=cv.getContext('2d'),D=[];for(let i=0;i<110;i++)D.push({x:rnd()*W,y:rnd()*H,v:14+rnd()*40,s:1+rnd()*3.2,p:rnd()*6.28,a:.25+rnd()*.6});
+ // a globe's meridians: the circle, then two upright ellipses, each drawing itself
+ const sv=el('div',{left:0,top:0},`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" stroke="${GOLD}" stroke-linecap="round"><circle cx="${cx}" cy="${cy}" r="${R}" stroke-width="${2.5*U}" pathLength="1" stroke-dasharray="1" transform="rotate(-90 ${cx} ${cy})"/><ellipse cx="${cx}" cy="${cy}" rx="${R*.46}" ry="${R}" stroke-width="${1.6*U}" pathLength="1" stroke-dasharray="1" opacity=".7" transform="rotate(-90 ${cx} ${cy})"/><ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${R*.34}" stroke-width="${1.6*U}" pathLength="1" stroke-dasharray="1" opacity=".5"/></svg>`);const arcs=[...sv.querySelectorAll('circle,ellipse')];
+ const mark=el('img',{width:LW+'px',height:LH+'px',left:cx-LW/2+'px',top:GT+'px',filter:`drop-shadow(0 ${Math.round(14*U)}px ${Math.round(44*U)}px rgba(230,181,74,.45))`});mark.src=MARK;
+ const sw=shine(cx-LW/2,GT,LW,LH);
+ const flare=el('div',{left:cx-W*.6+'px',top:cy-3*U+'px',width:W*1.2+'px',height:6*U+'px',background:`linear-gradient(90deg,transparent,${PALE} 50%,transparent)`,filter:'blur(2px)',opacity:0});
+ const txt=textBlockC(cy+R+46*U,2.05,{wm:GOLD,h1:'#ffffff',weight:300,grad:`linear-gradient(90deg,${PALE},${GOLD})`,sub:'#bdb7a6',pill:'rgba(6,6,8,.4)',pillfg:PALE,border:`${Math.max(2,Math.round(2.5*U))}px solid ${GOLD}`,fill:[GOLD,'#151006'],ring:GOLD,you:'#3a2c08'});
+ render=e=>{
+  g.clearRect(0,0,W,H);D.forEach(d=>{const y=((d.y-e*d.v)%H+H)%H,x=d.x+Math.sin(e*.6+d.p)*18,tw=.5+.5*Math.sin(e*2.2+d.p);g.globalAlpha=d.a*tw*cl(e/.8);g.fillStyle=tw>.8?PALE:GOLD;g.beginPath();g.arc(x,y,d.s*U,0,6.283);g.fill()});
+  arcs.forEach((a,i)=>{a.style.strokeDashoffset=1-io((e-.15-i*.28)/1.25)});
+  sv.style.transform=`rotate(${(e-3)*1.2}deg)`;sv.style.transformOrigin=`${cx}px ${cy}px`;
+  const m=ez((e-1.05)/.8);mark.style.opacity=sw.style.opacity=cl((e-1.1)/.5);mark.style.transform=sw.style.transform=`scale(${1.1-.1*m})`;
+  sw.style.backgroundPosition=`${lerp(150,-50,io((e-TB)/.9))}% 0`;
+  const f=e>TB?Math.exp(-3.2*(e-TB)):0;flare.style.opacity=f;flare.style.transform=`scaleX(${.2+1.1*ez((e-TB)/.5)})`;
+  txt(e)};
+ window.CUES=[[.2,'riser'],[TB,'shine'],[TB+.02,'hit'],[2.55,'whoosh'],[3.4,'pop'],[4.38,'pop']];
 }
 window.render=render;
 document.fonts.ready.then(()=>window.INIT?window.INIT():0).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{render(0);window.READY=1});

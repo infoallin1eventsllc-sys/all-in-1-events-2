@@ -32,3 +32,7 @@ make('electric',['#1d4ed8','#2563eb','#3b82f6','#38bdf8'],'#020a2e','#e0f2ff','#
 make('aurora',['#2563eb','#3b82f6','#6d6cf5','#a855f7','#d946ef'],'#070a33','#f3e8ff','#e9d5ff',1.1)
 make('spectrum',['#2563eb','#7c3aed','#db2777','#f97316','#fbbf24'],'#0a0828','#fff1e0','#ffe4f1',1.1)
 make('chrome',['#7f9bd8','#a9bbe6','#c9d6f2','#9db2e4'],'#040a24','#ffffff','#ffffff',1.5,True)
+# 28 Dec 2026, for the three new endings: warm (dawn), cream on a red poster, and gold on black
+make('sunrise',['#ff8a1f','#ff5e62','#ec4899','#a855f7'],'#3b0a2a','#fff3e0','#ffe9d6',1.1)
+make('ivory',['#f3ecdc','#fffaf0','#f7f0e2','#e9dfca'],'#4a3f30','#ffffff','#ffffff',1.25)
+make('gold',['#b07d12','#e2b13c','#ffd972','#c9971a'],'#1c1303','#fff6cf','#fff1b8',1.35,True)

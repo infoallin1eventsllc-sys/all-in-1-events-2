@@ -88,3 +88,24 @@ Otis: "Make both of them ready for social media platform", then "Also make the s
 - Not in Drive: the full-size files are over the Drive connector's upload limit. The page holds them; they can be rebuilt
   from this folder. The remodeling and hook B versions are not built with these endings.
 
+
+## Three more endings, opposites of each other (28 Dec 2026)
+Otis: "I want to create 3 different markups that are totally opposite than one another when it comes to the ending ... different
+colors, different variations ... I don't want all my ads to end the same with the same color, style, ending."
+Sample page (private to him): https://claude.ai/artifact/UF3yAbADPHo6JpFWGRje2V (the three, next to today's swarm ending).
+
+| Style | Look | Logo colour | Suggested for (my suggestion, not his choice yet) |
+|---|---|---|---|
+| `dawn` (A. Sunrise) | Warm white, peach, pink and sky. First light rises behind the mark, half a sunburst opens above the words, ink text, coral button. | `MARK=sunrise` | salons, landscaping, food, new business owners |
+| `poster` (B. Bold poster) | Flat red, black and cream. Blocks slam in, the mark drops and the frame shakes once, MERIDIAN INTERFACE in huge capitals, black bar, black button. Left-set, not centred. | `MARK=ivory` | gyms, auto shops, trades, barbecue |
+| `gilt` (C. Black and gold) | Black with gold dust. A globe's meridians draw themselves round a gold mark, a thin flare, light-weight headline, outlined button that fills gold on the tap. | `MARK=gold` | clothing brands, homes, events, detailing |
+
+- All three are 6.6 s with the same beats as `swarm` (mark at 1.72 s, words from 2.05, button 3.4, tap 4.38), so each drops into an ad
+  built with swarm (`ENDFR=<frames dir>` in `meridian-products-ad/buildlook.sh`) without moving the voice or the music fade.
+- Same words as today through the `products` preset: Get a Quote, the products line, meridianinterface.com, "Call now: 281-882-9198".
+- The mark is his own file, recoloured only (`recolor_mark.py` now also writes `mark-sunrise`, `mark-ivory`, `mark-gold`); never redrawn.
+- Render: `MARK=sunrise node render.cjs <site dir> dawn 9x16 <out> all products` (also `MARK=ivory ... poster`, `MARK=gold ... gilt`).
+  A sample clip with sound: `python3 sample.py <style> <frames dir> out.mp4`.
+- Checked: 13-frame strips of each in 9:16; one still of each in 16:9, 1:1 and 4:5 (all fit; the poster is tight at the bottom in 1:1).
+  Sample clips: H.264 High 1080x1920, 6.6 s, 0 decode errors, -18 LUFS, peaks -4.3 to -4.5 dB. Measured, not heard.
+- Waiting on Otis: which he likes, what to change, and which ads get which ending. No ad has been rebuilt with a new ending yet.
