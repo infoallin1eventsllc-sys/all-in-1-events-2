@@ -550,7 +550,7 @@ Both are built like ads 3, 4 and 5 (the five products, one scene each, then four
   they carry the effects and the song only, and the scene lengths (`BEATS`) are estimates from the earlier ads' line lengths.
 - **When the voice is recorded:** one `vidiq_voiceover_generate` call per ad with `scriptLines` (14 credits each), files to `vo/g_*.mp3` and `vo/f_*.mp3`
   (`*_hook, _web, _ad, _card, _crm, _hire, _close`); set `BEATS` so each scene is its line plus about 0.6 s, and the four quick words (`WD` times) to where the
-  closing recording says them; set `BPM` to the song he picks; then `scratch/build67.sh` again with `CLOSE=<x>_close.mp3` and `VOICE_END`, as for ad 5
+  closing recording says them; set `BPM` to the song he picks; then `buildlook.sh` again with `CLOSE=<x>_close.mp3` and `VOICE_END`, as for ad 5
   (render four parts, `mix.py`, `build.sh` with `CUT` from `tl.json` and `END=6.6`, cover, `addmusic.sh`, `clientcopy.sh`).
 - Songs to choose from (Adobe Stock free audio, licensed 28 Dec; each cut so a beat falls as the picture starts after the cover):
   ad 6: 1 "Happy Positive Acoustic" (481021303, 120 a minute), 2 "Peaceful Picking" (676139767, 140), 3 "Burst Of Sunshine" (676139893, 125).
