@@ -420,3 +420,35 @@ VOICE_END=39.2 ./addmusic.sh OUT/<file>-with-cover.mp4 song-from-14.227s.wav ad3
 ```
 - 43.1 s, H.264 High 4.1, -16.0 LUFS, client copy 7.1 MB. After his yes: Drive, `ads.json` (new trade `fashion`: clothing brands, boutiques, jewelry, bags, shoes; decide with him
   whether `price-ink` stays), daily page. Clothing brands are not in the January daily search yet: ask him.
+
+## Ad 4, "You fill the jobs. Now, let's fill your pipeline.": staffing agencies (28 Dec 2026, waiting for his yes and song pick)
+Otis: "I want to make number 4 add. Make it for staffing agencies. explain what Meridian products can do for their particular niche in business."
+It takes the place of the sunset ink ad as number 4 on the ads page; `price-ink-sunset` stays in the client list until his yes.
+- `LOOK=staffing` (`staffing.js`, built from `fashion.js`): a rail of staff ID badges runs through the whole ad. Each scene is a badge on an orange lanyard; the camera flicks along
+  the rail and pushes in until the badge photo fills the screen. A badge names each product. Roles shown: warehouse, healthcare, front desk, industrial, welding, office, kitchen.
+  Display type Big Shoulders Display 800 (SIL Open Font License, `fonts/bigshoulders8.woff2`, family `BS`). One accent: safety orange `#f2541b` on navy ink and a light wall.
+- What each product does for a staffing agency (the words on screen and in the voice): website lists open jobs, with one form for job seekers and one for employers; video ad shows the
+  jobs being filled, sized for every platform; digital card plays their commercial and opens their job page with one tap; Agent CRM tracks every staffing request and drafts the
+  follow-ups for approval; hiring portal keeps every candidate on one board, from applied to interview to hired (the card on the board moves on those words).
+- Clips and ids: `staffframes.sh` (Adobe Stock free collection, licensed 28 Dec). All mock-ups are a made-up "Your Business"; names on them are made up.
+- Ad research (Meta Ad Library, "staffing agency hiring now" and "staffing agency owners", 0 credits): the longest runners are agencies speaking to job seekers and naming the roles
+  (Atlas Staffing 347 days, "Apply online or in person"; Fenix Staffing 339 days, a list of trades; Swift Staffing 289 days, "connects hardworking people with immediate openings").
+  Ads to agency owners speak to the daily load ("Between filling caregiver shifts, managing schedules...", 39 days). Idea taken: name the roles, and speak to both sides of the business.
+- Voice: Brian in vidIQ (`nPczCjzI2devNBz1zQrb`, 14 credits, 23 left; business use allowed): `vo/w_*.mp3`, words in `vo/w_script.json`. The closing line is one recording
+  (`CLOSE=w_close.mp3`); Warehouse, Healthcare, Office, Hospitality land on their badges (`WD`), and "Call Meridian Interface now" starts as the ending arrives.
+- 120 beats a minute, `BEATS` 8, 12, 10, 10, 14, 13, 16, cut 41.5 s. Three songs for him to hear, all free and licensed, all cut to the same beat so no re-timing is needed:
+  1 "Upbeat Electronic Corporate" 462873852 (from 13.49 s; its full beat comes in as the website arrives), 2 "Energetic Motivate Funk" 487400178 (from 11.985 s),
+  3 "Upbeat Pop Background" 481020657 (118 a minute, played 1.7 percent faster to match, from 7.871 s after the speed change).
+  To find a song's beat, look at where its snare and hi-hat fall, not its bass: the funk song's bass plays between the beats, and the first cut sat a quarter second off.
+- Lesson: a class named `bd` on the badge frame hid the hiring board (the kit's board uses `.bd`). The frame is `.bdg`. A look named `phone` wrote over the phone ad's frames: it is `call`.
+```
+./staffframes.sh WORK WORK/sky
+for i in 0 1 2 3; do PART=$i/4 LOOK=staffing SKY=WORK/sky node render.cjs first 9x16 FR/fr-staffing-9x16 all a & done; wait       # about 2 minutes
+CLOSE=w_close.mp3 END=6.6 python3 mix.py vo FR/fr-staffing-9x16/tl.json FR/fr-staffing-9x16/cues.json FR/end-swarm-staffing-9x16/cues.json SFX mix.wav
+CUT=41.5 END=6.6 FMTS=9x16 MAXRATE=6500k CRF=19 ../product-ads/crm/build.sh FR staffing mix.wav swarm OUT
+COVER=1 LOOK=staffing SKY=WORK/sky node render.cjs first 9x16 STILL 2.6 a
+cover.cjs OUT/<file>.mp4 --at 2.6 --still STILL/t02.60.jpg --headline "Fill your|pipeline" --bake --maxrate 6500k
+VOICE_END=44.7 ./addmusic.sh OUT/<file>-with-cover.mp4 song.wav ad4.mp4 && ./clientcopy.sh ad4.mp4 c-ad4.mp4
+```
+- After his yes and song: Drive, `ads.json` (new trade `staffing`: staffing and temp agencies, recruiters; decide with him whether `price-ink-sunset` stays), daily page.
+  Staffing agencies are not in the January daily search yet: ask him.
