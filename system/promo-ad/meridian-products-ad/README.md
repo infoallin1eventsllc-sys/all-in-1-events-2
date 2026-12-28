@@ -454,7 +454,7 @@ VOICE_END=44.7 ./addmusic.sh OUT/<file>-with-cover.mp4 song.wav ad4.mp4 && ./cli
 - After his yes and song: Drive, `ads.json` (new trade `staffing`: staffing and temp agencies, recruiters; decide with him whether `price-ink-sunset` stays), daily page.
   Staffing agencies are not in the January daily search yet: ask him.
 
-## Ad 5, "You started the business. Now, let's get it noticed.": entrepreneurs and new business owners (28 Dec 2026, three songs to hear, waiting for his pick)
+## Ad 5, "You started the business. Now, let's get it noticed.": entrepreneurs and new business owners (28 Dec 2026, song picked, waiting for his yes to the client list)
 Otis: "Ad number 5. Let's make that one for entrepreneurs and new business owners."
 - Look (`LOOK=startup`, `startup.js`, `startupframes.sh`): a phone feed of people who just opened. Every scene is a full-screen clip and the feed swipes up to the
   next one on the beat, with a yellow ground showing in the gaps. A yellow shop-door sign drops in on its cord and names each product. It opens on a CLOSED sign
@@ -479,4 +479,6 @@ Otis: "Ad number 5. Let's make that one for entrepreneurs and new business owner
 - Checks: stills of every scene over three rounds and a 30-frame strip of the finished file; all three files H.264 High 4.1, 1080x1920, 48.1 s, -16.0 LUFS,
   0 decode errors, first frame is the cover (0.995), "music exit ok"; drum hits on the half-second grid (song 2: 2 ms, song 3: 16 ms before a 17 ms nudge,
   song 1: hits at 5.0, 5.5, 6.0 s). The voice lines were matched to their files by length, not listened to.
+- Song picked (Otis, 28 Dec 2026: "Song 1 Happy Pop"): 1, "Upbeat Happy Pop" (Adobe 519158851). The ads page shows Ad 5 with that song only. Private Drive copy
+  id `12imgnW-c4tiJRu-p5XtJL1HSKC_TithE` (sha256 `6bc43e0e1f5855cacb94c242fd367a188c474d0c319f67fcaac39ac956ad4c2f`).
 - On the ads page it took slot 5 from the green and gold ink ad, which stays in the client list. Not in the client list until he says yes.
