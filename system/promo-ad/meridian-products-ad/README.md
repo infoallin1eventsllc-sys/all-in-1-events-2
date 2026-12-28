@@ -492,3 +492,16 @@ Otis: "Add Ads 3, 4 and 5". Stored in his Drive folder "Meridian Ads for clients
 Each goes only to its own kind of business (`any` is false). Checks: each Drive file answers 206 video/mp4 to an iPhone and matches the approved file;
 a test email built for each (to his own address, not sent): 22 PASS, 0 FAIL, 0 HOLD; in 3,000 random picks per trade no other trade got one of the three.
 The January daily search looks for those three kinds of business too (his yes, 28 Dec; `meridian-daily-outreach`, January section, step 2).
+
+## Ad 13, new music (28 Dec 2026, three songs to hear, waiting for his pick)
+Otis: "Add 13. Let's update the music." (Ad 13 is the salons and studios ad, `BG=niche`; its sound was still the old salon ad's, with "Get into the groove".)
+- The voice and effects were mixed again without music, with the niche picture's own effect cues: `END=5.8 BRAND_AT=1.7 mix.py vo FR/fr-niche-9x16/tl.json
+  FR/fr-niche-9x16/cues.json FR/end-glass-niche-9x16/cues.json SFX mix13.wav`, laid under the finished picture half a second in (the cover). The voice
+  sits where it was (0 ms apart from the current ad). Then `VOICE_END=30.83 addmusic.sh` and `clientcopy.sh`.
+- Songs (Adobe Stock free audio, licensed 28 Dec), each cut so its lift or full beat comes in as the website scene arrives (4.59 s):
+  2 "Smooth Upbeat Lounge Soul" (487400332, from 7.41 s, 100 a minute), 3 "Dynamic Fashion House" (500898532, from 11.39 s, 120),
+  4 "Chill Trap Beat" (346968248, from 3.39 s, 120). The page also plays the song it has now as number 1.
+- Not used: "Lounge House" (429391165): its kick made the fade step down by 10 dB, so `addmusic.sh` failed its ending check.
+- Checks: all three H.264 High 4.1, 1080x1920, 32.4 s, -16.0 to -16.1 LUFS, 0 decode errors, first frame is the cover (0.991), "music exit ok".
+  The songs were chosen by name, tempo and loudness curve, not by ear.
+- The client list still holds the older salon ad (`lineup-salon`, ribbon); ad 13 itself waits for his yes.
