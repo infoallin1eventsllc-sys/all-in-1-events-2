@@ -531,3 +531,36 @@ Otis: "Add 13. Let's update the music." (Ad 13 is the salons and studios ad, `BG
   only). Drive `14sklRBuvux6szv3h7q5M_m5yHPT1KOfw` in "Meridian Ads for clients (2027)", shared by link; on the daily page as `ads/lineup-niche.*`.
   Checks: 206 video/mp4 to an iPhone and the approved bytes; a test salon email (not sent) 22 PASS, 0 FAIL, 0 HOLD; in 3,000 picks salons never got the old ad.
   The old ad's Drive file and its daily page files were left in place, unused.
+
+## Ads 6 and 7: landscaping, and gyms and trainers (28 Dec 2026; previews with music only, the voice is not recorded yet)
+Otis, after the two directions were named (ad 6 landscaping and outdoor living, ad 7 gyms, trainers and fitness studios): "Build both".
+Both are built like ads 3, 4 and 5 (the five products, one scene each, then four quick words and the closing line), each with its own look.
+- **Ad 6, `look=yard` (`yard.js`, frames `yardframes.sh`, page id `price-yard`).** Every scene is a full-screen clip of real yard work. Scenes change the way a
+  mower leaves stripes: six bands of the next clip come down one after another. Each product is a white yard sign planted in the grass at the bottom, its screen
+  floats at the top, and the clip's subject shows between them. Young Serif (open licence, `fonts/youngserif.woff2`, family YS), deep green, cream, one marigold
+  accent. Cover: the mower's stripe from above, "Win the whole street" (`cover.cjs --shift -420`; use about -560 next time so the mower's driver shows whole).
+- **Ad 7, `look=fit` (`fit.js`, frames `fitframes.sh`, page id `price-fit`).** Hard, slanted cuts with a volt-yellow slash on the beat; each product is named in tall
+  capitals on a slanted volt bar at the top with an interval-timer ring counting 1/5 to 5/5; screens come up from the bottom; the frame shakes once when a bar lands.
+  Anton (open licence, `fonts/anton.woff2`, family AN), black, white, one volt accent. Cover: the two trainers, "Fill your classes" (`--at 39.6`).
+- Clips: Adobe Stock free collection, licensed 28 Dec 2026, ids and what each shows at the top of the two frame scripts. Two helpers previewed about 40 free clips
+  for each ad at 720 first. Not used on purpose: shirtless or body-focused gym clips. One patio clip (700348737) exists only in HD and is sharpened.
+  The closing pair of trainers do not fit a tall crop, so they are cut wider and set on their own blurred, darkened picture (`fitframes.sh`).
+- **Voice: not recorded.** vidIQ had 9 credits and one recording costs 14 (the day's free credits were already claimed; the next ones come at midnight UTC, 6 p.m.
+  Houston). The words are ready in `vo/g_script.json` (ad 6, Brian) and `vo/f_script.json` (ad 7, Sarah). The previews were mixed with silent stand-in lines, so
+  they carry the effects and the song only, and the scene lengths (`BEATS`) are estimates from the earlier ads' line lengths.
+- **When the voice is recorded:** one `vidiq_voiceover_generate` call per ad with `scriptLines` (14 credits each), files to `vo/g_*.mp3` and `vo/f_*.mp3`
+  (`*_hook, _web, _ad, _card, _crm, _hire, _close`); set `BEATS` so each scene is its line plus about 0.6 s, and the four quick words (`WD` times) to where the
+  closing recording says them; set `BPM` to the song he picks; then `scratch/build67.sh` again with `CLOSE=<x>_close.mp3` and `VOICE_END`, as for ad 5
+  (render four parts, `mix.py`, `build.sh` with `CUT` from `tl.json` and `END=6.6`, cover, `addmusic.sh`, `clientcopy.sh`).
+- Songs to choose from (Adobe Stock free audio, licensed 28 Dec; each cut so a beat falls as the picture starts after the cover):
+  ad 6: 1 "Happy Positive Acoustic" (481021303, 120 a minute), 2 "Peaceful Picking" (676139767, 140), 3 "Burst Of Sunshine" (676139893, 125).
+  ad 7: 1 "Not Bad (Sport Energy)" (462873841, 128), 2 "Upbeat Catchy Hip-Hop" (413928474, 93), 3 "Drive Indie Rock" (593906651, 120).
+  Not used: "Inspired Workflow" (676139661) on ad 6 and "Trap Beat" (346968159) on ad 7: their sparse beats made the fade step down, so `addmusic.sh` failed its
+  ending check. The songs were chosen by name, tempo and loudness curve, not by ear.
+- Checks on the six previews: every scene looked at with the real clips before the full render (and four crops fixed: a cleaner aerial for "the whole street",
+  the card man clear of the phone, the rope clip clear of wall lettering, the class clip on its faces); a 13-frame strip of each ad from cover to ending looked at;
+  H.264 High 4.1, 1080x1920, 30 fps, yuv420p, 49.6 s and 48.4 s, 7.0 to 7.1 MB, -16.0 to -16.5 LUFS, 0 decode errors, "music exit ok" on all six.
+- On the ads page as numbers 6 and 7 with "Pick the song" (the two ink colour ads that held those numbers stay in the client list and their files stay on the page).
+  Not in the client list (`ads.json`): that waits for the voice and his yes.
+- The disk filled while the 4K clips came down and six files were cut short; they were finished after room was made (raw clips of finished ads deleted from the
+  scratch folder: they can be downloaded again). Each file's size was checked against the server's before any frame was cut.
