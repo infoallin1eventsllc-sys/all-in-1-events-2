@@ -567,6 +567,93 @@ if(STYLE==='lockup'){
   call(e-2.75)};
  window.CUES=[[.15,'whoosh'],[.8,'pop'],[1.3,'whoosh'],[2.95,'pop'],[4.2,'shine']];
 }
+
+// ===== 28 Dec 2026, third round: "strike". Otis: "merge those stills with design prompt library and create something for a Meridian
+// interface ... more dramatic, exciting, fun, interesting, that can draw in the audience". Two sources, ideas only:
+//   the logo reel's stills: the logo is the actor (a dot becomes a line, the line becomes the letter, the name arrives letter by letter);
+//   his prompt library (943 prompts): what its commercials have in common is a pure black stage, ONE accent colour, a hero object that
+//   floats centred, a camera that moves (fast push-in, orbit, pullback), speed ramps (fast, slow motion, snap), parts that assemble,
+//   an impact with a shake, sparks and dust, a light that sweeps, and a still, centred final frame.
+// So: a blue dot rushes in and strikes into a blade of light down the whole frame (shake, sparks). The M swings open out of the blade
+// like two doors while the camera orbits, in slow motion, then snaps shut-flat with a shockwave. The camera pulls back, the name lands
+// letter by letter out of depth, the phone number rolls in like a counter and locks. Dust drifts and the light sweeps while it holds.
+// 6.6 s like the others. MARK=electric.
+if(STYLE==='strike'){
+ window.DUR=6.6;S.style.background='#000';document.body.style.background='#000';
+ const AC='#2f6bff',HOT='#d6e4ff',cx=W/2,LW=Math.round(430*U),LH=Math.round(LW*333/342),WS=Math.round(50*U);
+ const GT=ctrTop(LH+72*U+WS*1.2+92*U+215*U),cy=GT+LH/2,MID=FMT==='9x16'?760:H/2,T1=.30,TB=1.32;
+ S.style.perspective=Math.round(1500*U)+'px';S.style.perspectiveOrigin=`${cx}px ${cy}px`;
+ const cam=el('div',{left:0,top:0,width:W+'px',height:H+'px',transformOrigin:`${cx}px ${cy}px`,transformStyle:'preserve-3d'});
+ const E=(css,html)=>el('div',css,html,cam);
+ const haze=E({left:cx-W*.8+'px',top:cy-W*.8+'px',width:W*1.6+'px',height:W*1.6+'px',borderRadius:'50%',background:'radial-gradient(circle, rgba(47,107,255,.5) 0%, rgba(47,107,255,.15) 30%, transparent 62%)',opacity:0});
+ const col=E({left:cx-170*U+'px',top:-H*.4+'px',width:340*U+'px',height:H*1.8+'px',background:'linear-gradient(90deg,transparent,rgba(47,107,255,.36) 50%,transparent)',filter:`blur(${Math.round(18*U)}px)`,opacity:0});
+ const beam=E({left:0,top:0,background:`linear-gradient(90deg,${AC},#fff 38%,#fff 62%,${AC})`,boxShadow:`0 0 ${26*U}px ${6*U}px rgba(47,107,255,.9), 0 0 ${90*U}px ${22*U}px rgba(47,107,255,.45)`});
+ const im=css=>{const i=el('img',Object.assign({left:cx-LW/2+'px',top:GT+'px',width:LW+'px',height:LH+'px'},css),null,cam);i.src=MARK;return i};
+ const hl=im({clipPath:'inset(0 50% 0 0)'}),hr=im({clipPath:'inset(0 0 0 50%)'}),full=im({opacity:0});   // the two doors, then the whole mark
+ const sw=E({left:cx-LW/2+'px',top:GT+'px',width:LW+'px',height:LH+'px',WebkitMaskImage:`url(${MARK})`,WebkitMaskSize:'100% 100%',background:'linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%)',backgroundSize:'300% 100%',backgroundRepeat:'no-repeat'});
+ const ring=E({left:cx-LW/2+'px',top:cy-LW/2+'px',width:LW+'px',height:LW+'px',borderRadius:'50%',border:`${Math.max(2,4*U)}px solid ${HOT}`,opacity:0});
+ // the name: each letter lands out of depth
+ const wy=GT+LH+72*U,wm=E({left:0,top:wy+'px',width:W+'px',textAlign:'center',font:`800 ${WS}px/1.2 H,sans-serif`,letterSpacing:'.2em',textIndent:'.2em',color:'#fff',whiteSpace:'nowrap'});
+ const ls=[...'MERIDIAN INTERFACE'].map(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?'\u00a0':ch;sp.style.display='inline-block';wm.appendChild(sp);return sp});
+ // the call: a quiet line, the number as a rolling counter, the website
+ const ky=wy+WS*1.2+92*U,FN=Math.round(88*U),LN=Math.round(FN*1.16);
+ const k1=E({left:0,top:ky+'px',width:W+'px',textAlign:'center',font:`600 ${Math.round(36*U)}px/1.2 I,sans-serif`,color:'#b9c4d6'},'Call now and get a quote');
+ const nb=E({left:0,top:(ky+54*U)+'px',width:W+'px',height:LN+'px',textAlign:'center',font:`800 ${FN}px/${LN}px H,sans-serif`,color:'#fff',whiteSpace:'nowrap',fontVariantNumeric:'tabular-nums',letterSpacing:'.01em'});
+ const cols=[...'281-882-9198'].map((ch,j)=>{const c=document.createElement('span');c.style.cssText=`display:inline-block;height:${LN}px;overflow:hidden;vertical-align:top`;nb.appendChild(c);
+  if(ch==='-'){c.textContent='-';return null}
+  const st=document.createElement('span');st.style.display='block';let h='';for(let r=0;r<30;r++)h+=`<span style="display:block;height:${LN}px">${r%10}</span>`;st.innerHTML=h;c.appendChild(st);return {st,d:+ch,j,from:(+ch+3+j*7)%10}});
+ const ul=E({left:cx-150*U+'px',top:(ky+54*U+LN+6*U)+'px',width:300*U+'px',height:Math.max(2,4*U)+'px',borderRadius:'2px',background:AC,transformOrigin:'50% 50%'});
+ const k3=E({left:0,top:(ky+54*U+LN+34*U)+'px',width:W+'px',textAlign:'center',font:`500 ${Math.round(32*U)}px/1.2 I,sans-serif`,color:'#b9c4d6'},'meridianinterface.com');
+ // sparks and dust on their own layer, the edge shade, the flash
+ const cv=el('canvas',{left:0,top:0});cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ el('div',{inset:0,background:'radial-gradient(120% 85% at 50% 42%,transparent 45%,rgba(0,0,0,.8) 100%)'});
+ const flash=el('div',{inset:0,background:`radial-gradient(60% 45% at 50% ${Math.round(MID/H*100)}%,#fff,rgba(120,165,255,.75) 40%,transparent 80%)`,mixBlendMode:'screen',opacity:0});
+ const SP=[];for(let i=0;i<150;i++){const d=rnd()<.5?-1:1;SP.push({t0:T1,x:cx,y:MID+(rnd()-.5)*H*1.05,vx:d*(240+rnd()*rnd()*1500)*U,vy:(rnd()-.5)*260*U,life:.4+rnd()*.7,w:(1.2+rnd()*2.6)*U,hot:rnd()<.7})}
+ for(let i=0;i<110;i++){const a=rnd()*6.283,v=(280+rnd()*rnd()*1300)*U;SP.push({t0:TB,x:cx,y:MID,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.45+rnd()*.8,w:(1.2+rnd()*2.6)*U,hot:rnd()<.6})}
+ const DU=[];for(let i=0;i<80;i++){const z=.3+rnd()*1.3;DU.push({x:rnd()*W,y:rnd()*H,z,v:(6+rnd()*16)*z*U,r:(1+z*z*2.6)*U,a:(.5-.25*z)*(.5+rnd()*.5),p:rnd()*6.28})}
+ const KD=3.2,drag=(v,t)=>v*(1-Math.exp(-KD*t))/KD;
+ const shakeAt=(e,h,amp)=>e>h?amp*U*Math.exp(-10*(e-h)):0;
+ render=e=>{
+  // camera: close and fast in, a slow orbit while the doors open, a snap back at the hit, then a long slow push
+  const z=e<T1?lerp(1.34,1.22,ez(e/T1)):e<TB?lerp(1.12,1.2,(e-T1)/(TB-T1))+.1*Math.exp(-9*(e-T1)):lerp(1.2,1,back((e-TB)/.55))+.024*cl((e-2)/4.6);
+  const orb=e<T1?0:e<TB?1-io((e-T1)/(TB-T1-.04)):0,ry=e<TB?-24*orb:1.8*Math.sin((e-TB)*.55),rx=5*orb;
+  const sk=shakeAt(e,T1,15)+shakeAt(e,TB,20),sx=sk*Math.sin(e*88),sy=sk*Math.cos(e*71),oy=(MID-cy)*(1-io((e-TB)/.6));
+  cam.style.transform=`translate(${sx}px,${oy+sy}px) scale(${z}) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  // the dot rushes in, strikes into a blade the height of the frame, then draws back into the mark
+  let bw,bh,bo=1;
+  if(e<.22){bw=bh=lerp(3,30,Math.pow(cl(e/.22),3))*U}
+  else if(e<T1){const k=io((e-.22)/(T1-.22));bw=lerp(30,8,k)*U;bh=lerp(30*U,H*1.9,k)}
+  else if(e<TB){bw=lerp(8,4,cl((e-T1)/.5))*U;bh=H*1.9}
+  else{const k=io((e-TB)/.55);bw=4*U;bh=lerp(H*1.9,LH*.9,k);bo=1-k}
+  Object.assign(beam.style,{left:cx-bw/2+'px',top:cy-bh/2+'px',width:bw+'px',height:bh+'px',borderRadius:bw/2+'px',opacity:bo});
+  const hz=e<T1-.05?0:e<TB?lerp(1,.5,cl((e-T1)/.35)):lerp(1,.44,cl((e-TB)/.6))+.05*Math.sin(e*1.7);haze.style.opacity=hz;
+  col.style.opacity=e<T1?0:e<TB?.9:lerp(.9,.22,cl((e-TB)/.8));
+  // the doors: fast, then slow motion, then the snap (a speed ramp)
+  const p=e-(T1+.04),slowEnd=TB-.13;let f=p<=0?0:p<.26?.56*ez(p/.26):e<slowEnd?lerp(.56,.68,(e-T1-.3)/(slowEnd-T1-.3)):lerp(.68,1,Math.pow(cl((e-slowEnd)/.13),2.2));
+  const ang=88*(1-f),open=e>=TB,lit=`brightness(${1+1.5*(1-f)})`;
+  hl.style.opacity=hr.style.opacity=p>0&&!open?1:0;hl.style.transform=`rotateY(${ang}deg)`;hr.style.transform=`rotateY(${-ang}deg)`;hl.style.filter=hr.style.filter=lit;
+  const punch=1+.17*Math.exp(-8*Math.max(0,e-TB));full.style.opacity=sw.style.opacity=open?1:0;full.style.transform=sw.style.transform=`scale(${punch})`;
+  full.style.filter=`brightness(${1+1.2*Math.exp(-6*Math.max(0,e-TB))})`;
+  const s1=io((e-TB-.04)/.7),s2=io((e-4.6)/.9);sw.style.backgroundPosition=`${e<4.5?lerp(150,-50,s1):lerp(150,-50,s2)}% 0`;
+  const rk=ez((e-TB)/.6);ring.style.opacity=open?(1-rk)*.9:0;ring.style.transform=`scale(${.5+2.3*rk})`;
+  flash.style.opacity=Math.max(e>=T1-.03?.8*Math.exp(-13*Math.abs(e-T1)):0,e>=TB?.5*Math.exp(-11*(e-TB)):0);
+  // the name
+  ls.forEach((sp,j)=>{const t=e-1.74-j*.036,k=ez(t/.3),b=back(t/.34);sp.style.opacity=cl(t/.1);sp.style.transform=`translateY(${(1-k)*-34*U}px) scale(${lerp(2.6,1,b)})`;sp.style.filter=k<1?`blur(${(1-k)*9*U}px)`:'none'});
+  // the call
+  k1.style.opacity=cl((e-2.6)/.35);k1.style.transform=`translateY(${(1-ez((e-2.6)/.5))*18*U}px)`;
+  nb.style.opacity=cl((e-2.72)/.18);const lock=3.62;nb.style.transform=`scale(${1+.08*Math.exp(-9*Math.max(0,e-lock))*(e>=lock?1:0)+.035*Math.exp(-Math.pow((e-5.3)/.16,2))})`;
+  cols.forEach(c=>{if(!c)return;const k=ez((e-2.74-c.j*.04)/.44);c.st.style.transform=`translateY(${-lerp(c.from,20+c.d,k)*LN}px)`});
+  ul.style.transform=`scaleX(${io((e-lock+.06)/.4)})`;ul.style.opacity=cl((e-lock+.06)/.1);
+  k3.style.opacity=cl((e-3.95)/.4);
+  // sparks (short streaks that slow down) and dust (near specks are bigger, dimmer and move more with the camera)
+  g.clearRect(0,0,W,H);g.save();g.translate(sx,sy);g.lineCap='round';
+  for(const s of SP){const t=e-s.t0;if(t<=0||t>=s.life)continue;const t2=Math.max(0,t-.035),x=s.x+drag(s.vx,t),y=s.y+drag(s.vy,t)+60*U*t*t,x2=s.x+drag(s.vx,t2),y2=s.y+drag(s.vy,t2)+60*U*t2*t2;
+   g.globalAlpha=Math.pow(1-t/s.life,1.4);g.strokeStyle=s.hot?HOT:AC;g.lineWidth=s.w;g.beginPath();g.moveTo(x2,y2);g.lineTo(x,y);g.stroke()}
+  const da=cl((e-T1)/.6);for(const d of DU){const yy=((d.y-e*d.v)%H+H)%H,xx=d.x+Math.sin(e*.5+d.p)*14*U,q=1+(z-1)*d.z*1.3,X=cx+(xx-cx)*q,Y=MID+(yy-MID)*q;
+   g.globalAlpha=da*d.a*(.6+.4*Math.sin(e*1.9+d.p));g.fillStyle=d.z>1?AC:HOT;g.beginPath();g.arc(X,Y,d.r,0,6.283);g.fill()}
+  g.restore()};
+ window.CUES=[[0,'riser'],[T1,'hit'],[T1+.1,'whoosh'],[TB,'hit'],[TB+.06,'shine'],[1.76,'type'],[2.74,'count'],[3.62,'pop'],[4.6,'shine']];
+}
 window.render=render;
 document.fonts.ready.then(()=>window.INIT?window.INIT():0).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{render(0);window.READY=1});
 </script></body></html>

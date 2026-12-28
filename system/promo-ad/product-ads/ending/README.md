@@ -135,3 +135,21 @@ Same sample page, updated: https://claude.ai/artifact/UF3yAbADPHo6JpFWGRje2V
 - Checked: 20-frame strips of each in 9:16 and one still each in 16:9, 1:1 and 4:5 (all fit). Sample clips: H.264 High 1080x1920,
   6.6 s, 0 decode errors, -18.0 LUFS, peak -4.8 dB. Measured, not heard.
 - Waiting on Otis: his verdict on these, and whether to still try Higgsfield (needs his yes to the job and cost). No ad rebuilt yet.
+
+## Third round: "strike", the dramatic one (28 Dec 2026)
+Otis, after the three clean ones: "Let's merge those stills with design prompt library and create something for a Meridian interface.
+Let's infuse everything and make it more dramatic, exciting, fun, interesting, that can draw in the audience or the client or customer."
+One ending, `#style=strike`, `MARK=electric`, 6.6 s, built in code (free; no generator, no Higgsfield).
+- From the logo reel's stills: the logo is the actor (a dot becomes a line, the line becomes the letter, the name arrives letter by letter).
+- From his prompt library (searched with the `prompt-library` skill's script; the prompts themselves stay out of this public repo):
+  what its 854 video prompts lean on most is a hero shot, macro, a floating object, an orbit, morph and transform, speed ramps,
+  reflections, particles, parts that assemble, a push-in, a pure black ground, impact, and one accent colour. No prompt was run.
+- Beats: a blue dot rushes in (0 to 0.22 s) and strikes into a blade of light the height of the frame (0.30: shake, flash, sparks);
+  the M swings open out of the blade as two doors while the camera orbits, fast then slow motion then a snap (to 1.32: shockwave ring,
+  second shake, sparks); the camera pulls back and the mark glides up; MERIDIAN INTERFACE lands letter by letter out of depth (1.74);
+  "Call now and get a quote", then 281-882-9198 rolls in as a counter and locks with a blue underline (3.62); meridianinterface.com;
+  dust drifts, a slow push-in and a second light sweep (4.6) keep the hold alive.
+- Checked: 28-frame strip in 9:16; stills at 1.1 s and 5.5 s in 16:9, 1:1 and 4:5 (all fit). Sample clip: H.264 High 1080x1920, 6.6 s,
+  0 decode errors, -18.0 LUFS, peak -3.7 dB. Measured, not heard.
+- Sample page (strike on top, the three clean ones and today's below): https://claude.ai/artifact/UF3yAbADPHo6JpFWGRje2V
+- Waiting on Otis: his verdict. No ad rebuilt yet.
