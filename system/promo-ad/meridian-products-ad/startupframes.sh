@@ -15,6 +15,18 @@ up(){ echo "split[a][b];[b]crop=1080:$1:0:0,vflip,gblur=sigma=22[t];[a]crop=1080
 up2(){ echo "split[a][b];[b]crop=1080:$2:0:0,vflip,scale=1080:$1:flags=bilinear,gblur=sigma=40[t];[a]crop=1080:$((1920-$1)):0:0[p];[t][p]vstack"; }
 # the picture moves up instead (the mock-up covers the bottom): a mirror of its own bottom fills the space
 dn(){ echo "split[a][b];[a]crop=1080:$((1920-$1)):0:$1[p];[b]crop=1080:$1:0:$((1920-$1)),vflip,gblur=sigma=8[t];[p][t]vstack"; }
+# The feed and square shapes (use: startupframes.sh <work> <out> 4x5|1x1): the same clips cut wider, full height, so each person sits where the tall one has them,
+# only smaller. Frames go to <out>/f45 or <out>/f11. The two clips filmed upright (crm, you) are cut from their own height instead.
+if [ "$3" = 4x5 ] || [ "$3" = 1x1 ]; then
+ if [ $3 = 4x5 ]; then CW=1728;HH=1350;O=$O/f45;YC=328;YY=130;K=703; else CW=2160;HH=1080;O=$O/f11;YC=540;YY=230;K=562; fi
+ mkdir -p $O; x(){ echo $(($1+607-CW/2)); }; VV="scale=1080:$HH:flags=lanczos:out_range=tv,setsar=1,$G"
+ u2(){ local sp=$(($1*K/1000/2*2)) r=$(($2*K/1000/2*2)); echo "split[a][b];[b]crop=1080:$r:0:0,vflip,scale=1080:$sp:flags=bilinear,gblur=sigma=30[t];[a]crop=1080:$((HH-sp)):0:0[p];[t][p]vstack"; }
+ cut open 507436623 1.15 75 "crop=$CW:2160:$(x 1651):0,$VV" & cut door 316410861 1.6 100 "crop=$CW:2160:$(x 1802):0,$VV" & cut web 857088856 4.4 154 "crop=$CW:2160:$(x 1313):0,$VV,$(u2 420 50)" & wait
+ cut ad 511559258 0.2 140 "crop=$CW:2160:$(x 919):0,$VV,eq=gamma=1.3" & cut card 480141237 4.2 145 "crop=$CW:2160:$(x 1430):0,$VV" & cut crm 1626607202 0 161 "crop=1080:$HH:0:$YC,setsar=1,$G" & wait
+ cut hire 398144840 1.0 170 "crop=$CW:2160:$(x 1273):0,$VV,$(u2 240 40)" & cut shop 464408649 7.6 45 "crop=$CW:2160:$(x 1248):0,$VV" & cut studio 464995217 5.6 45 "crop=$CW:2160:$(x 1843):0,$VV,eq=gamma=1.35" & wait
+ cut truck 461141925 1.0 45 "crop=$CW:2160:$(x 900):0,$VV" & cut store 507955911 4.0 90 "crop=$CW:2160:$(x 1690):0,$VV" & cut you 575596966 0.5 120 "crop=1080:$HH:0:$YY,setsar=1,$G" & wait
+ exit 0
+fi
 cut open 507436623 1.15 75 "crop=1215:2160:1651:0,$V" & cut door 316410861 1.6 100 "crop=1215:2160:1802:0,$V" & cut web 857088856 4.4 154 "crop=1215:2160:1313:0,$V,$(up2 420 50)" & wait
 cut ad 511559258 0.2 140 "crop=1215:2160:919:0,$V,eq=gamma=1.3" & cut card 480141237 4.2 145 "crop=1215:2160:1430:0,$V" & cut crm 1626607202 0 161 "$V,$(dn 140)" & wait
 cut hire 398144840 1.0 170 "crop=1215:2160:1273:0,$V,$(up2 240 40)" & cut shop 464408649 7.6 45 "crop=1215:2160:1248:0,$V" & cut studio 464995217 5.6 45 "crop=1215:2160:1843:0,$V,eq=gamma=1.35" & wait

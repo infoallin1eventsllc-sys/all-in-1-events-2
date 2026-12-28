@@ -482,6 +482,26 @@ Otis: "Ad number 5. Let's make that one for entrepreneurs and new business owner
 - Song picked (Otis, 28 Dec 2026: "Song 1 Happy Pop"): 1, "Upbeat Happy Pop" (Adobe 519158851). The ads page shows Ad 5 with that song only. Private Drive copy
   id `12imgnW-c4tiJRu-p5XtJL1HSKC_TithE` (sha256 `6bc43e0e1f5855cacb94c242fd367a188c474d0c319f67fcaac39ac956ad4c2f`).
 - On the ads page it took slot 5 from the green and gold ink ad, which stays in the client list. Not in the client list until he says yes.
+### Ad 5 in every social shape (28 Dec 2026)
+Otis: "make # ad 5, ready for all social media platforms for tomorrow." The ad fills the tall frame from top to bottom, so a plain crop cuts off its signs and
+product screens. Each shape has its own layout (`LY` in `startup.js`); the first tall one, as sent to clients, is unchanged (three frames compared after the change).
+| Shape | File | Layout |
+|---|---|---|
+| Tall, safe (`SAFE=1`, 9x16) | `ad5-tall` | For Reels, TikTok, Shorts and Stories: screens and closing words end above y 1500, clear of the right-hand buttons |
+| Feed 4:5 | `ad5-feed` | Same clips cut wider (`startupframes.sh WORK WORK/sky 4x5`, frames in `sky/f45`), signs and screens at about 0.78 |
+| Square 1:1 | `ad5-square` | Clips cut to a square (`... 1x1`, `sky/f11`), signs and screens at about 0.65; the CRM sign sits in the corner beside her head |
+| Wide 16:9 | `ad5-wide` | The feed runs as a 4:5 column on the left; signs, screens and words hang on a dark wall beside it. No blurred sides |
+- The two clips filmed upright (crm, you) are cut from their own height for 4:5 and 1:1.
+- Build: `SAFE=1 LOOK=startup SKY=WORK/sky node render.cjs first 9x16 FR/fr-startupsafe-9x16 all a`, and `first 4x5|1x1|16x9 FR/fr-startup-<shape>`;
+  ending `MARK=aurora node ../product-ads/ending/render.cjs ENDSITE swarm <shape> FR/end-swarm-startup-<shape> all products` (the tall one uses the 9x16 ending
+  under the name `end-swarm-startupsafe-9x16`); the same `mix.wav`; `CUT=41.0 END=6.6 MAXRATE=4500k CRF=19 build.sh FR startup|startupsafe`;
+  cover `--at 3.4 --headline "Just opened?|Get noticed"` with a `COVER=1` still (16:9: one wide frame of the shop-door clip); `VOICE_END=44.15 addmusic.sh`, Happy Pop.
+- Checks: every scene looked at in all four shapes before the full render, and a 13-frame strip of each finished file from cover to ending. All four: H.264 High
+  4.1, 30 fps, AAC 48 kHz, 48.1 s, -16.0 LUFS, 0 decode errors, opens on its cover (0.997), faststart, "music exit ok", 24 to 28 MB.
+- Posting kit page (private): https://claude.ai/artifact/LtiDR7SVwVVAYVov4YQAmt (slug `a115f743-daaa-4c94-9a46-fc1d34eea417`): each video, its cover, the words
+  for each app, Save and Copy buttons (downloads capability; the Save buttons need his tap, not tried from here). The same eight files were sent to him in the chat.
+- Nothing is posted. Posting needs his word and the named account each time.
+
 
 ## Ads 3, 4 and 5 in the client list (28 Dec 2026)
 Otis: "Add Ads 3, 4 and 5". Stored in his Drive folder "Meridian Ads for clients (2027)", shared by link, and added to
