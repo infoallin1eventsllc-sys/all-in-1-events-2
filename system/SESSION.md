@@ -4581,3 +4581,7 @@ Otis: "Let's save everything and pick up tomorrow."
   The digital card ad still waits for his song pick (1 Pop Deep House, 2 Upbeat Positive Funky Pop, 3 Nu Disco Dance).
 - 29 Dec 2026 (UTC), Otis on the digital card ad: "I dont like any off the songs pick new ones". Four new songs in different styles (Tokyo Line, Food for the Soul, Hip Hop Funky, Epic and Cinematic),
   the ad re-cut to each song's beat (`system/promo-ad/card-show-ad`, `SONGS` in `ad.js`). Building; next: check, put on https://claude.ai/artifact/4a3jrnztvw5gh2q3zXWR2i, his pick.
+- 29 Dec 2026 (UTC): the four song versions of the card ad are on https://claude.ai/artifact/4a3jrnztvw5gh2q3zXWR2i (1 Tokyo Line, 2 Food for the Soul, 3 Hip Hop Funky, 4 Epic and Cinematic); his pick is open.
+- 29 Dec 2026 (UTC), Otis sent a prompt he found (3D phone film of a profile): "I want to use this prompt for my ad and my Facebook and Instagram. Can we create some previews or samples?" Three free previews built in code:
+  Instagram, Facebook, digital card, 9:16, about 10 s: https://claude.ai/artifact/9eeu93RcpnFPopiqwWGp1e (`system/promo-ad/profile-3d-ad`). Next: his pick, then cover, 16:9 and the other shapes. Nothing posted.
+  The prompt is new (not in the library's 854 video prompts); add it to his private library if he says so.

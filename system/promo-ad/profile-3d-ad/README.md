@@ -1,5 +1,7 @@
 # Profile in 3D (29 Dec 2026, three previews, no pick yet)
 
+Preview page: https://claude.ai/artifact/9eeu93RcpnFPopiqwWGp1e
+
 Otis, with a screenshot of a prompt Sergey Glov had posted 11 hours earlier: "I want to use this prompt for my ad and my Facebook and Instagram. Can we create some previews or samples?" He thought it might be in his
 library; it is not (checked against all 854 video prompts). The prompt itself is not kept in this public repo.
 Read as three previews: 1 his Instagram profile, 2 his Facebook page, 3 his ad (his digital card with the coast ad playing on it). 9:16 for Reels; the prompt asks for 16:9, so that shape comes with the one he picks.
