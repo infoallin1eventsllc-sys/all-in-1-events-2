@@ -10,4 +10,5 @@ Otis: "on my digital card, the logo looks funny. It needs to be fixed. Anywhere 
 - Done: the live card (website commits bb88ff8, f141ce4: logo, link picture `share-card-3.jpg`, and the card's own ad, see the open question), the card picture in the client email (`meridian-client-email/assets/otis-card.jpg`),
   `card-show-ad/img/m-color.png` and `profile-3d-ad/img/m-color.png` (the card on the phone screens).
 - Not done, on his word: the endings of the ads. The 21 client ads, their Drive files and links, the daily page and the ads page were never changed.
-- Open question to him: the ad that plays on his live card now ends on the clean logo (`card-coast-3.mp4`); the shaded one is `card-coast.mp4` in website commit 0b182bd.
+- Then: "I'm trying to say I like the logo, the way it looks on the ads". The ad on his live card is back to the approved file (`card-coast.mp4`, its shaded ending untouched).
+- Open question to him, on https://claude.ai/artifact/FnthuuMwoWFELptH7KxywF: the small logo at the top of his card, A clean (live now) or B the same shaded logo as the ads, straightened. The card ad and the 3D card film wait for that answer before they are rendered again.
