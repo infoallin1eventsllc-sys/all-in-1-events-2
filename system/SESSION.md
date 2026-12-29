@@ -4585,3 +4585,5 @@ Otis: "Let's save everything and pick up tomorrow."
 - 29 Dec 2026 (UTC), Otis sent a prompt he found (3D phone film of a profile): "I want to use this prompt for my ad and my Facebook and Instagram. Can we create some previews or samples?" Three free previews built in code:
   Instagram, Facebook, digital card, 9:16, about 10 s: https://claude.ai/artifact/9eeu93RcpnFPopiqwWGp1e (`system/promo-ad/profile-3d-ad`). Next: his pick, then cover, 16:9 and the other shapes. Nothing posted.
   The prompt is new (not in the library's 854 video prompts); add it to his private library if he says so.
+- 29 Dec 2026 (UTC), Otis: "Finish all three". The three 3D profile films are finished in four sizes with covers and the quote line; page https://claude.ai/artifact/9eeu93RcpnFPopiqwWGp1e, files in his private Drive folder
+  `1U-WGm9Qqots3rKBct5z-u3F_qye8CUfL`. Not posted: waits for which film and his yes to the account (Instagram @meridianinterface, Facebook Page Meridian Interface). The card ad's song pick (1 to 4) is still open.
