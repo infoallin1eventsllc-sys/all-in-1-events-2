@@ -2,7 +2,7 @@
 
 Otis: "I want to make that logo my permanent logo on my social media platforms. Can I get a sample or a preview what it would look like on the platform? And post the Higgsfield original liquid bubble ad onto the social media platforms."
 
-**State: the logo ad is POSTED on both accounts (29 Dec 2026, 12:17 p.m. Houston), do not post it again.** His tap: "Post logo ad to both", after both accounts were named. The profile pictures and the Facebook cover are not changed yet: waiting for his word.
+**State: the logo ad is POSTED on both accounts (29 Dec 2026, 12:17 p.m. Houston), do not post it again.** His tap: "Post logo ad to both", after both accounts were named. Facebook profile picture done; the Facebook cover, and the Instagram and TikTok pictures, are his steps in the apps.
 
 - Instagram @meridianinterface: https://www.instagram.com/reel/Dhis6EmqFxQ/ (media 18087442079722247), shared to the feed, marked AI-generated, cover = the baked cover frame (`thumb_offset` 200 ms; fetched back and looked at: the logo, name and web address).
 - Facebook page Meridian Interface: https://www.facebook.com/reel/2064753687530247/ , published and ready, title "Meridian Interface"; the cover frame set as the preferred thumbnail (`FACEBOOK_SET_VIDEO_THUMBNAIL`, read back: preferred, 1080 x 1920, the logo's pink line at its centre).
@@ -13,6 +13,7 @@ Otis: "I want to make that logo my permanent logo on my social media platforms. 
 - `meridian-profile-picture-1080.png`: the logo cut from the last frame of the Liquid Blob ad at its largest size (1440 x 2560 master), on the ad's own ground `#f9f4ef`. Not redrawn. Reads as a circle down to 24 px.
 - `meridian-facebook-cover-1640x624.jpg` (`cover2.html`): a matching cover, Claude's suggestion, because the cover in use carries the gray logo. Words: the name, "Websites, video ads, digital cards, agent CRM and hiring portals", meridianinterface.com. No city, no phone.
 - Drive, private work folder, "Logo for social pages + Liquid Blob logo ad (29 Dec 2026)" `1yt8Tb27nK2u4sffo92HKF3Qa8sbrPvJT`: profile picture `1kSGERizxYPhxX5M8_nVESd3yNMU4CFvw`, cover `1vQc7ydsi_zutwJwfF_AAHOm1lnDrm_uJ`.
+- 29 Dec 2026, 12:24 p.m. Houston, on his tap "Update Facebook page": the Facebook page's profile picture is the colour logo (`FACEBOOK_SET_PAGE_PROFILE_PICTURE` from this repository's public copy of the file; read back at 720 px: light ground, blue left leg, pink line at the centre). The cover is NOT changed: the connection has no tool for a page cover, and Facebook refused the direct route (the connection's own sign-in may not publish for the page). Not worked around. The cover is his step in the Facebook app with the Drive file.
 - Who can set it: Instagram and TikTok profile pictures only in the app (his step). The Facebook page picture and cover: try the Facebook connection on his word; otherwise his step.
 
 ## The logo ad as a post
