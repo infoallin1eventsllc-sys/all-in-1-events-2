@@ -190,3 +190,8 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - For projects and ads, use the Higgsfield version with meridianinterface.com under the name: no phone number, no button. The version with the button and phone number is saved for another time.
 - Files (his private Drive work folder): the one in use `13sR588uiAGn2DB6NkzJt6f0oekYcLzFd`; phone and button, saved `1ep3EIwrnEflIEJGO9W0zPfnEjdfWNqCi`; untouched original `1Fcb1Dy3l7aqz2vft7upz_6p-aOowOV_P`.
 - Claude's reading, not his words: the version in use has Higgsfield's typo corrected ("Webtites" to "Websites"); the no-phone rule is for this logo ad only, so his other ads keep "Call now and get a quote" with 281-882-9198 (21 Dec) until he says otherwise. Swapping it into ads already built needs his word for each.
+
+## No volume button on a digital card (28 Dec 2026)
+"On my digital business card, I don't want the volume button on it. Just press play or let it start by itself when they open the ad. The volume button is an eyesore."
+- The ad on his card starts by itself when the card opens. No speaker or volume button is drawn on it.
+- Claude's reading, not his words: phones only allow a video to start silently, so tapping the ad itself turns its sound on and off; and cards made for clients follow the same rule until he says otherwise.

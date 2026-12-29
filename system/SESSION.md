@@ -4573,3 +4573,6 @@ Otis: "Let's save everything and pick up tomorrow."
   Private Drive copies: ad 6 `1LIQzhqMtwD3yShppX3vPTJnTxqWIwdpE`, ad 7 `1qlxiaOEF1lKT9Ra3VpYa0zBm_2LNKBv_` (not shared). Not in the client list: needs his yes. Ad 20's voice (Brian, `vo/r_script.json`, about 14 credits) still waits: +20 free credits can be claimed once a day after 6 p.m. Houston.
 - 28 Dec, evening: Otis asked for his own digital card to be updated. Three working looks on a private page (https://claude.ai/artifact/4a3jrnztvw5gh2q3zXWR2i); source and next steps in `system/products/live-cards/otis-card-2027/`. Live card unchanged; waits for his pick, then his yes to go live.
   Then: "Let's try ad number 9." The coast ad is on all three looks on the same page; waits for his pick of look 1, 2 or 3.
+- 28 Dec, night: Otis picked card look 2, "Light and bright" (ad 9 on it, no volume button). Website branch `claude/card-light-bright` in meridian-interface-website, preview built, NOT live: needs his yes.
+  He also asked for a digital card ad made with looks 1 and 2: `system/promo-ad/card-show-ad/`, three songs to pick from, on the same page as the card (https://claude.ai/artifact/4a3jrnztvw5gh2q3zXWR2i).
+  Next: his song, his yes to put the card live, then the ad's voice when credits allow (or music only), other shapes, posting only on his word.

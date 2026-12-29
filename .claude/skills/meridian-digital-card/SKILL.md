@@ -27,6 +27,11 @@ same page with their details, logo and colors, and host it on their site or as
 a Meridian-hosted page. Never put a price on the card or in the email that
 sends it; Otis negotiates price himself.
 
+## Current look (28 Dec 2026): "Light and bright"
+Otis picked it from three looks: cream and ocean blue, his whole 9:16 ad beside the buttons, "Call now and get a quote" as the main button. It is built by
+`tools/card/build_card.py` in the website repo (draft branch `claude/card-light-bright` until he says go live); the three looks are in `system/products/live-cards/otis-card-2027/`.
+**No volume button on a card** (his words: "an eyesore"): the ad starts by itself, silently, and a tap on the ad turns its sound on. The layouts below are the older kit.
+
 ## Build one
 
 ```bash

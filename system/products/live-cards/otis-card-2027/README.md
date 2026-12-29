@@ -19,3 +19,7 @@ All three: five products in the title, "Call now and get a quote" with 281-882-9
 **28 Dec, "Let's try ad number 9."** `index.html` now shows the California coast ad (`v/coast.mp4`, music only, That Technology Beat, 32.4 s, 5.7 MB) on all three looks.
 Look 1 is dressed in walnut and bronze and look 2 in cream and ocean blue, both with his name in Cormorant Garamond (the ad's own face); look 3 keeps its blue.
 `first-ads.html` is the first page (arena, ink, business owners); its videos are still on the artifact.
+
+**28 Dec, his pick: look 2, "Light and bright"** with Ad 9, and "I don't want the volume button on it." Built for the website on branch `claude/card-light-bright` (not live): `tools/card/build_card.py`,
+the ad starts by itself and a tap on it turns the sound on, saved contact and link picture (`share-card-2.jpg`, also used on the home page) updated, `/card/?v=b` now opens the old animated card at `/card/animated/`.
+Checked at 12 screen sizes from 320x568 to 1440x900: no scroll, no cut labels, nothing under 40 px to tap. `index.html` here is now the card plus the ad about it; `three-looks-ad9.html` and `first-ads.html` are the earlier pages.

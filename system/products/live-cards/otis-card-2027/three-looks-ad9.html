@@ -1,0 +1,144 @@
+<title>Otis Williams card options</title>
+<meta name="claude:search" content="Three working designs for Otis Williams's Meridian Interface digital business card, each with a playing video ad and tap buttons for calling, texting, emailing, booking and saving the contact. Swipe between the three phones and compare them.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face{font-family:HG;src:url(i/hanken-grotesk-var-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:IN;src:url(i/inter-var-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:CG;src:url(i/cormorant6.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#dfe3ec;color:#12162e;font:16px/1.5 IN,system-ui,sans-serif;overflow-x:clip}
+.band{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:28px 14px}
+h2,h3,p{margin:0}
+header h2{font:800 clamp(28px,4.4vw,42px)/1.08 HG,sans-serif;letter-spacing:-.01em}
+header p{margin-top:8px;max-width:62ch}
+.rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:12px 24px;scroll-padding-inline:max(4vw,16px)}
+.opt{flex:0 0 min(360px,86vw);scroll-snap-align:start}
+@media(min-width:1140px){.rail{justify-content:center}}
+.phone{height:min(740px,176vw);border-radius:42px;background:#0b0d16;padding:9px;box-shadow:0 26px 50px -22px rgba(18,22,46,.55)}
+.scr{height:100%;border-radius:34px;overflow:hidden;container-type:size;position:relative}
+.opt h3{font:800 20px/1.2 HG,sans-serif;margin:16px 4px 4px}
+.opt>p{margin:0 4px;font-size:15px;line-height:1.45}
+.foot{padding-block:4px 44px;display:grid;gap:8px;max-width:760px}
+.foot b{font-weight:700}
+
+/* shared parts of a card */
+.k{height:100%;font-family:IN,system-ui,sans-serif;-webkit-font-smoothing:antialiased;--gap:clamp(6px,1.15cqh,10px)}
+.k a{color:inherit;text-decoration:none;touch-action:manipulation}
+.k a:active,.k button:active{transform:scale(.97)}
+.k a:focus-visible,.k button:focus-visible{outline:3px solid #ff7a59;outline-offset:2px}
+.k svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.k p{text-wrap:balance}
+.k h1{margin:0;font-family:HG,sans-serif;font-weight:800;letter-spacing:-.01em}
+.face{border-radius:50%;object-fit:cover;display:block;flex:none}
+.call{display:flex;align-items:center;justify-content:center;gap:10px;min-height:clamp(46px,7.4cqh,56px);border-radius:16px;font:700 16.5px/1.15 IN,sans-serif;text-align:left}
+.call small{display:block;font-size:13px;font-weight:600;opacity:.92;font-variant-numeric:tabular-nums;margin-top:1px}
+.b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:14px;font:600 14.5px/1.1 IN,sans-serif}
+.v{position:relative;overflow:hidden;background:#0b0d16}
+.v video{display:block;width:100%;height:100%;object-fit:cover}
+.snd{position:absolute;width:44px;height:44px;border:0;padding:0;border-radius:50%;background:rgba(8,10,22,.72);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1.5px rgba(255,255,255,.65)}
+.snd .on,.snd[aria-pressed=true] .off{display:none}.snd[aria-pressed=true] .on{display:block}
+
+/* 1: the show. The ad plays edge to edge; everything to tap sits under the thumb. */
+.k1{background:#0a0a1c;color:#fff;position:relative}
+.k1 .v{position:absolute;inset:0 0 auto;width:100cqw;height:177.8cqw}
+.k1 .snd{right:12px;top:12px}
+.k1 .panel{position:absolute;inset:auto 0 0;padding:0 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(10,10,28,0) 0,rgba(10,10,28,.985) 28px,#0a0a1c 44px);padding-top:44px;display:grid;gap:var(--gap)}
+.k1 .who{display:flex;align-items:center;gap:12px;margin-bottom:2px}
+.k1 .face{width:68px;height:68px;box-shadow:0 0 0 3px #fff}
+.k1 h1{font-size:28px;line-height:1.05}
+.k1 .who p{font-size:14px;line-height:1.35;color:#d9d6f2;margin-top:3px}
+.k1 .call{background:linear-gradient(95deg,#7a2ff2,#d6246e);color:#fff}
+.k1 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.k1 .b{background:#fff;color:#16123a}
+.k1 .two{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--gap)}
+.k1 .q{background:#26224a;color:#fff}
+.links{display:flex;justify-content:space-between;font:600 14px/1 IN,sans-serif}
+.links a{display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.links svg{width:18px;height:18px}
+
+/* 2: colour. The whole ad stands beside a column of buttons, on the cream of the new logo ending. */
+.k2{background:#fbf8f1;color:#17132e;padding:18px 16px max(14px,env(safe-area-inset-bottom));display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:clamp(6px,1.25cqh,12px)}
+.k2 .top{display:flex;align-items:center;gap:9px;font:800 14px/1 HG,sans-serif;letter-spacing:.12em}
+.k2 .top img{width:38px;height:38px}
+.k2 .who{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.k2 h1{font-size:clamp(38px,12.4cqw,46px);line-height:.95}
+.k2 .face{width:clamp(76px,24cqw,92px);height:clamp(76px,24cqw,92px);box-shadow:0 0 0 3px #fbf8f1,0 0 0 6px #d6246e}
+.k2 .who p{grid-column:1/-1;font-size:14.5px;line-height:1.4;color:#3c3657}
+.k2 .mid{display:flex;gap:12px;justify-content:space-between}
+.k2 .v{height:100%;aspect-ratio:9/16;border-radius:18px;flex:none}
+.k2 .snd{right:8px;bottom:8px}
+.k2 .col{flex:1;display:grid;grid-auto-rows:minmax(0,1fr);gap:8px}
+.k2 .b{background:#fff;box-shadow:inset 0 0 0 1.5px #ddd6e8}
+.k2 .col .b{flex-direction:column;gap:5px}
+.k2 .links{margin-top:-4px}
+.k2 .b.save{background:#17132e;color:#fff;box-shadow:none}
+.k2 .call{background:#5a24d6;color:#fff}
+.k2 .q{background:#ffd9c7;color:#4a1500;box-shadow:none}
+
+/* 3: the blue card he knows, brought up to date. */
+.k3{background:linear-gradient(180deg,#1f45b4 0,#122768 46%,#0a1330 72%);color:#fff;display:flex;flex-direction:column}
+.k3 .in{padding:14px 16px 10px;display:grid;gap:var(--gap)}
+.k3 .top{display:flex;align-items:center;justify-content:center;gap:9px;font:800 15px/1 HG,sans-serif;letter-spacing:.16em}
+.k3 .top img{width:30px;height:auto}
+.k3 .who{display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:center;text-align:left}
+.k3 .face{width:78px;height:78px;box-shadow:0 0 0 3px #fff}
+.k3 h1{font-size:28px;line-height:1.05}
+.k3 .who p{font-size:14px;line-height:1.35;color:#e2eaff;margin-top:4px}
+.k3 .call{background:#ffb81f;color:#1c1400}
+.k3 .g{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.k3 .b{background:#fff;color:#141a52}
+.k3 .b.q{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.k3 .v{flex:1 1 0;min-height:0}
+.k3 .v video{object-position:50% 0}
+.k3 .snd{right:10px;bottom:12px}
+@container (max-height:640px){.k1 .q,.k3 .top{display:none}.k2 .top{display:none}}
+@media(prefers-reduced-motion:reduce){.k a:active,.k button:active{transform:none}}
+/* dressed for ad 9, the California coast: walnut, bronze, cream and deep ocean */
+.k1,.k2{--serif:CG,"Cormorant Garamond",Georgia,serif}
+.k1 h1,.k2 h1{font-family:var(--serif);font-weight:600;letter-spacing:-.005em}
+.k1 h1{font-size:34px;line-height:1}.k2 h1{font-size:clamp(42px,14cqw,52px);line-height:.88}
+.k1{background:#17110b}
+.k1 .panel{background:linear-gradient(180deg,rgba(23,17,11,0) 0,rgba(23,17,11,.985) 28px,#17110b 44px)}
+.k1 .who p{color:#e6dccb}
+.k1 .call{background:#e3bd78;color:#1d1408}
+.k1 .b{background:#fbf6ec;color:#2a1d0e}
+.k1 .q{background:#3a2c1c;color:#fbf6ec}
+.k2 .face{box-shadow:0 0 0 3px #fbf8f1,0 0 0 6px #a87b34}
+.k2,.k2 .who p{color:#0d2c38}.k2 .who p{color:#36505a}
+.k2 .call{background:#0e4c60}.k2 .b.save{background:#0d2c38}
+.k2 .b{box-shadow:inset 0 0 0 1.5px #dccfb8}.k2 .b.save,.k2 .q{box-shadow:none}
+.k2 .q{background:#f0dfbf;color:#3d2806}
+.k3 .v video{object-position:50% 23%}
+</style>
+<div class="band"><header><h2>Your digital card with Ad 9</h2>
+<p>Your California coast ad on all three looks. Swipe across, and tap the speaker to hear its song. Your card today has not been changed.</p></header></div>
+<div class="rail band" id="rail" tabindex="0" aria-label="Three card designs"></div>
+<div class="band foot"><p><b>New on all three:</b> all five products in your title, “Call now and get a quote” as the main button with your number on it, and your new ad in place of the old video.</p>
+<p>Your address, QR code, photo and contact details stay the same.</p></div>
+<script>
+{
+const I={call:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',email:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',book:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',text:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',save:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',fb:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',ig:'<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"/><path d="M17.5 6.5h.01"/>',web:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',card:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4M9.5 7.5h5"/>'};
+const S='https://meridianinterface.com',H={call:'tel:+12818829198',text:'sms:+12818829198',email:'mailto:otis@meridianinterface.com',book:S+'/?book=web_design',save:S+'/card/otis-williams.vcf',web:S+'/',fb:'https://www.facebook.com/profile.php?id=61596523703192',ig:'https://www.instagram.com/meridianinterface/',card:'mailto:otis@meridianinterface.com?subject=Digital%20business%20card&body=Hi%20Otis%2C%20I%20would%20like%20a%20digital%20business%20card%20like%20yours%20for%20my%20business.'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const a=(n,t,c='b')=>`<a class="${c}" href="${H[n]}"${H[n].startsWith('http')?' target="_blank" rel="noopener"':''}>${ic(n)}${t}</a>`;
+const call=a('call','<span>Call now and get a quote<small>281-882-9198</small></span>','call');
+const vid=(n,l)=>`<div class="v"><video src="v/${n}.mp4" poster="v/${n}.jpg" muted loop autoplay playsinline preload="metadata" aria-label="${l}"></video><button class="snd" type="button" aria-pressed="false" aria-label="Video sound"><svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button></div>`;
+const face='<img class="face" src="i/otis.jpg" alt="Otis Williams" width="400" height="400">';
+const role='Websites, video ads, digital cards, agent CRM and hiring portals';
+const links=`<nav class="links">${a('web','Website','')}${a('fb','Facebook','')}${a('ig','Instagram','')}</nav>`;
+const K=[
+['1. The show','The coast fills the screen. Everything to tap sits at the bottom, right under the thumb.',`<div class="k k1">${vid('coast','Meridian Interface California coast ad')}<div class="panel"><div class="who">${face}<div><h1>Otis Williams</h1><p>Meridian Interface<br>${role}</p></div></div>${call}<div class="three">${a('text','Text')}${a('email','Email')}${a('save','Save')}</div><div class="two">${a('book','Book a 1-on-1','b q')}${a('card','Get a card','b q')}</div>${links}</div></div>`],
+['2. Light and bright','A light card in cream and ocean blue, with the whole ad standing beside the buttons.',`<div class="k k2"><div class="top"><img src="i/m-color.png" alt="">MERIDIAN INTERFACE</div><div class="who"><h1>Otis<br>Williams</h1>${face}<p>${role}</p></div><div class="mid">${vid('coast','Meridian Interface California coast ad')}<div class="col">${a('save','Save','b save')}${a('text','Text')}${a('email','Email')}${a('book','Book a 1-on-1')}</div></div>${call}${a('card','Get a card like this','b q')}${links}</div>`],
+['3. Your blue card, updated','The card people already know, with a gold main button and the coast playing below.',`<div class="k k3"><div class="in"><div class="top"><img src="i/m-now.png" alt="">MERIDIAN INTERFACE</div><div class="who">${face}<div><h1>Otis Williams</h1><p>${role}</p></div></div>${call}<div class="g">${a('text','Text')}${a('email','Email')}${a('save','Save contact')}${a('book','Book a 1-on-1')}</div>${a('card','Get a card like this','b q')}${links}</div>${vid('coast','Meridian Interface California coast ad')}</div>`]];
+const rail=document.getElementById('rail');
+rail.innerHTML=K.map(([t,d,h],i)=>`<section class="opt" id="card${i+1}"><div class="phone"><div class="scr">${h}</div></div><h3>${t}</h3><p>${d}</p></section>`).join('');
+const vs=[...rail.querySelectorAll('video')],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sync=()=>vs.forEach(v=>v.nextElementSibling.setAttribute('aria-pressed',String(!v.muted)));
+const play=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!still)play(v)}else{v.pause();v.muted=true;sync()}}),{threshold:.35});
+vs.forEach(v=>{seen.observe(v);v.nextElementSibling.onclick=()=>{const on=v.muted;vs.forEach(o=>o.muted=true);v.muted=!on;if(on)play(v);sync()}});
+rail.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&e.target===rail){e.preventDefault();rail.scrollBy({left:d*rail.firstChild.offsetWidth,behavior:'smooth'})}});
+}
+</script>
