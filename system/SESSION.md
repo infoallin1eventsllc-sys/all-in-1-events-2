@@ -4595,3 +4595,4 @@ Otis: "Let's save everything and pick up tomorrow."
 - 29 Dec 2026, 9:59 a.m. Houston: both 3D videos posted on "Post both at 7": Instagram @meridianinterface https://www.instagram.com/reel/DhiahLIIQtj/ and the Meridian Interface Facebook page https://www.facebook.com/reel/1745461693823649/ ; captions and covers read back.
   Three hours late: the 7:00 run stopped at the app's Allow prompt for the posting tool (nobody there to tap it). For a timed post, Otis has to choose "Always allow" for composio first, or be there to tap.
   All 12 films with the QR ending are on the page and in Drive folder `1U-WGm9Qqots3rKBct5z-u3F_qye8CUfL` (names with "QR"). Still there: the 12 old phone-number files (names without "QR"); moving them to the trash waits for his Allow.
+- 29 Dec 2026, Otis: "Trash the old videos": the 12 phone-number versions are in the Drive trash; the 12 QR videos and three covers stay.
