@@ -4577,4 +4577,5 @@ Otis: "Let's save everything and pick up tomorrow."
   He also asked for a digital card ad made with looks 1 and 2: `system/promo-ad/card-show-ad/`, three songs to pick from, on the same page as the card (https://claude.ai/artifact/4a3jrnztvw5gh2q3zXWR2i).
   Next: his song, his yes to put the card live, then the ad's voice when credits allow (or music only), other shapes, posting only on his word.
 - 29 Dec 2026 (UTC), Otis: "Put new card live." Website main fast-forwarded b0498c6 to 0b182bd: /card/ is "Light and bright" with ad 9 and no volume button; /card/animated/ keeps the old animated card; the home page shows the new card picture. Rollback = b0498c6.
+  The card picture in client emails (`otis-card.jpg`, `otis-card-animated.jpg`) was retaken from the new card; test email 22 PASS, 0 FAIL, 0 HOLD, not sent.
   The digital card ad still waits for his song pick (1 Pop Deep House, 2 Upbeat Positive Funky Pop, 3 Nu Disco Dance).
