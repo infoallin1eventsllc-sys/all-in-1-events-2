@@ -8,10 +8,11 @@ W=$1;K=$2;Z=${3:-9x16};P=$(cd $(dirname $0) && pwd);SK=$(cd $P/../../../.claude/
 case $K in tokyo) S="song2/474695440.wav 12.15 lift";;epic) S="song2/449233697.wav 36.03";;soul) S="song2/2244550449.wav 24.41";;funky) S="song2/495722592.wav 7.98";;house) S="song/449240572.wav 16.0";;esac
 export SONG=$K CLIPS=$W
 if [ -z "$KEEP" ]; then for i in 0 1 2 3; do F=$Z PART=$i/4 node render.cjs $F all & done; wait; fi
-CUT=$(python3 -c "import json;print(json.load(open('$F/tl.json'))['cut'])");E=$W/end
+CUT=$(python3 -c "import json;print(json.load(open('$F/tl.json'))['cut'])");E=${ENDF:-$W/end}   # ENDF: the Liquid Blob ending frames with the clean logo (../product-ads/ending/liquid/clean.py)
 # the ending is a plain cream ground: 4:5 and 1:1 are cuts of it, 16:9 carries the cream out from its own edge columns (no blurred sides)
 case $Z in 4x5) V='crop=1080:1350:0:205';;1x1) V='crop=1080:1080:0:340';;16x9) V='crop=1080:1080:0:340,split=3[a][b][c];[a]crop=4:1080:0:0,scale=422:1080[l];[c]crop=4:1080:1076:0,scale=422:1080[r];[l][b][r]hstack=3,crop=1920:1080';;esac
-if [ $Z != 9x16 ];then E=$W/end-$Z;mkdir -p $E;[ -f $E/f0150.jpg ] || ffmpeg -nostdin -v error -y -framerate 30 -i $W/end/f%04d.jpg -filter_complex "$V" -start_number 0 -q:v 2 $E/f%04d.jpg;fi
+E0=$E
+if [ $Z != 9x16 ];then E=$W/end-$Z;mkdir -p $E;[ -f $E/f0150.jpg ] || ffmpeg -nostdin -v error -y -framerate 30 -i $E0/f%04d.jpg -filter_complex "$V" -start_number 0 -q:v 2 $E/f%04d.jpg;fi
 ln -sfn $E $W/fr/end-liquid-$N-$Z
 ffmpeg -nostdin -v error -y -f lavfi -t $(python3 -c "print($CUT+5.8)") -i anullsrc=r=48000:cl=stereo $W/quiet-$K-$Z.wav
 CUT=$CUT END=5.8 FMTS=$Z MAXRATE=6500k CRF=18 ../product-ads/crm/build.sh $W/fr $N $W/quiet-$K-$Z.wav liquid $W/out & A=$!
