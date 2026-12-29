@@ -1,5 +1,5 @@
 <title>Otis Williams card and ad</title>
-<meta name="claude:search" content="Otis Williams's new Meridian Interface digital business card, Light and bright, as a working phone, and the short video ad made around it with four new songs to choose from. Watch the ad, switch songs, and tap the buttons on the card.">
+<meta name="claude:search" content="Otis Williams's new Meridian Interface digital business card, Light and bright, as a working phone, and the finished video ad about it, set to a hip hop song, in tall, feed, square and wide sizes. Watch the ad, switch sizes, and tap the buttons on the card.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 @font-face{font-family:HG;src:url(i/hanken-grotesk-var-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -23,11 +23,9 @@ header p{margin-top:8px;max-width:62ch}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:40px 56px;justify-items:center;padding-block:14px 30px;max-width:980px}
 .two>section{width:100%;max-width:380px}
 .adv{display:block;width:100%;aspect-ratio:9/16;border-radius:26px;background:#17110b;box-shadow:0 26px 50px -22px rgba(18,22,46,.55)}
-.songs{display:grid;gap:8px;margin-top:14px}
-.songs button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;padding:0 16px;border:0;border-radius:14px;background:#fff;color:#12162e;font:600 16px/1.2 IN,sans-serif;cursor:pointer;text-align:left}
-.songs button small{font-weight:500;font-size:14px;color:#4a5068}
-.songs button[aria-pressed=true]{background:#0e4c60;color:#fff}.songs button[aria-pressed=true] small{color:#d7e8ee}
-.songs button:focus-visible{outline:3px solid #a87b34;outline-offset:2px}
+.adv{object-fit:contain}.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.sizes button{min-height:48px;padding:0;border:0;border-radius:14px;background:#fff;color:#12162e;font:600 16px/1.2 IN,sans-serif;cursor:pointer}
+.sizes button[aria-pressed=true]{background:#0e4c60;color:#fff}.sizes button:focus-visible{outline:3px solid #a87b34;outline-offset:2px}.use{margin:10px 4px 0;font-size:15px}
 .foot{padding-block:4px 44px;display:grid;gap:8px;max-width:760px}
 .foot b{font-weight:700}
 
@@ -121,13 +119,13 @@ header p{margin-top:8px;max-width:62ch}
 .k3 .v video{object-position:50% 23%}
 </style>
 <div class="band"><header><h2>Your new card, and an ad about it</h2>
-<p>Press play on the ad, then try its four new songs. Your new card is beside it: tap around it, and tap its ad for sound.</p></header></div>
+<p>The ad is finished with your song, Hip Hop Funky. Pick a size and press play. Your card is beside it: tap around it.</p></header></div>
 <div class="band two">
-<section><video class="adv" id="adv" src="v/ad-1.mp4" poster="v/show.jpg" controls playsinline preload="metadata" aria-label="Digital business card ad"></video>
-<div class="songs" id="songs"></div></section>
+<section><video class="adv" id="adv" src="v/show-9x16.mp4" poster="v/show-9x16.jpg" controls playsinline preload="metadata" aria-label="Digital business card ad"></video>
+<div class="sizes" id="sizes" role="group" aria-label="Video size"></div><p id="use" class="use"></p></section>
 <section id="cardbox"></section>
 </div>
-<div class="band foot"><p><b>The ad:</b> about 31 seconds. Each version is cut to its own song, so the reveal and the taps land on the beat. The QR code is real and opens your card. A voice can be added after you pick a song.</p>
+<div class="band foot"><p><b>The ad:</b> about 31 seconds, cut to the beat of your song. The QR code has its own spot, never on a phone, and it opens your live card.</p>
 <p><b>The card:</b> live at meridianinterface.com/card.</p></div>
 <script>
 {
@@ -147,8 +145,8 @@ cv.setAttribute('role','button');cv.tabIndex=0;cv.style.cursor='pointer';
 cv.onclick=()=>{if(cv.paused){cv.muted=false;go(cv)}else cv.muted=!cv.muted;if(!cv.muted)adv.pause()};
 cv.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cv.onclick()}};
 adv.onplay=()=>{cv.muted=true};
-const N=[['1. Tokyo Line','dramatic, hard-hitting beat'],['2. Food for the Soul','warm, soulful groove'],['3. Hip Hop Funky','fun, old-school hip hop'],['4. Epic and Cinematic','big movie music']],box=document.getElementById('songs');
-box.innerHTML=N.map(([a,b],i)=>`<button type="button" id="song${i+1}" aria-pressed="${!i}">${a}<small>${b}</small></button>`).join('');
-box.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...box.children].forEach((x,i)=>{x.setAttribute('aria-pressed',x===b);if(x===b){adv.src=`v/ad-${i+1}.mp4`;go(adv)}})};
+const N=[['Tall','9x16','For Reels, Stories, TikTok and Shorts.'],['Feed','4x5','For an Instagram or Facebook feed post.'],['Square','1x1','For feed ads, LinkedIn and X.'],['Wide','16x9','For YouTube, LinkedIn and your website.']],box=document.getElementById('sizes'),use=document.getElementById('use');
+box.innerHTML=N.map(([a,f],i)=>`<button type="button" id="s-${f}" aria-pressed="${!i}">${a}</button>`).join('');use.textContent=N[0][2];
+box.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...box.children].forEach((x,i)=>{x.setAttribute('aria-pressed',x===b);if(x===b){const f=N[i][1];adv.pause();adv.poster=`v/show-${f}.jpg`;adv.src=`v/show-${f}.mp4`;adv.style.aspectRatio=f.replace('x','/');use.textContent=N[i][2]}})};
 }
 </script>
