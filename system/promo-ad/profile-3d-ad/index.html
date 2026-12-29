@@ -1,5 +1,5 @@
 <title>Profile in 3D</title>
-<meta name="claude:search" content="Three ten second 3D phone videos for Meridian Interface: its Instagram profile, its Facebook page and Otis Williams's digital card. Each phone spins out of the dark, parts of the page fly out and return, and the name appears. Watch and compare the three previews.">
+<meta name="claude:search" content="Three ten second 3D phone videos for Meridian Interface: its Instagram profile, its Facebook page and Otis Williams's digital card. Each phone spins out of the dark, parts of the page fly out and return, and the name appears. Watch each finished film in four sizes: tall, feed, square and wide.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 @font-face{font-family:HG;src:url(i/hanken-grotesk-var-latin.woff2);font-weight:100 900}@font-face{font-family:IN;src:url(i/inter-var-latin.woff2);font-weight:100 900}
@@ -9,17 +9,21 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 IN,system-ui,s
 h1{font:800 clamp(32px,5vw,50px)/1.05 HG,sans-serif;margin:0 0 10px;text-wrap:balance}p{margin:0;color:var(--soft);max-width:60ch}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:30px 26px;margin-top:32px}
 .row>div{max-width:400px;width:100%;margin-inline:auto}
-video{display:block;width:100%;aspect-ratio:9/16;border-radius:22px;background:#000;box-shadow:0 0 0 1px #23262e}
+.box{aspect-ratio:9/16;display:grid;place-items:center;background:#0d0f14;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #23262e}
+video{display:block;width:100%;max-height:100%;background:#000}
+.sz{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.sz button{min-height:46px;border:0;border-radius:12px;background:#191c24;color:#e6eaf0;font:600 15px/1.1 IN,sans-serif;cursor:pointer}.sz button[aria-pressed=true]{background:#f3f5f8;color:#0b0d12}.sz button:focus-visible{outline:3px solid #6f93ff;outline-offset:2px}
 h2{font:750 22px/1.2 HG,sans-serif;margin:16px 2px 4px;color:var(--ink)}.row p{margin:0 2px;font-size:15.5px}
 video:focus-visible{outline:3px solid #6f93ff;outline-offset:3px}
 </style>
-<main class="band"><h1>Your profile, in 3D</h1><p>Three previews made with the prompt you found. Each is about 10 seconds. Turn your sound on.</p>
+<main class="band"><h1>Your profile, in 3D</h1><p>Three finished videos, about 12 seconds each, in four sizes. Tap a size to switch. Turn your sound on.</p>
 <div class="row" id="row"></div></main>
 <script>
 {
-const V=[['ig','1. Instagram','Your real profile, bio and reels. Song: Don’t Slow Down.'],['fb','2. Facebook','Your real cover, page name and reels. Song: Electronic Corporate.'],['card','3. Digital card','Your live card with the ad playing on it. Song: Epic and Cinematic.']];
+const V=[['ig','1. Instagram','Your real profile, bio and reels. Song: Don’t Slow Down.'],['fb','2. Facebook','Your cover, page name and reels. Song: Electronic Corporate.'],['card','3. Digital card','Your live card with the ad playing on it. Song: Epic and Cinematic.']],
+Z=[['9x16','Tall','Reels, Stories, TikTok, Shorts'],['4x5','Feed','Instagram and Facebook feed'],['1x1','Square','LinkedIn, X and feed ads'],['16x9','Wide','YouTube, LinkedIn, your website']];
 const row=document.getElementById('row');
-row.innerHTML=V.map(([k,h,p])=>`<div><video id="v-${k}" src="v/${k}.mp4" poster="v/${k}.jpg" controls playsinline preload="metadata" aria-label="${h.slice(3)} 3D preview"></video><h2>${h}</h2><p>${p}</p></div>`).join('');
+row.innerHTML=V.map(([k,h,p])=>`<div data-k="${k}"><div class="box"><video id="v-${k}" src="v/${k}-9x16.mp4" poster="v/${k}-9x16.jpg" controls playsinline preload="metadata" aria-label="${h.slice(3)} 3D film"></video></div><div class="sz" role="group" aria-label="${h.slice(3)} sizes">${Z.map(([z,n],i)=>`<button type="button" id="${k}-${z}" data-z="${z}" aria-pressed="${!i}">${n}</button>`).join('')}</div><p class="for" style="margin-top:8px">For ${Z[0][2]}</p><h2>${h}</h2><p>${p}</p></div>`).join('');
 const vs=[...row.querySelectorAll('video')];vs.forEach(v=>v.addEventListener('play',()=>vs.forEach(o=>{if(o!==v)o.pause()})));
+row.onclick=e=>{const b=e.target.closest('.sz button');if(!b)return;const d=b.closest('[data-k]'),v=d.querySelector('video'),z=Z.find(x=>x[0]===b.dataset.z);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));v.poster=`v/${d.dataset.k}-${z[0]}.jpg`;v.src=`v/${d.dataset.k}-${z[0]}.mp4`;d.querySelector('.for').textContent='For '+z[2];const p=v.play();if(p&&p.catch)p.catch(()=>{})};
 }
 </script>
