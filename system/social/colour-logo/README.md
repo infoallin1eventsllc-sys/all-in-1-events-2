@@ -2,7 +2,12 @@
 
 Otis: "I want to make that logo my permanent logo on my social media platforms. Can I get a sample or a preview what it would look like on the platform? And post the Higgsfield original liquid bubble ad onto the social media platforms."
 
-**State: preview shown, nothing changed on any account, the logo ad not posted yet.** Waiting for his yes to the look and to the two named accounts.
+**State: the logo ad is POSTED on both accounts (29 Dec 2026, 12:17 p.m. Houston), do not post it again.** His tap: "Post logo ad to both", after both accounts were named. The profile pictures and the Facebook cover are not changed yet: waiting for his word.
+
+- Instagram @meridianinterface: https://www.instagram.com/reel/Dhis6EmqFxQ/ (media 18087442079722247), shared to the feed, marked AI-generated, cover = the baked cover frame (`thumb_offset` 200 ms; fetched back and looked at: the logo, name and web address).
+- Facebook page Meridian Interface: https://www.facebook.com/reel/2064753687530247/ , published and ready, title "Meridian Interface"; the cover frame set as the preferred thumbnail (`FACEBOOK_SET_VIDEO_THUMBNAIL`, read back: preferred, 1080 x 1920, the logo's pink line at its centre).
+- Captions read back from both and matching the ones below. Hosted file: vidIQ upload `0566d1bd-51bf-4168-8e84-d6e5d19662b4`, same bytes as the 9:16 file (sha256 `8a24ad2f...`). Both accounts were read first: username and page id right, the ad not there before.
+- The cover could not be sent as a separate picture (the picture upload host is closed to this session), so Instagram took it from the video's own first half second, which is the cover.
 
 - Preview page (private): https://claude.ai/artifact/HyKQE2LYLiVABaLqmT2cn5 (slug `896f3597-879f-42a8-9804-32798e04c7ea`; source `preview.html`).
 - `meridian-profile-picture-1080.png`: the logo cut from the last frame of the Liquid Blob ad at its largest size (1440 x 2560 master), on the ad's own ground `#f9f4ef`. Not redrawn. Reads as a circle down to 24 px.
@@ -21,7 +26,7 @@ Source: the approved file (Drive `13sR588uiAGn2DB6NkzJt6f0oekYcLzFd`, 3,906,351 
 | 16:9 | `1of8fMlqcxXl0IVr4bPpdr3VgICzpCkMT` |
 | cover picture | `1rFgG-jGDwf6XI81XYq2xxvnKxHdOTveD` |
 
-Accounts to name to him before posting: Instagram @meridianinterface (composio `instagram_tidal-steady`, user id 29221002820861528), Facebook page Meridian Interface 1483203828202922 (`facebook_lena-coorg`). Never big_cali415. TikTok, YouTube, LinkedIn and X are his own step with the files above. Check first that it is not already posted; one post each.
+Accounts (named to him before posting): Instagram @meridianinterface (composio `instagram_tidal-steady`, user id 29221002820861528), Facebook page Meridian Interface 1483203828202922 (`facebook_lena-coorg`). Never big_cali415. TikTok, YouTube, LinkedIn and X are his own step with the files above. Check first that it is not already posted; one post each.
 
 ### Instagram caption
 Websites. Video ads. Live cards.
