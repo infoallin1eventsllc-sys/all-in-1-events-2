@@ -7,5 +7,8 @@
 .q{display:inline-flex;gap:.55em;align-items:center;font:650 42px/1 IN;padding:24px 40px;border-radius:99px;margin-top:20px;white-space:nowrap}.q b{font-weight:800;font-variant-numeric:tabular-nums}
 .f4x5#end{top:850px}.f1x1#end{top:664px}.f16x9#end{top:0;bottom:0;left:880px;right:90px;text-align:left;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .f16x9 .n{font-size:104px;white-space:nowrap}.f16x9.card .n{font-size:176px}.f16x9 .u{font-size:48px}.f16x9 .q{margin-top:34px;font-size:46px}.f1x1 .q{margin-top:16px}
+/* the QR code has its own place beside the phone and never touches it */
+.qr{position:absolute;background:#fff;border-radius:34px;padding:14px;width:460px;left:503px;top:-600px}.qr img{display:block;width:100%}
+.f4x5 .qr{width:440px;left:498px;top:-653px}.f1x1 .qr{width:400px;left:496px;top:-544px}.f16x9 .qr{position:static;width:390px;margin-top:30px;transform-origin:0 50%}
 </style><canvas id="cv" width="1080" height="1920"></canvas><div id="end"></div>
 <script type="importmap">{"imports":{"three":"/three/three.module.js"}}</script><script type="module" src="scene.js"></script>
