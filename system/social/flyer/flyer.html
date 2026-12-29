@@ -1,0 +1,47 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:HG;src:url(hanken-grotesk-var-latin.woff2);font-weight:100 900}
+@font-face{font-family:IN;src:url(inter-var-latin.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}html,body{background:#000}
+.fl{position:relative;overflow:hidden;font-family:IN,sans-serif;color:var(--ink);background:var(--bg);width:var(--W);height:var(--H)}
+.fl>*{position:absolute}
+[data-d=a]{--bg:#f9f4ef;--ink:#0f172a;--mut:#475569;--pill:#0f172a;--pilltx:#fff;--bezel:#0f172a}
+[data-d=b]{--bg:#0a0f1f;--ink:#fff;--mut:#cbd5e1;--pill:#fff;--pilltx:#0f172a;--bezel:#020617}
+.glow{inset:0;display:none}
+[data-d=b] .glow{display:block;background:radial-gradient(46% 38% at 8% 4%,#2f5bea 0,transparent 70%),radial-gradient(40% 34% at 100% 28%,#8a3ff0cc 0,transparent 70%),radial-gradient(48% 36% at 96% 100%,#ff8a1fcc 0,transparent 70%),radial-gradient(44% 34% at 0 100%,#e6408cb0 0,transparent 70%);opacity:.72}
+[data-d=a] .glow{display:block;background:radial-gradient(40% 30% at 100% 0,#8a3ff024 0,transparent 70%),radial-gradient(44% 32% at 0 100%,#ff8a1f22 0,transparent 70%)}
+.brand{display:flex;align-items:center;gap:calc(18px*var(--k));left:var(--px);top:var(--by);font:800 calc(30px*var(--k))/1 HG;letter-spacing:.2em;white-space:nowrap}
+.brand i{display:grid;place-items:center;width:calc(72px*var(--k));height:calc(72px*var(--k));border-radius:calc(16px*var(--k))}
+[data-d=b] .brand i{background:#f9f4ef}.brand img{width:calc(58px*var(--k));height:calc(58px*var(--k))}
+[data-d=a] .brand img{width:calc(72px*var(--k));height:calc(72px*var(--k))}
+h1{left:var(--px);top:var(--hy);width:var(--hw);font:800 var(--hs)/.98 HG;letter-spacing:-.025em}
+.list{left:var(--px);top:var(--ly);width:var(--lw);font:500 var(--ls)/1.4 IN;color:var(--mut)}
+.phone{left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);overflow:hidden;border:calc(12px*var(--k)) solid var(--bezel);border-bottom:0;border-radius:calc(58px*var(--k)) calc(58px*var(--k)) 0 0;background:#faf7f0;box-shadow:0 30px 80px #0f172a40}
+[data-d=b] .phone{box-shadow:0 0 0 2px #ffffff30,0 30px 90px #000a}
+.phone img{display:block;width:100%}
+.qr{left:var(--qx);top:var(--qy);width:var(--qw);text-align:var(--qa,left)}
+.ring{width:var(--qs);height:var(--qs);padding:calc(9px*var(--k));border-radius:calc(34px*var(--k));background:linear-gradient(135deg,#2f5bea,#8a3ff0 34%,#e6408c 62%,#ff8a1f 84%,#f7b500);box-shadow:0 20px 50px #0f172a30}
+.ring div{width:100%;height:100%;background:#fff;border-radius:calc(26px*var(--k));padding:calc(26px*var(--k))}
+.ring img{display:block;width:100%;height:100%}
+.qr b{display:block;margin-top:calc(22px*var(--k));font:800 var(--qt)/1.12 HG;letter-spacing:-.01em}
+.qr span{display:block;margin-top:calc(8px*var(--k));font:600 var(--qu)/1.2 IN;color:var(--mut)}
+.cta{left:var(--cx);top:var(--cy);width:var(--cw);background:var(--pill);color:var(--pilltx);border-radius:calc(28px*var(--k));padding:calc(22px*var(--k)) calc(30px*var(--k));display:flex;align-items:center;gap:calc(20px*var(--k))}
+.cta svg{width:calc(52px*var(--k));height:calc(52px*var(--k));flex:none}
+.cta small{display:block;font:700 var(--cs)/1.1 HG}.cta b{display:block;font:800 var(--cb)/1.05 HG;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-top:calc(4px*var(--k))}
+/* 4:5 */
+[data-f="4x5"]{--W:1080px;--H:1350px;--k:1;--px:72px;--by:64px;--hy:176px;--hw:940px;--hs:108px;--ly:412px;--lw:940px;--ls:31px;--fx:72px;--fy:556px;--fw:430px;--fh:900px;--qx:566px;--qy:566px;--qw:442px;--qs:442px;--qt:40px;--qu:25px;--cx:566px;--cy:1178px;--cw:442px;--cs:27px;--cb:44px}
+/* 1:1 */
+[data-f="1x1"]{--W:1080px;--H:1080px;--k:.86;--px:64px;--by:56px;--hy:146px;--hw:560px;--hs:84px;--ly:410px;--lw:560px;--ls:26px;--fx:690px;--fy:96px;--fw:330px;--fh:1100px;--qx:64px;--qy:548px;--qw:580px;--qs:290px;--qt:36px;--qu:23px;--cx:64px;--cy:920px;--cw:580px;--cs:25px;--cb:40px}
+[data-f="1x1"] .qr{display:grid;grid-template-columns:290px 1fr;column-gap:28px;align-items:center}[data-f="1x1"] .qr b{margin:0}[data-f="1x1"] .qr span{grid-column:1/3;margin-top:14px}
+/* 9:16 */
+[data-f="9x16"]{--W:1080px;--H:1920px;--k:1.04;--px:72px;--by:270px;--hy:392px;--hw:940px;--hs:116px;--ly:648px;--lw:940px;--ls:33px;--fx:72px;--fy:800px;--fw:440px;--fh:620px;--qx:572px;--qy:800px;--qw:436px;--qs:436px;--qt:40px;--qu:25px;--cx:72px;--cy:1420px;--cw:936px;--cs:31px;--cb:52px}
+/* 16:9 */
+[data-f="16x9"]{--W:1920px;--H:1080px;--k:1.06;--px:96px;--by:84px;--hy:236px;--hw:880px;--hs:108px;--ly:486px;--lw:820px;--ls:33px;--fx:1010px;--fy:120px;--fw:390px;--fh:1000px;--qx:1456px;--qy:236px;--qw:380px;--qs:380px;--qt:40px;--qu:25px;--cx:96px;--cy:820px;--cw:640px;--cs:29px;--cb:48px}
+</style>
+<div class="fl" id="fl"><div class="glow"></div>
+<div class="brand"><i><img src="mark.png"></i>MERIDIAN INTERFACE</div>
+<h1>Get your business noticed</h1>
+<p class="list">Websites · Video ads · Digital business cards<br>Agent CRM · Hiring portals</p>
+<div class="phone"><img src="card.png"></div>
+<div class="qr"><div class="ring"><div><img src="qr.svg"></div></div><b>Scan to open<br>my digital card</b><span>meridianinterface.com/card</span></div>
+<div class="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><div><small>Call now and get a quote</small><b>281-882-9198</b></div></div>
+</div><script>const q=new URLSearchParams(location.search),e=document.getElementById('fl');e.dataset.d=q.get('d')||'a';e.dataset.f=q.get('f')||'4x5'</script>

@@ -1,0 +1,40 @@
+<title>Meridian flyer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A flyer for Meridian Interface in two looks, light and dark, each in four social media shapes. It shows Otis Williams's digital business card on a phone, a QR code that opens the card, the five products and the call for a quote line.">
+<style>
+@font-face{font-family:HG;src:url(i/hanken-grotesk-var-latin.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:IN;src:url(i/inter-var-latin.woff2);font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111318);--ink:light-dark(#0f172a,#eef0f4);--mut:light-dark(#566176,#a3acbb);--line:light-dark(#e3e6ec,#2a2f3a);--soft:light-dark(#f4f5f8,#191c23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}img{max-width:100%;height:auto;display:block}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 IN,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin:0 auto}
+h1{font:800 clamp(28px,5vw,40px)/1.08 HG,sans-serif;margin:0 0 8px}h2{font:800 clamp(22px,3.4vw,28px)/1.15 HG,sans-serif;margin:0 0 14px}
+p{margin:0;max-width:62ch;color:var(--mut)}
+.row{display:grid;grid-template-columns:4fr 4fr 3fr;gap:16px;align-items:start}
+.row figure:last-child{grid-column:1/-1;max-width:760px}
+@media(max-width:640px){.row{grid-template-columns:1fr 1fr}.row figure:first-child{grid-column:1/-1}}
+figure{margin:0}figure img{width:100%;border-radius:12px;border:1px solid var(--line)}figcaption{font:600 13px/1.3 IN,sans-serif;color:var(--mut);margin-top:6px}
+.cap{white-space:pre-line;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink);margin-top:10px;max-width:62ch}
+</style>
+<header class="band" style="background:#f9f4ef;color:#0f172a"><div class="in"><h1>Your Meridian flyer</h1><p style="color:#475569">Two looks, each in four shapes. The QR code opens your digital card. Nothing is posted.</p></div></header>
+<div class="band"><div class="in"><h2>Look 1: Light</h2><div class="row">
+<figure><img src="i/a-4x5.jpg" width="760" height="950" alt="Light flyer, feed shape: your card on a phone, a QR code, Call now and get a quote"><figcaption>Feed, 4:5 (Instagram, Facebook, LinkedIn)</figcaption></figure>
+<figure><img src="i/a-1x1.jpg" width="760" height="760" alt="Light flyer, square"><figcaption>Square</figcaption></figure>
+<figure><img src="i/a-9x16.jpg" width="760" height="1351" alt="Light flyer, tall"><figcaption>Stories, 9:16</figcaption></figure>
+<figure><img src="i/a-16x9.jpg" width="760" height="428" alt="Light flyer, wide"><figcaption>Wide, 16:9 (X, LinkedIn, website)</figcaption></figure></div></div></div>
+<div class="band" style="background:var(--soft)"><div class="in"><h2>Look 2: Dark</h2><div class="row">
+<figure><img src="i/b-4x5.jpg" width="760" height="950" alt="Dark flyer, feed shape"><figcaption>Feed, 4:5</figcaption></figure>
+<figure><img src="i/b-1x1.jpg" width="760" height="760" alt="Dark flyer, square"><figcaption>Square</figcaption></figure>
+<figure><img src="i/b-9x16.jpg" width="760" height="1351" alt="Dark flyer, tall"><figcaption>Stories, 9:16</figcaption></figure>
+<figure><img src="i/b-16x9.jpg" width="760" height="428" alt="Dark flyer, wide"><figcaption>Wide, 16:9</figcaption></figure></div></div></div>
+<div class="band"><div class="in"><h2>Words to post with it</h2><div class="cap">Get your business noticed.
+
+Meridian Interface builds websites, video ads, digital business cards, agent CRMs and hiring portals for small businesses.
+
+Scan the code to open my digital card, or tap: meridianinterface.com/card
+
+Call now and get a quote: 281-882-9198
+
+#smallbusiness #smallbusinessmarketing #websitedesign #videoads #digitalbusinesscard #MeridianInterface</div></div></div>
