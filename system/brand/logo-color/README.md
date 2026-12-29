@@ -5,10 +5,9 @@ Otis: "on my digital card, the logo looks funny. It needs to be fixed. Anywhere 
 - Fix: `make.py` draws the same shape from measurements of `meridian-mark.png` (98.9% overlap at 342 px) as vectors with smooth colours. `color` for light grounds, `aurora` for dark.
 - His grey mark (website, emails, covers) is the original and stays.
 - Before and after: https://claude.ai/artifact/FnthuuMwoWFELptH7KxywF (`index.html`).
-## After his yes
-1. Live card: replace `public/card/m-color.png` in the website repo with the vector (his yes covers this exact change), check, put live.
-2. Card ad (4 sizes): `card-show-ad/img/m-color.png` and the Liquid Blob ending frames.
-3. Liquid Blob ending: swap the held logo for the clean one after the drops settle. Ads: fashion, coast, arena, event-package, event-citrus, yard, fit, estate.
-4. Dark endings (`swarm`, `glass`): replace `logo/mark-aurora.png` with a 1026 x 999 render of the vector, render the endings again, rejoin the picture with each ad's own sound. All the other ads but `day` (grey, right).
-5. New Drive files, `ads.json` ids and sha256, daily page copies, then the ad check, before 1 Jan.
-6. Digital card 3D films (`profile-3d-ad/ui.html`). The Instagram and Facebook films use the grey mark: nothing to change on this morning's posts.
+## What he decided (29 Dec 2026)
+"Use fixed logo", then: "I just wanted the digital business card to be fixed ... We don't have to do all 21. I actually like the shaded ending on the ads for the clients."
+- Done: the live card (website commits bb88ff8, f141ce4: logo, link picture `share-card-3.jpg`, and the card's own ad, see the open question), the card picture in the client email (`meridian-client-email/assets/otis-card.jpg`),
+  `card-show-ad/img/m-color.png` and `profile-3d-ad/img/m-color.png` (the card on the phone screens).
+- Not done, on his word: the endings of the ads. The 21 client ads, their Drive files and links, the daily page and the ads page were never changed.
+- Open question to him: the ad that plays on his live card now ends on the clean logo (`card-coast-3.mp4`); the shaded one is `card-coast.mp4` in website commit 0b182bd.
