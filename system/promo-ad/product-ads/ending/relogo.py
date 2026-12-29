@@ -19,3 +19,5 @@ a=S+first
 flt=f"[0:v]trim=end_frame={a},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[b];[1:v]trim=start_frame={first}:end_frame={L},setpts=PTS-STARTPTS,scale={W}:{H}:out_color_matrix=bt709:out_range=tv,setsar=1,format=yuv420p[e];[b][e]concat=n=2:v=1:a=0[v]"
 mr=['-maxrate',sys.argv[7],'-bufsize','9000k'] if len(sys.argv)>7 else []
 P.check_call(['ffmpeg','-nostdin','-v','error','-y','-i',src,'-framerate','30','-i',new+'/f%04d.jpg','-filter_complex',flt,'-map','[v]','-map','0:a','-c:a','copy','-c:v','libx264','-profile:v','high','-level','4.1','-preset','medium','-crf',crf]+mr+['-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-r','30','-movflags','+faststart',out])
+n=int(P.check_output(['ffprobe','-v','error','-select_streams','v','-count_packets','-show_entries','stream=nb_read_packets','-of','csv=p=0',out]).strip())
+if n!=N:os.remove(out);sys.exit(f'FAILED: {n} frames, should be {N}')

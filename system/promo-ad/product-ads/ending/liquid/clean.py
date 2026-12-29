@@ -14,7 +14,7 @@ def put(i):
 ref=rd(90);io=lambda x:(lambda x:x*x*(3-2*x))(max(0,min(1,x)))
 for i in range(N):
     p=f'{out}/f{i:04d}.jpg'
-    if i<A0:shutil.copy(f'{src}/f{i:04d}.jpg',p);continue
+    if i<A0:cv2.imwrite(p,cv2.imread(f'{src}/f{i:04d}.jpg'),[cv2.IMWRITE_JPEG_QUALITY,95]);continue   # written again, not copied: a change of JPEG kind in the middle makes ffmpeg drop the rest
     f=rd(i);bg=np.median(f[60:400,60:1020].reshape(-1,3),0);a=io((i-A0+1)/(A1-A0));w=put(i);al=w[...,3:]
     old=(np.abs(f-bg).sum(2)>14).astype(np.uint8);old[:440]=0;old[1036:]=0;old[:,:200]=0;old[:,880:]=0
     e=cv2.GaussianBlur(cv2.dilate(old,np.ones((13,13),np.uint8)).astype(np.float32),(0,0),3)[...,None]
