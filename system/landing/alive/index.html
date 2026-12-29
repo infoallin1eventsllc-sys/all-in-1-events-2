@@ -1,0 +1,315 @@
+<title>Meridian alive page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A concept landing page for Meridian Interface that looks like a living editorial poster. Giant red silk, drawn live in code, moves over desert dunes and reshapes into spirals, arches, sails, a ring, waves and a flower as you scroll through six scenes, each with one huge serif word tucked behind it. Shows websites, video ads, digital business cards, agent CRM and hiring portals, with a call for a quote button.">
+<style>
+@font-face{font-family:Abril;src:url(f/abril.woff2) format("woff2");font-display:swap}
+@font-face{font-family:CourierP;src:url(f/courier.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:CourierP;src:url(f/courier-b.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--paper:#f4ecdc;--card:#fbf5e8;--ink:#1d1512;--red:#b3121c;
+--gl:max(5vw,16px,env(safe-area-inset-left,0px));--gr:max(5vw,16px,env(safe-area-inset-right,0px));
+--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 CourierP,ui-monospace,Menlo,monospace;overflow-x:clip}
+a{color:inherit}
+.stage{position:fixed;inset:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage canvas.full{position:absolute;inset:0;width:100%;height:100%;display:block}
+#silk{pointer-events:none}
+.word{position:absolute;left:50%;top:45%;width:0;height:0}
+.word .w{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font-family:Abril,Georgia,serif;line-height:.8;white-space:nowrap;color:var(--red);letter-spacing:-.01em}
+.word .w span{display:inline-block;opacity:0;transform:translateY(-34%);transition:transform .8s cubic-bezier(.2,.9,.2,1),opacity .45s linear}
+.word .w.on span{opacity:1;transform:none}
+.word .w.out span{opacity:0;transform:translateY(38%);transition-duration:.5s,.3s}
+.orig{position:absolute;right:var(--gr);top:calc(var(--st) + 74px);width:clamp(62px,8.5vw,118px);margin:0;font-size:13px;line-height:1.2}
+.orig canvas{display:block;width:100%;aspect-ratio:4/5;border:3px solid #fffaf0;box-shadow:0 8px 20px rgba(40,20,10,.25)}
+.orig figcaption{margin-top:5px;font-weight:700}
+.nav{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(var(--st) + 14px) var(--gr) 10px var(--gl);pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none;pointer-events:auto}
+.brand img{width:36px;height:36px;display:block}
+.call span{flex:0 1 auto}
+.call{position:fixed;z-index:6;left:var(--gl);right:var(--gr);bottom:calc(var(--sb) + 12px);display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:8px 18px;border-radius:999px;background:var(--ink);color:#fff6e6;text-decoration:none;font-size:13px;line-height:1.2;box-shadow:0 10px 26px rgba(30,15,8,.35);transition:transform .15s,opacity .3s}
+.call b{font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.call:active{transform:scale(.97)}
+.call:focus-visible,.brand:focus-visible,.end a:focus-visible{outline:3px solid #2f79c4;outline-offset:3px}
+.call.hide{opacity:0;pointer-events:none}
+main{position:relative;z-index:3}
+.scene{height:150vh;height:150svh;pointer-events:none}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:1fr auto;padding:calc(var(--st) + 74px) var(--gr) calc(var(--sb) + 84px) var(--gl)}
+.poem{align-self:start;margin:0;font-size:13px;line-height:1.4;white-space:nowrap}
+.poem b{display:block;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.label{align-self:end;justify-self:start;width:min(430px,100%);background:var(--card);padding:16px 18px 18px;box-shadow:0 12px 30px rgba(40,20,10,.22)}
+.label h1,.label h2{margin:0 0 8px;font:400 clamp(27px,3.6vw,38px)/1.04 Abril,Georgia,serif;text-wrap:balance}
+.label p{margin:0;max-width:40ch}
+.end{position:relative;z-index:4;min-height:88vh;min-height:88svh;display:grid;align-content:center;gap:18px;background:var(--red);color:#fff6e6;padding:72px var(--gr) calc(var(--sb) + 72px) var(--gl)}
+.end h2{margin:0;font:400 clamp(44px,9vw,120px)/.95 Abril,Georgia,serif;text-wrap:balance;max-width:12ch}
+.end .num{font:400 clamp(34px,6.4vw,84px)/1 Abril,Georgia,serif;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.end p{margin:0;max-width:52ch}
+@media(min-width:760px){
+ .call{left:auto;bottom:auto;top:calc(var(--st) + 12px);min-height:46px;box-shadow:0 6px 18px rgba(30,15,8,.25)}
+ .pin{padding-bottom:calc(var(--sb) + 44px)}
+ .poem{font-size:15px}
+}
+@media(max-width:380px),(max-height:640px){
+ .label{padding:12px 14px 14px}.label h1,.label h2{font-size:23px;margin-bottom:6px}.label p{font-size:15px;line-height:1.4}
+ .call{padding:8px 14px;gap:8px}.call b{font-size:15px}.poem{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.word .w span{transition:none}}
+</style>
+
+<div class="stage" aria-hidden="true">
+  <canvas class="full" id="bg"></canvas>
+  <div class="word" id="word"></div>
+  <canvas class="full" id="silk"></canvas>
+  <figure class="orig"><canvas id="orig" width="240" height="300"></canvas><figcaption>original</figcaption></figure>
+</div>
+
+<header class="nav">
+  <a class="brand" href="https://meridianinterface.com"><img src="f/mark.png" alt="" width="36" height="36">Meridian Interface</a>
+</header>
+<a class="call" id="call" href="tel:+12818829198"><span>Call now and get a quote</span><b>281-882-9198</b></a>
+
+<main>
+  <section class="scene" data-word="ALIVE"><div class="pin">
+    <p class="poem"><b>01 / 06</b>nothing here is a photo.<br>the silk is drawn live.</p>
+    <div class="label"><h1>Websites, video ads and digital cards that feel alive.</h1><p>Scroll. The page moves with you.</p></div>
+  </div></section>
+  <section class="scene" data-word="OPEN"><div class="pin">
+    <p class="poem"><b>02 / 06</b>an arch is a door<br>that never closes.</p>
+    <div class="label"><h2>Websites</h2><p>A front door that is always open. Fast on a phone, clear in one glance, with Call always in reach.</p></div>
+  </div></section>
+  <section class="scene" data-word="SEEN"><div class="pin">
+    <p class="poem"><b>03 / 06</b>a sail only works<br>where the wind can find it.</p>
+    <div class="label"><h2>Video ads</h2><p>Short ads cut for every feed: tall, square and wide, each one with its own cover.</p></div>
+  </div></section>
+  <section class="scene" data-word="KEPT"><div class="pin">
+    <p class="poem"><b>04 / 06</b>a circle has no edge<br>to drop a card from.</p>
+    <div class="label"><h2>Digital business cards</h2><p>A card people keep. It opens from a QR code, saves your contact in one tap and plays your ad.</p></div>
+  </div></section>
+  <section class="scene" data-word="LEADS"><div class="pin">
+    <p class="poem"><b>05 / 06</b>waves come one after another.<br>so should your follow-ups.</p>
+    <div class="label"><h2>Agent CRM</h2><p>One dashboard for every lead, with AI agents that keep the follow-up moving.</p></div>
+  </div></section>
+  <section class="scene" data-word="HIRED"><div class="pin">
+    <p class="poem"><b>06 / 06</b>a bloom is many petals<br>finding the same centre.</p>
+    <div class="label"><h2>Hiring portals</h2><p>Your own branded page where people apply, and one place where you review them.</p></div>
+  </div></section>
+</main>
+
+<footer class="end" id="end">
+  <h2>Call now and get a quote</h2>
+  <a class="num" href="tel:+12818829198">281-882-9198</a>
+  <p>Meridian Interface builds websites, video ads, digital business cards, agent CRMs and hiring portals for local businesses in your city or small town.</p>
+  <p><a href="https://meridianinterface.com">meridianinterface.com</a></p>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const stage=$('.stage'),bg=$('#bg'),silk=$('#silk'),orig=$('#orig'),wordEl=$('#word'),callEl=$('#call'),endEl=$('#end');
+const scenes=[...document.querySelectorAll('.scene')],K=scenes.length,WORDS=scenes.map(s=>s.dataset.word);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sin=Math.sin,cos=Math.cos,PI=Math.PI,TAU=PI*2,pow=Math.pow,min=Math.min,max=Math.max;
+const clamp=(x,a,b)=>x<a?a:x>b?b:x,lerp=(a,b,f)=>a+(b-a)*f,smooth=x=>x*x*(3-2*x);
+const D=9,AY=3,SHIFT=-0.32,HORIZON=(1-SHIFT)/2;      // horizon at 66% from the top
+let W=1,H=1,dpr=1,ax=1,ay=AY,m=1,gy=-0.8*AY;
+
+/* ---------- the "photo": sky and dunes, then a halftone that fades it into the paper ---------- */
+const photo=document.createElement('canvas'),mask=document.createElement('canvas');
+const PAL=[ // sky top, sky low, sand light, sand shade
+ ['#3d86cb','#d6e8ef','#ecc888','#b98343'],['#2f79c4','#dcebf0','#ecc888','#b98343'],
+ ['#4a93cf','#efe3c8','#eec582','#b77e3c'],['#2c70b6','#e6ddc6','#eac383','#b47a3a'],
+ ['#3f7fbd','#f1dcb6','#efc27a','#b27434'],['#4c84b8','#f6d7a6','#f2c172','#b06f30']];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mixc=(a,b,f)=>{const x=hex(a),y=hex(b);return`rgb(${x.map((v,i)=>Math.round(lerp(v,y[i],f))).join(',')})`};
+function paintMask(){
+  mask.width=bg.width;mask.height=bg.height;const c=mask.getContext('2d'),w=mask.width,h=mask.height;
+  const yA=h*.30,yB=h*.53,p=max(7,Math.round(W/150))*dpr,s=p*Math.SQRT1_2;c.fillStyle='#000';c.fillRect(0,yB,w,h-yB);
+  c.beginPath();
+  for(let r=-2;r<(yB-yA)/s+3;r++)for(let q=-1;q<w/(s*2)+2;q++){
+    const x=q*s*2+(r&1?s:0),y=yA+r*s,f=clamp((y-yA)/(yB-yA),0,1),rad=p*.74*pow(f,.85);
+    if(rad>.3){c.moveTo(x+rad,y);c.arc(x,y,rad,0,TAU)}}
+  c.fill();
+}
+function paintPhoto(sf){
+  const k=min(Math.floor(sf),K-1),f=sf-k,A=PAL[k],B=PAL[min(k+1,K-1)],col=i=>mixc(A[i],B[i],f);
+  photo.width=bg.width;photo.height=bg.height;const c=photo.getContext('2d'),w=photo.width,h=photo.height,yh=h*HORIZON;
+  const X=x=>x*w,Y=y=>yh+y*(h-yh);               // y: 0 horizon, 1 bottom
+  let g=c.createLinearGradient(0,0,0,yh);g.addColorStop(0,col(0));g.addColorStop(.55,mixc(A[0],A[1],.35));g.addColorStop(1,col(1));
+  c.fillStyle=g;c.fillRect(0,0,w,yh+2);
+  const lit=col(2),shade=col(3),pale=mixc(A[2],A[1],.55),mid=mixc(A[2],A[3],.38);
+  // far ridge
+  c.fillStyle=pale;c.beginPath();c.moveTo(0,Y(.02));c.bezierCurveTo(X(.2),Y(-.07),X(.34),Y(.03),X(.52),Y(-.02));c.bezierCurveTo(X(.7),Y(-.08),X(.85),Y(.0),w,Y(-.05));c.lineTo(w,h);c.lineTo(0,h);c.fill();
+  // big dune: lit face then lee face split by a crest
+  g=c.createLinearGradient(0,Y(-.2),0,Y(.7));g.addColorStop(0,lit);g.addColorStop(1,mid);c.fillStyle=g;
+  c.beginPath();c.moveTo(X(-.05),Y(.16));c.bezierCurveTo(X(.3),Y(.1),X(.52),Y(-.2),X(.74),Y(-.24));c.bezierCurveTo(X(.86),Y(-.2),X(.95),Y(-.05),X(1.05),Y(.02));c.lineTo(w,h);c.lineTo(0,h);c.fill();
+  g=c.createLinearGradient(X(.5),0,X(1),0);g.addColorStop(0,shade);g.addColorStop(1,mid);c.fillStyle=g;
+  c.beginPath();c.moveTo(X(.74),Y(-.24));c.bezierCurveTo(X(.86),Y(-.2),X(.95),Y(-.05),X(1.05),Y(.02));c.lineTo(X(1.05),Y(.62));c.bezierCurveTo(X(.8),Y(.5),X(.62),Y(.34),X(.56),Y(.16));c.bezierCurveTo(X(.56),Y(-.02),X(.66),Y(-.16),X(.74),Y(-.24));c.fill();
+  // near dune
+  g=c.createLinearGradient(0,Y(.3),0,h);g.addColorStop(0,lit);g.addColorStop(1,mixc(A[2],A[3],.55));c.fillStyle=g;
+  c.beginPath();c.moveTo(X(-.05),Y(.42));c.bezierCurveTo(X(.2),Y(.3),X(.4),Y(.5),X(.62),Y(.62));c.bezierCurveTo(X(.8),Y(.72),X(.95),Y(.66),X(1.05),Y(.6));c.lineTo(w,h);c.lineTo(0,h);c.fill();
+  c.fillStyle=shade;c.globalAlpha=.55;
+  c.beginPath();c.moveTo(X(-.05),Y(.42));c.bezierCurveTo(X(.2),Y(.3),X(.4),Y(.5),X(.62),Y(.62));c.bezierCurveTo(X(.42),Y(.6),X(.2),Y(.46),X(-.05),Y(.52));c.fill();c.globalAlpha=1;
+  // wind ripples
+  c.strokeStyle=shade;c.globalAlpha=.16;c.lineWidth=max(1,dpr);
+  for(let i=0;i<16;i++){const yy=.34+i*.045;c.beginPath();c.moveTo(X(-.05),Y(yy+.1));c.bezierCurveTo(X(.25),Y(yy-.02),X(.5),Y(yy+.16),X(1.05),Y(yy+.2+i*.012));c.stroke()}
+  c.globalAlpha=1;
+  const b=bg.getContext('2d');b.globalCompositeOperation='source-over';b.clearRect(0,0,w,h);b.drawImage(photo,0,0);
+  b.globalCompositeOperation='destination-in';b.drawImage(mask,0,0);b.globalCompositeOperation='source-over';
+}
+
+/* ---------- the silk: six ribbons whose shape is a blend of two forms ---------- */
+const N=6,SU=150,SV=12,VN=N*(SU+1)*(SV+1);
+const P=new Float32Array(VN*3),NR=new Float32Array(VN*3),TG=new Float32Array(VN*3),UV=new Float32Array(VN*2);
+const IDX=new Uint16Array(N*SU*SV*6);
+{let q=0;for(let i=0;i<N;i++){const b=i*(SU+1)*(SV+1);for(let u=0;u<SU;u++)for(let v=0;v<SV;v++){const a=b+u*(SV+1)+v,c=a+SV+1;IDX[q++]=a;IDX[q++]=c;IDX[q++]=a+1;IDX[q++]=a+1;IDX[q++]=c;IDX[q++]=c+1}}
+ let j=0;for(let i=0;i<N;i++)for(let u=0;u<=SU;u++)for(let v=0;v<=SV;v++){UV[j++]=u/SU;UV[j++]=v/SV}}
+const o={x:0,y:0,z:0,w:0,tw:0},o2={x:0,y:0,z:0,w:0,tw:0};
+const TT=new Float32Array(8),TB=new Float32Array(8);   // top and bottom of each scene's word, in scene units
+function form(k,i,u,t,o){
+  let x,y,z,w,tw;const tt=TT[k],tb=TB[k];
+  if(k===0){                                   // spirals that fill the screen
+    const j=i%4,f=j/3,dx=2.6*ax,dy=.66*ay,dl=Math.hypot(dx,dy),nx=-dy/dl,ny=dx/dl;
+    const a=TAU*1.35*u+f*TAU*.75+t*.5,r=m*(.22+.24*sin(PI*u))*(.75+.35*f);
+    x=ax*(-1.3+2.6*u)+nx*r*cos(a);y=lerp(gy+.02*ay,tb-.02*ay,u)+ny*r*cos(a);z=r*sin(a)*1.2;
+    w=i<4?m*(.10+.22*pow(sin(PI*u),.8)):0;tw=a*.5+.5*sin(t*.5+f*5+u*3);
+  }else if(k===1){                             // a hall of arches
+    const j=min(i,4),th=PI*(1.04-1.08*u);
+    const R=j?m*(.5-.03*j):m*.54,hg=j?tb-ay*(.1+.04*j)-gy:tt+ay*.16-gy;
+    x=m*R/m*cos(th);y=gy+hg*sin(th);z=1.7-j*1.9+.18*sin(th*3+t*.9+j);
+    w=i<5?m*.17*(1-.06*j):0;tw=.12+.16*sin(t*.8+u*6+j);
+  }else if(k===2){                             // sails, with thin streamers above
+    if(i<3){const hx=[.2,-.34,.64][i],hh=[tt+ay*.3,tb-ay*.08,tb-ay*.2][i]-gy;x=ax*hx+m*(-.16+.3*u)+m*.2*sin(PI*u);y=gy+ay*.03+hh*u;
+      z=[.6,-.8,-2.2][i]+m*.6*sin(PI*u)*(1+.12*sin(t*.9+i*2));w=m*[.5,.46,.42][i]*pow(sin(PI*pow(u,.75)),.9);tw=.35+.2*sin(t*.6+u*2.5+i);}
+    else{const j=i-3,ph=TAU*u*1.2+t*.8+j*2;x=ax*(-1.25+2.5*u);y=ay*(.42+.1*j)+m*.14*sin(ph);z=-1.5-j+m*.4*cos(ph);w=m*.075*sin(PI*u);tw=u*8+t;}
+  }else if(k===3){                             // a ring that keeps turning
+    const a=TAU*u*1.05+i*TAU/N+t*.4,rho=m*(.5+.13*(i%3))*(.9+.12*sin(a*2-t*.7+i));
+    x=ax*.04+rho*cos(a);y=tb+.45*(tt-tb)-m*.87+rho*1.12*sin(a);z=m*.45*sin(a+i*1.1);
+    w=m*(.11+.12*((i*7)%5)/4)*pow(sin(PI*u),.5);tw=a*1.5+t*.3;
+  }else if(k===4){                             // waves across the dunes, one rising
+    if(i<5){const kk=1+i*.22,ph=TAU*1.3*u*kk-t*1.2+i*1.4;x=ax*kk*(-1.35+2.7*u);y=gy+ay*(.28+.07*i)+m*.2*sin(ph);z=2-i*1.7+m*.25*cos(ph);w=m*.3;tw=1+.6*cos(ph);}
+    else{x=ax*(.7-.26*u)+m*.12*sin(TAU*u*.9+t*.5);y=gy+ay*1.5*u;z=.5+m*.3*sin(u*5+t);w=m*.16*pow(sin(PI*u),.5)+.02;tw=u*5+t*.4;}
+  }else{                                       // the flower
+    const phi=TAU*i/N+PI/6+t*.06,op=.85+.15*sin(t*.5),mf=min(ax*.68,ay*.42),rho=mf*(.05+.95*u);
+    x=ax*.24+rho*cos(phi);y=tb+.3*(tt-tb)-mf*.95+rho*sin(phi);z=mf*1.4*(.9*u*u*(1-op*.6)+.25*sin(PI*u))-.2;
+    w=mf*.78*pow(sin(PI*pow(u,.8)),.75);tw=.18*sin(t*.7+i*1.3+u*4);
+  }
+  o.x=x;o.y=y;o.z=z;o.w=w;o.tw=tw;
+}
+const CX=new Float32Array(SU+1),CY=new Float32Array(SU+1),CZ=new Float32Array(SU+1),CW=new Float32Array(SU+1),CT=new Float32Array(SU+1);
+function build(sf,t){
+  const k=min(Math.floor(sf),K-1),f=sf-k,k2=min(k+1,K-1),stir=sin(PI*f);
+  for(let i=0;i<N;i++){
+    for(let a=0;a<=SU;a++){const u=a/SU;form(k,i,u,t,o);
+      if(f>0){form(k2,i,u,t,o2);o.x=lerp(o.x,o2.x,f);o.y=lerp(o.y,o2.y,f);o.z=lerp(o.z,o2.z,f)+stir*m*.3*sin(u*7+i*2+t);o.w=lerp(o.w,o2.w,f);o.tw=lerp(o.tw,o2.tw,f)+stir*sin(u*5+i)*.8}
+      CX[a]=o.x;CY[a]=o.y;CZ[a]=o.z;CW[a]=o.w;CT[a]=o.tw}
+    const base=i*(SU+1)*(SV+1);
+    for(let a=0;a<=SU;a++){
+      const a0=max(a-1,0),a1=min(a+1,SU);let tx=CX[a1]-CX[a0],ty=CY[a1]-CY[a0],tz=CZ[a1]-CZ[a0],l=Math.hypot(tx,ty,tz)||1;tx/=l;ty/=l;tz/=l;
+      let bx=ty,by=-tx,bz=0,bl=Math.hypot(bx,by);if(bl<1e-4){bx=1;by=0;bl=1}bx/=bl;by/=bl;      // T x z
+      const nx=by*tz-bz*ty,ny=bz*tx-bx*tz,nz=bx*ty-by*tx,ct=cos(CT[a]),st=sin(CT[a]);
+      const sx=bx*ct+nx*st,sy=by*ct+ny*st,sz=bz*ct+nz*st;                                        // across the cloth
+      const qx=sy*tz-sz*ty,qy=sz*tx-sx*tz,qz=sx*ty-sy*tx;                                        // out of the cloth
+      const u=a/SU,w=CW[a],pin=sin(PI*u),fl=m*.035*sin(u*9-t*2.3+i)*pin;
+      for(let v=0;v<=SV;v++){const s=v/SV-.5,r=(w*.075*sin(v/SV*PI*3+u*13-t*1.6+i*2))*pin+fl,j=(base+a*(SV+1)+v)*3;
+        P[j]=CX[a]+sx*s*w+qx*r;P[j+1]=CY[a]+sy*s*w+qy*r;P[j+2]=CZ[a]+sz*s*w+qz*r}
+    }
+    for(let a=0;a<=SU;a++)for(let v=0;v<=SV;v++){
+      const j=(base+a*(SV+1)+v)*3,ja=(base+max(a-1,0)*(SV+1)+v)*3,jb=(base+min(a+1,SU)*(SV+1)+v)*3,jc=(base+a*(SV+1)+max(v-1,0))*3,jd=(base+a*(SV+1)+min(v+1,SV))*3;
+      const ux=P[jb]-P[ja],uy=P[jb+1]-P[ja+1],uz=P[jb+2]-P[ja+2],vx=P[jd]-P[jc],vy=P[jd+1]-P[jc+1],vz=P[jd+2]-P[jc+2];
+      let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.hypot(nx,ny,nz);if(l<1e-9){nx=0;ny=0;nz=1;l=1}
+      NR[j]=nx/l;NR[j+1]=ny/l;NR[j+2]=nz/l;const tl=Math.hypot(ux,uy,uz)||1;TG[j]=ux/tl;TG[j+1]=uy/tl;TG[j+2]=uz/tl}
+  }
+}
+
+/* ---------- WebGL ---------- */
+let gl=null,prog,buf={},uni={},ext=null;
+const VS=`attribute vec3 p,n,tg;attribute vec2 uv;uniform mat4 VP;uniform float sh,gy;uniform vec3 L;varying vec3 vP,vN,vT;varying vec2 vU;
+void main(){vec3 q=p;if(sh>.5){q-=L*((q.y-gy)/L.y);q.y=gy;}vP=q;vN=n;vT=tg;vU=uv;gl_Position=VP*vec4(q,1.);}`;
+const FS=`precision highp float;uniform vec3 cam,L;uniform float sh;varying vec3 vP,vN,vT;varying vec2 vU;
+void main(){
+ if(sh>.5){gl_FragColor=vec4(.05,.02,.01,.24);return;}
+ vec3 N=normalize(vN),V=normalize(cam-vP);if(dot(N,V)<0.)N=-N;
+ vec3 T=normalize(vT-N*dot(vT,N)),Hh=normalize(L+V);
+ float nl=dot(N,L),d=clamp(nl*.55+.45,0.,1.);d=d*d*(3.-2.*d);
+ float th=dot(T,Hh),a1=pow(max(1.-th*th,0.),52.)*smoothstep(-.15,.35,nl),a2=pow(max(1.-th*th,0.),7.)*smoothstep(-.3,.5,nl);
+ float fr=pow(1.-max(dot(N,V),0.),3.),back=max(-nl,0.);
+ vec3 c=mix(vec3(.19,.0,.035),vec3(.72,.035,.07),d);
+ c+=back*vec3(.5,.07,.03)*.75;
+ c+=a2*vec3(.34,.04,.05)*.6+a1*vec3(1.,.56,.46)*.6;
+ c+=fr*vec3(.9,.25,.22)*.26;
+ c*=.965+.035*sin(vU.x*1500.)*sin(vU.y*170.);
+ c*=mix(.8,1.,smoothstep(0.,.035,vU.y)*smoothstep(1.,.965,vU.y));
+ c=mix(c,vec3(.86,.6,.52),clamp((-vP.z-1.)/9.,0.,1.)*.4);
+ gl_FragColor=vec4(c,1.);}`;
+function initGL(){
+  try{gl=silk.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true})}catch(e){gl=null}
+  if(!gl)return false;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+  try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link')}catch(e){console.warn(e);gl=null;return false}
+  gl.useProgram(prog);ext=gl.getExtension('EXT_blend_minmax');
+  for(const[nm,arr,sz]of[['p',P,3],['n',NR,3],['tg',TG,3],['uv',UV,2]]){const b=gl.createBuffer(),loc=gl.getAttribLocation(prog,nm);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,sz,gl.FLOAT,false,0,0);buf[nm]=b}
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,IDX,gl.STATIC_DRAW);
+  for(const nm of['VP','sh','gy','L','cam'])uni[nm]=gl.getUniformLocation(prog,nm);
+  const l=Math.hypot(-.5,.8,.45);gl.uniform3f(uni.L,-.5/l,.8/l,.45/l);gl.clearColor(0,0,0,0);return true;
+}
+const VP=new Float32Array(16);let camX=0,camY=0,tgX=0,tgY=0;
+function drawGL(){
+  const cx=camX*ax*.12,cy=SHIFT*ay+camY*.25,cz=D,asp=W/H,fl=D/AY,nr=.5,fr=60;
+  // perspective with a lens shift, times a translation by -camera
+  VP.fill(0);VP[0]=fl/asp;VP[5]=fl;VP[9]=-SHIFT;VP[10]=(fr+nr)/(nr-fr);VP[11]=-1;VP[14]=2*fr*nr/(nr-fr);
+  VP[12]=-(VP[0]*cx);VP[13]=-(VP[5]*cy)-VP[9]*cz;VP[14]+=-VP[10]*cz;VP[15]=cz;VP[8]=0;
+  gl.viewport(0,0,silk.width,silk.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(uni.VP,false,VP);gl.uniform3f(uni.cam,cx,cy,cz);gl.uniform1f(uni.gy,gy);
+  for(const[nm,arr]of[['p',P],['n',NR],['tg',TG]]){gl.bindBuffer(gl.ARRAY_BUFFER,buf[nm]);gl.bufferSubData(gl.ARRAY_BUFFER,0,arr)}
+  if(ext){gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendEquation(ext.MAX_EXT);gl.blendFunc(gl.ONE,gl.ONE);gl.uniform1f(uni.sh,1);gl.drawElements(gl.TRIANGLES,IDX.length,gl.UNSIGNED_SHORT,0);gl.blendEquation(gl.FUNC_ADD);gl.disable(gl.BLEND)}
+  gl.enable(gl.DEPTH_TEST);gl.uniform1f(uni.sh,0);gl.drawElements(gl.TRIANGLES,IDX.length,gl.UNSIGNED_SHORT,0);
+}
+
+/* ---------- the title: one huge word, swapped letter by letter ---------- */
+let curWord=-1,ready=false;const meas=document.createElement('canvas').getContext('2d');
+function fitSize(tx){meas.font='100px Abril,Georgia,serif';const w=meas.measureText(tx).width||300;return min(W*.95/(w/100),H*.36)}
+function setWord(i){
+  if(i===curWord)return;curWord=i;
+  for(const old of wordEl.children){old.classList.add('out');old.classList.remove('on');setTimeout(()=>old.remove(),650)}
+  const d=document.createElement('div');d.className='w';d.style.fontSize=fitSize(WORDS[i])+'px';
+  [...WORDS[i]].forEach((ch,j)=>{const s=document.createElement('span');s.textContent=ch;s.style.transitionDelay=(.12+j*.055)+'s';d.appendChild(s)});
+  wordEl.appendChild(d);d.offsetWidth;d.classList.add('on');
+}
+
+/* ---------- scroll, size, loop ---------- */
+let sf=0,lastPaint=-9,needs=true,frame=0,visible=true;
+function readScroll(){
+  const vh=stage.clientHeight||innerHeight,shh=scenes[0].offsetHeight||vh*1.5,y=max(0,scrollY-(scenes[0].offsetTop||0));
+  const k=min(Math.floor(y/shh),K-1),local=(y-k*shh)/vh;
+  const f=k>=K-1?0:smooth(clamp(local-.5,0,1));sf=k+f;setWord(f>.5?k+1:k);
+  visible=endEl.getBoundingClientRect().top>4;callEl.classList.toggle('hide',endEl.getBoundingClientRect().top<vh*.75);needs=true;
+}
+function resize(){
+  W=stage.clientWidth||innerWidth;H=stage.clientHeight||innerHeight;dpr=min(devicePixelRatio||1,2);
+  for(const c of[bg,silk]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+  ay=AY;ax=AY*W/H;m=min(ax,ay*.8);gy=-.8*ay;paintMask();lastPaint=-9;
+  WORDS.forEach((wd,k)=>{const fs=fitSize(wd),c=.10-.068*fs/H,h=.707*fs/H;TT[k]=ay*(c+h);TB[k]=ay*(c-h)});
+  for(const el of wordEl.children)el.style.fontSize=fitSize(el.textContent)+'px';needs=true;
+}
+const octx=orig.getContext('2d');
+function thumb(){
+  const w=bg.width,h=bg.height,shh=min(h*.74,w*1.25),sw=shh*.8,sx=(w-sw)/2,sy=h-shh;
+  octx.drawImage(photo,sx,sy,sw,shh,0,0,orig.width,orig.height);if(gl)octx.drawImage(silk,sx,sy,sw,shh,0,0,orig.width,orig.height);
+}
+function tick(ms){
+  requestAnimationFrame(tick);if(!ready||!visible||document.hidden)return;
+  if(reduce&&!needs)return;needs=false;frame++;
+  if(Math.abs(sf-lastPaint)>.02){paintPhoto(sf);lastPaint=sf}
+  camX+=(tgX-camX)*.05;camY+=(tgY-camY)*.05;
+  if(gl){build(sf,reduce?2.2:ms/1000);drawGL()}
+  if(frame%4===1)thumb();
+}
+addEventListener('scroll',readScroll,{passive:true});
+const ro=new ResizeObserver(()=>{resize();readScroll()});ro.observe(stage);
+addEventListener('pointermove',e=>{tgX=(e.clientX/W-.5)*2;tgY=-(e.clientY/H-.5)*2},{passive:true});
+function start(){initGL();resize();readScroll();ready=true}
+(document.fonts&&document.fonts.load?document.fonts.load('100px Abril').then(()=>document.fonts.ready):Promise.resolve()).then(start,start);
+requestAnimationFrame(tick);
+window.__alive={get sf(){return sf},gl:()=>!!gl};
+}
+</script>
