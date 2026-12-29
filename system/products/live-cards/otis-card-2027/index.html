@@ -4,6 +4,7 @@
 <style>
 @font-face{font-family:HG;src:url(i/hanken-grotesk-var-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:IN;src:url(i/inter-var-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:CG;src:url(i/cormorant6.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#dfe3ec;color:#12162e;font:16px/1.5 IN,system-ui,sans-serif;overflow-x:clip}
@@ -94,12 +95,28 @@ header p{margin-top:8px;max-width:62ch}
 .k3 .snd{right:10px;bottom:12px}
 @container (max-height:640px){.k1 .q,.k3 .top{display:none}.k2 .top{display:none}}
 @media(prefers-reduced-motion:reduce){.k a:active,.k button:active{transform:none}}
+/* dressed for ad 9, the California coast: walnut, bronze, cream and deep ocean */
+.k1,.k2{--serif:CG,"Cormorant Garamond",Georgia,serif}
+.k1 h1,.k2 h1{font-family:var(--serif);font-weight:600;letter-spacing:-.005em}
+.k1 h1{font-size:34px;line-height:1}.k2 h1{font-size:clamp(42px,14cqw,52px);line-height:.88}
+.k1{background:#17110b}
+.k1 .panel{background:linear-gradient(180deg,rgba(23,17,11,0) 0,rgba(23,17,11,.985) 28px,#17110b 44px)}
+.k1 .who p{color:#e6dccb}
+.k1 .call{background:#e3bd78;color:#1d1408}
+.k1 .b{background:#fbf6ec;color:#2a1d0e}
+.k1 .q{background:#3a2c1c;color:#fbf6ec}
+.k2 .face{box-shadow:0 0 0 3px #fbf8f1,0 0 0 6px #a87b34}
+.k2,.k2 .who p{color:#0d2c38}.k2 .who p{color:#36505a}
+.k2 .call{background:#0e4c60}.k2 .b.save{background:#0d2c38}
+.k2 .b{box-shadow:inset 0 0 0 1.5px #dccfb8}.k2 .b.save,.k2 .q{box-shadow:none}
+.k2 .q{background:#f0dfbf;color:#3d2806}
+.k3 .v video{object-position:50% 23%}
 </style>
-<div class="band"><header><h2>Your digital card, three new looks</h2>
-<p>Swipe across. Each phone is a working card: the ad is playing, and the speaker button turns its sound on. Your card today has not been changed.</p></header></div>
+<div class="band"><header><h2>Your digital card with Ad 9</h2>
+<p>Your California coast ad on all three looks. Swipe across, and tap the speaker to hear its song. Your card today has not been changed.</p></header></div>
 <div class="rail band" id="rail" tabindex="0" aria-label="Three card designs"></div>
-<div class="band foot"><p><b>New on all three:</b> all five products in your title, “Call now and get a quote” as the main button with your number on it, and one of your new ads in place of the old video.</p>
-<p>Any ad can go on any look. Your address, QR code, photo and contact details stay the same.</p></div>
+<div class="band foot"><p><b>New on all three:</b> all five products in your title, “Call now and get a quote” as the main button with your number on it, and your new ad in place of the old video.</p>
+<p>Your address, QR code, photo and contact details stay the same.</p></div>
 <script>
 {
 const I={call:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',email:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',book:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',text:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',save:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',fb:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',ig:'<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"/><path d="M17.5 6.5h.01"/>',web:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',card:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4M9.5 7.5h5"/>'};
@@ -112,9 +129,9 @@ const face='<img class="face" src="i/otis.jpg" alt="Otis Williams" width="400" h
 const role='Websites, video ads, digital cards, agent CRM and hiring portals';
 const links=`<nav class="links">${a('web','Website','')}${a('fb','Facebook','')}${a('ig','Instagram','')}</nav>`;
 const K=[
-['1. The show','Your arena ad fills the screen. Everything to tap sits at the bottom, right under the thumb.',`<div class="k k1">${vid('arena','Meridian Interface arena ad')}<div class="panel"><div class="who">${face}<div><h1>Otis Williams</h1><p>Meridian Interface<br>${role}</p></div></div>${call}<div class="three">${a('text','Text')}${a('email','Email')}${a('save','Save')}</div><div class="two">${a('book','Book a 1-on-1','b q')}${a('card','Get a card','b q')}</div>${links}</div></div>`],
-['2. Full color','The colors of your new logo on a light card, with the whole ad standing beside the buttons.',`<div class="k k2"><div class="top"><img src="i/m-color.png" alt="">MERIDIAN INTERFACE</div><div class="who"><h1>Otis<br>Williams</h1>${face}<p>${role}</p></div><div class="mid">${vid('ink','Meridian Interface color ink ad')}<div class="col">${a('save','Save','b save')}${a('text','Text')}${a('email','Email')}${a('book','Book a 1-on-1')}</div></div>${call}${a('card','Get a card like this','b q')}${links}</div>`],
-['3. Your blue card, updated','The card people already know, with a stronger main button and your new business owners ad.',`<div class="k k3"><div class="in"><div class="top"><img src="i/m-now.png" alt="">MERIDIAN INTERFACE</div><div class="who">${face}<div><h1>Otis Williams</h1><p>${role}</p></div></div>${call}<div class="g">${a('text','Text')}${a('email','Email')}${a('save','Save contact')}${a('book','Book a 1-on-1')}</div>${a('card','Get a card like this','b q')}${links}</div>${vid('startup','Meridian Interface ad for new business owners')}</div>`]];
+['1. The show','The coast fills the screen. Everything to tap sits at the bottom, right under the thumb.',`<div class="k k1">${vid('coast','Meridian Interface California coast ad')}<div class="panel"><div class="who">${face}<div><h1>Otis Williams</h1><p>Meridian Interface<br>${role}</p></div></div>${call}<div class="three">${a('text','Text')}${a('email','Email')}${a('save','Save')}</div><div class="two">${a('book','Book a 1-on-1','b q')}${a('card','Get a card','b q')}</div>${links}</div></div>`],
+['2. Light and bright','A light card in cream and ocean blue, with the whole ad standing beside the buttons.',`<div class="k k2"><div class="top"><img src="i/m-color.png" alt="">MERIDIAN INTERFACE</div><div class="who"><h1>Otis<br>Williams</h1>${face}<p>${role}</p></div><div class="mid">${vid('coast','Meridian Interface California coast ad')}<div class="col">${a('save','Save','b save')}${a('text','Text')}${a('email','Email')}${a('book','Book a 1-on-1')}</div></div>${call}${a('card','Get a card like this','b q')}${links}</div>`],
+['3. Your blue card, updated','The card people already know, with a gold main button and the coast playing below.',`<div class="k k3"><div class="in"><div class="top"><img src="i/m-now.png" alt="">MERIDIAN INTERFACE</div><div class="who">${face}<div><h1>Otis Williams</h1><p>${role}</p></div></div>${call}<div class="g">${a('text','Text')}${a('email','Email')}${a('save','Save contact')}${a('book','Book a 1-on-1')}</div>${a('card','Get a card like this','b q')}${links}</div>${vid('coast','Meridian Interface California coast ad')}</div>`]];
 const rail=document.getElementById('rail');
 rail.innerHTML=K.map(([t,d,h],i)=>`<section class="opt" id="card${i+1}"><div class="phone"><div class="scr">${h}</div></div><h3>${t}</h3><p>${d}</p></section>`).join('');
 const vs=[...rail.querySelectorAll('video')],still=matchMedia('(prefers-reduced-motion: reduce)').matches;

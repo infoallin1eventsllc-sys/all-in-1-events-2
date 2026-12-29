@@ -15,3 +15,7 @@ All three: five products in the title, "Call now and get a quote" with 281-882-9
   because Sarah's lines in them are free ElevenLabs takes that still need re-recording. The business owners ad has its vidIQ voice.
 - Going live: build the pick into `tools/card/build_card.py` in the website repo on its own branch, update the note in `otis-williams.vcf`, the page description and `share-card.jpg`,
   keep `/card/?v=b`, run meridian-prelaunch-qa, then his yes.
+
+**28 Dec, "Let's try ad number 9."** `index.html` now shows the California coast ad (`v/coast.mp4`, music only, That Technology Beat, 32.4 s, 5.7 MB) on all three looks.
+Look 1 is dressed in walnut and bronze and look 2 in cream and ocean blue, both with his name in Cormorant Garamond (the ad's own face); look 3 keeps its blue.
+`first-ads.html` is the first page (arena, ink, business owners); its videos are still on the artifact.
