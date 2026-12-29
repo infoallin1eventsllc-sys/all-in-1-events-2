@@ -1,7 +1,7 @@
 // A premium 3D phone film of a profile page, after the prompt Otis sent on 29 Dec 2026: black studio, speed ramps, parts of the page lifting out on springs and
 // flying home, motion blur, then the name. window.render(t) draws one finished frame. ?k=ig|fb|card
 import * as T from 'three';
-const q=new URLSearchParams(location.search),K=q.get('k')||'ig',SUB=+(q.get('sub')||10);
+const q=new URLSearchParams(location.search),ANI=+(new URLSearchParams(location.search).get("ani")||2),K=q.get('k')||'ig',SUB=+(q.get('sub')||10);
 const CF={ig:{B:60/130,name:'Meridian Interface',user:'@meridianinterface',side:'#1b1d22',tint:0x9fb6ff},fb:{B:60/120,name:'Meridian Interface',user:'Find us on Facebook',side:'#0b1b3f',tint:0x6fa0ff},card:{B:.5,name:'Otis Williams',user:'meridianinterface.com/card',side:'#3b2a12',tint:0xffd9a0}}[K];
 const W=1080,H=1920,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,x)=>a+(b-a)*x,io=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)},ramp=x=>{x=cl(x);return x<.5?.5*Math.pow(2*x,3.4):1-.5*Math.pow(2-2*x,3.4)},out=x=>1-Math.pow(1-cl(x),3.2);
 const spring=(t,k=5.2,w=9.5)=>t<=0?0:1-Math.exp(-k*t)*(Math.cos(w*t)+k/w*Math.sin(w*t));
@@ -14,7 +14,7 @@ const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,W/H,.05,60);
 box(-5,1,2.5,1.1,9,0xffffff,9);box(5,1.5,1.5,.7,9,CF.tint,8);box(0,6,0,7,2,0xffffff,4);box(0,0,-7,1.4,8,0xffffff,5);box(3,-5,3,6,1,CF.tint,2);box(-2.5,3.5,6,1.6,1.6,0xffffff,3);
 const pm=new T.PMREMGenerator(R);sc.environment=pm.fromScene(e,.012).texture}
 const key=new T.DirectionalLight(0xffffff,1.2);key.position.set(-2,3,4);sc.add(key);
-const tl=new T.TextureLoader(),tex=async s=>{const t=await tl.loadAsync(s);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+const tl=new T.TextureLoader(),tex=async s=>{const t=await tl.loadAsync(s);t.colorSpace=T.SRGBColorSpace;t.anisotropy=ANI;return t};
 const [full,hole,rects]=await Promise.all([tex(`ui/${K}.png`),tex(`ui/${K}-hole.png`),fetch(`ui/${K}.json`).then(r=>r.json())]);
 const LUM=new T.Color(.80,.80,.80),sw=.665,sh=sw*844/390,px=sw/390,rr=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2,h/2);s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s};
 const phone=new T.Group();sc.add(phone);const metal=new T.MeshPhysicalMaterial({color:K==='card'?0x8d7a5c:0x5b5f67,metalness:1,roughness:.24,clearcoat:.3,clearcoatRoughness:.2}),dark=new T.MeshPhysicalMaterial({color:0x050506,metalness:.2,roughness:.12,clearcoat:1,clearcoatRoughness:.04}),back=new T.MeshPhysicalMaterial({color:K==='card'?0x2a2118:0x14161b,metalness:.55,roughness:.32,clearcoat:1,clearcoatRoughness:.12});
@@ -23,16 +23,17 @@ add(ex(sw+.05,sh+.05,.122,D,.016),metal);add(ex(sw+.034,sh+.034,.114,.01,.003),d
 const flat=(w,h,r)=>{const g=new T.ShapeGeometry(rr(w,h,r),28);return g},uv=(g,fx,fy)=>{const p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,(p.getX(i)+fx+sw/2)/sw,(p.getY(i)+fy+sh/2)/sh);return g};
 const zs=D/2+.0024;const scr=new T.MeshBasicMaterial({map:hole,color:LUM}),screen=add(uv(flat(sw,sh,.098),0,0),scr,0,0,zs);
 add(flat(.2,.058,.029),new T.MeshBasicMaterial({color:0}),0,sh/2-.052,zs+.0016);
-const glass=add(flat(sw,sh,.098),new T.MeshPhysicalMaterial({color:0,metalness:0,roughness:.03,clearcoat:1,clearcoatRoughness:.02,transparent:true,opacity:1,blending:T.AdditiveBlending,depthWrite:false,envMapIntensity:.2}),0,0,zs+.0030);
+const glass=add(flat(sw,sh,.098),new T.MeshStandardMaterial({color:0,metalness:0,roughness:.05,transparent:true,opacity:.13,blending:T.AdditiveBlending,depthWrite:false}),0,0,zs+.0030);
 for(const[x,y,h]of[[-1,.36,.07],[-1,.2,.12],[-1,.05,.12],[1,.17,.19]])add(ex(.016,h,.008,.026,.004),metal,x*(sw/2+.028),y,0);
 {const c=add(ex(.3,.3,.075,.03,.008),back,.165,sh/2-.18,-D/2-.008);[[-.068,.068],[-.068,-.068],[.068,0]].forEach(([x,y])=>{const r=new T.Mesh(new T.CylinderGeometry(.056,.058,.022,48),metal);r.rotation.x=Math.PI/2;r.position.set(-x,y,-.022);c.add(r);const l=new T.Mesh(new T.CylinderGeometry(.045,.045,.024,48),dark);l.rotation.x=Math.PI/2;l.position.set(-x,y,-.0225);c.add(l)});
  const bm=new T.MeshPhysicalMaterial({color:0xd8dde6,metalness:1,roughness:.18});const tx=await tex('img/m-mark.png');bm.alphaMap=null;const m=new T.Mesh(new T.PlaneGeometry(.2,.2),new T.MeshPhysicalMaterial({map:tx,transparent:true,metalness:.6,roughness:.25,envMapIntensity:1.6}));m.rotation.y=Math.PI;m.position.set(0,-.02,-D/2-.0024);phone.add(m)}
+screen.renderOrder=-2;                                             // the screen first: what sits behind it is then skipped, which halves the work
 // the parts that lift out. Each keeps its own crop of the page, so it returns to exactly where it was
-const vid=K==='card'?{c:Object.assign(document.createElement('canvas'),{width:678,height:1206})}:null;if(vid){vid.t=new T.CanvasTexture(vid.c);vid.t.colorSpace=T.SRGBColorSpace;vid.t.anisotropy=8;vid.i=new Image()}
+const vid=K==='card'?{c:Object.assign(document.createElement('canvas'),{width:678,height:1206})}:null;if(vid){vid.t=new T.CanvasTexture(vid.c);vid.t.colorSpace=T.SRGBColorSpace;vid.t.anisotropy=ANI;vid.i=new Image()}
 const edge=new T.MeshPhysicalMaterial({color:CF.side,metalness:.4,roughness:.2,clearcoat:1,clearcoatRoughness:.08});
 const parts=rects.map((r,i)=>{const w=r.w*px,h=r.h*px,cx=(r.x+r.w/2)*px-sw/2,cy=sh/2-(r.y+r.h/2)*px,g=new T.Group(),rad=Math.max(.0045,r.r*px),d=.014;
  const m=new T.MeshBasicMaterial({map:full,color:LUM}),f=new T.Mesh(uv(flat(w,h,rad),cx,cy),m);if(r.n==='video'){const u=f.geometry.attributes.uv,p=f.geometry.attributes.position;for(let j=0;j<p.count;j++)u.setXY(j,p.getX(j)/w+.5,p.getY(j)/h+.5);m.map=vid.t}
- f.position.z=.0006;const s=new T.Mesh(ex(w,h,rad,d,.0022),edge);s.position.z=-d/2+.0002;const gl=new T.Mesh(flat(w,h,rad),glass.material.clone());gl.position.z=.0014;gl.material.envMapIntensity=.07;g.add(s,f,gl);phone.add(g);return{...r,g,s,gl,cx,cy,w,h,i}});
+ f.position.z=.0006;f.renderOrder=-3;const s=new T.Mesh(ex(w,h,rad,d,.0022),edge);s.position.z=-d/2+.0002;const gl=new T.Mesh(flat(w,h,rad),glass.material.clone());gl.position.z=.0014;g.add(s,f,gl);phone.add(g);return{...r,g,s,gl,cx,cy,w,h,i}});
 // where each part flies: thumbnails ride a ring around the phone, the rest come out towards the camera
 const th=parts.filter(p=>/^t\d/.test(p.n)),by=n=>parts.find(p=>p.n===n);
 const FLY={ig:{face:[-.33,.83,.34,1.3],stats:[.17,.93,.16,1.05],bio:[.03,.3,.24,1.06],b1:[-.36,.06,.42,1.2],b2:[.4,-.1,.34,1.15],b3:[.42,.52,.3,1.15],tabs:[0,-.3,.12,.95],top:[0,1.12,.05,.95]},
@@ -59,7 +60,7 @@ const place=t=>{
   else{const n=th.indexOf(p),A=ring+n/th.length*Math.PI*2;x=Math.sin(A)*.54;z=Math.cos(A)*.6;y=[-.84,-.4,.6,-.66,.08,-.88][n%6]+Math.sin(t+n)*.03;s=1.5;rz=.06*Math.sin(n*2+t);tw=.28*Math.sin(A)}
   // travel in an arc: first straight up from the glass, then out to its place
   const lift=cl(L*3),go=io((L-.12)/.88)*(L>1?1:1)+(L>1?L-1:0);p.g.position.set(mix(p.cx,x,go),mix(p.cy,y,go),zs+.0004+lift*.05+(z-.05)*go);const k=mix(1,s,cl(go,0,1.1));p.g.scale.set(k,k,k);
-  eu.set(0,tw*go,rz*go);qb.setFromEuler(eu);p.g.quaternion.identity().slerp(qa,.72*cl(go)).multiply(qb);p.s.visible=L>.004;p.gl.material.opacity=1;p.gl.visible=L>.02});
+  eu.set(0,tw*go,rz*go);qb.setFromEuler(eu);p.g.quaternion.identity().slerp(qa,.72*cl(go)).multiply(qb);p.s.visible=L>.004;p.gl.material.opacity=.09;p.gl.visible=L>.02});
 };
 // motion blur: several moments inside one open shutter, added up in linear light, each nudged a little so edges come out smooth
 const opt={type:T.HalfFloatType,depthBuffer:true},ra=new T.WebGLRenderTarget(W,H,opt),rb=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType,depthBuffer:false});
@@ -69,7 +70,7 @@ const quad=new T.Mesh(new T.PlaneGeometry(2,2),am);qs.add(quad);R.autoClear=fals
 const cx=document.getElementById('cv').getContext('2d'),end=document.getElementById('end');end.className=K;
 const row=(c,s)=>`<div class="ln ${c}">${[...s].map(x=>`<i>${x}</i>`).join('')}</div>`;end.innerHTML=row('n',CF.name)+row('u',CF.user);const L1=[...end.querySelectorAll('.n i')],L2=[...end.querySelectorAll('.u i')];
 const pj=(t,u)=>{place(Math.max(0,t));cam.aspect=W/H;cam.clearViewOffset();cam.updateProjectionMatrix();cam.updateMatrixWorld();phone.updateMatrixWorld();return[[-.3,.6],[.3,-.6],[.3,.6]].map(([x,y])=>v.set(x,y,zs).applyMatrix4(phone.matrixWorld).project(cam).clone())};
-const need=t=>{const a=pj(t-.25/30),b=pj(t+.25/30);let d=0;a.forEach((p,i)=>{const e=Math.hypot((p.x-b[i].x)*W/2,(p.y-b[i].y)*H/2);if(e<4000)d=Math.max(d,e)});const f=t>OUTT&&t<OUTT+.7||t>HOME&&t<HOME+.8;return Math.round(cl(d/5,f?SUB*1.6:SUB,SUB*4))};
+const need=t=>{const a=pj(t-.25/30),b=pj(t+.25/30);let d=0;a.forEach((p,i)=>{const e=Math.hypot((p.x-b[i].x)*W/2,(p.y-b[i].y)*H/2);if(e<4000)d=Math.max(d,e)});const f=t>OUTT&&t<OUTT+.7||t>HOME&&t<HOME+.8;return Math.round(cl(d/4.2,f?SUB*1.5:SUB*.8,SUB*4))};
 window.render=async t=>{
  if(vid){const n=String(Math.min(766,Math.floor((t+1)*30)+1)).padStart(4,'0');if(vid.n!==n){vid.n=n;vid.i.src=`ad/${n}.jpg`;await vid.i.decode().catch(()=>{});const g=vid.c.getContext('2d');g.drawImage(vid.i,0,0,678,1206);vid.t.needsUpdate=true}}
  R.setRenderTarget(rb);R.clear();const N=need(t);am.uniforms.k.value=1/N;for(let i=0;i<N;i++){place(Math.max(0,t+(i/N-.5)*(.5/30)));cam.aspect=W/H;cam.setViewOffset(W,H,((i*.618)%1)-.5,((i*.381+.3)%1)-.5,W,H);cam.updateProjectionMatrix();R.setRenderTarget(ra);R.clear();R.render(sc,cam);quad.material=am;R.setRenderTarget(rb);R.render(qs,qc)}
@@ -77,5 +78,6 @@ window.render=async t=>{
  cx.globalCompositeOperation='source-over';cx.filter='none';cx.drawImage(R.domElement,0,0);cx.globalCompositeOperation='lighter';cx.globalAlpha=.07;cx.filter='blur(38px) brightness(.9)';cx.drawImage(R.domElement,0,0);cx.globalAlpha=1;
  cx.globalCompositeOperation='source-over';cx.filter='none';const f=1-cl(t/.25)+0;if(f>0){cx.fillStyle=`rgba(0,0,0,${f})`;cx.fillRect(0,0,W,H)}
  L1.forEach((e,i)=>{e.style.transform=`translateY(${(1-Math.min(1.04,spring(t-END-.1-i*.028,7,9)))*125}%)`});L2.forEach((e,i)=>{e.style.transform=`translateY(${(1-out((t-END-.5-i*.012)/.5))*130}%)`});end.style.visibility=t>END?'visible':'hidden'};
+window.prof=t=>{const g=R.getContext(),b=new Uint8Array(4),fin=()=>g.readPixels(0,0,1,1,g.RGBA,g.HALF_FLOAT||g.UNSIGNED_BYTE,new Uint16Array(4));const o={need:need(t)};const T0=(n,f)=>{f();fin();const a=performance.now();for(let i=0;i<4;i++)f();fin();o[n]=Math.round((performance.now()-a)/4)};place(t);T0('scene',()=>{R.setRenderTarget(ra);R.clear();R.render(sc,cam)});T0('add',()=>{quad.material=am;R.setRenderTarget(rb);R.render(qs,qc)});phone.children.forEach((c,i)=>{if(i>3)return;c.visible=false;T0('no'+i,()=>{R.setRenderTarget(ra);R.clear();R.render(sc,cam)});c.visible=true});glass.visible=false;T0('noglass',()=>{R.setRenderTarget(ra);R.clear();R.render(sc,cam)});glass.visible=true;return o};
 window.CUES=[[.02,'riser',-24],[at(1)-.1,'hit',-14],[at(2)-.3,'whoosh',-16],[at(4)-.3,'whoosh',-16],[at(5.8)-.32,'whoosh',-12],[OUTT,'hit',-9],...[0,1,2,3].map(i=>[OUTT+.12+i*.11,'pop',-17]),[at(9.4)-.3,'whoosh',-15],[at(12.6)-.3,'whoosh',-17],...[0,1,2,3].map(i=>[HOME+.14+i*.1,'pop',-18]),[SPIN+.05,'whoosh',-13],[END+.1,'hit',-13],[END+.15,'shine',-17]];window.TL={dur:DUR,out:OUTT,home:HOME,end:END,beat:B};
 await document.fonts.ready;window.READY=1;
