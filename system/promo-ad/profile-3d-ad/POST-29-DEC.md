@@ -1,5 +1,8 @@
 # Instagram and Facebook posts, 29 Dec 2026
 
+**POSTED, do not post again.** 9:59 a.m. Houston (three hours late: at 7:00 the app was waiting for an Allow tap before the posting tool could run).
+Instagram: https://www.instagram.com/reel/DhiahLIIQtj/ (media 17948944851091032). Facebook: https://www.facebook.com/reel/1745461693823649/ . Captions, covers and accounts read back and right.
+
 **Approved for 7:00 a.m. Houston, Tuesday 29 Dec 2026.** Otis, about 1:35 a.m., after seeing the new versions and with both accounts named: "Post both at 7".
 
 These end on a QR code beside the phone, to `https://meridianinterface.com/?book&utm_source=ig|fb` (the appointment form). Never post the older uploads `b7ad61bd`, `e4a10667` (phone number) or `29a292e9`, `abdf12dd` (QR code on the phone).
