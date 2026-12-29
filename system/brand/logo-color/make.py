@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+# The colour Meridian mark as a clean vector (Otis, 29 Dec 2026: the logo on his card "looks funny ... warped").
+# Same shape as his own file (.claude/skills/meridian-brand/assets/logo/meridian-mark.png, 342 x 333): every edge below was measured from it,
+# straight edges and circle arcs only. Same colours as before (blue, violet, pink, orange, gold). Gone: the squeeze, the ragged edges and the dark smoke across the legs.
+# use: make.py <out dir>   writes meridian-mark-color.svg (light grounds) and meridian-mark-aurora.svg (dark grounds)
+import sys
+# left half; the right half is its mirror about x = 171
+leg='M0,64 H74 V260 A72.5,72.5 0 0 1 0,332 Z'
+rib='M0,27 A26,26 0 0 1 26,1 H52 A64,64 0 0 1 107.4,33 L171,143.2 V253.5 A39.6,39.6 0 0 1 136.7,233.7 L58.3,98 A64,64 0 0 0 2.9,66 H0 Z'
+light='M27.2,1 H52 A64,64 0 0 1 107.4,33 L171,143.2 V218 L54.9,17 A32,32 0 0 0 27.2,1 Z'
+def g(i,stops,x1,y1,x2,y2):
+    return f'<linearGradient id="{i}" gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">'+''.join(f'<stop offset="{o}" stop-color="{c}"/>' for o,c in stops)+'</linearGradient>'
+# leg (dark under the fold, bright at the foot), ribbon, light plane: left then right; h = the centre line
+C={'color':(['#2a1c9a','#2f45d8','#2f6bff'],['#2f63f5','#6a35e4','#a3167f'],['#8f86ff','#c05cf0','#f0418f'],['#b23a06','#e8730c','#ffb41f'],['#ffb81f','#f7711c','#b3175a'],['#ffdf8a','#ffa55c','#ff5668'],['#ff6fae','#e01f78','#a3125f']),
+'aurora':(['#1d2fa8','#2b57e6','#3f8bff'],['#2f6bff','#4a63f2','#5a3fd6'],['#7db4ff','#8fa0ff','#a78bfa'],['#5a1fa8','#9333ea','#e052f5'],['#d65cf7','#a24df0','#5a3fd6'],['#f3b4ff','#d2a0ff','#a78bfa'],['#dcd9ff','#a5a0ff','#6d5cf0'])}
+G=dict(a=(0,70,0,332,.45),b=(10,10,165,245,.42),c=(40,0,171,200,.45),d=(0,70,0,332,.45),e=(10,10,165,245,.42),f=(40,0,171,200,.45),h=(0,1,0,332,.55))
+for name,cs in C.items():
+    defs=''.join(g(i,[(0,c[0]),(G[i][4],c[1]),(1,c[2])],*G[i][:4]) for i,c in zip('abcdefh',cs))
+    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 333" width="342" height="333" role="img" aria-label="Meridian Interface"><defs>{defs}</defs>
+<path fill="url(#a)" d="{leg}"/><path fill="url(#b)" d="{rib}"/><path fill="url(#c)" d="{light}"/>
+<g transform="matrix(-1 0 0 1 342 0)"><path fill="url(#d)" d="{leg}"/><path fill="url(#e)" d="{rib}"/><path fill="url(#f)" d="{light}"/></g>
+<rect x="165" y="1" width="12" height="331" rx="6" fill="url(#h)"/></svg>'''
+    open(f'{sys.argv[1]}/meridian-mark-{name}.svg','w').write(svg+'\n')
