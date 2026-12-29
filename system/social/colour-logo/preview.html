@@ -1,0 +1,40 @@
+<title>Logo on social pages</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Preview of the Meridian Interface colour logo as the profile picture on Instagram and Facebook, with a matching Facebook cover, shown beside the gray pictures in use now and at the small sizes used next to posts and comments.">
+<style>
+@font-face{font-family:HG;src:url(i/hanken-grotesk-var-latin.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:IN;src:url(i/inter-var-latin.woff2);font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111318);--ink:light-dark(#0f172a,#eef0f4);--mut:light-dark(#566176,#a3acbb);--line:light-dark(#e3e6ec,#2a2f3a);--soft:light-dark(#f4f5f8,#191c23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}img{max-width:100%;height:auto}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 IN,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1080px;margin:0 auto}
+h1{font:800 clamp(30px,5vw,44px)/1.05 HG,sans-serif;margin:0 0 10px}h2{font:700 21px/1.2 HG,sans-serif;margin:0 0 14px}
+p{margin:0;max-width:60ch;color:var(--mut)}
+.hero{background:#f9f4ef;color:#0f172a}.hero p{color:#475569}
+.top{display:flex;gap:clamp(20px,5vw,56px);align-items:center;flex-wrap:wrap}
+.big{width:min(300px,60vw);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px #e7dfd6,0 18px 40px #0f172a22}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:start}
+.app{background:#fff;color:#0c1014;border:1px solid var(--line);border-radius:22px;overflow:hidden;font:14px/1.4 IN,system-ui,sans-serif}
+.cap{font:600 13px/1 IN,sans-serif;color:var(--mut);margin:0 0 10px}
+.ig{padding:16px}.ig .row{display:flex;align-items:center;gap:18px}.ig .av{width:86px;height:86px;border-radius:50%;box-shadow:0 0 0 1px #dbdfe6;flex:none}
+.ig .st{display:flex;gap:18px;flex:1;justify-content:space-around;text-align:center;font-size:13px}.ig .st b{display:block;font-size:17px}
+.ig .bio{margin-top:12px}.ig .btns{display:flex;gap:8px;margin-top:14px}.ig .btns span,.fb .btns span{flex:1;text-align:center;background:#eef0f3;border-radius:9px;padding:8px 0;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:16px -16px -16px}.grid>*{aspect-ratio:3/4;background:#e9ecf1;width:100%;object-fit:cover;display:block}
+.fb .cv{display:block;width:100%;aspect-ratio:820/312;object-fit:cover}.fb .bd{padding:0 16px 16px}.fb .av{width:104px;height:104px;border-radius:50%;border:4px solid #fff;margin-top:-34px;display:block;box-shadow:0 0 0 1px #dbdfe6}
+.fb h3{margin:8px 0 2px;font:700 22px/1.2 IN,sans-serif}.fb small{color:#65676b;font-size:13.500px}.fb .btns{display:flex;gap:8px;margin-top:14px}.fb .btns span:first-child{background:#0866ff;color:#fff}
+.cm{padding:16px;display:grid;gap:14px}.cm div{display:flex;gap:10px;align-items:center}.cm img{border-radius:50%;box-shadow:0 0 0 1px #dbdfe6;flex:none}.cm b{display:block}.cm span{color:#65676b;font-size:13px}
+.now{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.now img{border-radius:50%;width:72px;height:72px;box-shadow:0 0 0 1px var(--line)}.now .c{border-radius:10px;width:min(300px,100%);height:auto;aspect-ratio:820/312}
+footer p{font-size:14px}
+</style>
+<header class="band hero"><div class="in top"><img class="big" src="i/pp.jpg" width="640" height="640" alt="The colour M logo in a circle"><div><h1>Your logo on your pages</h1><p>The same logo that ends your ads, as your profile picture. Nothing has been changed on your accounts yet.</p></div></div></header>
+<div class="band"><div class="in cols">
+<section><p class="cap">Instagram</p><div class="app ig"><div class="row"><img class="av" src="i/pp.jpg" width="640" height="640" alt=""><div class="st"><span><b>13</b>posts</span><span><b>45</b>followers</span><span><b>107</b>following</span></div></div>
+<div class="bio"><b>Meridian Interface</b><br>We help local businesses get found and booked.<br>Websites · Video ads · Digital cards<br>Agent CRM + hiring portal<br>Get a quote: 281-882-9198</div>
+<div class="btns"><span>Follow</span><span>Message</span></div><div class="grid"><img src="i/tile.jpg" width="360" height="480" alt="The logo ad as the newest post"><i></i><i></i></div></div></section>
+<section><p class="cap">Facebook page, with a cover to match</p><div class="app fb"><img class="cv" src="i/cover.jpg" width="1640" height="624" alt="Cover with the colour logo, the name and meridianinterface.com"><div class="bd"><img class="av" src="i/pp.jpg" width="640" height="640" alt=""><h3>Meridian Interface</h3><small>Websites, video ads and digital cards for local businesses</small><div class="btns"><span>Follow</span><span>Message</span></div></div></div></section>
+<section><p class="cap">Small, next to posts and comments</p><div class="app cm"><div><img src="i/pp.jpg" width="48" height="48" alt=""><p style="color:inherit"><b>meridianinterface</b><span>New post</span></p></div><div><img src="i/pp.jpg" width="36" height="36" alt=""><p style="color:inherit"><b>Meridian Interface</b><span>Thanks for watching.</span></p></div><div><img src="i/pp.jpg" width="24" height="24" alt=""><p style="color:inherit"><span>Liked by meridianinterface</span></p></div></div></section>
+</div></div>
+<div class="band" style="background:var(--soft)"><div class="in"><h2>What is on your pages now</h2><div class="now"><img src="i/pp-old.jpg" width="320" height="320" alt="The gray logo used as the profile picture now"><img class="c" src="i/cover-old.jpg" width="820" height="312" alt="The navy Facebook cover used now"></div>
+<footer style="margin-top:18px"><p>The new cover is a suggestion so the gray logo does not sit beside the colour one. The follower numbers are from 27 December.</p></footer></div></div>

@@ -201,3 +201,4 @@ He said the logo on his digital card "looks warped", then, when Claude began swa
 - The colour logo is the shaded one from the ad endings (the Liquid Blob ending as Higgsfield made it). On his card it is a sharp cut-out of that same logo (`public/card/meridian-mark-ads.png` in the website repo; `promo-ad/card-show-ad/img/m-color.png`).
 - Never swap, redraw or "clean up" the logo in a finished ad. The redrawn clean vector (`system/brand/logo-color`) is not in use.
 - Before changing something on "all products", name what will change (how many ads, which pages) and get his yes to that list.
+- Social pages too (29 Dec 2026): "I want to make that logo my permanent logo on my social media platforms." The profile picture is that logo on the ad's own light ground (`system/social/colour-logo`). Instagram and TikTok pictures can only be changed in the app, so those are his step.
