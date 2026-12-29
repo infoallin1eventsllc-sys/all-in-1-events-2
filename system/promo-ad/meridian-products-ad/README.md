@@ -550,6 +550,8 @@ Both are built like ads 3, 4 and 5 (the five products, one scene each, then four
   The closing recording is cut in two so "Get a quote at Meridian Interface." lands 1.5 s into the Liquid Blob ending, on the logo.
 - Build: `ENDST=liquid END=5.8 ENDFR=<liquid ending frames> BRAND_AT=1.5 BRAND=g_quote SONGS=3 VOICE_END=44.82 COVER_ARGS='--shift -560' buildlook.sh yard <work> vo 1.3 'Win the|whole street' 6`
   and `BRAND=f_quote SONGS=2 VOICE_END=45.45 buildlook.sh fit <work> vo 40.98 'Fill your|classes' 7`.
+- "Burst Of Sunshine" thins out at 37.5 s, so under the 47 s ad `addmusic.sh` failed its ending check. The cut used now plays the source from 0.46 to 25.87 s, then goes back exactly eight bars (15.36 s, to 10.509 s)
+  with an 80 ms crossfade on the beat, and stays full to the end. No click at the join (measured). For other songs: check the loudness across the whole length of the ad first.
 - Songs to choose from (Adobe Stock free audio, licensed 28 Dec; each cut so a beat falls as the picture starts after the cover):
   ad 6: 1 "Happy Positive Acoustic" (481021303, 120 a minute), 2 "Peaceful Picking" (676139767, 140), 3 "Burst Of Sunshine" (676139893, 125).
   ad 7: 1 "Active Sport" (511567099, 138), 2 "Sport Trap" (506610450, 75, from 19.908 s so its full beat lands on the website scene, 5.7 s into the file), 3 "Drive Indie Rock" (593906651, 120).
