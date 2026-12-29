@@ -4579,3 +4579,5 @@ Otis: "Let's save everything and pick up tomorrow."
 - 29 Dec 2026 (UTC), Otis: "Put new card live." Website main fast-forwarded b0498c6 to 0b182bd: /card/ is "Light and bright" with ad 9 and no volume button; /card/animated/ keeps the old animated card; the home page shows the new card picture. Rollback = b0498c6.
   The card picture in client emails (`otis-card.jpg`, `otis-card-animated.jpg`) was retaken from the new card; test email 22 PASS, 0 FAIL, 0 HOLD, not sent.
   The digital card ad still waits for his song pick (1 Pop Deep House, 2 Upbeat Positive Funky Pop, 3 Nu Disco Dance).
+- 29 Dec 2026 (UTC), Otis on the digital card ad: "I dont like any off the songs pick new ones". Four new songs in different styles (Tokyo Line, Food for the Soul, Hip Hop Funky, Epic and Cinematic),
+  the ad re-cut to each song's beat (`system/promo-ad/card-show-ad`, `SONGS` in `ad.js`). Building; next: check, put on https://claude.ai/artifact/4a3jrnztvw5gh2q3zXWR2i, his pick.
