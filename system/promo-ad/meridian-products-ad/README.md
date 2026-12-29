@@ -532,7 +532,7 @@ Otis: "Add 13. Let's update the music." (Ad 13 is the salons and studios ad, `BG
   Checks: 206 video/mp4 to an iPhone and the approved bytes; a test salon email (not sent) 22 PASS, 0 FAIL, 0 HOLD; in 3,000 picks salons never got the old ad.
   The old ad's Drive file and its daily page files were left in place, unused.
 
-## Ads 6 and 7: landscaping, and gyms and trainers (28 Dec 2026; previews with music only, the voice is not recorded yet)
+## Ads 6 and 7: landscaping, and gyms and trainers (28 Dec 2026; finished with voices and his songs; not in the client list)
 Otis, after the two directions were named (ad 6 landscaping and outdoor living, ad 7 gyms, trainers and fitness studios): "Build both".
 Both are built like ads 3, 4 and 5 (the five products, one scene each, then four quick words and the closing line), each with its own look.
 - **Ad 6, `look=yard` (`yard.js`, frames `yardframes.sh`, page id `price-yard`).** Every scene is a full-screen clip of real yard work. Scenes change the way a
@@ -545,16 +545,14 @@ Both are built like ads 3, 4 and 5 (the five products, one scene each, then four
 - Clips: Adobe Stock free collection, licensed 28 Dec 2026, ids and what each shows at the top of the two frame scripts. Two helpers previewed about 40 free clips
   for each ad at 720 first. Not used on purpose: shirtless or body-focused gym clips. One patio clip (700348737) exists only in HD and is sharpened.
   The closing pair of trainers do not fit a tall crop, so they are cut wider and set on their own blurred, darkened picture (`fitframes.sh`).
-- **Voice: not recorded.** vidIQ had 9 credits and one recording costs 14 (the day's free credits were already claimed; the next ones come at midnight UTC, 6 p.m.
-  Houston). The words are ready in `vo/g_script.json` (ad 6, Brian) and `vo/f_script.json` (ad 7, Sarah). The previews were mixed with silent stand-in lines, so
-  they carry the effects and the song only, and the scene lengths (`BEATS`) are estimates from the earlier ads' line lengths.
-- **When the voice is recorded:** one `vidiq_voiceover_generate` call per ad with `scriptLines` (14 credits each), files to `vo/g_*.mp3` and `vo/f_*.mp3`
-  (`*_hook, _web, _ad, _card, _crm, _hire, _close`); set `BEATS` so each scene is its line plus about 0.6 s, and the four quick words (`WD` times) to where the
-  closing recording says them; set `BPM` to the song he picks; then `buildlook.sh` again with `CLOSE=<x>_close.mp3` and `VOICE_END`, as for ad 5
-  (render four parts, `mix.py`, `build.sh` with `CUT` from `tl.json` and `END=6.6`, cover, `addmusic.sh`, `clientcopy.sh`).
+- **Voice (28 Dec, 6:05 p.m.):** ad 6 Brian (`vo/g_*.mp3`), ad 7 Sarah (`vo/f_*.mp3`), vidIQ, 14 credits each. Every word lined up with the script (offline aligner); measured, not heard.
+- `BEATS` now follow the real lines, at the speed of his songs: ad 6 "Burst Of Sunshine" 125 a minute, ad 7 "Sport Trap" 75 (counted as 150, pushes on every second count). The four quick words and their clips change as the voice says them.
+  The closing recording is cut in two so "Get a quote at Meridian Interface." lands 1.5 s into the Liquid Blob ending, on the logo.
+- Build: `ENDST=liquid END=5.8 ENDFR=<liquid ending frames> BRAND_AT=1.5 BRAND=g_quote SONGS=3 VOICE_END=44.82 COVER_ARGS='--shift -560' buildlook.sh yard <work> vo 1.3 'Win the|whole street' 6`
+  and `BRAND=f_quote SONGS=2 VOICE_END=45.45 buildlook.sh fit <work> vo 40.98 'Fill your|classes' 7`.
 - Songs to choose from (Adobe Stock free audio, licensed 28 Dec; each cut so a beat falls as the picture starts after the cover):
   ad 6: 1 "Happy Positive Acoustic" (481021303, 120 a minute), 2 "Peaceful Picking" (676139767, 140), 3 "Burst Of Sunshine" (676139893, 125).
-  ad 7: 1 "Active Sport" (511567099, 138), 2 "Sport Trap" (506610450, 75, from 20.9 s so its full beat arrives with the website scene), 3 "Drive Indie Rock" (593906651, 120).
+  ad 7: 1 "Active Sport" (511567099, 138), 2 "Sport Trap" (506610450, 75, from 19.908 s so its full beat lands on the website scene, 5.7 s into the file), 3 "Drive Indie Rock" (593906651, 120).
   Not used: "Inspired Workflow" (676139661) on ad 6 and "Trap Beat" (346968159) on ad 7: their sparse beats made the fade step down, so `addmusic.sh` failed its
   ending check. The songs were chosen by name, tempo and loudness curve, not by ear.
 - Checks on the six previews: every scene looked at with the real clips before the full render (and four crops fixed: a cleaner aerial for "the whole street",

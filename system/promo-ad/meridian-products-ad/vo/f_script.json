@@ -1,16 +1,23 @@
-{ "voice": "Sarah",
-"voiceId": "EXAVITQu4vr4xnSDxMaL",
-"made": "NOT RECORDED YET (28 Dec 2026): vidIQ had 9 credits and a recording costs 14",
-"files": ["f_hook",
-"f_web",
-"f_ad",
-"f_card",
-"f_crm",
-"f_hire",
-"f_close" ], "scriptLines": ["You change lives in your gym. Now, let's fill your classes.",
-"Your website shows your classes, your trainers, and how to join.",
-"Your video ad shows the energy of your gym, sized for every platform.",
-"Your digital card plays your commercial, and saves your contact with one tap.",
-"Your Agent CRM tracks every trial sign-up, and drafts each follow-up. You approve every one.",
-"And when you need more trainers, your hiring portal keeps every applicant on one board.",
-"A gym. A studio. A boxing club. A personal trainer. However you train, we can help you market it. Get a quote at Meridian Interface." ] }
+{
+ "voice": "Sarah",
+ "voiceId": "EXAVITQu4vr4xnSDxMaL",
+ "made": "28 Dec 2026, 6:05 p.m. Houston, vidIQ job_bd37fdb0-69d4-4b97-982a-921550c0d06f, 14 credits. f_close.mp3 is the whole closing line; f_close_short.mp3 (up to \"market it.\") and f_quote.mp3 (\"Get a quote at Meridian Interface.\") are cut from it.",
+ "files": [
+  "f_hook",
+  "f_web",
+  "f_ad",
+  "f_card",
+  "f_crm",
+  "f_hire",
+  "f_close"
+ ],
+ "scriptLines": [
+  "You change lives in your gym. Now, let's fill your classes.",
+  "Your website shows your classes, your trainers, and how to join.",
+  "Your video ad shows the energy of your gym, sized for every platform.",
+  "Your digital card plays your commercial, and saves your contact with one tap.",
+  "Your Agent CRM tracks every trial sign-up, and drafts each follow-up. You approve every one.",
+  "And when you need more trainers, your hiring portal keeps every applicant on one board.",
+  "A gym. A studio. A boxing club. A personal trainer. However you train, we can help you market it. Get a quote at Meridian Interface."
+ ]
+}

@@ -1,16 +1,23 @@
-{ "voice": "Brian",
-"voiceId": "nPczCjzI2devNBz1zQrb",
-"made": "NOT RECORDED YET (28 Dec 2026): vidIQ had 9 credits and a recording costs 14",
-"files": ["g_hook",
-"g_web",
-"g_ad",
-"g_card",
-"g_crm",
-"g_hire",
-"g_close" ], "scriptLines": ["You build beautiful yards. Now, let's get you the whole street.",
-"Your website shows your best work, your services, and the areas you serve.",
-"Your video ad shows your work in motion, sized for every platform.",
-"Your digital card plays your commercial, and saves your number with one tap.",
-"Your Agent CRM tracks every estimate request, and drafts each follow-up. You approve every one.",
-"And when the season picks up, your hiring portal keeps every crew applicant on one board.",
-"Lawn care. Landscaping. Patios. Outdoor lighting. Whatever you grow or build, we can help you market it. Get a quote at Meridian Interface." ] }
+{
+ "voice": "Brian",
+ "voiceId": "nPczCjzI2devNBz1zQrb",
+ "made": "28 Dec 2026, 6:05 p.m. Houston, vidIQ job_2b50499f-f09a-4b3e-a75d-23107eb30655, 14 credits. g_close.mp3 is the whole closing line; g_close_short.mp3 (up to \"market it.\") and g_quote.mp3 (\"Get a quote at Meridian Interface.\") are cut from it.",
+ "files": [
+  "g_hook",
+  "g_web",
+  "g_ad",
+  "g_card",
+  "g_crm",
+  "g_hire",
+  "g_close"
+ ],
+ "scriptLines": [
+  "You build beautiful yards. Now, let's get you the whole street.",
+  "Your website shows your best work, your services, and the areas you serve.",
+  "Your video ad shows your work in motion, sized for every platform.",
+  "Your digital card plays your commercial, and saves your number with one tap.",
+  "Your Agent CRM tracks every estimate request, and drafts each follow-up. You approve every one.",
+  "And when the season picks up, your hiring portal keeps every crew applicant on one board.",
+  "Lawn care. Landscaping. Patios. Outdoor lighting. Whatever you grow or build, we can help you market it. Get a quote at Meridian Interface."
+ ]
+}
