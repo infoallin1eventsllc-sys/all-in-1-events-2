@@ -4576,3 +4576,5 @@ Otis: "Let's save everything and pick up tomorrow."
 - 28 Dec, night: Otis picked card look 2, "Light and bright" (ad 9 on it, no volume button). Website branch `claude/card-light-bright` in meridian-interface-website, preview built, NOT live: needs his yes.
   He also asked for a digital card ad made with looks 1 and 2: `system/promo-ad/card-show-ad/`, three songs to pick from, on the same page as the card (https://claude.ai/artifact/4a3jrnztvw5gh2q3zXWR2i).
   Next: his song, his yes to put the card live, then the ad's voice when credits allow (or music only), other shapes, posting only on his word.
+- 29 Dec 2026 (UTC), Otis: "Put new card live." Website main fast-forwarded b0498c6 to 0b182bd: /card/ is "Light and bright" with ad 9 and no volume button; /card/animated/ keeps the old animated card; the home page shows the new card picture. Rollback = b0498c6.
+  The digital card ad still waits for his song pick (1 Pop Deep House, 2 Upbeat Positive Funky Pop, 3 Nu Disco Dance).
