@@ -196,9 +196,8 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - The ad on his card starts by itself when the card opens. No speaker or volume button is drawn on it.
 - Claude's reading, not his words: phones only allow a video to start silently, so tapping the ad itself turns its sound on and off; and cards made for clients follow the same rule until he says otherwise.
 
-## The clean logo is for the digital card only (29 Dec 2026)
-"I just wanted the digital business card to be fixed. Maybe you misunderstood me. We don't have to do all 21. I actually like the shaded ending on the ads for the clients."
-- The clean colour logo (`system/brand/logo-color`) goes on his digital card: the live card, pictures of it, and the card where it is shown on a screen inside an ad or film.
-- Ad endings keep their logo as it is (the Liquid Blob ending as Higgsfield made it, with its shading, and the dark endings). Never swap the logo in a finished ad.
-- Claude's reading, not his words: the card on the phone screens in the card ad and the 3D card film counts as the card.
-
+## The colour logo: the one from the ads, everywhere (29 Dec 2026)
+He said the logo on his digital card "looks warped", then, when Claude began swapping a redrawn clean logo into the ads: "I just wanted the digital business card to be fixed. Maybe you misunderstood me. We don't have to do all 21. I actually like the shaded ending on the ads for the clients." and "I'm trying to say I like the logo, the way it looks on the ads". Shown both on his card, he picked "B same as ads".
+- The colour logo is the shaded one from the ad endings (the Liquid Blob ending as Higgsfield made it). On his card it is a sharp cut-out of that same logo (`public/card/meridian-mark-ads.png` in the website repo; `promo-ad/card-show-ad/img/m-color.png`).
+- Never swap, redraw or "clean up" the logo in a finished ad. The redrawn clean vector (`system/brand/logo-color`) is not in use.
+- Before changing something on "all products", name what will change (how many ads, which pages) and get his yes to that list.
