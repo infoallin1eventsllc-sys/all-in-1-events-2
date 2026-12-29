@@ -2,14 +2,14 @@
 // flying home, motion blur, then the name. window.render(t) draws one finished frame. ?k=ig|fb|card
 import * as T from 'three';
 const q=new URLSearchParams(location.search),ANI=+(new URLSearchParams(location.search).get("ani")||2),K=q.get('k')||'ig',SUB=+(q.get('sub')||10);
-const CF={ig:{B:60/130,name:'Meridian Interface',user:'@meridianinterface',pill:'#4a5df9',side:'#1b1d22',tint:0x9fb6ff},fb:{B:60/120,name:'Meridian Interface',user:'Find us on Facebook',pill:'#0866ff',side:'#0b1b3f',tint:0x6fa0ff},card:{B:.5,name:'Otis Williams',user:'meridianinterface.com/card',pill:'#e3c48a',ink:'#241a08',side:'#3b2a12',tint:0xffd9a0}}[K];
+const CF={ig:{B:60/130,name:'Meridian Interface',user:'meridianinterface.com',pill:'#4a5df9',side:'#1b1d22',tint:0x9fb6ff},fb:{B:60/120,name:'Meridian Interface',user:'meridianinterface.com',pill:'#0866ff',side:'#0b1b3f',tint:0x6fa0ff},card:{B:.5,name:'Otis Williams',user:'meridianinterface.com',pill:'#e3c48a',ink:'#241a08',side:'#3b2a12',tint:0xffd9a0}}[K];
 // one film, four shapes. sx, sy: how far the parts spread; ring: how wide the thumbnails circle; far: camera distance while they fly;
 // end: camera distance, how far down it looks and how far left the phone goes, so the name has its own clear place (9x16: above the apps' own buttons)
 const FM=q.get('f')||'9x16',Z={'9x16':{w:1080,h:1920,sx:1,sy:1,ring:.54,far:1,end:[7.63,-.852,0]},'4x5':{w:1080,h:1350,sx:1.25,sy:.86,ring:.7,far:.95,end:[5.85,-.6,0]},'1x1':{w:1080,h:1080,sx:1.5,sy:.8,ring:.86,ps:1.12,far:.9,end:[5.5,-.6,0]},'16x9':{w:1920,h:1080,sx:2.1,sy:.7,ring:1.2,ps:1.36,far:.82,end:[3.6,0,-.78]}}[FM];
 const W=Z.w,H=Z.h,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,x)=>a+(b-a)*x,io=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)},ramp=x=>{x=cl(x);return x<.5?.5*Math.pow(2*x,3.4):1-.5*Math.pow(2-2*x,3.4)},out=x=>1-Math.pow(1-cl(x),3.2);
 const spring=(t,k=5.2,w=9.5)=>t<=0?0:1-Math.exp(-k*t)*(Math.cos(w*t)+k/w*Math.sin(w*t));
 const B=CF.B,U=n=>n*B;                                             // everything lands on the song's beat
-const at=n=>n*B,DUR=window.DUR=Math.round((at(20)+1.7)*30)/30;  // 20 beats and a short hold, about ten seconds
+const at=n=>n*B,DUR=window.DUR=Math.round((at(20)+4.4)*30)/30;  // 20 beats, then the QR code holds still long enough to scan
 const R=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,alpha:false});R.setPixelRatio(1);R.setSize(W,H);R.toneMapping=T.NoToneMapping;R.outputColorSpace=T.LinearSRGBColorSpace;R.setClearColor(0,1);
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,W/H,.05,60);
 // studio: strip lights and soft boxes, only seen as reflections
@@ -44,11 +44,13 @@ fb:{cover:[0,.84,.2,1.04],face:[-.32,.42,.46,1.15],stats:[.18,.36,.3,1.02],b1:[-
 card:{video:[0,-.02,.36,1.08],face:[.33,.86,.4,1.3],stats:[-.2,.84,.26,1.04],b1:[.46,.38,.5,1.12],b2:[.5,.08,.26,1.12],b3:[.46,-.24,.46,1.12],b4:[-.48,.3,.3,1.12],call:[-.03,-.78,.36,1.08],get:[.06,-.98,.2,1.05],top:[0,1.12,.1,1.05]}}[K];
 for(const k in FLY){const f=FLY[k];f[0]*=Z.sx;f[1]*=Z.sy;if(Math.abs(f[0])>.25)f[3]*=Z.ps||1}
 parts.forEach(p=>{p.f=FLY[p.n]||null;p.d=p.f?(p.n==='face'?0:.06+.05*(p.i%6)):.1+.055*p.i%.45});
+// the QR code: a white tile that springs out of the phone at the end and stands still in front of it. It opens the appointment form on his website
+const qr=new T.Group(),QW=FM==='16x9'?.8:.92;phone.add(qr);{const m=new T.MeshBasicMaterial({map:await tex(`img/qr-${K}.png`),color:LUM});m.map.anisotropy=8;const w=new T.Mesh(flat(QW,QW,.06),new T.MeshBasicMaterial({color:LUM})),c=new T.Mesh(new T.PlaneGeometry(QW*.93,QW*.93),m),s=new T.Mesh(ex(QW,QW,.06,.03,.004),edge);w.position.z=.0006;c.position.z=.0016;s.position.z=-.0148;qr.add(s,w,c)}
 const T1=at(1.6),OUTT=at(6),HOME=at(13),SPIN=at(15.2),END=at(16.6);
 // camera: a slow drift inside each shot, a hard speed ramp between shots. [start, az, el, dist, look x, look y, fov | drift per second of az, el, dist, y]
-const SH={ig:[[0,-62,8,3.1,0,0,30,16,-2,.0,0],[2,-26,14,1.02,-.12,.5,34,8,-2,-.04,-.1],[4,30,-10,1.02,.02,-.18,34,-9,2,.03,-.07],[5.8,-14,5,5.0,0,0,30,17,1.2,-.1,0],[9.4,34,-7,3.0,-.05,.12,36,-19,3,.05,-.04],[12.6,-5,3,4.1,0,0,30,5,0,.02,0],[16,0,0,5.3,0,-.42,30,0,0,-.05,0]],
-fb:[[0,70,-12,2.9,0,0,30,-18,4,0,0],[2,20,10,1.1,.02,.42,34,-8,-2,-.03,-.09],[4,-32,-8,1.02,0,-.3,34,9,2,0,.07],[5.8,16,-6,5.0,0,0,30,-17,1.5,-.1,0],[9.4,-36,8,3.0,.03,.1,36,20,-3,.05,0],[12.6,6,-2,4.1,0,0,30,-5,0,.02,0],[16,0,0,5.3,0,-.42,30,0,0,-.05,0]],
-card:[[0,-40,34,3,0,0,30,12,-9,0,0],[2,28,-8,.98,.1,.5,34,-8,2,0,-.08],[4,-24,10,1.1,-.08,0,34,8,-2,0,-.07],[5.8,-18,-5,5.0,0,0,30,17,1.5,-.1,0],[9.4,30,9,3.0,-.03,-.05,36,-18,-3,.05,.03],[12.6,-5,2,4.1,0,0,30,5,0,.02,0],[16,0,0,5.3,0,-.42,30,0,0,-.05,0]]}[K];
+const SH={ig:[[0,-62,8,3.1,0,0,30,16,-2,.0,0],[2,-26,14,1.02,-.12,.5,34,8,-2,-.04,-.1],[4,30,-10,1.02,.02,-.18,34,-9,2,.03,-.07],[5.8,-14,5,5.0,0,0,30,17,1.2,-.1,0],[9.4,34,-7,3.0,-.05,.12,36,-19,3,.05,-.04],[12.6,-5,3,4.1,0,0,30,5,0,.02,0],[16,0,0,5.3,0,-.42,30,0,0,-.02,0]],
+fb:[[0,70,-12,2.9,0,0,30,-18,4,0,0],[2,20,10,1.1,.02,.42,34,-8,-2,-.03,-.09],[4,-32,-8,1.02,0,-.3,34,9,2,0,.07],[5.8,16,-6,5.0,0,0,30,-17,1.5,-.1,0],[9.4,-36,8,3.0,.03,.1,36,20,-3,.05,0],[12.6,6,-2,4.1,0,0,30,-5,0,.02,0],[16,0,0,5.3,0,-.42,30,0,0,-.02,0]],
+card:[[0,-40,34,3,0,0,30,12,-9,0,0],[2,28,-8,.98,.1,.5,34,-8,2,0,-.08],[4,-24,10,1.1,-.08,0,34,8,-2,0,-.07],[5.8,-18,-5,5.0,0,0,30,17,1.5,-.1,0],[9.4,30,9,3.0,-.03,-.05,36,-18,-3,.05,.03],[12.6,-5,2,4.1,0,0,30,5,0,.02,0],[16,0,0,5.3,0,-.42,30,0,0,-.02,0]]}[K];
 SH.slice(3,6).forEach(s=>{s[3]*=Z.far});SH[6][3]=Z.end[0];SH[6][5]=Z.end[1];
 const pose=(s,t)=>{const d=t-at(s[0]);return[s[1]+s[7]*d,s[2]+s[8]*d,s[3]+s[9]*d,s[4],s[5]+s[10]*d,s[6]]};
 const camAt=t=>{let p=pose(SH[0],t);for(let i=1;i<SH.length;i++){const w=ramp((t-at(SH[i][0])+.36)/.62);if(w>0){const n=pose(SH[i],t);p=p.map((v,j)=>mix(v,n[j],w))}}return p};
@@ -59,6 +61,7 @@ const place=t=>{
  const en=spring(t-.05,3.4,5.2),sp=ramp((t-SPIN)/(END-SPIN+.25));phone.rotation.set(mix(-1.1,0,en),mix(-5.6,0,en)+sp*Math.PI*2,mix(.5,0,en));phone.position.set(Z.end[2]*ramp((t-SPIN-.1)/(END-SPIN+.2)),mix(-1.6,0,out(t/.9))+Math.sin(t*1.5)*.012,mix(-3.5,0,out(t/.8)));
  sc.environmentRotation.set(0,t*.42+.6+en*.4,.15*Math.sin(t*.6));sc.environmentIntensity=mix(.55,1.25,cl(t/1.2));
  const any=t>OUTT-.05&&t<HOME+1.6;scr.map=any?hole:full;const ring=(t-OUTT)*.62+.5;
+ {const g=spring(t-END-.2,6,8.5);qr.visible=t>END+.2;const k=Math.max(.001,g);qr.scale.set(k,k,k);qr.position.set(0,mix(0,-.2,g),zs+.3*g);qr.rotation.set(0,0,0);const dim=1-.72*cl(g);scr.color.copy(LUM).multiplyScalar(dim);parts.forEach(p=>{if(p.n==='video')p.g.children[1].material.color.copy(LUM).multiplyScalar(dim)})}
  cam.updateMatrixWorld();phone.updateMatrixWorld();qa.copy(phone.quaternion).invert().multiply(cam.quaternion);
  parts.forEach(p=>{const o=spring(t-OUTT-p.d,4.4,8.4),h=spring(t-HOME-p.d*.9,6.2,8),l=o*(1-h),L=Math.max(0,l);const vis=any;p.g.visible=vis||p.n==='video';if(!vis){p.g.position.set(p.cx,p.cy,zs+.0004);p.g.scale.set(1,1,1);p.g.quaternion.identity();p.s.visible=p.gl.visible=false;return}
   let x,y,z,s,rz,tw;if(p.f){[x,y,z,s]=p.f;x+=Math.sin(t*1.1+p.i)*.025;y+=Math.cos(t*1.3+p.i*2)*.03;rz=Math.sin(t*.9+p.i)*.05;tw=Math.sin(t*1.2+p.i*1.7)*.3}
@@ -73,7 +76,7 @@ const qs=new T.Scene(),qc=new T.OrthographicCamera(-1,1,1,-1,0,1),am=new T.Shade
 const om=new T.ShaderMaterial({uniforms:{m:{value:rb.texture}},vertexShader:am.vertexShader,fragmentShader:'varying vec2 u;uniform sampler2D m;vec3 s(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(.0031308)),vec3(1./2.4))-.055,step(.0031308,c));}void main(){vec3 c=texture2D(m,u).rgb;c=mix(c,vec3(1.)-exp(-(c-.9)*2.2)*.1,step(.9,c));gl_FragColor=vec4(s(clamp(c,0.,1.)),1.);}',depthTest:false});
 const quad=new T.Mesh(new T.PlaneGeometry(2,2),am);qs.add(quad);R.autoClear=false;
 const cx=document.getElementById('cv').getContext('2d'),end=document.getElementById('end');end.className=K+' f'+FM;document.body.style.cssText=`width:${W}px;height:${H}px`;Object.assign(document.getElementById('cv'),{width:W,height:H});
-const row=(c,s)=>`<div class="ln ${c}">${[...s].map(x=>`<i>${x}</i>`).join('')}</div>`;end.innerHTML=row('n',CF.name)+row('u',CF.user)+`<div class="q" style="background:${CF.pill};color:${CF.ink||'#fff'}">Call now and get a quote<b>281-882-9198</b></div>`;const pill=end.querySelector('.q');const L1=[...end.querySelectorAll('.n i')],L2=[...end.querySelectorAll('.u i')];
+const row=(c,s)=>`<div class="ln ${c}">${[...s].map(x=>`<i>${x}</i>`).join('')}</div>`;end.innerHTML=row('n',CF.name)+row('u',CF.user)+`<div class="q" style="background:${CF.pill};color:${CF.ink||'#fff'}">Scan, book a time, get a quote</div>`;const pill=end.querySelector('.q');const L1=[...end.querySelectorAll('.n i')],L2=[...end.querySelectorAll('.u i')];
 const pj=(t,u)=>{place(Math.max(0,t));cam.aspect=W/H;cam.clearViewOffset();cam.updateProjectionMatrix();cam.updateMatrixWorld();phone.updateMatrixWorld();return[[-.3,.6],[.3,-.6],[.3,.6]].map(([x,y])=>v.set(x,y,zs).applyMatrix4(phone.matrixWorld).project(cam).clone())};
 const need=t=>{const a=pj(t-.25/30),b=pj(t+.25/30);let d=0;a.forEach((p,i)=>{const e=Math.hypot((p.x-b[i].x)*W/2,(p.y-b[i].y)*H/2);if(e<4000)d=Math.max(d,e)});const f=t>OUTT&&t<OUTT+.7||t>HOME&&t<HOME+.8;return Math.round(cl(d/4.2,f?SUB*1.5:SUB*.8,SUB*4))};
 window.render=async t=>{

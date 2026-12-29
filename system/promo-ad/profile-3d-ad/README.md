@@ -11,8 +11,8 @@ Read as three previews: 1 his Instagram profile, 2 his Facebook page, 3 his ad (
 - Real content only, read (never written) through his connections on 29 Dec: bio, 13 posts / 45 followers / 107 following, the six newest reel covers, Page category, phone, site. The Facebook follower count (5) is left off.
   Facebook's picture server is blocked from the workspace, so the cover and profile picture are the ones made for the Page in `system/social/facebook`.
 - Songs (he picked the first two himself before): Don't Slow Down 2244551675 (drop 31.39 s), Upbeat Electronic Corporate 462873852 (18.005 s), Epic And Cinematic 449233697 (36.03 s).
-- Finished on his "Finish all three": 12 files (tall 9:16, feed 4:5, square 1:1, wide 16:9), 11.4 and 12.2 s, each opening on its cover for half a second ("See our work", "Find us on Facebook", "My live card"),
-  each ending on the name, address and "Call now and get a quote 281-882-9198" (his 21 Dec wording; Claude added it, tell him). In 9:16 the name and number sit above y 1250, clear of the apps' buttons.
+- Finished on his "Finish all three": 12 files (tall 9:16, feed 4:5, square 1:1, wide 16:9), about 14 and 15 s, each opening on its cover for half a second ("See our work", "Find us on Facebook", "My live card"),
+  each ending on the name, meridianinterface.com and a QR code ("Scan, book a time, get a quote") that opens the appointment form: Otis, 29 Dec, "It should be a QR code instead of my phone number". The first set ended on the phone number and is replaced. `img/qr-<k>.png` holds the codes. In 9:16 the name and number sit above y 1250, clear of the apps' buttons.
   The parts spread wider in the wider shapes (`Z` in `scene.js`); nothing is cropped from the tall one.
 - Checks: H.264 High 4.1, 0 decode errors, fast start, -16 LUFS, peak -1.9 dB, 6.1 to 6.6 MB, contact sheets of all shapes looked at.
 - Files: his private Drive work folder, "Profile in 3D, ready to post (29 Dec 2026)" (`1U-WGm9Qqots3rKBct5z-u3F_qye8CUfL`), with the three tall covers.

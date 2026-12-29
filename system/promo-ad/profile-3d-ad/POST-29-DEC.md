@@ -1,4 +1,6 @@
-# Post at 7:00 a.m. Houston, Tuesday 29 Dec 2026
+# Instagram and Facebook posts, 29 Dec 2026
+
+**On hold.** Otis, before the 7 a.m. post: "It should be a QR code instead of my phone number. It should go directly to my website so they can make an appointment to get a quote." The 7 a.m. wake-up was turned off. New videos end on a QR code to `https://meridianinterface.com/?book&utm_source=ig|fb|card` (the appointment form; the tag shows which video brought them). The uploads below are the OLD phone-number versions until replaced; never post those.
 
 Otis: "post Instagram, Facebook, 7 a.m. in the morning." (after both accounts were named to him). One post each, once.
 
@@ -21,8 +23,7 @@ Meridian Interface builds what small businesses need to look ready:
 • Agent CRM
 • Hiring portals
 
-Call now and get a quote: 281-882-9198
-meridianinterface.com
+Book a time and get a quote: meridianinterface.com
 
 #smallbusiness #smallbusinessmarketing #websitedesign #videoads #digitalbusinesscard #MeridianInterface
 
@@ -31,7 +32,6 @@ Now you can find us on Facebook.
 
 Meridian Interface builds websites, video ads, digital business cards, agent CRMs and hiring portals for small businesses. Follow the page to see new work as we finish it.
 
-Call now and get a quote: 281-882-9198
-meridianinterface.com
+Book a time and get a quote: meridianinterface.com
 
 #smallbusiness #smallbusinessmarketing #websitedesign #videoads #digitalbusinesscard #MeridianInterface
