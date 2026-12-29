@@ -1,0 +1,4 @@
+// node ui.cjs <out dir>   rebuilds the three phone screens from ui.html: <k>.png (full), <k>-hole.png (with the parts that lift out left blank), <k>.json (where each part sits)
+const fs=require('fs'),path=require('path'),pw=(()=>{try{return require('playwright')}catch(e){return require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}})(),o=process.argv[2];
+(async()=>{const b=await pw.chromium.launch();for(const k of['ig','fb','card']){const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:4});await p.goto('file://'+path.join(__dirname,'ui.html')+'?k='+k);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
+fs.writeFileSync(`${o}/${k}.json`,JSON.stringify(await p.evaluate('rects()')));await p.screenshot({path:`${o}/${k}.png`});await p.evaluate('hole()');await p.waitForTimeout(200);await p.screenshot({path:`${o}/${k}-hole.png`});await p.close()}await b.close()})();

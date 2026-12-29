@@ -1,0 +1,25 @@
+<title>Profile in 3D</title>
+<meta name="claude:search" content="Three ten second 3D phone videos for Meridian Interface: its Instagram profile, its Facebook page and Otis Williams's digital card. Each phone spins out of the dark, parts of the page fly out and return, and the name appears. Watch and compare the three previews.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face{font-family:HG;src:url(i/hanken-grotesk-var-latin.woff2);font-weight:100 900}@font-face{font-family:IN;src:url(i/inter-var-latin.woff2);font-weight:100 900}
+:root{color-scheme:dark;--bg:#07080b;--ink:#f3f5f8;--soft:#a9b1bd}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 IN,system-ui,sans-serif;overflow-x:clip}
+.band{max-width:1240px;margin:auto;padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(32px,5vw,50px)/1.05 HG,sans-serif;margin:0 0 10px;text-wrap:balance}p{margin:0;color:var(--soft);max-width:60ch}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:30px 26px;margin-top:32px}
+.row>div{max-width:400px;width:100%;margin-inline:auto}
+video{display:block;width:100%;aspect-ratio:9/16;border-radius:22px;background:#000;box-shadow:0 0 0 1px #23262e}
+h2{font:750 22px/1.2 HG,sans-serif;margin:16px 2px 4px;color:var(--ink)}.row p{margin:0 2px;font-size:15.5px}
+video:focus-visible{outline:3px solid #6f93ff;outline-offset:3px}
+</style>
+<main class="band"><h1>Your profile, in 3D</h1><p>Three previews made with the prompt you found. Each is about 10 seconds. Turn your sound on.</p>
+<div class="row" id="row"></div></main>
+<script>
+{
+const V=[['ig','1. Instagram','Your real profile, bio and reels. Song: Don’t Slow Down.'],['fb','2. Facebook','Your real cover, page name and reels. Song: Electronic Corporate.'],['card','3. Digital card','Your live card with the ad playing on it. Song: Epic and Cinematic.']];
+const row=document.getElementById('row');
+row.innerHTML=V.map(([k,h,p])=>`<div><video id="v-${k}" src="v/${k}.mp4" poster="v/${k}.jpg" controls playsinline preload="metadata" aria-label="${h.slice(3)} 3D preview"></video><h2>${h}</h2><p>${p}</p></div>`).join('');
+const vs=[...row.querySelectorAll('video')];vs.forEach(v=>v.addEventListener('play',()=>vs.forEach(o=>{if(o!==v)o.pause()})));
+}
+</script>
