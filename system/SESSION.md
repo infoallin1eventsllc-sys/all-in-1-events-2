@@ -4587,3 +4587,4 @@ Otis: "Let's save everything and pick up tomorrow."
   The prompt is new (not in the library's 854 video prompts); add it to his private library if he says so.
 - 29 Dec 2026 (UTC), Otis: "Finish all three". The three 3D profile films are finished in four sizes with covers and the quote line; page https://claude.ai/artifact/9eeu93RcpnFPopiqwWGp1e, files in his private Drive folder
   `1U-WGm9Qqots3rKBct5z-u3F_qye8CUfL`. Not posted: waits for which film and his yes to the account (Instagram @meridianinterface, Facebook Page Meridian Interface). The card ad's song pick (1 to 4) is still open.
+- 29 Dec 2026, about 1:10 a.m. Houston, Otis: "post Instagram, Facebook, 7 a.m. in the morning." Set for 7:00 a.m. the same day (one-time wake-up in this session). Accounts, files and captions: `system/promo-ad/profile-3d-ad/POST-29-DEC.md`.
