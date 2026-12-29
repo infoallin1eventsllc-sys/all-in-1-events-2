@@ -17,6 +17,7 @@ card is on it ("Dark or bright. Your colors."); both cards with his real QR code
   Come Down 2244550440, Relax Vibe Hip Hop 487400288, Mystic Lover 500898552, Cinematic Motivational Trailer 500897812 (no clear drop).
 - Otis, 29 Dec: "For this song, I'm going to do hip hop funky. Number 3." Finished with it in four shapes, each its own layout (`Z` in `ad.js`: tall and feed stack the words over the phone; square and wide put them
   beside it). The QR code used to sit on both phones in "Scan the code."; by his rule from the 3D ads ("The QR code cannot land on the phone") it now has its own place in every shape. It opens his live card.
+  Finished files: Drive folder `1FC1mpkW41-oOjsAqmw28Z7UJh8b8mU0u`; page https://claude.ai/artifact/4a3jrnztvw5gh2q3zXWR2i. Not posted.
 - No voice yet (1 vidIQ credit left). Playbook 12d asks for a second hook version of Meridian's own ads: offer it after he likes this one.
 - Checks: strip looked at from cover to ending, H.264 High 4.1, 0 decode errors, copies 7.1 MB, -15.9 to -17.1 LUFS, peaks -1.5 dB or lower.
 - The QR code opens his live card (live since 29 Dec).
