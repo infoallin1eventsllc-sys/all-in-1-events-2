@@ -1,13 +1,15 @@
 # Instagram and Facebook posts, 29 Dec 2026
 
-**On hold.** Otis, before the 7 a.m. post: "It should be a QR code instead of my phone number. It should go directly to my website so they can make an appointment to get a quote." The 7 a.m. wake-up was turned off. New videos end on a QR code to `https://meridianinterface.com/?book&utm_source=ig|fb|card` (the appointment form; the tag shows which video brought them). The uploads below are OUT OF DATE too (the QR code covers the phone; Otis turned that down). Never post `b7ad61bd`, `e4a10667`, `29a292e9` or `abdf12dd`; new uploads follow.
+**Approved for 7:00 a.m. Houston, Tuesday 29 Dec 2026.** Otis, about 1:35 a.m., after seeing the new versions and with both accounts named: "Post both at 7".
 
-Otis: "post Instagram, Facebook, 7 a.m. in the morning." (after both accounts were named to him). One post each, once.
+These end on a QR code beside the phone, to `https://meridianinterface.com/?book&utm_source=ig|fb` (the appointment form). Never post the older uploads `b7ad61bd`, `e4a10667` (phone number) or `29a292e9`, `abdf12dd` (QR code on the phone).
+
+First ask, Otis: "post Instagram, Facebook, 7 a.m. in the morning." (after both accounts were named to him). One post each, once.
 
 | | Instagram | Facebook |
 |---|---|---|
 | Account | @meridianinterface (composio `instagram_tidal-steady`, user id 29221002820861528) | Page Meridian Interface 1483203828202922 (`facebook_lena-coorg`) |
-| Video | vidIQ upload `29a292e9-a68b-496b-bf04-188d13b91826`, 6,824,570 bytes, sha256 `8f8e485f...` | `abdf12dd-7eec-4a87-bc82-78b5e0161acf`, 6,879,517 bytes, sha256 `345bf395...` |
+| Video | vidIQ upload `9a4ec567-5ca0-4757-bc7e-dbe1a4d55608`, 6,932,080 bytes, sha256 `4c48ca67...` | `c56d5c11-4181-4ac6-807a-20cd59bd4149`, 6,948,912 bytes, sha256 `3909573b...` |
 | Cover | `cover/ig-9x16-cover.jpg` | `cover/fb-9x16-cover.jpg` |
 
 Never big_cali415. Check first that neither is already posted.
