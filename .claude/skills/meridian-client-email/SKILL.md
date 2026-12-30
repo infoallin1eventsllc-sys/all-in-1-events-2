@@ -39,6 +39,7 @@ card on it." Every ad email now carries the light 4:5 flyer (`assets/otis-flyer.
 same card when scanned, and "Save my card" still downloads his contact file. Claude's reading, not his words: the flyer takes the place of
 the small card picture and the second QR code, so the email shows one card and one code, not two. `ad_email.py` sets `"flyer": true`;
 without it (`card_qr` alone) the older card and QR section is built.
+He approved this layout from the test copy in his inbox on 30 Dec 2026 ("Flyer email approved"). It is the layout for every ad email.
 Same day, how the ad is picked: "Prep all ad videos to be shipped out to leads, customers, or clients. That's close to their product. If
 it does not match their product, it's okay. We'll just pick the ad that's closest to them or that can relate to their business." The pick
 is now closest first: an ad made for their trade (at random when there are several); then, if they have had those, one made for the
