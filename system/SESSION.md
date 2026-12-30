@@ -4634,3 +4634,4 @@ His words: "Okay, we're going to move in a new direction. Tomorrow I'll send out
 - His steps in the apps: Facebook cover, Instagram and TikTok profile pictures, the 3D card film on LinkedIn, the flyer on TikTok, LinkedIn and X.
 - Digital card ad (Hip Hop Funky): finished, not posted.
 - 1 Jan 2027: morning run starts sending a finished ad to every new lead. Hourly runs until then only check taps and replies.
+- 30 Dec 2026, 8:04 a.m. Houston: light flyer posted, one each, on his "Post it for me at 8": Instagram https://www.instagram.com/p/DhjLWPaoWFP/ and Facebook https://www.facebook.com/122094122127550790/posts/122123768691550790 . Captions read back on both. Next: the website's "See websites" and "See video ads" buttons (see "Saved for the night" above).
