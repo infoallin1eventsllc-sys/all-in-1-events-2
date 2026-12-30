@@ -4702,3 +4702,4 @@ His words: "Okay, we're going to move in a new direction. Tomorrow I'll send out
   - Schedule checked, nothing created or changed: the morning run (trig_01Qko9ry1AH6MiQqTKVF4Gx7) next fires 1 Jan 2027 4:37 a.m. Houston; the hourly check is on. 1 Jan is New Year's Day, a Friday: the run only prepares his copies, and businesses get mail only on his Send taps.
   - Rules written to CLAUDE.md, both skills, `ads.json` note, flyer README. Website unchanged.
 - 30 Dec 2026, about 1 p.m. Houston: Otis: "Flyer email approved" (the test copy with the flyer after the ad). This is the layout for every ad email from 1 January. Nothing else changed.
+- 30 Dec 2026, afternoon Houston: Otis: "I listened to 8 and 16. I approve them." Both new ads are now heard and approved; nothing was changed in them. Still on his word only: the website's video ads section and the other three social shapes of Ads 8 and 16.

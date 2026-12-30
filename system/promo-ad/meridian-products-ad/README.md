@@ -685,3 +685,4 @@ Otis: "Song for number add 8. Happy bright morning, number 3. Add 16, song 2, Co
   `price-auto-yellow`, with two new trades (`cleaning`, `carwash`; his rule for them is in CLAUDE.md as Claude's reading). Both are on the daily page under
   `ads/`. A test email for each passed the client-email diagnostic (see SESSION.md). On the ads page the old two and the compare buttons are gone.
 - **Not done, his word needed:** the website's video ads section (neither old nor new Ad 8 and 16 is there); the other three social shapes of both ads.
+- **Heard and approved by Otis, 30 Dec 2026:** "I listened to 8 and 16. I approve them." Until then both had only been measured.
