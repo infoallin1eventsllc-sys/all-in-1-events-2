@@ -1,6 +1,6 @@
 #!/bin/bash
 # Puts the Liquid Blob ending (Higgsfield's logo ad, website only, 5.8 s; ../product-ads/ending/liquid) on a finished ad body, 9:16.
-# use: liquidend.sh <ad: fashion|coast|event|yard|fit|citrus|estate|arena> <work dir>
+# use: liquidend.sh <ad: fashion|coast|event|yard|fit|citrus|estate|arena|clean|garage> <work dir>
 # <work dir>/fr/fr-<name>-9x16 = the ad's rendered frames with tl.json and cues.json; <work dir>/fr/end-liquid = the ending frames with cues.json;
 # <work dir>/song/<ad>[-1..3].wav; <work dir>/still/<ad>.jpg = the cover still. The voice ends on "Get a quote at Meridian Interface."
 # (brand_quote.mp3: brand_calm.mp3 from "get" on), because this ending shows no phone number. yard, fit and estate: song only until their voices are recorded.
@@ -16,6 +16,9 @@ case $A in
  yard) N=yard;CUT=42.5;HL="Win the|whole street";C="--at 1.3 --shift -560";MR=4500k;MO=1;SONGS="yard-1 yard-2 yard-3";;
  fit) N=fit;CUT=41.25;HL="Fill your|classes";C="--at 39.6";MR=4500k;MO=1;SONGS="fit-1 fit-2 fit-3";;
  citrus) N=citrus;CUT=24.25;HL="Event Package";C="--at 23.6 --plate top --edge 560";MR=4500k;STILL=$W/still/citrus.jpg;SONGS="citrus-1 citrus-2 citrus-3";;
+ # clean (ad 8) and garage (ad 16): CUT comes from the render's own tl.json; COVER_AT=<second> and COVER_ARGS say where the cover is taken; song only until the voices are recorded
+ clean) N=clean;CUT=$(python3 -c "import json;print(json.load(open('$W/fr/fr-clean-9x16/tl.json'))['cut'])");HL="Fill your|schedule";C="--at ${COVER_AT:-1.6} $COVER_ARGS";MR=4500k;MO=1;SONGS="clean-1 clean-2 clean-3";;
+ garage) N=garage;CUT=$(python3 -c "import json;print(json.load(open('$W/fr/fr-garage-9x16/tl.json'))['cut'])");HL="Keep your|bays full";C="--at ${COVER_AT:-1.6} $COVER_ARGS";MR=4500k;MO=1;SONGS="garage-1 garage-2 garage-3";;
  estate) N=estate;CUT=40.5;HL="Open more|doors";C="--at 3.6";MR=4500k;STILL=$W/still/estate.jpg;MO=1;SONGS="estate-1 estate-2 estate-3";;
 esac
 F=$W/fr/fr-$N-9x16;ln -sfn $E $W/fr/end-liquid-$N-9x16

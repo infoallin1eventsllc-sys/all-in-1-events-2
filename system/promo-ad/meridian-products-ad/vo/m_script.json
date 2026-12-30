@@ -1,0 +1,23 @@
+{
+ "ad": 16,
+ "voice": "not recorded yet",
+ "note": "Written 30 Dec 2026. Waiting for a voice: vidIQ had 1 credit until 6 Jan 2027 and the ElevenLabs connection asked to be reconnected. When recorded, cut <p>_close.mp3 into <p>_close_short.mp3 (up to \"market it.\") and <p>_quote.mp3 (\"Get a quote at Meridian Interface.\"), as for ads 6 and 7, and set BEATS to the real lines.",
+ "files": [
+  "m_hook",
+  "m_web",
+  "m_ad",
+  "m_card",
+  "m_crm",
+  "m_hire",
+  "m_close"
+ ],
+ "scriptLines": [
+  "You keep them rolling. Now, let's keep your bays full.",
+  "Your website shows your services, your hours, and an easy way to book.",
+  "Your video ad shows your shop at work, sized for every platform.",
+  "Your digital card plays your commercial, and saves your number with one tap.",
+  "Your Agent CRM tracks every estimate request, and drafts each follow-up. You approve every one.",
+  "And when the bays fill up, your hiring portal keeps every technician applicant on one board.",
+  "Oil changes. Brakes. Tires. Alignments. Whatever you fix, we can help you market it. Get a quote at Meridian Interface."
+ ]
+}
