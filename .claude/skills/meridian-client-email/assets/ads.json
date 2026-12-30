@@ -1,64 +1,142 @@
 {
- "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners). 28 Dec 2026: the salon ad (lineup-salon, ribbon, Get into the groove) was replaced by lineup-niche (six trades, Lounge Soul) on his word. 28 Dec 2026, on his word (\"Use new versions\"): price-fashion and event-package replaced by the versions with the Liquid Blob ending, and lineup-street by lineup-coast (California coast homes; real estate and builders only). 28 Dec 2026, on his word (\"Add Ad 19 next to Ad 18\"): event-citrus added beside event-package. The two share a title because they say the same words, so a business that had one never gets the other. 28 Dec 2026, on his word (\"Swap in new Ad 11\"): lineup-stage replaced by lineup-arena.",
+ "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners). 28 Dec 2026: the salon ad (lineup-salon, ribbon, Get into the groove) was replaced by lineup-niche (six trades, Lounge Soul) on his word. 28 Dec 2026, on his word (\"Use new versions\"): price-fashion and event-package replaced by the versions with the Liquid Blob ending, and lineup-street by lineup-coast (California coast homes; real estate and builders only). 28 Dec 2026, on his word (\"Add Ad 19 next to Ad 18\"): event-citrus added beside event-package. The two share a title because they say the same words, so a business that had one never gets the other. 28 Dec 2026, on his word (\"Swap in new Ad 11\"): lineup-stage replaced by lineup-arena. 30 Dec 2026, on his word (\"Update January emails\", after he found older versions in use): the list now matches his numbered ad list (system/promo-ad/ad-list.json), ads 1 to 19 in that order; Ad 20 (real estate) waits for its voice. In: day-flow (1, in place of day), price-yard (6), price-fit (7, new trade fitness), lineup-rooms (10, in place of lineup-ribbon), price-trades (12, in place of price-home), price-wash (14) and price-detail (15, in place of the red, blue and carbon auto ads), price-bbq (17, new trade bbq). Out, because his ad list no longer has them: the five ink colors.",
  "trades": {
   "home": "plumbing, heating and cooling, electrical, roofing, cleaning, pest control",
   "remodel": "kitchens, baths, remodeling, flooring, painting, builders",
   "realestate": "real estate agents and brokers, custom homes, high-end builders, interior design",
   "garden": "landscaping, lawn care, tree service, pools",
-  "cafe": "restaurants, bakeries, cafes, caterers, food trucks",
-  "salon": "hair, barber, nails, spa, skin care, fitness studios",
+  "cafe": "restaurants, bakeries, cafes, caterers, food trucks (a barbecue or Southern food place is bbq)",
+  "salon": "hair, barber, nails, spa, skin care (a gym or fitness studio is fitness)",
   "auto": "repair, tires, detailing, car wash",
   "events": "event planners, wedding and party planners, venues, party rentals, DJs, florists",
   "fashion": "clothing brands, boutiques, bags, jewelry, shoes",
   "staffing": "staffing and temp agencies, recruiters",
   "new": "a business that has just opened, of any kind: shops, studios, food trucks, online stores",
+  "fitness": "gyms, personal trainers, yoga, boxing and fitness studios",
+  "bbq": "barbecue restaurants, Southern and soul food",
   "other": "everything else: only the ads marked any"
  },
  "ads": [
   {
-   "id": "day",
+   "id": "day-flow",
    "title": "A day in your business",
-   "look": "Morning to night skies",
+   "look": "Italian bakery window, morning to candlelight (his Ad 1)",
    "shows": "cafe",
    "trades": [
     "cafe"
    ],
    "any": true,
-   "seconds": 34,
-   "song": "Inspiring Motivational Delicate Background",
-   "drive_id": "1-VvDEkVazVrCl4viB04OMDCyyLdLV99-",
-   "url": "https://drive.google.com/file/d/1-VvDEkVazVrCl4viB04OMDCyyLdLV99-/view",
-   "sha256": "a8f013b1869c38a76be09d638d7d931c6e42029b2a39dc2d2946c3c63eca34b4"
+   "seconds": 35,
+   "song": "Italian (loopable)",
+   "drive_id": "1bT-VeBpzl4KRdHNsTkZumw0lDwWsfYzN",
+   "url": "https://drive.google.com/file/d/1bT-VeBpzl4KRdHNsTkZumw0lDwWsfYzN/view",
+   "sha256": "ab9df7fd2c4e4e9634d74a801f18a817c201a16d05e2d75edd0862e8799a9fdd"
   },
   {
-   "id": "lineup-ribbon",
-   "title": "Five tools. One studio.",
-   "look": "Blue light ribbon",
-   "shows": "remodel",
+   "id": "price-shops",
+   "title": "Know the price first",
+   "look": "Real shop owners at work",
+   "shows": "garden",
    "trades": [
-    "remodel"
+    "garden",
+    "cafe"
    ],
    "any": true,
    "seconds": 32,
-   "song": "That Technology Beat",
-   "drive_id": "17N7enyt-h9AH0miPqxgiweARwMIWO8o-",
-   "url": "https://drive.google.com/file/d/17N7enyt-h9AH0miPqxgiweARwMIWO8o-/view",
-   "sha256": "f983a44d23cf074eb6d756c0fce8278260f20b793983132f559de5f8257c296d"
+   "song": "Stomp Central",
+   "drive_id": "1xWcFHFJvTF0I21Co4vtg4_VFQU8G55zc",
+   "url": "https://drive.google.com/file/d/1xWcFHFJvTF0I21Co4vtg4_VFQU8G55zc/view",
+   "sha256": "d21b07d190e63b958c2a8c9ff6c70c070ef3464bc431393f9e7657fc1a433b09"
   },
   {
-   "id": "lineup-arena",
-   "title": "Five tools. One studio.",
-   "look": "Arena show: a night stadium concert, Liquid Blob ending",
-   "shows": "remodel",
+   "id": "price-fashion",
+   "title": "You made the clothes. Now, let's get them seen.",
+   "look": "Clothing brand version, a rail of looks, Liquid Blob ending",
+   "shows": "fashion",
    "trades": [
-    "remodel"
+    "fashion"
+   ],
+   "any": false,
+   "seconds": 42,
+   "song": "Luxury House",
+   "drive_id": "1a-RBlJj7IdDo08OZCSVH_QgBNZFElaqu",
+   "url": "https://drive.google.com/file/d/1a-RBlJj7IdDo08OZCSVH_QgBNZFElaqu/view",
+   "sha256": "78bc9fd96b0bea39eb8f45bab1bb9b8032a92eb9263840eada281b9c93b84b7d"
+  },
+  {
+   "id": "price-staffing",
+   "title": "You fill the jobs. Now, let's fill your pipeline.",
+   "look": "Staffing agency version, a rail of staff badges",
+   "shows": "staffing",
+   "trades": [
+    "staffing"
+   ],
+   "any": false,
+   "seconds": 49,
+   "song": "Upbeat Electronic Corporate",
+   "drive_id": "1-A2hjp6eOOr5RmFdvWCYe7JNxIAlG4mX",
+   "url": "https://drive.google.com/file/d/1-A2hjp6eOOr5RmFdvWCYe7JNxIAlG4mX/view",
+   "sha256": "c3d4e4e300340260bbca6834bfb76a376204e9c2ae20e79d17d93c97bb2f0317"
+  },
+  {
+   "id": "price-startup",
+   "title": "You started the business. Now, let's get it noticed.",
+   "look": "New business version, a feed of owners who just opened, yellow door signs",
+   "shows": "new",
+   "trades": [
+    "new"
+   ],
+   "any": false,
+   "seconds": 48,
+   "song": "Upbeat Happy Pop",
+   "drive_id": "1acibbw1UwoVOn0cMLxpZOLXduQc386PD",
+   "url": "https://drive.google.com/file/d/1acibbw1UwoVOn0cMLxpZOLXduQc386PD/view",
+   "sha256": "6bc43e0e1f5855cacb94c242fd367a188c474d0c319f67fcaac39ac956ad4c2f"
+  },
+  {
+   "id": "price-yard",
+   "title": "You build beautiful yards. Now, let's get you the whole street.",
+   "look": "Landscaping version, mown stripes and yard signs, Liquid Blob ending (his Ad 6)",
+   "shows": "garden",
+   "trades": [
+    "garden"
+   ],
+   "any": false,
+   "seconds": 47,
+   "song": "Burst of Sunshine",
+   "drive_id": "17N9SuEXNmKkRyFYMj5EEuyzwRophbwxk",
+   "url": "https://drive.google.com/file/d/17N9SuEXNmKkRyFYMj5EEuyzwRophbwxk/view",
+   "sha256": "5c79ae9bd4bb52d194e3155e9fe4d38dab31cfd7aa864e9738c8e87f1eaa592c"
+  },
+  {
+   "id": "price-fit",
+   "title": "You change lives in your gym. Now, let's fill your classes.",
+   "look": "Gym and fitness version, Liquid Blob ending (his Ad 7)",
+   "shows": "fitness",
+   "trades": [
+    "fitness"
+   ],
+   "any": false,
+   "seconds": 48,
+   "song": "Sport Trap",
+   "drive_id": "1uSaC9s4Ivk-aNUk5J5ZKHEoQ_3KEr-3m",
+   "url": "https://drive.google.com/file/d/1uSaC9s4Ivk-aNUk5J5ZKHEoQ_3KEr-3m/view",
+   "sha256": "008d895441e2ebc8b2801aaa4c9ffd95836b7b7f1ea79a96656f1e9684847d88"
+  },
+  {
+   "id": "price-paper",
+   "title": "Know the price first",
+   "look": "Orange paper",
+   "shows": "garden",
+   "trades": [
+    "garden"
    ],
    "any": true,
    "seconds": 32,
-   "song": "Don't Slow Down",
-   "drive_id": "1PvqT6lZIi259oSU2Om1zofdZZzZRvuOB",
-   "url": "https://drive.google.com/file/d/1PvqT6lZIi259oSU2Om1zofdZZzZRvuOB/view",
-   "sha256": "e63c07d84786a2632ca65c8f4be697fb8c15142d91d6e884091bf64d347bb04b"
+   "song": "Stomp Central",
+   "drive_id": "1SmrsPCP36zbZU1EVR4diiikt017Sv2rs",
+   "url": "https://drive.google.com/file/d/1SmrsPCP36zbZU1EVR4diiikt017Sv2rs/view",
+   "sha256": "cc54585e9cdaead27029612f3cfb1b0b4055f5f4b46e10e9535a34041bbeea47"
   },
   {
    "id": "lineup-coast",
@@ -77,6 +155,51 @@
    "sha256": "62665f67fb1c5bc7a9d3891d3bb60324dc4a2523072fe2556622bab1363db339"
   },
   {
+   "id": "lineup-rooms",
+   "title": "Five tools. One studio.",
+   "look": "Home showcase: finished rooms and a build (his Ad 10)",
+   "shows": "remodel",
+   "trades": [
+    "remodel"
+   ],
+   "any": false,
+   "seconds": 32,
+   "song": "That Technology Beat",
+   "drive_id": "1mSJ613juADETO2y8ujHIA0z5Ph8p2SnM",
+   "url": "https://drive.google.com/file/d/1mSJ613juADETO2y8ujHIA0z5Ph8p2SnM/view",
+   "sha256": "abc9305bf95eb5ca162fbca304e09d06c1e0dfef59abab5b639348e0158a7b78"
+  },
+  {
+   "id": "lineup-arena",
+   "title": "Five tools. One studio.",
+   "look": "Arena show: a night stadium concert, Liquid Blob ending",
+   "shows": "remodel",
+   "trades": [
+    "remodel"
+   ],
+   "any": true,
+   "seconds": 32,
+   "song": "Don't Slow Down",
+   "drive_id": "1PvqT6lZIi259oSU2Om1zofdZZzZRvuOB",
+   "url": "https://drive.google.com/file/d/1PvqT6lZIi259oSU2Om1zofdZZzZRvuOB/view",
+   "sha256": "e63c07d84786a2632ca65c8f4be697fb8c15142d91d6e884091bf64d347bb04b"
+  },
+  {
+   "id": "price-trades",
+   "title": "Know the price first",
+   "look": "Home services version: a finger taps six trades (his Ad 12)",
+   "shows": "home",
+   "trades": [
+    "home"
+   ],
+   "any": false,
+   "seconds": 32,
+   "song": "Stomp Central",
+   "drive_id": "10n-ZQJrB7qedsl7uN-fgrAayyN-qWOWv",
+   "url": "https://drive.google.com/file/d/10n-ZQJrB7qedsl7uN-fgrAayyN-qWOWv/view",
+   "sha256": "e8b778b2da15fb8fc87e305c027dae7a88b8d8119f567d81b0865001fab33671"
+  },
+  {
    "id": "lineup-niche",
    "title": "Five tools. One studio.",
    "look": "Salons and studios version: hair, barber, nails, spa, skin care and fitness, each with a booking",
@@ -92,24 +215,9 @@
    "sha256": "3c06fb37cc48e524ee160878421c31e2f076f2dffcdcc40843ac7952c261a183"
   },
   {
-   "id": "price-home",
+   "id": "price-wash",
    "title": "Know the price first",
-   "look": "Home services version, blue ink",
-   "shows": "home",
-   "trades": [
-    "home"
-   ],
-   "any": false,
-   "seconds": 32,
-   "song": "Stomp Central",
-   "drive_id": "1sItI8zsFp9xxG2iIAoak8AI26A5LQg32",
-   "url": "https://drive.google.com/file/d/1sItI8zsFp9xxG2iIAoak8AI26A5LQg32/view",
-   "sha256": "ffe41a2643d9654a46619bf2077657621cdedcf60861078b2f3966e8507be78f"
-  },
-  {
-   "id": "price-auto-red",
-   "title": "Know the price first",
-   "look": "Auto shop version, racing red",
+   "look": "Car wash version, bright and joyful (his Ad 14)",
    "shows": "auto",
    "trades": [
     "auto"
@@ -117,24 +225,24 @@
    "any": false,
    "seconds": 32,
    "song": "Fashion Hip Hop Beat Lifestyle Music",
-   "drive_id": "1BFPUQIfumscMQsvbxd04wwxeFWuUD_ao",
-   "url": "https://drive.google.com/file/d/1BFPUQIfumscMQsvbxd04wwxeFWuUD_ao/view",
-   "sha256": "e190c3a898897d2b401b6a76e63cd5e0b6d9658464342977dc09788c6e51780a"
+   "drive_id": "1KUJq3STegVowlVLFzNvQMOrbh6G4Weth",
+   "url": "https://drive.google.com/file/d/1KUJq3STegVowlVLFzNvQMOrbh6G4Weth/view",
+   "sha256": "5d3f0f32d567826cd1a828f979c5c0e313b0d9411c36400b502f3b688c3b1e63"
   },
   {
-   "id": "price-auto-blue",
+   "id": "price-detail",
    "title": "Know the price first",
-   "look": "Auto shop version, electric blue",
+   "look": "Luxury detailing version, black and champagne (his Ad 15)",
    "shows": "auto",
    "trades": [
     "auto"
    ],
    "any": false,
    "seconds": 32,
-   "song": "Fashion Hip Hop Beat Lifestyle Music",
-   "drive_id": "1TBFwJHhZYUrJ6ZeWvfrTgnh3xBAKwmmn",
-   "url": "https://drive.google.com/file/d/1TBFwJHhZYUrJ6ZeWvfrTgnh3xBAKwmmn/view",
-   "sha256": "7a1d568332cbb23aba7da1ce83fd6c4de8a9e2ee202c85723f607a8219344fee"
+   "song": "A Touch of Mystique",
+   "drive_id": "1On5T1QK-HFztupD0YSVTezBwbUGFjlXZ",
+   "url": "https://drive.google.com/file/d/1On5T1QK-HFztupD0YSVTezBwbUGFjlXZ/view",
+   "sha256": "5cfae3596159038f2ea2ccfc5ab33c6ef8833d7d5970cf2439c9c425b9316597"
   },
   {
    "id": "price-auto-yellow",
@@ -152,125 +260,19 @@
    "sha256": "5ac52292701a8121f4731468c249c3179e860784dc7ba02db4f358b605f04948"
   },
   {
-   "id": "price-auto-carbon",
-   "title": "Know the price first",
-   "look": "Auto shop version, carbon and red",
-   "shows": "auto",
+   "id": "price-bbq",
+   "title": "Let's fill every table.",
+   "look": "Barbecue restaurant with a live band (his Ad 17)",
+   "shows": "bbq",
    "trades": [
-    "auto"
+    "bbq"
    ],
    "any": false,
-   "seconds": 32,
-   "song": "Fashion Hip Hop Beat Lifestyle Music",
-   "drive_id": "1tvwgWs3r0-mgoCYTHB6soytG_f5ezgVO",
-   "url": "https://drive.google.com/file/d/1tvwgWs3r0-mgoCYTHB6soytG_f5ezgVO/view",
-   "sha256": "fb87e20cd8a4808294a699f1514da06739571640a957e1109d0164bdef6e7722"
-  },
-  {
-   "id": "price-ink",
-   "title": "Know the price first",
-   "look": "Blue ink",
-   "shows": "garden",
-   "trades": [
-    "garden"
-   ],
-   "any": true,
-   "seconds": 32,
-   "song": "Stomp Central",
-   "drive_id": "10ueRkm4aagV8A2qnIWx41epnI6_95yAc",
-   "url": "https://drive.google.com/file/d/10ueRkm4aagV8A2qnIWx41epnI6_95yAc/view",
-   "sha256": "934d35b3b5f3f57b41342c17da21aea6e09951952df36efe292bf70126417381"
-  },
-  {
-   "id": "price-ink-sunset",
-   "title": "Know the price first",
-   "look": "Sunset ink, pink, orange and gold",
-   "shows": "garden",
-   "trades": [
-    "garden"
-   ],
-   "any": true,
-   "seconds": 32,
-   "song": "Stomp Central",
-   "drive_id": "1mLRb-LPEWwy9qFV0JjbhI0eu21IY0_G9",
-   "url": "https://drive.google.com/file/d/1mLRb-LPEWwy9qFV0JjbhI0eu21IY0_G9/view",
-   "sha256": "9bbd6a2e497cd0f9600d0c73a0443573c4731ebb550a15ba0b826d3a5f71ce11"
-  },
-  {
-   "id": "price-ink-emerald",
-   "title": "Know the price first",
-   "look": "Green and gold ink",
-   "shows": "garden",
-   "trades": [
-    "garden"
-   ],
-   "any": true,
-   "seconds": 32,
-   "song": "Stomp Central",
-   "drive_id": "1iEg-eqc0WzgvbugmaM7RfhgJDOHdtOPi",
-   "url": "https://drive.google.com/file/d/1iEg-eqc0WzgvbugmaM7RfhgJDOHdtOPi/view",
-   "sha256": "4062ed130acc703440f809b0c9c8feec0a95429a6329dfbb4811fdbf75c48535"
-  },
-  {
-   "id": "price-ink-coral",
-   "title": "Know the price first",
-   "look": "Blue and coral ink",
-   "shows": "garden",
-   "trades": [
-    "garden"
-   ],
-   "any": true,
-   "seconds": 32,
-   "song": "Stomp Central",
-   "drive_id": "12SaabP-jlx_wd8KwaMjGYZ_t-2kU4Pej",
-   "url": "https://drive.google.com/file/d/12SaabP-jlx_wd8KwaMjGYZ_t-2kU4Pej/view",
-   "sha256": "fee6c75ca50889674748cab17c46995b78354d8e566dbbc116b6133ac7ebb1f8"
-  },
-  {
-   "id": "price-ink-rainbow",
-   "title": "Know the price first",
-   "look": "Full color ink, blue, violet, pink and orange",
-   "shows": "garden",
-   "trades": [
-    "garden"
-   ],
-   "any": true,
-   "seconds": 32,
-   "song": "Stomp Central",
-   "drive_id": "1Xn5IppbT1RsqBEsKgKbDBIaNlnOMLv8e",
-   "url": "https://drive.google.com/file/d/1Xn5IppbT1RsqBEsKgKbDBIaNlnOMLv8e/view",
-   "sha256": "3b5e7a4eba8574e881633859482548757589ef1078505e19a2b7558a34e9a13b"
-  },
-  {
-   "id": "price-paper",
-   "title": "Know the price first",
-   "look": "Orange paper",
-   "shows": "garden",
-   "trades": [
-    "garden"
-   ],
-   "any": true,
-   "seconds": 32,
-   "song": "Stomp Central",
-   "drive_id": "1SmrsPCP36zbZU1EVR4diiikt017Sv2rs",
-   "url": "https://drive.google.com/file/d/1SmrsPCP36zbZU1EVR4diiikt017Sv2rs/view",
-   "sha256": "cc54585e9cdaead27029612f3cfb1b0b4055f5f4b46e10e9535a34041bbeea47"
-  },
-  {
-   "id": "price-shops",
-   "title": "Know the price first",
-   "look": "Real shop owners at work",
-   "shows": "garden",
-   "trades": [
-    "garden",
-    "cafe"
-   ],
-   "any": true,
-   "seconds": 32,
-   "song": "Stomp Central",
-   "drive_id": "1xWcFHFJvTF0I21Co4vtg4_VFQU8G55zc",
-   "url": "https://drive.google.com/file/d/1xWcFHFJvTF0I21Co4vtg4_VFQU8G55zc/view",
-   "sha256": "d21b07d190e63b958c2a8c9ff6c70c070ef3464bc431393f9e7657fc1a433b09"
+   "seconds": 42,
+   "song": "Big Blues Band Background",
+   "drive_id": "1-y5spHccpsfzkke7ODXZ2gj16foDftMX",
+   "url": "https://drive.google.com/file/d/1-y5spHccpsfzkke7ODXZ2gj16foDftMX/view",
+   "sha256": "a8cbf51ae6085e8d787eefa0f0aa624570ef0dcb05e16a68168e2dcc6c262bf2"
   },
   {
    "id": "event-package",
@@ -325,51 +327,6 @@
     ],
     "order": "You do not need all four. Tell me the one or two that would help you most, and I will build those around your next event."
    }
-  },
-  {
-   "id": "price-fashion",
-   "title": "You made the clothes. Now, let's get them seen.",
-   "look": "Clothing brand version, a rail of looks, Liquid Blob ending",
-   "shows": "fashion",
-   "trades": [
-    "fashion"
-   ],
-   "any": false,
-   "seconds": 42,
-   "song": "Luxury House",
-   "drive_id": "1a-RBlJj7IdDo08OZCSVH_QgBNZFElaqu",
-   "url": "https://drive.google.com/file/d/1a-RBlJj7IdDo08OZCSVH_QgBNZFElaqu/view",
-   "sha256": "78bc9fd96b0bea39eb8f45bab1bb9b8032a92eb9263840eada281b9c93b84b7d"
-  },
-  {
-   "id": "price-staffing",
-   "title": "You fill the jobs. Now, let's fill your pipeline.",
-   "look": "Staffing agency version, a rail of staff badges",
-   "shows": "staffing",
-   "trades": [
-    "staffing"
-   ],
-   "any": false,
-   "seconds": 49,
-   "song": "Upbeat Electronic Corporate",
-   "drive_id": "1-A2hjp6eOOr5RmFdvWCYe7JNxIAlG4mX",
-   "url": "https://drive.google.com/file/d/1-A2hjp6eOOr5RmFdvWCYe7JNxIAlG4mX/view",
-   "sha256": "c3d4e4e300340260bbca6834bfb76a376204e9c2ae20e79d17d93c97bb2f0317"
-  },
-  {
-   "id": "price-startup",
-   "title": "You started the business. Now, let's get it noticed.",
-   "look": "New business version, a feed of owners who just opened, yellow door signs",
-   "shows": "new",
-   "trades": [
-    "new"
-   ],
-   "any": false,
-   "seconds": 48,
-   "song": "Upbeat Happy Pop",
-   "drive_id": "1acibbw1UwoVOn0cMLxpZOLXduQc386PD",
-   "url": "https://drive.google.com/file/d/1acibbw1UwoVOn0cMLxpZOLXduQc386PD/view",
-   "sha256": "6bc43e0e1f5855cacb94c242fd367a188c474d0c319f67fcaac39ac956ad4c2f"
   }
  ]
 }

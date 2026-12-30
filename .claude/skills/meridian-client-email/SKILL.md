@@ -24,6 +24,11 @@ Three ads go only to their own kind of business (added 28 Dec 2026 on his word):
 `price-startup` (`new`, a business that has just opened). No other trade gets them at random.
 `lineup-coast` (California coast homes, 28 Dec 2026) goes only to real estate (`realestate`) and builders or remodelers (`remodel`).
 Event planners (`events`) have two ads since 28 Dec 2026: `event-package` and `event-citrus`. Same words, different look; a business that had one never gets the other.
+Since 30 Dec 2026 (his word, "Update January emails") the list is his numbered ad list, ads 1 to 19 in his order
+(`system/promo-ad/ad-list.json`; Ad 20, real estate, waits for its voice). Never add or swap an ad from a file's name alone:
+match its sha256 to that record first. Two trades were added with it: `fitness` (gyms, trainers, yoga, boxing, fitness
+studios: `price-fit`) and `bbq` (barbecue, Southern and soul food: `price-bbq`). A bakery or cafe is still `cafe`; a hair or
+nail salon is still `salon`.
 Paid work for a client still uses the full layout below.
 
 ## The order, every time
