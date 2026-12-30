@@ -29,6 +29,10 @@ Since 30 Dec 2026 (his word, "Update January emails") the list is his numbered a
 match its sha256 to that record first. Two trades were added with it: `fitness` (gyms, trainers, yoga, boxing, fitness
 studios: `price-fit`) and `bbq` (barbecue, Southern and soul food: `price-bbq`). A bakery or cafe is still `cafe`; a hair or
 nail salon is still `salon`.
+30 Dec 2026, his word ("Use new Ads 8 and 16"): `price-clean` (his new Ad 8, cleaning services) took the place of `price-paper`, and
+`price-garage` (his new Ad 16, auto repair and tires) the place of `price-auto-yellow`. Claude's reading, not his words: two trades came
+with them so each ad goes only to its own kind of business. `cleaning` gets `price-clean` or `price-trades`; `auto` is repair and tire
+shops only (`price-garage`); `carwash` (car washes and detailers) gets `price-wash` or `price-detail`.
 Paid work for a client still uses the full layout below.
 
 ## The order, every time

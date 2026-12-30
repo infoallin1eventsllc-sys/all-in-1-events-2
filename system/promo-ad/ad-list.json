@@ -1,5 +1,5 @@
 {
- "note": "Otis's numbered ad list as it stands on his 'Meridian product ads' page (https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ, slug 9205e310-4845-4fc3-9ef2-645b8e5edee8, version 1798653104-96d5, read 30 Dec 2026). THIS LIST IS THE SOURCE for any ad used anywhere: the website, the email list, a social post. Take the file from the ads page (or a scratch or Drive copy) and confirm its sha256 against this record before it is used. 'in_email_list' names the entry of .claude/skills/meridian-client-email/assets/ads.json that holds this exact file, or null when the email list holds an older version or none. Update this file whenever the ads page changes.",
+ "note": "Otis's numbered ad list as it stands on his 'Meridian product ads' page (https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ, slug 9205e310-4845-4fc3-9ef2-645b8e5edee8, version 1798653569-c5a1 or later, read 30 Dec 2026). THIS LIST IS THE SOURCE for any ad used anywhere: the website, the email list, a social post. Take the file from the ads page (or a scratch or Drive copy) and confirm its sha256 against this record before it is used. 'in_email_list' names the entry of .claude/skills/meridian-client-email/assets/ads.json that holds this exact file, or null when the email list holds an older version or none. Update this file whenever the ads page changes.",
  "checked": "2026-12-30",
  "ads": [
   {
@@ -74,24 +74,23 @@
   },
   {
    "number": 8,
-   "id": "price-paper",
-   "title": "Know the price first, orange paper",
-   "for": "Any business; best for landscaping and lawn care",
-   "ads_page_file": "a/price-paper.mp4",
-   "sha256": "cc54585e9cdaead27029612f3cfb1b0b4055f5f4b46e10e9535a34041bbeea47",
-   "in_email_list": "price-paper",
+   "id": "price-clean",
+   "title": "You make every room shine. Now, let's fill your schedule.",
+   "for": "Cleaning services: homes, offices, move-outs and deep cleans",
+   "ads_page_file": "a/price-clean-v.mp4",
+   "sha256": "7d6fb09a9db58203d2baebe7c031a1082bb0f9c59e01d76977ab3a37097ebe0c",
+   "master_sha256": "b54ceec2c53d8c6da6801edf8b2e1bf110c7f275cbb8bd2232b8b8db5774d3b0",
+   "seconds": 44.9,
+   "shapes": "9:16 only so far",
+   "in_email_list": "price-clean",
    "on_website": false,
-   "note": "Otis, 30 Dec 2026: this ad is being replaced (ad 8 by a cleaning services ad, ad 16 by an auto repair and tires ad). This finished file stays the one in use, in the email list, until he approves the new one.",
-   "being_replaced_by": {
-    "id": "price-clean",
-    "title": "You make every room shine. Now, let's fill your schedule.",
-    "for": "Cleaning services: homes, offices, move-outs and deep cleans",
-    "state": "FINISHED 30 Dec 2026: Sarah's voice, his song Happy Bright Morning (his pick, song 3), Liquid Blob ending, cover in the first half second. Waiting only for his word to take the orange paper ad's place in the email list and anywhere else; until then the orange paper file above stays the one in use.",
-    "ads_page_file": "a/price-clean-v.mp4",
-    "sha256": "7d6fb09a9db58203d2baebe7c031a1082bb0f9c59e01d76977ab3a37097ebe0c",
-    "master_sha256": "b54ceec2c53d8c6da6801edf8b2e1bf110c7f275cbb8bd2232b8b8db5774d3b0",
-    "seconds": 44.9,
-    "shapes": "9:16 only so far"
+   "note": "In his list and the email list since 30 Dec 2026, on his word (\"Use new Ads 8 and 16\"). Finished the same day: voice, his song, Liquid Blob ending, cover in the first half second.",
+   "replaced": {
+    "id": "price-paper",
+    "title": "Know the price first, orange paper",
+    "sha256": "cc54585e9cdaead27029612f3cfb1b0b4055f5f4b46e10e9535a34041bbeea47",
+    "drive_id": "1SmrsPCP36zbZU1EVR4diiikt017Sv2rs",
+    "note": "The orange paper ad, retired 30 Dec 2026. Its file is still in his Drive ads folder and on the daily page; it is off the ads page and out of the email list. Do not use it."
    }
   },
   {
@@ -166,24 +165,23 @@
   },
   {
    "number": 16,
-   "id": "price-auto-yellow",
-   "title": "Know the price first, auto shop, yellow",
-   "for": "Repair, tires, detailing, car washes",
-   "ads_page_file": "a/price-auto-yellow.mp4",
-   "sha256": "5ac52292701a8121f4731468c249c3179e860784dc7ba02db4f358b605f04948",
-   "in_email_list": "price-auto-yellow",
+   "id": "price-garage",
+   "title": "You keep them rolling. Now, let's keep your bays full.",
+   "for": "Auto repair and tire shops",
+   "ads_page_file": "a/price-garage-v.mp4",
+   "sha256": "f86baf1e750272b584ed6e745fe9d111d3de7ffdda6d4a888897c8b1f44b9d4a",
+   "master_sha256": "2d29614831fa8a157a284f4996a2ae86ba0e510710c9b25dcc34e7a412b09070",
+   "seconds": 47.9,
+   "shapes": "9:16 only so far",
+   "in_email_list": "price-garage",
    "on_website": false,
-   "note": "Otis, 30 Dec 2026: this ad is being replaced (ad 8 by a cleaning services ad, ad 16 by an auto repair and tires ad). This finished file stays the one in use, in the email list, until he approves the new one.",
-   "being_replaced_by": {
-    "id": "price-garage",
-    "title": "You keep them rolling. Now, let's keep your bays full.",
-    "for": "Auto repair and tire shops",
-    "state": "FINISHED 30 Dec 2026: Brian's voice, his song Cool Life, stomp rock (his pick, song 2), Liquid Blob ending, cover in the first half second. Waiting only for his word to take the yellow auto shop ad's place in the email list and anywhere else; until then the yellow auto shop file above stays the one in use.",
-    "ads_page_file": "a/price-garage-v.mp4",
-    "sha256": "f86baf1e750272b584ed6e745fe9d111d3de7ffdda6d4a888897c8b1f44b9d4a",
-    "master_sha256": "2d29614831fa8a157a284f4996a2ae86ba0e510710c9b25dcc34e7a412b09070",
-    "seconds": 47.9,
-    "shapes": "9:16 only so far"
+   "note": "In his list and the email list since 30 Dec 2026, on his word (\"Use new Ads 8 and 16\"). Finished the same day: voice, his song, Liquid Blob ending, cover in the first half second.",
+   "replaced": {
+    "id": "price-auto-yellow",
+    "title": "Know the price first, auto shop, yellow",
+    "sha256": "5ac52292701a8121f4731468c249c3179e860784dc7ba02db4f358b605f04948",
+    "drive_id": "114lzwcjza-MgqOXki76y68GBG3-QZ7Ld",
+    "note": "The yellow auto shop ad, retired 30 Dec 2026. Its file is still in his Drive ads folder and on the daily page; it is off the ads page and out of the email list. Do not use it."
    }
   },
   {

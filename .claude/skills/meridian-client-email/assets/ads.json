@@ -1,19 +1,21 @@
 {
- "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners). 28 Dec 2026: the salon ad (lineup-salon, ribbon, Get into the groove) was replaced by lineup-niche (six trades, Lounge Soul) on his word. 28 Dec 2026, on his word (\"Use new versions\"): price-fashion and event-package replaced by the versions with the Liquid Blob ending, and lineup-street by lineup-coast (California coast homes; real estate and builders only). 28 Dec 2026, on his word (\"Add Ad 19 next to Ad 18\"): event-citrus added beside event-package. The two share a title because they say the same words, so a business that had one never gets the other. 28 Dec 2026, on his word (\"Swap in new Ad 11\"): lineup-stage replaced by lineup-arena. 30 Dec 2026, on his word (\"Update January emails\", after he found older versions in use): the list now matches his numbered ad list (system/promo-ad/ad-list.json), ads 1 to 19 in that order; Ad 20 (real estate) waits for its voice. In: day-flow (1, in place of day), price-yard (6), price-fit (7, new trade fitness), lineup-rooms (10, in place of lineup-ribbon), price-trades (12, in place of price-home), price-wash (14) and price-detail (15, in place of the red, blue and carbon auto ads), price-bbq (17, new trade bbq). Out, because his ad list no longer has them: the five ink colors.",
+ "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners). 28 Dec 2026: the salon ad (lineup-salon, ribbon, Get into the groove) was replaced by lineup-niche (six trades, Lounge Soul) on his word. 28 Dec 2026, on his word (\"Use new versions\"): price-fashion and event-package replaced by the versions with the Liquid Blob ending, and lineup-street by lineup-coast (California coast homes; real estate and builders only). 28 Dec 2026, on his word (\"Add Ad 19 next to Ad 18\"): event-citrus added beside event-package. The two share a title because they say the same words, so a business that had one never gets the other. 28 Dec 2026, on his word (\"Swap in new Ad 11\"): lineup-stage replaced by lineup-arena. 30 Dec 2026, on his word (\"Update January emails\", after he found older versions in use): the list now matches his numbered ad list (system/promo-ad/ad-list.json), ads 1 to 19 in that order; Ad 20 (real estate) waits for its voice. In: day-flow (1, in place of day), price-yard (6), price-fit (7, new trade fitness), lineup-rooms (10, in place of lineup-ribbon), price-trades (12, in place of price-home), price-wash (14) and price-detail (15, in place of the red, blue and carbon auto ads), price-bbq (17, new trade bbq). Out, because his ad list no longer has them: the five ink colors. 30 Dec 2026, on his word (\"Use new Ads 8 and 16\"): price-paper replaced by price-clean (his new Ad 8, cleaning services) and price-auto-yellow by price-garage (his new Ad 16, auto repair and tires). Claude's reading, not his words: two trades were added so each ad goes only to its own kind of business: cleaning (price-clean, and price-trades, which names cleaning as one of its six trades) and carwash (price-wash and price-detail); auto is now repair and tire shops only, so a car wash never gets the repair ad and a repair shop never gets a car wash ad.",
  "trades": {
-  "home": "plumbing, heating and cooling, electrical, roofing, cleaning, pest control",
+  "home": "plumbing, heating and cooling, electrical, roofing, pest control (a cleaning service is cleaning)",
   "remodel": "kitchens, baths, remodeling, flooring, painting, builders",
   "realestate": "real estate agents and brokers, custom homes, high-end builders, interior design",
   "garden": "landscaping, lawn care, tree service, pools",
   "cafe": "restaurants, bakeries, cafes, caterers, food trucks (a barbecue or Southern food place is bbq)",
   "salon": "hair, barber, nails, spa, skin care (a gym or fitness studio is fitness)",
-  "auto": "repair, tires, detailing, car wash",
+  "auto": "auto repair, tires, oil changes, brakes, alignments (a car wash or detailer is carwash)",
   "events": "event planners, wedding and party planners, venues, party rentals, DJs, florists",
   "fashion": "clothing brands, boutiques, bags, jewelry, shoes",
   "staffing": "staffing and temp agencies, recruiters",
   "new": "a business that has just opened, of any kind: shops, studios, food trucks, online stores",
   "fitness": "gyms, personal trainers, yoga, boxing and fitness studios",
   "bbq": "barbecue restaurants, Southern and soul food",
+  "cleaning": "house and office cleaning, maid services, move-out and deep cleaning, carpet and window cleaning, janitorial",
+  "carwash": "car washes and detailing shops",
   "other": "everything else: only the ads marked any"
  },
  "ads": [
@@ -124,19 +126,19 @@
    "sha256": "008d895441e2ebc8b2801aaa4c9ffd95836b7b7f1ea79a96656f1e9684847d88"
   },
   {
-   "id": "price-paper",
-   "title": "Know the price first",
-   "look": "Orange paper",
-   "shows": "garden",
+   "id": "price-clean",
+   "title": "You make every room shine. Now, let's fill your schedule.",
+   "look": "Cleaning services version: squeegee wipes and white cards, Sarah's voice, Liquid Blob ending (his Ad 8)",
+   "shows": "cleaning",
    "trades": [
-    "garden"
+    "cleaning"
    ],
-   "any": true,
-   "seconds": 32,
-   "song": "Stomp Central",
-   "drive_id": "1SmrsPCP36zbZU1EVR4diiikt017Sv2rs",
-   "url": "https://drive.google.com/file/d/1SmrsPCP36zbZU1EVR4diiikt017Sv2rs/view",
-   "sha256": "cc54585e9cdaead27029612f3cfb1b0b4055f5f4b46e10e9535a34041bbeea47"
+   "any": false,
+   "seconds": 45,
+   "song": "Happy Bright Morning",
+   "drive_id": "1zO4NnLvVJfEbsMkHn1JwWZgK8Gi8Und5",
+   "url": "https://drive.google.com/file/d/1zO4NnLvVJfEbsMkHn1JwWZgK8Gi8Und5/view",
+   "sha256": "7d6fb09a9db58203d2baebe7c031a1082bb0f9c59e01d76977ab3a37097ebe0c"
   },
   {
    "id": "lineup-coast",
@@ -190,7 +192,8 @@
    "look": "Home services version: a finger taps six trades (his Ad 12)",
    "shows": "home",
    "trades": [
-    "home"
+    "home",
+    "cleaning"
    ],
    "any": false,
    "seconds": 32,
@@ -218,9 +221,9 @@
    "id": "price-wash",
    "title": "Know the price first",
    "look": "Car wash version, bright and joyful (his Ad 14)",
-   "shows": "auto",
+   "shows": "carwash",
    "trades": [
-    "auto"
+    "carwash"
    ],
    "any": false,
    "seconds": 32,
@@ -233,9 +236,9 @@
    "id": "price-detail",
    "title": "Know the price first",
    "look": "Luxury detailing version, black and champagne (his Ad 15)",
-   "shows": "auto",
+   "shows": "carwash",
    "trades": [
-    "auto"
+    "carwash"
    ],
    "any": false,
    "seconds": 32,
@@ -245,19 +248,19 @@
    "sha256": "5cfae3596159038f2ea2ccfc5ab33c6ef8833d7d5970cf2439c9c425b9316597"
   },
   {
-   "id": "price-auto-yellow",
-   "title": "Know the price first",
-   "look": "Auto shop version, yellow",
+   "id": "price-garage",
+   "title": "You keep them rolling. Now, let's keep your bays full.",
+   "look": "Auto repair and tires version: wheel-turn wipes and number plates in his yellow, Brian's voice, Liquid Blob ending (his Ad 16)",
    "shows": "auto",
    "trades": [
     "auto"
    ],
    "any": false,
-   "seconds": 32,
-   "song": "Fashion Hip Hop Beat Lifestyle Music",
-   "drive_id": "114lzwcjza-MgqOXki76y68GBG3-QZ7Ld",
-   "url": "https://drive.google.com/file/d/114lzwcjza-MgqOXki76y68GBG3-QZ7Ld/view",
-   "sha256": "5ac52292701a8121f4731468c249c3179e860784dc7ba02db4f358b605f04948"
+   "seconds": 48,
+   "song": "Cool Life",
+   "drive_id": "1kzUR03nJnBWCKt3mZyHIS1AXl133GxEV",
+   "url": "https://drive.google.com/file/d/1kzUR03nJnBWCKt3mZyHIS1AXl133GxEV/view",
+   "sha256": "f86baf1e750272b584ed6e745fe9d111d3de7ffdda6d4a888897c8b1f44b9d4a"
   },
   {
    "id": "price-bbq",

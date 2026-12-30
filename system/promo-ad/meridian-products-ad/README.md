@@ -617,7 +617,7 @@ each one, Sarah's same lines); the small stage becomes a night stadium with a ca
   Looked at and not used: "Dynamic Beat" 513024354 and "Uplifting Dance" 432788623, both clipped at their source. Always measure the original recording: a turned-down or resampled cut hides the clipping from `addmusic.sh`'s song check.
 
 
-## Ads 8 and 16 rebuilt: cleaning services, and auto repair and tires (30 Dec 2026; FINISHED the same day with voices and his songs, see the end of this section; not in the client list)
+## Ads 8 and 16 rebuilt: cleaning services, and auto repair and tires (30 Dec 2026; FINISHED the same day with voices and his songs, and in the client list since then; see the end of this section)
 Otis: "We have 2 business ads that need to be updated. That would be 8 and 16." then "Okay, let's do the cleaning service and auto repair. And tires."
 Both are built like ads 6 and 7 (the five products, one scene each, then four quick words and the closing line), each with its own look. `gen816.py` made
 `clean.js` and `garage.js` from `yard.js` (same scene plan and clock); both were then edited by hand, so run it again only to start over.
@@ -680,5 +680,8 @@ Otis: "Song for number add 8. Happy bright morning, number 3. Add 16, song 2, Co
   "song master ok", "peak ok" and "music exit ok" on both. Measured, not heard.
 - **On the ads page** (version 1798653104-96d5): Ads 8 and 16 open on the finished version (`a/price-clean-v.mp4`, `a/price-garage-v.mp4`), with a second
   button, "In use today", for the old ad; the six song previews are off the page. Fingerprints in `../ad-list.json` under `being_replaced_by`.
-- **Not done, his word needed:** the swap in the January email list (`ads.json` still holds `price-paper` and `price-auto-yellow`) and on the website; the
-  other three social shapes of both ads.
+- **In the client list since 30 Dec 2026** (his word, "Use new Ads 8 and 16"): stored in his Drive folder "Meridian Ads for clients (2027)" (shared by link;
+  a phone's request answers 206 video/mp4 and the stored bytes match), `ads.json` holds `price-clean` and `price-garage` in place of `price-paper` and
+  `price-auto-yellow`, with two new trades (`cleaning`, `carwash`; his rule for them is in CLAUDE.md as Claude's reading). Both are on the daily page under
+  `ads/`. A test email for each passed the client-email diagnostic (see SESSION.md). On the ads page the old two and the compare buttons are gone.
+- **Not done, his word needed:** the website's video ads section (neither old nor new Ad 8 and 16 is there); the other three social shapes of both ads.
