@@ -2,15 +2,16 @@
    Every scene is a full-screen clip of real shop work. Scenes change the way a wheel turns: the next clip opens clockwise from the top, behind one yellow spoke.
    Each product is named on a number plate bolted on at the bottom (the tag is its sticker); its screen floats at the top, and the clip's subject shows between
    them. The frame knocks once as a plate lands. Saira Condensed 800 (open licence, family SC), asphalt black, white, one road-yellow accent (his yellow, 21 Dec).
-   BPM and BEATS set the clock. Built from yard.js (ad 6) by gen816.py, then edited by hand. Frames: garageframes.sh. 9x16 only so far. */
+   BPM and BEATS set the clock: his song, Cool Life, is 78 a minute, counted here as 156 so every scene is an even count and changes on its strong beat;
+   BEATS follow Brian's lines (vo/m_*.mp3), and the four quick words keep ad 6's spacing (m_close_short.mp3 is cut to it). Built from yard.js (ad 6) by gen816.py, then edited by hand. Frames: garageframes.sh. 9x16 only so far. */
 TRADE.garage={photo:'sky/photo.jpg',pos:'50% 30%',tag:'Back on the road, fast.',svc:['Repairs','Tires','Brakes'],search:'auto repair near me',ad:['Back on','the road,','fast.'],cta:'Book a visit',
  leads:[['Jordan K.','Asked for a brake estimate',94],['Priya S.','Needs four new tires',90],['Marcus T.','Asked about an alignment',71]],draft:'Hi Jordan, thank you for reaching out about your brakes. I can get you in Thursday at eight for an inspection, and have your estimate ready that morning. Does that work?',job:'Automotive technician',
  c:{bg:'#ffffff',ink:'#111214',sub:'#5c5f66',acc:'#111214',line:'#e6e7ea',soft:'#f2f3f5'}};
 function buildGarage(){
- const T=TRADE.garage,BPM=+Q.get('bpm')||120,B=60/BPM,BEATS={hook:10,web:11,ad:11,card:11,crm:15,hire:12,all:15},ORD=Object.keys(BEATS),CR=Q.get('cover');S.className='grg';S.style.width='1080px';S.style.height='1920px';
- TL={lines:[],bpm:BPM};let t0=0;ORD.forEach(q=>{TL[q]=+t0.toFixed(3);TL.lines.push([+(t0+(q==='hook'||q==='all'?.2:.12)).toFixed(3),'m_'+(q==='all'?'close_short':q)+'.mp3']);t0+=BEATS[q]*B});TL.cut=+t0.toFixed(3);
+ const T=TRADE.garage,BPM=+Q.get('bpm')||156,B=60/BPM,BEATS={hook:12,web:14,ad:12,card:14,crm:20,hire:16,all:20},ORD=Object.keys(BEATS),CR=Q.get('cover');S.className='grg';S.style.width='1080px';S.style.height='1920px';
+ TL={lines:[],bpm:BPM};let t0=0;ORD.forEach(q=>{TL[q]=+t0.toFixed(3);TL.lines.push([+(t0+(q==='hook'?.45:q==='all'?.2:.12)).toFixed(3),'m_'+(q==='all'?'close_short':q)+'.mp3']);t0+=BEATS[q]*B});TL.cut=+t0.toFixed(3);
  // the clips, in order: [frames, how many, playing speed, moment it starts to play]
- const A=TL.all,HK=5*B,P=[['lug',120,25,0],['lift',130,25,HK-.4],['web',180,25,TL.web-.4],['ad',220,25,TL.ad-.4],['card',220,30,TL.card-.4],['crm',235,24,TL.crm-.4],['hire',230,24,TL.hire-.4],['q1',80,30,A-.3],['q2',80,24,A+.9],['q3',80,25,A+2.05],['q4',90,25,A+3],['you',200,25,A+4.25]];
+ const A=TL.all,HK=6*B,P=[['lug',120,25,0],['lift',130,25,HK-.4],['web',180,25,TL.web-.4],['ad',220,25,TL.ad-.4],['card',220,30,TL.card-.4],['crm',235,24,TL.crm-.4],['hire',230,24,TL.hire-.4],['q1',80,30,A-.3],['q2',80,24,A+.9],['q3',80,25,A+2.05],['q4',90,25,A+3],['you',200,25,A+4.25]];
  // changes of clip: [moment, half its length]
  const SW=[[HK,.3],...ORD.slice(1,6).map(q=>[TL[q],.3]),[A,.26],[A+1.2,.2],[A+2.35,.2],[A+3.3,.2],[A+4.6,.28]];
  // the wheel: the next clip opens clockwise from twelve o'clock around the middle of the frame; ang is how far it has turned
@@ -38,7 +39,7 @@ function buildGarage(){
  // sound: a soft pass as the wheel turns, a knock when a plate lands, a pop for its sticker
  cue(.02,'pop',-24);SW.forEach(([m,f],i)=>cue(m-f,'whoosh',i&&i<7?-22:-25));ORD.slice(1,6).forEach(q=>{cue(TL[q]+.62,'hit',-22);cue(TL[q]+4*B,'pop',-21)});
  cue(A+4.75,'hit',-21);cue(TL.crm+1.0,'type',-26);cue(TL.card+TAP,'pop',-20);cue(TL.cut-.7,'riser',-25);
- const shown=new Map(),setF=async(im,u)=>{if(shown.get(im)===u)return;shown.set(im,u);im.src=u;await im.decode()},pad=n=>String(n).padStart(4,'0'),kick=t=>Math.exp(-5*((t/B)%1));
+ const shown=new Map(),setF=async(im,u)=>{if(shown.get(im)===u)return;shown.set(im,u);im.src=u;await im.decode()},pad=n=>String(n).padStart(4,'0'),kick=t=>Math.exp(-5*((t/(2*B))%1));
  const line=(a,t,s,d,out=1e9)=>a.forEach((e,i)=>{const k=ez(sg(t,s+i*d,.5)),o=ez(sg(t,out,.22));e.style.opacity=Math.min(sg(t,s+i*d,.16),1-o);e.style.transform=`translateY(${46*(1-k)-30*o}px)`});
  renderFn=t=>{const jobs=[];
   L.forEach((l,i)=>{const k=i?cl((t-SW[i-1][0]+SW[i-1][1])/(2*SW[i-1][1])):1,kn=i<L.length-1?cl((t-SW[i][0]+SW[i][1])/(2*SW[i][1])):0,on=k>0&&kn<1;l.e.style.visibility=on?'visible':'hidden';if(!on)return;
