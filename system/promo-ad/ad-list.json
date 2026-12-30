@@ -1,0 +1,206 @@
+{
+ "note": "Otis's numbered ad list as it stands on his 'Meridian product ads' page (https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ, slug 9205e310-4845-4fc3-9ef2-645b8e5edee8, version 1798503571-fd7c, read 30 Dec 2026). THIS LIST IS THE SOURCE for any ad used anywhere: the website, the email list, a social post. Take the file from the ads page (or a scratch or Drive copy) and confirm its sha256 against this record before it is used. 'in_email_list' names the entry of .claude/skills/meridian-client-email/assets/ads.json that holds this exact file, or null when the email list holds an older version or none. Update this file whenever the ads page changes.",
+ "checked": "2026-12-30",
+ "ads": [
+  {
+   "number": 1,
+   "id": "day-flow",
+   "title": "A day in your business, the Italian bakery",
+   "for": "Bakeries, cafes, restaurants and caterers",
+   "ads_page_file": "a/day-flow.mp4",
+   "sha256": "ab9df7fd2c4e4e9634d74a801f18a817c201a16d05e2d75edd0862e8799a9fdd",
+   "in_email_list": null,
+   "on_website_draft": true
+  },
+  {
+   "number": 2,
+   "id": "price-shops",
+   "title": "Know the price first, real shop owners",
+   "for": "Any business; best for food, landscaping and small shops",
+   "ads_page_file": "a/price-shops.mp4",
+   "sha256": "d21b07d190e63b958c2a8c9ff6c70c070ef3464bc431393f9e7657fc1a433b09",
+   "in_email_list": "price-shops",
+   "on_website_draft": false
+  },
+  {
+   "number": 3,
+   "id": "price-fashion",
+   "title": "You made the clothes. Now, let's get them seen.",
+   "for": "Clothing brands, boutiques, bags, jewelry and shoes",
+   "ads_page_file": "a/price-fashion-lb.mp4",
+   "sha256": "78bc9fd96b0bea39eb8f45bab1bb9b8032a92eb9263840eada281b9c93b84b7d",
+   "in_email_list": "price-fashion",
+   "on_website_draft": true
+  },
+  {
+   "number": 4,
+   "id": "price-staffing",
+   "title": "You fill the jobs. Now, let's fill your pipeline.",
+   "for": "Staffing and temp agencies and recruiters",
+   "ads_page_file": "a/price-staffing.mp4",
+   "sha256": "c3d4e4e300340260bbca6834bfb76a376204e9c2ae20e79d17d93c97bb2f0317",
+   "in_email_list": "price-staffing",
+   "on_website_draft": true
+  },
+  {
+   "number": 5,
+   "id": "price-startup",
+   "title": "You started the business. Now, let's get it noticed.",
+   "for": "Entrepreneurs and new business owners",
+   "ads_page_file": "a/price-startup.mp4",
+   "sha256": "6bc43e0e1f5855cacb94c242fd367a188c474d0c319f67fcaac39ac956ad4c2f",
+   "in_email_list": "price-startup",
+   "on_website_draft": true
+  },
+  {
+   "number": 6,
+   "id": "price-yard",
+   "title": "You build beautiful yards. Now, let's get you the whole street.",
+   "for": "Landscaping, lawn care, patios and outdoor lighting",
+   "ads_page_file": "a/price-yard-lb3.mp4",
+   "sha256": "5c79ae9bd4bb52d194e3155e9fe4d38dab31cfd7aa864e9738c8e87f1eaa592c",
+   "in_email_list": null,
+   "on_website_draft": true
+  },
+  {
+   "number": 7,
+   "id": "price-fit",
+   "title": "You change lives in your gym. Now, let's fill your classes.",
+   "for": "Gyms, personal trainers, yoga, boxing and fitness studios",
+   "ads_page_file": "a/price-fit-lb2.mp4",
+   "sha256": "008d895441e2ebc8b2801aaa4c9ffd95836b7b7f1ea79a96656f1e9684847d88",
+   "in_email_list": null,
+   "on_website_draft": true
+  },
+  {
+   "number": 8,
+   "id": "price-paper",
+   "title": "Know the price first, orange paper",
+   "for": "Any business; best for landscaping and lawn care. Otis, 30 Dec 2026: needs a profession added; which one is not named yet",
+   "ads_page_file": "a/price-paper.mp4",
+   "sha256": "cc54585e9cdaead27029612f3cfb1b0b4055f5f4b46e10e9535a34041bbeea47",
+   "in_email_list": "price-paper",
+   "on_website_draft": false
+  },
+  {
+   "number": 9,
+   "id": "lineup-coast",
+   "title": "Five tools. One studio. California coast",
+   "for": "Luxury real estate, custom homes and high-end builders",
+   "ads_page_file": "a/lineup-coast-lb.mp4",
+   "sha256": "62665f67fb1c5bc7a9d3891d3bb60324dc4a2523072fe2556622bab1363db339",
+   "in_email_list": "lineup-coast",
+   "on_website_draft": true
+  },
+  {
+   "number": 10,
+   "id": "lineup-rooms",
+   "title": "Five tools. One studio. New home showcase",
+   "for": "Remodelers and builders",
+   "ads_page_file": "a/lineup-rooms.mp4",
+   "sha256": "abc9305bf95eb5ca162fbca304e09d06c1e0dfef59abab5b639348e0158a7b78",
+   "in_email_list": null,
+   "on_website_draft": true
+  },
+  {
+   "number": 11,
+   "id": "lineup-show",
+   "title": "Five tools. One studio. The arena show",
+   "for": "Any business",
+   "ads_page_file": "a/lineup-show-1.mp4",
+   "sha256": "e63c07d84786a2632ca65c8f4be697fb8c15142d91d6e884091bf64d347bb04b",
+   "in_email_list": "lineup-arena",
+   "on_website_draft": true
+  },
+  {
+   "number": 12,
+   "id": "price-trades",
+   "title": "Know the price first, new home services",
+   "for": "Plumbing, heating and cooling, electrical, roofing, cleaning, pest control",
+   "ads_page_file": "a/price-trades.mp4",
+   "sha256": "e8b778b2da15fb8fc87e305c027dae7a88b8d8119f567d81b0865001fab33671",
+   "in_email_list": null,
+   "on_website_draft": true
+  },
+  {
+   "number": 13,
+   "id": "lineup-niche",
+   "title": "Five tools. One studio. New salons and studios",
+   "for": "Hair, barber, nails, spa, skin care, fitness studios",
+   "ads_page_file": "a/lineup-niche.mp4",
+   "sha256": "3c06fb37cc48e524ee160878421c31e2f076f2dffcdcc40843ac7952c261a183",
+   "in_email_list": "lineup-niche",
+   "on_website_draft": true
+  },
+  {
+   "number": 14,
+   "id": "price-wash",
+   "title": "Know the price first, new car wash",
+   "for": "Car washes and detailing shops",
+   "ads_page_file": "a/price-wash.mp4",
+   "sha256": "5d3f0f32d567826cd1a828f979c5c0e313b0d9411c36400b502f3b688c3b1e63",
+   "in_email_list": null,
+   "on_website_draft": true
+  },
+  {
+   "number": 15,
+   "id": "price-detail",
+   "title": "Know the price first, new luxury detailing",
+   "for": "High-end detailing and car wash studios",
+   "ads_page_file": "a/price-detail.mp4",
+   "sha256": "5cfae3596159038f2ea2ccfc5ab33c6ef8833d7d5970cf2439c9c425b9316597",
+   "in_email_list": null,
+   "on_website_draft": true
+  },
+  {
+   "number": 16,
+   "id": "price-auto-yellow",
+   "title": "Know the price first, auto shop, yellow",
+   "for": "Repair, tires, detailing, car washes",
+   "ads_page_file": "a/price-auto-yellow.mp4",
+   "sha256": "5ac52292701a8121f4731468c249c3179e860784dc7ba02db4f358b605f04948",
+   "in_email_list": "price-auto-yellow",
+   "on_website_draft": false
+  },
+  {
+   "number": 17,
+   "id": "price-bbq",
+   "title": "Let's fill every table. Barbecue and a live band",
+   "for": "Barbecue restaurants, Southern and soul food, caterers and food trucks",
+   "ads_page_file": "a/price-bbq.mp4",
+   "sha256": "a8cbf51ae6085e8d787eefa0f0aa624570ef0dcb05e16a68168e2dcc6c262bf2",
+   "in_email_list": null,
+   "on_website_draft": true
+  },
+  {
+   "number": 18,
+   "id": "event-package",
+   "title": "Planning an event? Event Package",
+   "for": "Weddings, bar mitzvahs, graduations, birthdays, anniversaries and corporate events",
+   "ads_page_file": "a/event-package-lb.mp4",
+   "sha256": "be191e2945f8828b44cd047c36a3fd79edd1f19299f1e16c4f70ea42a121b2a5",
+   "in_email_list": "event-package",
+   "on_website_draft": true
+  },
+  {
+   "number": 19,
+   "id": "event-citrus",
+   "title": "Planning an event? The new event planner ad",
+   "for": "Event and party planners",
+   "ads_page_file": "a/event-citrus.mp4",
+   "sha256": "ef56dbd81710cc713f9022709d364c51873d8102354912a15a1bd3ac9e6141a6",
+   "in_email_list": "event-citrus",
+   "on_website_draft": true
+  },
+  {
+   "number": 20,
+   "id": "price-estate",
+   "title": "You open doors for everyone else. Now, let's open a few for you.",
+   "for": "Real estate agents and brokers. Music only: the voice is not recorded yet",
+   "ads_page_file": "a/price-estate.mp4",
+   "sha256": "5d10a351eee7b168f6644a2e0eb96345b02a3ce4488b6be0a8b62f8825e94527",
+   "in_email_list": null,
+   "on_website_draft": false
+  }
+ ]
+}

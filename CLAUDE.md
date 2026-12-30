@@ -185,6 +185,13 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - 28 Dec 2026, "Swap in new Ad 11": the arena show (`lineup-arena`, a night stadium concert, his song Don't Slow Down, Liquid Blob ending) took the place of the stage lights ad (`lineup-stage`). Still twenty-two ads; any kind of business may get it, like the one it replaced.
 - Claude's reading, not his words: follow-ups to businesses emailed in December are also held until January, and then carry an ad instead of samples. Replies are still checked for the rest of December.
 
+## Ads come from his ad list, in the finished version (30 Dec 2026)
+"Some of the ads are the old version, not the updated, completed ones... Auto repair, plumbing and heating, landscaping, restaurants, you've updated the wrong version of those ads. Let's make sure the right ads get uploaded in the future." Said after the website's new video ads section was filled from the January email list, which still held older versions of those four.
+- His numbered ad list is the source for any ad used anywhere (the website, the email list, a social post): the "Meridian product ads" page, https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ. Never take an ad from `ads.json`, Drive or a scratch folder on its name alone.
+- Before an ad file is used, confirm its sha256 against `system/promo-ad/ad-list.json` (his list, number by number, with each finished file's fingerprint). Update that file whenever the ads page changes.
+- When ads are shown or listed to him, give his ad number with each, so he can check the version at a glance.
+- Claude's reading, not his words: the January email list (`ads.json`) is a separate list that changes only on his word; where it is behind his ad list, say so and ask, do not assume either way.
+
 ## The Liquid Blob logo ad: website only, no phone number (28 Dec 2026)
 "I'm going to approve the logo as Higgs field made it. I do not want my phone number on the ad right now, but keep both versions. But moving forward, when it comes to projects and the ad, we'll use the original Higgs field ad and save the cleanup version for another time." Then: "But on the Higgsfield original version, I like the meridianinterface.com to be on there."
 - For projects and ads, use the Higgsfield version with meridianinterface.com under the name: no phone number, no button. The version with the button and phone number is saved for another time.
