@@ -93,8 +93,13 @@ a record, and for work a paying client orders.
    ```
    `trade` is one of home, cleaning, remodel, realestate, garden, cafe, bbq, salon, fitness, auto, carwash, events, fashion, staffing, new, other (what each covers: `assets/ads.json`, `trades`; since 30 Dec 2026 a cleaning service is `cleaning`, an auto repair or tire shop is `auto`, and a car wash or detailer is `carwash`). In
    `avoid` put the ad the lead just before got; in `had`, any ad this business already received (it never gets that ad
-   again, in any color). Two times in three the pick shows
-   their trade; otherwise it is one that suits anyone. The five leads can be built at the same time.
+   again, in any color). The pick is the closest ad (Otis, 30 Dec 2026: "close to their product. If it does not match their
+   product, it's okay. We'll just pick the ad that's closest to them or that can relate to their business"): one made for
+   their trade; when there is none left, one made for the nearest trade; last, one that suits anyone. For a business whose
+   kind has no ad of its own, set `trade` to `other` and `near` to the closest trade by what they sell (a tattoo studio:
+   `salon`; a dog groomer: `salon`; a pressure washer: `cleaning`; a caterer: `cafe`), and say in `opener` only what their
+   own page says. The email carries his flyer with his digital card and its QR code right after the ad (30 Dec 2026).
+   The five leads can be built at the same time.
 5. 0 FAIL and 0 HOLD, both previews and `check-1.jpg` looked at. No watermark: it is Meridian's own ad. No prices, no
    long dashes, no "sample" anywhere.
 6. Send Otis his copy (otis@meridianinterface.com, same subject, html and pictures) and read it back once.

@@ -46,7 +46,7 @@ def main():
     out=os.path.join(base,'out'); os.makedirs(out,exist_ok=True)
     biz=c['business']; samples=c.get('samples',[]); n=len(samples)
     label=c.get('item_word','Sample')
-    cards=c.get('show_cards',True); qrcard=cards and c.get('card_qr',False); order=c.get('made_to_order',True)
+    cards=c.get('show_cards',True); qrcard=cards and c.get('card_qr',False); flyer=qrcard and c.get('flyer',False); order=c.get('made_to_order',True)
     quote_plain=c.get('quote_plain',QUOTE_PLAIN); quote_bold=c.get('quote_bold',QUOTE_BOLD)
     reply='mailto:'+EMAIL+'?subject='+ (c.get('reply_subject') or f'Quote request from {biz}').replace('%','%25').replace(' ','%20').replace("'",'%27').replace('&','%26')
 
@@ -54,7 +54,9 @@ def main():
     for i,s in enumerate(samples):
         path=s['image'] if os.path.isabs(s['image']) else os.path.join(base,s['image'])
         imgs.append((s.get('image_name') or f'{label.lower()}-{i+1}{os.path.splitext(path)[1]}',path))
-    if cards:
+    if flyer:   # the flyer carries his card and its QR code, so it is the one picture of this section
+        imgs.append(('meridian-interface-flyer.jpg',os.path.join(KIT,'assets','otis-flyer.jpg')))
+    elif cards:
         imgs.append(('otis-williams-card.jpg',os.path.join(KIT,'assets','otis-card.jpg')))
         imgs.append(('otis-williams-card-qr.png',os.path.join(KIT,'assets','otis-card-qr.png')) if qrcard else ('otis-williams-animated-card.jpg',os.path.join(KIT,'assets','otis-card-animated.jpg')))
     imgs.append(('otis-williams.jpg',os.path.join(KIT,'assets','otis-face.jpg')))
@@ -95,7 +97,16 @@ def main():
                   f'<div style="{F};font-size:14px;line-height:20px;color:{MUTED};padding:0 0 10px 0">{line}</div>'
                   f'<a href="{href}" style="{F};font-size:14px;line-height:20px;font-weight:bold;color:{ACC};text-decoration:underline">Open this card</a></td>')
             o.append(rule())
-            if qrcard:   # the ad emails (Otis, 21 Dec 2026): his card with a QR code that downloads it, right after the ad
+            if flyer:   # Otis, 30 Dec 2026: "add my flyer to the ad email ... flyer that has my digital business card on it"
+                o.append(sec(eyebrow('After the ad')+h2('My flyer and digital card')
+                  + p('Keep my number for when you need it. On a phone, tap the flyer to open my card. On a computer, point your phone camera at the code.')
+                  + f'<a href="{CARD_A}"><img src="{I(k)}" width="544" alt="Meridian Interface flyer: Get your business noticed. Websites, video ads, digital business cards, Agent CRM and hiring portals. Scan the code or tap to open the Otis Williams digital card. Call now and get a quote, {PHONE}." style="display:block;border:1px solid {LINE};width:100%;max-width:544px;height:auto;border-radius:10px"></a>'
+                  + '<div style="height:16px;line-height:16px;font-size:0">&nbsp;</div>'
+                  + '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+                  + f'<td valign="middle">{btn(VCARD,"Save my card",ACC)}</td>'
+                  + f'<td valign="middle" style="padding:0 0 0 18px"><a href="{CARD_A}" style="{F};font-size:14px;line-height:20px;font-weight:bold;color:{ACC};text-decoration:underline">Open my live card</a></td></tr></table>'))
+                k-=1   # one picture here, not two
+            elif qrcard:   # the ad emails (Otis, 21 Dec 2026): his card with a QR code that downloads it, right after the ad
                 o.append(sec(eyebrow('After the ad')+h2('Save my digital card')
                   + p('Keep my number for when you need it. On a phone, tap the button. On a computer, point your phone camera at the code.')
                   + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
@@ -142,7 +153,8 @@ def main():
     for i,s in enumerate(samples):
         head=f'{label} {i+1} of {n}: {s["title"]}' if n>1 else s['title']
         t+=[head.upper(),s['text']]+[f'- {b}' for b in s.get('bullets',[])]+[s['url'],'']
-    if qrcard: t+=['SAVE MY DIGITAL CARD','Keep my number for when you need it.',f'Download my card to your contacts: {VCARD}',f'Open my live card: {CARD_A}','']
+    if flyer: t+=['MY FLYER AND DIGITAL CARD','Keep my number for when you need it.',f'Open my digital card: {CARD_A}',f'Save my card to your contacts: {VCARD}','']
+    elif qrcard: t+=['SAVE MY DIGITAL CARD','Keep my number for when you need it.',f'Download my card to your contacts: {VCARD}',f'Open my live card: {CARD_A}','']
     elif cards: t+=['SEE IT LIVE: MY OWN CARDS','These are my Meridian Interface digital business cards, live right now. Open one, tap the buttons and turn on the video sound.',f'My business card: {CARD_A}',f'My animated card: {CARD_B}','']
     if order: t+=['WANT SOMETHING DIFFERENT?',c.get('order_1','Every sample here is a starting point. If you would like upgrades or a different style of design, Meridian Interface can do that.')+' '+c.get('order_2','Whether you want a website, digital business cards, video ads or all three, tell me what you have in mind. I will build it for you and send you a quote for exactly what you asked for.'),'']
     t+=[c.get('closing_title','Like what you see?').upper(),f'{close_bold_plain(c)} {c.get("closing_rest","The samples are free and there is no obligation.")}','','Thank you for your time,','Otis Williams','Meridian Interface',f'{PHONE} | {EMAIL} | meridianinterface.com','']

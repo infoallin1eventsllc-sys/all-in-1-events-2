@@ -6,10 +6,14 @@
 lead.json (never in git):
   {"business": "...", "location": "Katy, Texas", "to": "...", "greeting": "Hi Jordan,",
    "trade": "home|cleaning|remodel|realestate|garden|cafe|salon|auto|carwash|events|fashion|staffing|new|fitness|bbq|other", "opener": "One true sentence about their business.",
+   "near": "optional: the closest trade, when their own kind has no ad",
    "avoid": ["price-ink"], "had": ["price-auto-red"], "ad": "optional: a fixed ad id",
    "followup": "optional, for a follow-up: what they got before, e.g. the samples I made for Joe's Plumbing"}
-The ad is picked at random: two times in three one that shows that trade, otherwise one that suits anyone (Otis: "an ad
-that fits closely to their business. And we can randomly use these ads"). "avoid" lists the ad the lead just before got.
+The ad is the closest one (Otis, 30 Dec 2026: "close to their product. If it does not match their product, it's okay. We'll
+just pick the ad that's closest to them or that can relate to their business"): an ad made for their trade, picked at random
+when there are several; if there is none left, one for the nearest trade (NEAR, or "near" in lead.json: the closest trade
+for a business whose own kind has no ad, e.g. "trade": "other", "near": "salon" for a tattoo studio); last, one that suits
+anyone. "avoid" lists the ad the lead just before got.
 "had" lists the ads this business already received: it never gets the same ad again, not even in another color.
 Then: pictures.cjs, build_email.py, preview.cjs, diagnose.py, as for every email. Library: assets/ads.json.
 """
@@ -23,14 +27,24 @@ FIVE={'makes':'websites, video ads, live digital business cards, an Agent CRM an
  'bullets':['A website built from your own photos, with your number on every screen.','Video ads sized for every app.','A live digital card: one tap to call or book.','An Agent CRM that drafts your follow-ups for you to approve, and a hiring portal that keeps every applicant on one board.'],
  'order':'You do not need all five. Tell me the one or two that would help you most, and I will build those around your business.','headline':'More calls, less busywork. Here is how it looks.'}
 
-def pick(ads,trade,avoid,fixed=None,had=()):
+# The next closest kinds of business, in order, for when a business has had every ad of its own kind (a follow-up)
+# or has no ad of its own. Claude's reading of "closest to them or that can relate" (Otis, 30 Dec 2026).
+NEAR={'home':['remodel','garden'],'cleaning':['home','remodel'],'remodel':['realestate','home'],'realestate':['remodel'],'garden':['remodel','home'],
+      'cafe':['bbq','events'],'bbq':['cafe','events'],'salon':['fitness','fashion'],'fitness':['salon'],'auto':['carwash'],'carwash':['auto'],
+      'events':['cafe'],'fashion':['salon'],'staffing':[],'new':[],'other':[]}
+def pick(ads,trade,avoid,fixed=None,had=(),near=None):
+    """Closest first (Otis, 30 Dec 2026): an ad made for their kind of business; then one for the nearest kind; then one that suits anyone."""
     if fixed: return next(a for a in ads if a['id']==fixed)
-    pool=[a for a in ads if trade in a['trades'] or a['any']]
-    seen={a['title'] for a in ads if a['id'] in had}; pool=[a for a in pool if a['title'] not in seen] or [a for a in pool if a['id'] not in had] or pool
-    fresh=[a for a in pool if a['id'] not in avoid] or pool
-    own=[a for a in fresh if trade in a['trades']]; rest=[a for a in fresh if trade not in a['trades']]
-    if own and (not rest or random.random()<2/3): return random.choice(own)
-    return random.choice(rest)
+    seen={a['title'] for a in ads if a['id'] in had}; new=lambda a: a['title'] not in seen and a['id'] not in had
+    choose=lambda pool: random.choice([a for a in pool if a['id'] not in avoid] or pool)
+    for t in [trade]+([near] if near else []):
+        pool=[a for a in ads if t in a['trades'] and new(a)]
+        if pool: return choose(pool)
+    for t in NEAR.get(trade,[]):   # a neighbouring kind: only ads made to show that kind (the coast homes ad stays with real estate and builders)
+        pool=[a for a in ads if a['shows']==t and new(a)]
+        if pool: return choose(pool)
+    pool=[a for a in ads if a['any'] and new(a)] or [a for a in ads if a['any'] and a['id'] not in had] or [a for a in ads if a['any']]
+    return choose(pool)
 
 def fetch(ad,cache):
     """The stored video, from Otis's Drive, checked against the approved file."""
@@ -43,7 +57,7 @@ def fetch(ad,cache):
 def main():
     path=os.path.abspath(sys.argv[1]); base=os.path.dirname(path); L=json.load(open(path))
     ads=json.load(open(os.path.join(KIT,'assets','ads.json')))['ads']
-    trade=L.get('trade','other'); ad=pick(ads,trade,set(L.get('avoid',[])),L.get('ad'),set(L.get('had',[])))
+    trade=L.get('trade','other'); ad=pick(ads,trade,set(L.get('avoid',[])),L.get('ad'),set(L.get('had',[])),L.get('near'))
     video=fetch(ad,os.environ.get('ADS_CACHE',os.path.join(base,'..','_ads')))
     X={**FIVE,**ad.get('email',{})}
     shows=TRADE.get(ad['shows'],'a small business')
@@ -56,7 +70,7 @@ def main():
      'intro':[f"My name is Otis Williams. I own Meridian Interface, a Katy studio that builds {X['makes']} for local businesses.",
               (L['opener'].strip()+' ' if L.get('opener') else '')+why],
      'quote_plain':f'Call now and get a quote at {PHONE}.','quote_bold':'Or reply and tell me what you would like, and I will send you a quote.',
-     'item_word':'Watch this first','watermark_note':False,'card_qr':True,
+     'item_word':'Watch this first','watermark_note':False,'card_qr':True,'flyer':True,
      'samples':[{'title':ad['title'],'text':f"{ad['seconds']} seconds, best with the sound on. Tap the picture to watch it.",
        'bullets':X['bullets'],
        'button':'Watch the ad','url':ad['url'],'video':video,'frame_at':0.2,'image':'pic-ad.jpg','image_name':'meridian-interface-ad.jpg','alt':f"Watch the Meridian Interface ad: {ad['title']}"}],

@@ -33,6 +33,17 @@ nail salon is still `salon`.
 `price-garage` (his new Ad 16, auto repair and tires) the place of `price-auto-yellow`. Claude's reading, not his words: two trades came
 with them so each ad goes only to its own kind of business. `cleaning` gets `price-clean` or `price-trades`; `auto` is repair and tire
 shops only (`price-garage`); `carwash` (car washes and detailers) gets `price-wash` or `price-detail`.
+30 Dec 2026, his words: "make sure you add my flyer to the ad email. Otis Williams Meridian Interface flyer that has my digital business
+card on it." Every ad email now carries the light 4:5 flyer (`assets/otis-flyer.jpg`, the file he approved and posted; source
+`system/social/flyer`) right after the ad, as "My flyer and digital card": the flyer opens his live card when tapped, its QR code opens the
+same card when scanned, and "Save my card" still downloads his contact file. Claude's reading, not his words: the flyer takes the place of
+the small card picture and the second QR code, so the email shows one card and one code, not two. `ad_email.py` sets `"flyer": true`;
+without it (`card_qr` alone) the older card and QR section is built.
+Same day, how the ad is picked: "Prep all ad videos to be shipped out to leads, customers, or clients. That's close to their product. If
+it does not match their product, it's okay. We'll just pick the ad that's closest to them or that can relate to their business." The pick
+is now closest first: an ad made for their trade (at random when there are several); then, if they have had those, one made for the
+nearest trade (`NEAR` in `ad_email.py`, or `near` in `lead.json` for a kind of business with no ad of its own); last, one that suits
+anyone. This replaces "two times in three". An ad is still never sent twice to the same business.
 Paid work for a client still uses the full layout below.
 
 ## The order, every time
