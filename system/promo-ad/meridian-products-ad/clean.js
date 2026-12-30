@@ -1,13 +1,14 @@
 /* ad.html#v=first&look=clean : ad 8, cleaning services: homes, offices, move-outs (Otis, 30 Dec 2026: "let's do the cleaning service").
    Every scene is a full-screen clip of real cleaning work. Scenes change the way a squeegee crosses glass: a slanted blade wipes the next clip in and leaves
    a band of shine behind it. Each product is named on a white card at the bottom that is wiped in the same way and gets one sparkle; its screen floats at
-   the top, and the clip's subject shows between them. Outfit 800 (open licence, family OF), white, deep teal, one aqua accent. BPM and BEATS set the clock.
+   the top, and the clip's subject shows between them. Outfit 800 (open licence, family OF), white, deep teal, one aqua accent. BPM and BEATS set the clock: his song, Happy Bright Morning, is 112 a minute;
+   BEATS follow Sarah's lines (vo/k_*.mp3, cut from one take), 72 beats in all so the ending lands on a bar line; the four quick words keep ad 6's spacing.
    Built from yard.js (ad 6) by gen816.py, then edited by hand. Frames: cleanframes.sh. 9x16 only so far. */
 TRADE.clean={photo:'sky/photo.jpg',pos:'50% 35%',tag:'A cleaner home, every time.',svc:['Homes','Offices','Move-outs'],search:'house cleaning near me',ad:['Come home','to a clean','house.'],cta:'Book a cleaning',
  leads:[['Dana W.','Asked for a quote',94],['Oak Hill Dental','Wants weekly office cleaning',90],['Chris P.','Asked about a move-out clean',71]],draft:'Hi Dana, thank you for the details about your home. I can come by Tuesday at nine for a walk-through, and bring your quote. Does that work?',job:'Cleaning technician',
  c:{bg:'#ffffff',ink:'#0b3c49',sub:'#4f6b73',acc:'#0b3c49',line:'#dfeaec',soft:'#eef6f7'}};
 function buildClean(){
- const T=TRADE.clean,BPM=+Q.get('bpm')||126,B=60/BPM,BEATS={hook:10,web:11,ad:11,card:11,crm:15,hire:12,all:15},ORD=Object.keys(BEATS),CR=Q.get('cover');S.className='cln';S.style.width='1080px';S.style.height='1920px';
+ const T=TRADE.clean,BPM=+Q.get('bpm')||112,B=60/BPM,BEATS={hook:8,web:9,ad:9,card:9,crm:13,hire:10,all:14},ORD=Object.keys(BEATS),CR=Q.get('cover');S.className='cln';S.style.width='1080px';S.style.height='1920px';
  TL={lines:[],bpm:BPM};let t0=0;ORD.forEach(q=>{TL[q]=+t0.toFixed(3);TL.lines.push([+(t0+(q==='hook'||q==='all'?.2:.12)).toFixed(3),'k_'+(q==='all'?'close_short':q)+'.mp3']);t0+=BEATS[q]*B});TL.cut=+t0.toFixed(3);
  // the clips, in order: [frames, how many, playing speed, moment it starts to play]
  const A=TL.all,HK=5*B,P=[['wipe',120,25,0],['room',130,25,HK-.4],['web',220,24,TL.web-.4],['ad',220,25,TL.ad-.4],['card',220,25,TL.card-.4],['crm',215,24,TL.crm-.4],['hire',180,25,TL.hire-.4],['q1',80,25,A-.3],['q2',80,25,A+.9],['q3',80,25,A+2.05],['q4',90,30,A+3],['you',118,25,A+4.25]];

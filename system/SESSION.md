@@ -4680,3 +4680,11 @@ His words: "Okay, we're going to move in a new direction. Tomorrow I'll send out
   - NOT changed: the January email list (`ads.json` still holds `price-paper` and `price-auto-yellow`), the website, and `ad-list.json`'s finished files for 8 and 16 (each now carries a `being_replaced_by` note). They change only on his word, after the song, the voice and his yes.
   - Waiting on Otis: a song for each (or "new songs"); any change to the look or the wording; reconnecting ElevenLabs if he wants the voices before 6 Jan.
   - Hourly run 17:13 UTC: no taps, no replies.
+- 30 Dec 2026, about 11:35 a.m. to 11:55 a.m. Houston: Otis: "Song for number add 8. Happy bright morning, number 3. Add 16, song 2, Cool Life, Stomp Rock."
+  - Both ads FINISHED: Ad 8 (cleaning) with Sarah's voice and Happy Bright Morning, 44.9 s; Ad 16 (auto repair and tires) with Brian's voice and Cool Life, 47.9 s. Each scene is timed to its spoken line at the song's tempo; "Get a quote at Meridian Interface." lands on the Liquid Blob ending.
+  - Voices recorded on his ElevenLabs account (the connection does record; only its usage read is refused): 1,202 credits, about 12 cents' worth. No Higgsfield, no vidIQ credits. Two takes were turned away as busy (free plan), nothing charged for those; Ad 8 was then recorded as one take and cut into lines.
+  - Checked: frame strips looked at, format, loudness (-16.1 and -17.7 LUFS), peaks, song exit, 0 decode errors; measured, not heard. Page test on a phone and a desktop width: both ads open on the finished file, 0 page errors.
+  - His ads page (version 1798653104-96d5): Ads 8 and 16 play the finished versions; a second button plays the ad in use today; the six song previews were taken off.
+  - Records: `ad-list.json` (fingerprints under `being_replaced_by`), README "Ads 8 and 16 finished", `vo/k_script.json`, `vo/m_script.json`.
+  - NOT changed, waiting on his word: the January email list (`ads.json` still `price-paper` and `price-auto-yellow`), the website, the other three social shapes.
+

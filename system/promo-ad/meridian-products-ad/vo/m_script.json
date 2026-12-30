@@ -1,7 +1,7 @@
 {
  "ad": 16,
- "voice": "not recorded yet",
- "note": "Written 30 Dec 2026. Waiting for a voice: vidIQ had 1 credit until 6 Jan 2027 and the ElevenLabs connection asked to be reconnected. When recorded, cut <p>_close.mp3 into <p>_close_short.mp3 (up to \"market it.\") and <p>_quote.mp3 (\"Get a quote at Meridian Interface.\"), as for ads 6 and 7, and set BEATS to the real lines.",
+ "voice": "Brian (ElevenLabs premade voice nPczCjzI2devNBz1zQrb, model eleven_multilingual_v2), recorded 30 Dec 2026, one take per line",
+ "note": "Recorded 30 Dec 2026 on Otis's ElevenLabs account (free plan): 569 credits for the eight takes, about 6 cents' worth. The closing line was recorded in two takes: the four quick words with 'Whatever you fix, we can help you market it.' (m_all_raw.mp3, read fast), and 'Get a quote at Meridian Interface.' (m_quote.mp3). m_close_short.mp3 is m_all_raw.mp3 with the four quick words moved apart to ad 6's spacing (0, 1.14, 2.28, 3.23 s, 'Whatever' at 4.52 s), cut at the quietest point between words. The .words.json files are ElevenLabs' word timings. The connector's usage read is refused, but listing voices and recording work. The free plan turns takes away as busy when several start at once: send one or two at a time.",
  "files": [
   "m_hook",
   "m_web",
@@ -9,7 +9,8 @@
   "m_card",
   "m_crm",
   "m_hire",
-  "m_close"
+  "m_close_short",
+  "m_quote"
  ],
  "scriptLines": [
   "You keep them rolling. Now, let's keep your bays full.",

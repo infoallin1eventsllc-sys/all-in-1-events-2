@@ -617,7 +617,7 @@ each one, Sarah's same lines); the small stage becomes a night stadium with a ca
   Looked at and not used: "Dynamic Beat" 513024354 and "Uplifting Dance" 432788623, both clipped at their source. Always measure the original recording: a turned-down or resampled cut hides the clipping from `addmusic.sh`'s song check.
 
 
-## Ads 8 and 16 rebuilt: cleaning services, and auto repair and tires (30 Dec 2026; previews with three songs each; no voice yet; not in the client list)
+## Ads 8 and 16 rebuilt: cleaning services, and auto repair and tires (30 Dec 2026; FINISHED the same day with voices and his songs, see the end of this section; not in the client list)
 Otis: "We have 2 business ads that need to be updated. That would be 8 and 16." then "Okay, let's do the cleaning service and auto repair. And tires."
 Both are built like ads 6 and 7 (the five products, one scene each, then four quick words and the closing line), each with its own look. `gen816.py` made
 `clean.js` and `garage.js` from `yard.js` (same scene plan and clock); both were then edited by hand, so run it again only to start over.
@@ -656,3 +656,29 @@ Both are built like ads 6 and 7 (the five products, one scene each, then four qu
 - On the ads page as numbers 8 and 16 with "Pick the song" (page version 1798651753-8e05); a fourth button plays the version in use today (orange paper, yellow
   auto shop), whose files stay on the page. The page test: both ads open on a phone and a desktop width, every song button loads its file, no page errors.
   Not in the client list (`ads.json`) and not on the website: both keep the old ads 8 and 16 until he says so.
+
+### Ads 8 and 16 finished (30 Dec 2026)
+Otis: "Song for number add 8. Happy bright morning, number 3. Add 16, song 2, Cool Life, Stomp Rock."
+- **Songs.** Ad 8: "Happy Bright Morning Loop" (513024730), `song/clean-3.wav`. Ad 16: "Cool Life - Stylish Upbeat Stomp Rock" (526743559), `song/garage-2.wav`.
+- **Voices, ElevenLabs** (his connector; `eleven_multilingual_v2`). Ad 16: Brian, one take per line. Ad 8: Sarah, the whole script as one take, then cut into
+  lines at the quietest point between them. Details, cut points and credits in `vo/m_script.json` and `vo/k_script.json`. 1,202 credits in all, about 12 cents'
+  worth. Lessons: the connector refuses the usage read but records; the free plan turns away takes started together ("free generations are busy"), so start one
+  or two at a time, or record a whole script as one take; the audio host (elevenlabsusercontent.com) is blocked from a cloud session, the backup links
+  (storage.googleapis.com) in the same result work.
+- **The quick words.** Read in a row they come too fast for one clip each, so `<p>_close_short.mp3` moves them to ad 6's spacing (0, 1.14, 2.28, 3.23 s, the
+  closing sentence at 4.52 s); `WD` and the four clips keep those times. "Get a quote at Meridian Interface." is `<p>_quote.mp3`, 1.5 s into the ending
+  (`BRAND`, `BRAND_AT=1.5`, `QLEN=2.0` in `liquidend.sh`).
+- **The clock.** Ad 8: 112 a minute, `BEATS={hook:8,web:9,ad:9,card:9,crm:13,hire:10,all:14}`, 72 beats = 38.57 s, so the ending starts on a bar line.
+  Ad 16: the song is 78, counted as 156 so every scene is an even count: `BEATS={hook:12,web:14,ad:12,card:14,crm:20,hire:16,all:20}` = 41.54 s; `HK=6*B`,
+  the hook line starts 0.45 s in, and the frame's pulse (`kick`) follows the real beat (every second count).
+- **Build.** `SONGS_PICK=clean-3 build816.sh clean <work> 37.3` and `SONGS_PICK=garage-2 build816.sh garage <work> 39.4` (the script is in the session notes:
+  four `PART=i/4` renders, a `COVER=1` still at the cover second, then `liquidend.sh`). `liquidend.sh clean|garage` now mixes the voice (`mix.py`);
+  `NOVOICE=1` makes the song-only previews again, `SONGS_PICK` names the one song to build.
+- **Checks.** A 16-frame strip of each finished ad looked at, cover to ending: every scene and all four quick words sit on their clips. Each voice line ends
+  before the next one starts (from `tl.json` and the files' lengths). H.264 High 4.1, 1080x1920, 30 fps, yuv420p, AAC; ad 8 44.9 s, -16.1 LUFS, peak -2.6 dB;
+  ad 16 47.9 s, -17.7 LUFS, peak -1.5 dB (the mix has no limiter, so the gain was held back 1.6 dB for its peaks: voice over a stomp beat); 0 decode errors,
+  "song master ok", "peak ok" and "music exit ok" on both. Measured, not heard.
+- **On the ads page** (version 1798653104-96d5): Ads 8 and 16 open on the finished version (`a/price-clean-v.mp4`, `a/price-garage-v.mp4`), with a second
+  button, "In use today", for the old ad; the six song previews are off the page. Fingerprints in `../ad-list.json` under `being_replaced_by`.
+- **Not done, his word needed:** the swap in the January email list (`ads.json` still holds `price-paper` and `price-auto-yellow`) and on the website; the
+  other three social shapes of both ads.

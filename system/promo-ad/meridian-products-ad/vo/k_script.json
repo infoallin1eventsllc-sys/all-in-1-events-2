@@ -1,7 +1,7 @@
 {
  "ad": 8,
- "voice": "not recorded yet",
- "note": "Written 30 Dec 2026. Waiting for a voice: vidIQ had 1 credit until 6 Jan 2027 and the ElevenLabs connection asked to be reconnected. When recorded, cut <p>_close.mp3 into <p>_close_short.mp3 (up to \"market it.\") and <p>_quote.mp3 (\"Get a quote at Meridian Interface.\"), as for ads 6 and 7, and set BEATS to the real lines.",
+ "voice": "Sarah (ElevenLabs premade voice EXAVITQu4vr4xnSDxMaL, model eleven_multilingual_v2), recorded 30 Dec 2026 as ONE take of the whole script",
+ "note": "Recorded 30 Dec 2026 on Otis's ElevenLabs account (free plan): 633 credits for the one take, about 6 cents' worth (k_all_raw.mp3, 39.6 s, with a 0.6 s break tag between the four quick words). One take, because the free plan turned away takes started together. Cut at the quietest point between lines (seconds in the take): hook 0 to 4.062, web to 8.896, ad to 13.383, card to 17.862, crm to 24.535, hire to 29.851, quote 37.473 to the end. k_close_short.mp3: Homes (from 29.869), Offices (31.117), Move-outs (32.497), Deep cleans (33.963) placed at 0, 1.14, 2.28 and 3.23 s, and 'Whatever you clean, we can help you market it.' (35.298 to 37.473) at 4.52 s: ad 6's spacing.",
  "files": [
   "k_hook",
   "k_web",
@@ -9,7 +9,8 @@
   "k_card",
   "k_crm",
   "k_hire",
-  "k_close"
+  "k_close_short",
+  "k_quote"
  ],
  "scriptLines": [
   "You make every room shine. Now, let's fill your schedule.",
