@@ -671,7 +671,7 @@ Otis: "Song for number add 8. Happy bright morning, number 3. Add 16, song 2, Co
 - **The clock.** Ad 8: 112 a minute, `BEATS={hook:8,web:9,ad:9,card:9,crm:13,hire:10,all:14}`, 72 beats = 38.57 s, so the ending starts on a bar line.
   Ad 16: the song is 78, counted as 156 so every scene is an even count: `BEATS={hook:12,web:14,ad:12,card:14,crm:20,hire:16,all:20}` = 41.54 s; `HK=6*B`,
   the hook line starts 0.45 s in, and the frame's pulse (`kick`) follows the real beat (every second count).
-- **Build.** `SONGS_PICK=clean-3 build816.sh clean <work> 37.3` and `SONGS_PICK=garage-2 build816.sh garage <work> 39.4` (the script is in the session notes:
+- **Build.** `SONGS_PICK=clean-3 build816.sh clean <work> 37.3` and `SONGS_PICK=garage-2 build816.sh garage <work> 39.4` (`build816.sh`, kept in this folder; its ending-frames link points at a scratch folder, so set that path first:
   four `PART=i/4` renders, a `COVER=1` still at the cover second, then `liquidend.sh`). `liquidend.sh clean|garage` now mixes the voice (`mix.py`);
   `NOVOICE=1` makes the song-only previews again, `SONGS_PICK` names the one song to build.
 - **Checks.** A 16-frame strip of each finished ad looked at, cover to ending: every scene and all four quick words sit on their clips. Each voice line ends
