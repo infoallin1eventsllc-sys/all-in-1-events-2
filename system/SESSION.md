@@ -4735,7 +4735,8 @@ His words: "Refilm phone video" and "take a look at the sandwich on the home pag
 - Now: new cut-out of the same Higgsfield film (no credits used), eight stills cut the same way, the page
   opens on the film's first frame, and "Watch it again" fades. Worst flicker 16,381 edge pixels before, 2,982 now.
 - New home page phone film: `public/video/big-boy-subs-phone.mp4`, 720x1280, 16.4 s, silent, 2.3 MB, loops.
-- Draft: website branch `claude/big-boy-subs-smooth`, commit `84dc07a`. NOT merged; the live site is still
+- Checks on the draft: static 0 FAIL (after bumping `ws` 8.23.1 to 8.23.4 in three demo source folders, a new notice), site pages, agent-dashboard and Big Boy Subs pass in the browser; the other ten demos were not re-run (stopped early), so run them before going live.
+- Draft: website branch `claude/big-boy-subs-smooth`, commit `e67b0c5`. NOT merged; the live site is still
   `99c066c`. On his yes: run static.sh and browser.mjs again, merge to main, confirm Vercel READY.
 - He looks at: film https://claude.ai/artifact/YXENfbMmLRqHxHGPcbFxBD, page https://claude.ai/artifact/KLm9fgxxWypMMrSR6FRSoo
 - Work files and scripts (clean.py, smooth.py, film.cjs): private Drive work folder, id `159tJWkV4HZm22odpeEWZlMKqfOGOMEZs`.
