@@ -616,3 +616,43 @@ each one, Sarah's same lines); the small stage becomes a night stadium with a ca
 - Songs: 1 "Don't Slow Down (instrumental)" 2244551675 (130 a minute) and 2 "Sport Cyberpunk Synthwave" 481021555, both cut so the drop lands as the stage lights up (4.59 s into the file); 3 "That Technology Beat", the song ad 11 had.
   Looked at and not used: "Dynamic Beat" 513024354 and "Uplifting Dance" 432788623, both clipped at their source. Always measure the original recording: a turned-down or resampled cut hides the clipping from `addmusic.sh`'s song check.
 
+
+## Ads 8 and 16 rebuilt: cleaning services, and auto repair and tires (30 Dec 2026; previews with three songs each; no voice yet; not in the client list)
+Otis: "We have 2 business ads that need to be updated. That would be 8 and 16." then "Okay, let's do the cleaning service and auto repair. And tires."
+Both are built like ads 6 and 7 (the five products, one scene each, then four quick words and the closing line), each with its own look. `gen816.py` made
+`clean.js` and `garage.js` from `yard.js` (same scene plan and clock); both were then edited by hand, so run it again only to start over.
+- **Ad 8, `look=clean` (`clean.js`, frames `cleanframes.sh`, page id `price-clean`).** "You make every room shine. Now, let's fill your schedule." Scenes change the
+  way a squeegee crosses glass: a slanted blade wipes the next clip in from the left and leaves a band of shine. Each product is named on a white card at the
+  bottom, wiped in the same way, with one sparkle; its screen floats at the top. Outfit 800 (open licence, `fonts/outfit8.woff2`, family OF), white, deep teal
+  #0b3c49, one aqua accent #6ff0e0. Quick words: Homes. Offices. Move-outs. Deep cleans. Cover: the cleaner's thumbs-up, "Fill your schedule" (`--at 39.6`).
+  The phone sits on the left in both the video ad and the digital card scene, so the person shows on the right.
+- **Ad 16, `look=garage` (`garage.js`, frames `garageframes.sh`, page id `price-garage`).** "You keep them rolling. Now, let's keep your bays full." Scenes change the
+  way a wheel turns: the next clip opens clockwise from twelve o'clock behind one yellow spoke. Each product is named on a number plate (four bolts, the tag
+  is its sticker) that comes up, rocks once and settles; the frame knocks once as it lands. Saira Condensed 800 (open licence, `fonts/sairacond8.woff2`,
+  family SC), asphalt black, white, one road-yellow accent #ffc21a (his yellow for the auto shop ad). Quick words: Oil changes. Brakes. Tires. Alignments.
+  Cover: the mechanic with arms crossed, "Keep your bays full" (`--at 41.2`).
+- Car washes and detailing are not in ad 16 any more: they have ads 14 and 15. Cleaning is still one of the six trades in ad 12.
+- Clips: Adobe Stock free collection, licensed 30 Dec 2026, ids and what each shows at the top of the two frame scripts. Two helpers looked through about 85
+  free clips for each ad. Kept out on purpose: every clip or part of a clip with a readable maker's name (a car badge before 14 s in the engine-bay clip, a
+  balancer's name left of the crop, a lift's name before 4.6 s, a wheel's centre cap). Cleaning: the closing shot is the team clip's thumbs-up, and "Offices."
+  is the window washer by an office glass wall; the customer with the tablet stands in for the CRM scene (no free clip shows a cleaner with a checklist).
+  The video ad scene's clip is shown wider than the others (`WIDE` in `cleanframes.sh`) so her face is clear of the phone.
+- Scripts for the voices: `vo/k_script.json` (ad 8) and `vo/m_script.json` (ad 16). Not recorded: vidIQ had 1 credit (150 return 6 Jan 2027) and the ElevenLabs
+  connection asked to be reconnected. BEATS still hold ad 6's line lengths; set them to the real lines once the voices exist (as for ads 6 and 7), and cut each
+  closing recording into `_close_short` and `_quote`. Voice order when there are credits: ad 20, ad 8, ad 16.
+- Songs to choose from (Adobe Stock free audio, licensed 30 Dec; each cut so a beat falls as the picture starts after the cover; previews are the song alone):
+  ad 8: 1 "Upbeat Pop Summer" (511567124, 130 a minute, from 16.347 s), 2 "Groove Along (instrumental)" (2244551611, 126, from 15.181 s; it thins a little
+  after 36 s of the ad and peaks high, so its preview sits at -17.3 LUFS), 3 "Happy Bright Morning Loop" (513024730, 112, a 17.1 s loop played through, from 0.268 s).
+  ad 16: 1 "Driving Commercial Rock 2" (353740601, 120, from 15.964 s), 2 "Cool Life - Stylish Upbeat Stomp Rock" (526743559, 78 counted as 156, a 49.2 s loop,
+  from 0.243 s), 3 "Upbeat Energetic Driving Rock Fun" (413928212, 102.5, from 9.133 s). Licensed, measured and not used: "Feel Good This Summer (Long)"
+  (936328327: its name suggests a sung song), "The boys work hard" (675781410, a 24.6 s loop), "Energy Rock" (353755491, dips at 42 to 50 s).
+  The songs were chosen by name, tempo and loudness curve, not by ear. The picture runs at 126 (ad 8) and 120 (ad 16) until he picks.
+- Build: `<x>frames.sh <work> <work>/sky`; four `PART=i/4 LOOK=<look> SKY=<work>/sky node render.cjs first 9x16 <work>/fr/fr-<look>-9x16 all a`; a `COVER=1` still at
+  the cover second; `STILL=<that still> COVER_AT=<second> ./liquidend.sh clean|garage <work>` (`<work>/fr/end-liquid` = the Liquid Blob ending frames,
+  `<work>/song/<look>-1..3.wav`). `liquidend.sh` reads the cut from the render's own `tl.json` for these two.
+- Checks on the six previews: every scene looked at with the real clips before the full render (one fixed: the phone covered the cleaner's face in ad 8's video ad
+  scene); a 16-frame strip of each ad from cover to ending looked at; H.264 High 4.1, 1080x1920, 30 fps, yuv420p, 46.8 s (ad 8) and 48.8 s (ad 16), 7.1 MB each,
+  -16.0 to -16.1 LUFS (-17.3 for Groove Along), 0 decode errors, "music exit ok" and "peak ok" on all six. Measured, not heard.
+- On the ads page as numbers 8 and 16 with "Pick the song" (page version 1798651753-8e05); a fourth button plays the version in use today (orange paper, yellow
+  auto shop), whose files stay on the page. The page test: both ads open on a phone and a desktop width, every song button loads its file, no page errors.
+  Not in the client list (`ads.json`) and not on the website: both keep the old ads 8 and 16 until he says so.

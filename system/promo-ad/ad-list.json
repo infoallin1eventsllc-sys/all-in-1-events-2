@@ -1,5 +1,5 @@
 {
- "note": "Otis's numbered ad list as it stands on his 'Meridian product ads' page (https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ, slug 9205e310-4845-4fc3-9ef2-645b8e5edee8, version 1798503571-fd7c, read 30 Dec 2026). THIS LIST IS THE SOURCE for any ad used anywhere: the website, the email list, a social post. Take the file from the ads page (or a scratch or Drive copy) and confirm its sha256 against this record before it is used. 'in_email_list' names the entry of .claude/skills/meridian-client-email/assets/ads.json that holds this exact file, or null when the email list holds an older version or none. Update this file whenever the ads page changes.",
+ "note": "Otis's numbered ad list as it stands on his 'Meridian product ads' page (https://claude.ai/artifact/K2q7Eixs6ux6K2xMhVAbVZ, slug 9205e310-4845-4fc3-9ef2-645b8e5edee8, version 1798651753-8e05, read 30 Dec 2026). THIS LIST IS THE SOURCE for any ad used anywhere: the website, the email list, a social post. Take the file from the ads page (or a scratch or Drive copy) and confirm its sha256 against this record before it is used. 'in_email_list' names the entry of .claude/skills/meridian-client-email/assets/ads.json that holds this exact file, or null when the email list holds an older version or none. Update this file whenever the ads page changes.",
  "checked": "2026-12-30",
  "ads": [
   {
@@ -76,11 +76,23 @@
    "number": 8,
    "id": "price-paper",
    "title": "Know the price first, orange paper",
-   "for": "Any business; best for landscaping and lawn care. Otis, 30 Dec 2026: needs a profession added; which one is not named yet",
+   "for": "Any business; best for landscaping and lawn care",
    "ads_page_file": "a/price-paper.mp4",
    "sha256": "cc54585e9cdaead27029612f3cfb1b0b4055f5f4b46e10e9535a34041bbeea47",
    "in_email_list": "price-paper",
-   "on_website": false
+   "on_website": false,
+   "note": "Otis, 30 Dec 2026: this ad is being replaced (ad 8 by a cleaning services ad, ad 16 by an auto repair and tires ad). This finished file stays the one in use, in the email list, until he approves the new one.",
+   "being_replaced_by": {
+    "id": "price-clean",
+    "title": "You make every room shine. Now, let's fill your schedule.",
+    "for": "Cleaning services: homes, offices, move-outs and deep cleans",
+    "state": "Preview, 30 Dec 2026: music only, song not picked, voice not recorded. Not finished, so it has no fingerprint to confirm yet and must not be used anywhere.",
+    "ads_page_files": {
+     "a/price-clean-c1.mp4": "4150f750aa1eba567c2d54251b8ef2cca4933ffb96ee240013e3b5f349a9e7cf",
+     "a/price-clean-c2.mp4": "113331d71c08569027eacd131e3155b5b30696bc8fca4bebb5f03e653992319b",
+     "a/price-clean-c3.mp4": "0d77abfccba756e5066855124b3343f9b8572990cf3bdc25caff63fdd5fd08b0"
+    }
+   }
   },
   {
    "number": 9,
@@ -160,7 +172,19 @@
    "ads_page_file": "a/price-auto-yellow.mp4",
    "sha256": "5ac52292701a8121f4731468c249c3179e860784dc7ba02db4f358b605f04948",
    "in_email_list": "price-auto-yellow",
-   "on_website": false
+   "on_website": false,
+   "note": "Otis, 30 Dec 2026: this ad is being replaced (ad 8 by a cleaning services ad, ad 16 by an auto repair and tires ad). This finished file stays the one in use, in the email list, until he approves the new one.",
+   "being_replaced_by": {
+    "id": "price-garage",
+    "title": "You keep them rolling. Now, let's keep your bays full.",
+    "for": "Auto repair and tire shops",
+    "state": "Preview, 30 Dec 2026: music only, song not picked, voice not recorded. Not finished, so it has no fingerprint to confirm yet and must not be used anywhere.",
+    "ads_page_files": {
+     "a/price-garage-c1.mp4": "3d311f0660478466fd675a152a97e549907d0c459c39fb06c6b18075bc391e0f",
+     "a/price-garage-c2.mp4": "0fe7972c70a84489bc8fab5b61a40789fdcc832d741b763ce84ff9086d830972",
+     "a/price-garage-c3.mp4": "4e37452f85309de5db101c69e1d3d9d82831e43ef7e9d30c8df5898fa553d898"
+    }
+   }
   },
   {
    "number": 17,

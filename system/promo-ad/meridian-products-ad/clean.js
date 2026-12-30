@@ -10,7 +10,7 @@ function buildClean(){
  const T=TRADE.clean,BPM=+Q.get('bpm')||126,B=60/BPM,BEATS={hook:10,web:11,ad:11,card:11,crm:15,hire:12,all:15},ORD=Object.keys(BEATS),CR=Q.get('cover');S.className='cln';S.style.width='1080px';S.style.height='1920px';
  TL={lines:[],bpm:BPM};let t0=0;ORD.forEach(q=>{TL[q]=+t0.toFixed(3);TL.lines.push([+(t0+(q==='hook'||q==='all'?.2:.12)).toFixed(3),'k_'+(q==='all'?'close_short':q)+'.mp3']);t0+=BEATS[q]*B});TL.cut=+t0.toFixed(3);
  // the clips, in order: [frames, how many, playing speed, moment it starts to play]
- const A=TL.all,HK=5*B,P=[['wipe',120,25,0],['room',130,25,HK-.4],['web',220,25,TL.web-.4],['ad',220,25,TL.ad-.4],['card',220,25,TL.card-.4],['crm',250,25,TL.crm-.4],['hire',230,25,TL.hire-.4],['q1',80,25,A-.3],['q2',80,25,A+.9],['q3',80,25,A+2.05],['q4',90,25,A+3],['you',200,25,A+4.25]];
+ const A=TL.all,HK=5*B,P=[['wipe',120,25,0],['room',130,25,HK-.4],['web',220,24,TL.web-.4],['ad',220,25,TL.ad-.4],['card',220,25,TL.card-.4],['crm',215,24,TL.crm-.4],['hire',180,25,TL.hire-.4],['q1',80,25,A-.3],['q2',80,25,A+.9],['q3',80,25,A+2.05],['q4',90,30,A+3],['you',118,25,A+4.25]];
  // changes of clip: [moment, half its length]
  const SW=[[HK,.3],...ORD.slice(1,6).map(q=>[TL[q],.3]),[A,.26],[A+1.2,.2],[A+2.35,.2],[A+3.3,.2],[A+4.6,.28]];
  // the squeegee: a slanted edge crosses from left to right; X is where it meets the middle of the frame, OFF how far it leans
@@ -18,7 +18,7 @@ function buildClean(){
  const SPK=[[880,250,110,1.05],[205,470,70,1.3],...ORD.slice(1,6).map(q=>[912,1330,92,TL[q]+.98]),[170,1120,80,A+5.3],[925,1500,100,A+5.6]];
  const TG={web:['Website','Services and easy booking','Get a quote'],ad:['Video ad','Sized for every platform','Get a quote'],card:['Digital card','Plays your commercial','Get a quote'],crm:['Agent CRM','It drafts. You approve.','Live demo'],hire:['Hiring portal','Every applicant, one board','Live demo']};
  // label [left, top], screen [x, y, size]
- const SG={web:[130,1310],ad:[130,1310],card:[130,1310],crm:[130,1310],hire:[130,1310]},BASE={web:[540,430,.86],ad:[806,530,.92],card:[274,530,.92],crm:[540,430,.86],hire:[540,430,.86]},WD=[['Homes.',.2],['Offices.',1.34],['Move-outs.',2.48],['Deep cleans.',3.43]];
+ const SG={web:[130,1310],ad:[130,1310],card:[130,1310],crm:[130,1310],hire:[130,1310]},BASE={web:[540,430,.86],ad:[274,530,.92],card:[274,530,.92],crm:[540,430,.86],hire:[540,430,.86]},WD=[['Homes.',.2],['Offices.',1.34],['Move-outs.',2.48],['Deep cleans.',3.43]];
  const sign=(q,[n,s,st])=>`<div class="a lb" data-id="${q}" style="left:${SG[q][0]}px;top:${SG[q][1]}px"><div class="pa"><b>${n}</b><span>${s}</span></div><em>${st}</em></div>`;
  S.innerHTML=`${P.map((p,i)=>`<div class="a pn" data-i="${i}"><img></div>`).join('')}<div class="a st"></div><div class="a sh"></div>
   <div class="a hw"><span>You make every</span><span>room shine.</span></div>${WD.map(w=>`<div class="a wd">${w[0]}</div>`).join('')}

@@ -10,7 +10,7 @@ function buildGarage(){
  const T=TRADE.garage,BPM=+Q.get('bpm')||120,B=60/BPM,BEATS={hook:10,web:11,ad:11,card:11,crm:15,hire:12,all:15},ORD=Object.keys(BEATS),CR=Q.get('cover');S.className='grg';S.style.width='1080px';S.style.height='1920px';
  TL={lines:[],bpm:BPM};let t0=0;ORD.forEach(q=>{TL[q]=+t0.toFixed(3);TL.lines.push([+(t0+(q==='hook'||q==='all'?.2:.12)).toFixed(3),'m_'+(q==='all'?'close_short':q)+'.mp3']);t0+=BEATS[q]*B});TL.cut=+t0.toFixed(3);
  // the clips, in order: [frames, how many, playing speed, moment it starts to play]
- const A=TL.all,HK=5*B,P=[['lug',120,25,0],['lift',130,25,HK-.4],['web',220,25,TL.web-.4],['ad',220,25,TL.ad-.4],['card',220,25,TL.card-.4],['crm',250,25,TL.crm-.4],['hire',230,25,TL.hire-.4],['q1',80,25,A-.3],['q2',80,25,A+.9],['q3',80,25,A+2.05],['q4',90,25,A+3],['you',200,25,A+4.25]];
+ const A=TL.all,HK=5*B,P=[['lug',120,25,0],['lift',130,25,HK-.4],['web',180,25,TL.web-.4],['ad',220,25,TL.ad-.4],['card',220,30,TL.card-.4],['crm',235,24,TL.crm-.4],['hire',230,24,TL.hire-.4],['q1',80,30,A-.3],['q2',80,24,A+.9],['q3',80,25,A+2.05],['q4',90,25,A+3],['you',200,25,A+4.25]];
  // changes of clip: [moment, half its length]
  const SW=[[HK,.3],...ORD.slice(1,6).map(q=>[TL[q],.3]),[A,.26],[A+1.2,.2],[A+2.35,.2],[A+3.3,.2],[A+4.6,.28]];
  // the wheel: the next clip opens clockwise from twelve o'clock around the middle of the frame; ang is how far it has turned
