@@ -1,0 +1,288 @@
+<title>Meridian silk film page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A cinematic landing page concept for Meridian Interface. A full-screen desert with golden dunes and a blue sky, where giant crimson silk drawn live in code keeps moving and reshapes into spirals, a halo, arches, a canopy with waves, sails and a flower as you scroll, like scrubbing a ten second film. Lists websites, video ads, digital business cards, agent CRM and hiring portals, and ends with a call for a quote.">
+<style>
+@font-face{font-family:Bodoni;src:url(f/bodoni.woff2) format("woff2");font-style:normal;font-display:swap}
+@font-face{font-family:Bodoni;src:url(f/bodoni-i.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Hanken;src:url(f/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--ink:#150d0b;--cream:#fff6e8;--red:#c2141f;--night:8,16,36;
+--gl:max(5vw,16px,env(safe-area-inset-left,0px));--gr:max(5vw,16px,env(safe-area-inset-right,0px));
+--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#d9ad66;color:var(--cream);font:17px/1.5 Hanken,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.stage{position:fixed;inset:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#1d5ea9,#cfe1ea 62%,#d9ad66 66%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.veil{position:absolute;inset:0;pointer-events:none}
+.veil.top{background:linear-gradient(180deg,rgba(var(--night),.5),rgba(var(--night),0) 48%)}
+.veil.lens{background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(20,8,4,.34) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.nav{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(var(--st) + 14px) var(--gr) 10px var(--gl);pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px;letter-spacing:.01em;text-decoration:none;pointer-events:auto;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.brand i{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#f9f4ef}
+.brand img{width:30px;height:30px;display:block}
+.tc{position:fixed;z-index:5;right:var(--gr);top:calc(var(--st) + 24px);font-size:13px;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,0,0,.5);pointer-events:none}
+.bar{position:fixed;z-index:6;left:0;right:0;bottom:0;height:3px;background:var(--red);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.call{position:fixed;z-index:6;left:var(--gl);right:var(--gr);bottom:calc(var(--sb) + 14px);display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--cream);text-decoration:none;font-size:14px;line-height:1.2;box-shadow:0 10px 26px rgba(30,15,8,.4);transition:transform .15s,opacity .3s}
+.call b{font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.call:active{transform:scale(.97)}
+.call:focus-visible,.brand:focus-visible,.fin a:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.call.hide{opacity:0;pointer-events:none}
+main{position:relative;z-index:3}
+.scene{height:150vh;height:150svh;pointer-events:none}
+.scene.last{height:100vh;height:100svh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;align-content:start;padding:calc(var(--st) + 78px) var(--gr) calc(var(--sb) + 84px) var(--gl)}
+.copy{width:min(600px,100%);padding:16px 12% 20px 18px;margin-left:-18px;background:linear-gradient(100deg,rgba(var(--night),.74),rgba(var(--night),.56) 60%,rgba(var(--night),.12));pointer-events:auto}
+.copy small{display:block;font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.copy h1,.copy h2{margin:0 0 10px;font:400 clamp(40px,7.2vw,88px)/.98 Bodoni,"Bodoni MT",Didot,Georgia,serif;text-wrap:balance}
+.copy h1 em,.copy h2 em{font-style:italic}
+.copy p{margin:0;max-width:34ch;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.last .pin{align-content:center;justify-items:center;text-align:center;padding-bottom:calc(var(--sb) + 40px)}
+.fin{width:min(520px,100%);padding:26px 22px 28px;background:rgba(var(--night),.7);pointer-events:auto;display:grid;gap:10px;justify-items:center}
+.fin h2{margin:0;font:400 clamp(36px,6vw,64px)/1 Bodoni,"Bodoni MT",Didot,Georgia,serif;text-wrap:balance}
+.fin .num{font:400 clamp(34px,6vw,60px)/1.05 Bodoni,Georgia,serif;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fin p{margin:0;max-width:40ch}
+.foot{position:relative;z-index:7;background:var(--ink);color:var(--cream);font-size:14px;padding:18px var(--gr) calc(var(--sb) + 18px) var(--gl)}
+@media(min-width:760px){
+ .call{left:auto;bottom:auto;top:calc(var(--st) + 12px);min-height:46px}
+ .tc{right:auto;left:var(--gl);top:auto;bottom:calc(var(--sb) + 20px)}
+ .pin{padding-bottom:calc(var(--sb) + 40px)}
+}
+@media(max-width:380px),(max-height:640px){.copy h1,.copy h2{font-size:36px}.copy p{font-size:16px}.call{font-size:13px;gap:8px}.call b{font-size:15px}}
+</style>
+
+<div class="stage" aria-hidden="true">
+  <canvas id="bg"></canvas>
+  <div class="veil top"></div>
+  <canvas id="silk"></canvas>
+  <div class="veil lens"></div>
+</div>
+
+<header class="nav">
+  <a class="brand" href="https://meridianinterface.com"><i><img src="f/mark.png" alt="" width="30" height="30"></i>Meridian Interface</a>
+</header>
+<div class="tc" id="tc" aria-hidden="true">0:00.0 / 0:10.0</div>
+<div class="bar" id="bar"></div>
+<a class="call" id="call" href="tel:+12818829198"><span>Call now and get a quote</span><b>281-882-9198</b></a>
+
+<main>
+  <section class="scene"><div class="pin"><div class="copy">
+    <small>01 / 06</small><h1>Get your business <em>noticed.</em></h1><p>Websites, video ads and digital business cards from Meridian Interface. Scroll to play the film.</p>
+  </div></div></section>
+  <section class="scene"><div class="pin"><div class="copy">
+    <small>02 / 06</small><h2>Websites</h2><p>Your front door, open all day. Fast on a phone and clear in one glance.</p>
+  </div></div></section>
+  <section class="scene"><div class="pin"><div class="copy">
+    <small>03 / 06</small><h2>Video ads</h2><p>Short ads cut for every feed: tall, square and wide, each with its own cover.</p>
+  </div></div></section>
+  <section class="scene"><div class="pin"><div class="copy">
+    <small>04 / 06</small><h2>Digital business cards</h2><p>One card that opens from a QR code, saves your contact in one tap and plays your ad.</p>
+  </div></div></section>
+  <section class="scene"><div class="pin"><div class="copy">
+    <small>05 / 06</small><h2>Agent CRM</h2><p>One dashboard for every lead, with AI agents that keep the follow-up moving.</p>
+  </div></div></section>
+  <section class="scene"><div class="pin"><div class="copy">
+    <small>06 / 06</small><h2>Hiring portals</h2><p>Your own branded page where people apply, and one place where you review them.</p>
+  </div></div></section>
+  <section class="scene last" id="last"><div class="pin"><div class="fin">
+    <h2>Call now and get a quote</h2>
+    <a class="num" href="tel:+12818829198">281-882-9198</a>
+    <p>Websites, video ads, digital business cards, agent CRMs and hiring portals for local businesses in your city or small town.</p>
+    <a href="https://meridianinterface.com">meridianinterface.com</a>
+  </div></div></section>
+</main>
+<footer class="foot">Meridian Interface. The silk and the desert on this page are drawn live in code.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const stage=$('.stage'),bg=$('#bg'),silk=$('#silk'),callEl=$('#call'),lastEl=$('#last'),tcEl=$('#tc'),barEl=$('#bar');
+const scenes=[...document.querySelectorAll('.scene')],K=scenes.length;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sin=Math.sin,cos=Math.cos,PI=Math.PI,TAU=PI*2,pow=Math.pow,min=Math.min,max=Math.max;
+const clamp=(x,a,b)=>x<a?a:x>b?b:x,lerp=(a,b,f)=>a+(b-a)*f,smooth=x=>x*x*(3-2*x);
+const D=9,AY=3,SHIFT=-0.32,HORIZON=(1-SHIFT)/2;
+let W=1,H=1,dpr=1,ax=1,ay=AY,m=1,gy=-0.8*AY;
+
+/* ---------- the desert ---------- */
+const PAL=[['#1d5ea9','#cfe1ea','#efcb8c','#b98343'],['#1b5ba6','#d3e4ec','#efcb8c','#b98343'],['#2163ad','#dbe6e6','#f0c886','#b77e3c'],
+ ['#1f60aa','#e2e4da','#f0c684','#b47a3a'],['#245fa3','#ecdcc0','#f2c47c','#b27434'],['#2a5d9b','#f3d5a8','#f4c274','#b06f30'],['#2c5a94','#f6cf9c','#f5c070','#ae6c2e']];
+const hex=h=>h[0]==='#'?[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)):h.match(/[\d.]+/g).slice(0,3).map(Number);
+const mixc=(a,b,f,al)=>{const x=hex(a),y=hex(b),v=x.map((q,i)=>Math.round(lerp(q,y[i],f))).join(',');return al==null?`rgb(${v})`:`rgba(${v},${al})`};
+function paint(sf){
+  const k=min(Math.floor(sf),K-1),f=sf-k,A=PAL[k],B=PAL[min(k+1,K-1)],C=[0,1,2,3].map(i=>mixc(A[i],B[i],f).replace('rgb(','').replace(')','').split(',').map(Number)).map(v=>'#'+v.map(q=>q.toString(16).padStart(2,'0')).join(''));
+  const c=bg.getContext('2d'),w=bg.width,h=bg.height,yh=h*HORIZON,X=x=>x*w,Y=y=>yh+y*(h-yh);
+  let g=c.createLinearGradient(0,0,0,yh);g.addColorStop(0,C[0]);g.addColorStop(.5,mixc(C[0],C[1],.42));g.addColorStop(.88,C[1]);g.addColorStop(1,mixc(C[1],C[2],.35));
+  c.fillStyle=g;c.fillRect(0,0,w,yh+2);
+  g=c.createRadialGradient(X(.1),h*.02,0,X(.1),h*.02,max(w,h)*.9);g.addColorStop(0,'rgba(255,246,220,.55)');g.addColorStop(.35,'rgba(255,246,220,.14)');g.addColorStop(1,'rgba(255,246,220,0)');
+  c.fillStyle=g;c.fillRect(0,0,w,yh);
+  const lit=C[2],shade=C[3],mid=mixc(C[2],C[3],.4),haze=C[1];
+  const ridge=(pts,fill)=>{c.fillStyle=fill;c.beginPath();c.moveTo(X(pts[0]),Y(pts[1]));for(let i=2;i<pts.length;i+=6)c.bezierCurveTo(X(pts[i]),Y(pts[i+1]),X(pts[i+2]),Y(pts[i+3]),X(pts[i+4]),Y(pts[i+5]));c.lineTo(w,h);c.lineTo(0,h);c.fill()};
+  ridge([-.05,.0,.12,-.05,.24,.02,.4,-.03,.55,-.07,.7,.01,.84,-.03,.92,-.05,1,-.02,1.05,-.04],mixc(lit,haze,.62));
+  ridge([-.05,.05,.1,-.02,.2,-.09,.3,-.1,.42,-.08,.5,.04,.64,.03,.8,.02,.9,-.04,1.05,-.01],mixc(lit,haze,.4));
+  // left dune with a soft lee side
+  g=c.createLinearGradient(X(0),0,X(.5),0);g.addColorStop(0,mixc(lit,haze,.18));g.addColorStop(1,mixc(mid,haze,.12));
+  ridge([-.05,.08,.08,-.02,.16,-.14,.24,-.15,.34,-.12,.44,.1,.6,.14,.75,.16,.9,.12,1.05,.14],g);
+  // big dune on the right: lit face, then lee face split by the crest
+  g=c.createLinearGradient(0,Y(-.2),0,Y(.8));g.addColorStop(0,lit);g.addColorStop(1,mid);
+  ridge([-.05,.2,.3,.14,.52,-.2,.74,-.24,.86,-.2,.95,-.05,1.05,.02],g);
+  g=c.createLinearGradient(X(.52),0,X(1.02),0);g.addColorStop(0,shade);g.addColorStop(.5,mixc(shade,mid,.5));g.addColorStop(1,mid);c.fillStyle=g;
+  c.beginPath();c.moveTo(X(.74),Y(-.24));c.bezierCurveTo(X(.86),Y(-.2),X(.95),Y(-.05),X(1.05),Y(.02));c.lineTo(X(1.05),Y(.66));c.bezierCurveTo(X(.8),Y(.52),X(.62),Y(.36),X(.56),Y(.16));c.bezierCurveTo(X(.56),Y(-.02),X(.66),Y(-.16),X(.74),Y(-.24));c.fill();
+  // foreground
+  g=c.createLinearGradient(0,Y(.3),0,h);g.addColorStop(0,lit);g.addColorStop(1,mixc(lit,shade,.5));
+  ridge([-.05,.42,.2,.3,.4,.5,.62,.62,.8,.72,.95,.66,1.05,.6],g);
+  c.fillStyle=mixc(shade,mid,.3,.5);
+  c.beginPath();c.moveTo(X(-.05),Y(.42));c.bezierCurveTo(X(.2),Y(.3),X(.4),Y(.5),X(.62),Y(.62));c.bezierCurveTo(X(.42),Y(.61),X(.2),Y(.47),X(-.05),Y(.54));c.fill();
+  c.strokeStyle=mixc(shade,shade,0,.15);c.lineWidth=max(1,dpr);
+  for(let i=0;i<22;i++){const yy=.3+i*.034;c.beginPath();c.moveTo(X(-.05),Y(yy+.1));c.bezierCurveTo(X(.25),Y(yy-.02),X(.5),Y(yy+.16),X(1.05),Y(yy+.2+i*.012));c.stroke()}
+  // haze along the horizon
+  g=c.createLinearGradient(0,yh-h*.09,0,yh+h*.07);g.addColorStop(0,mixc(haze,haze,0,0));g.addColorStop(.55,mixc(haze,lit,.3,.5));g.addColorStop(1,mixc(haze,lit,.3,0));c.fillStyle=g;c.fillRect(0,yh-h*.09,w,h*.16);
+}
+
+/* ---------- the silk ---------- */
+const N=6,SU=150,SV=12,VN=N*(SU+1)*(SV+1);
+const P=new Float32Array(VN*3),NR=new Float32Array(VN*3),TG=new Float32Array(VN*3),UV=new Float32Array(VN*2),IDX=new Uint16Array(N*SU*SV*6);
+{let q=0;for(let i=0;i<N;i++){const b=i*(SU+1)*(SV+1);for(let u=0;u<SU;u++)for(let v=0;v<SV;v++){const a=b+u*(SV+1)+v,c=a+SV+1;IDX[q++]=a;IDX[q++]=c;IDX[q++]=a+1;IDX[q++]=a+1;IDX[q++]=c;IDX[q++]=c+1}}
+ let j=0;for(let i=0;i<N;i++)for(let u=0;u<=SU;u++)for(let v=0;v<=SV;v++){UV[j++]=u/SU;UV[j++]=v/SV}}
+const o={x:0,y:0,z:0,w:0,tw:0},o2={x:0,y:0,z:0,w:0,tw:0};
+function form(k,i,u,t,o){
+  let x,y,z,w,tw;const f=i/(N-1),off=max(0,ax-ay);   // extra room on a wide screen
+  if(k===0){                                   // 0.0 s  giant spirals fill the screen
+    const dx=2.6*ax,dy=.9*ay,dl=Math.hypot(dx,dy),nx=-dy/dl,ny=dx/dl,a=TAU*1.35*u+f*TAU*.8+t*.5,r=m*(.3+.32*sin(PI*u))*(.7+.4*f);
+    x=ax*(-1.3+2.6*u)+nx*r*cos(a);y=ay*(-.6+.9*u)+ny*r*cos(a);z=r*sin(a)*1.2;
+    w=m*(.12+.26*pow(sin(PI*u),.8));tw=a*.5+.5*sin(t*.5+f*5+u*3);
+  }else if(k===1){                             // 1.4 s  a monumental halo
+    const R=min(ax*.84,ay*.66),a=TAU*u*1.02+i*TAU/N+t*.25,rho=R*(1+.05*sin(a*3+i+t*.6))+(i-2.5)*R*.04;
+    x=off*.3+rho*cos(a);y=ay*.02+rho*sin(a);z=R*.2*sin(a*2+i*1.3+t*.5);
+    w=R*.17*pow(sin(PI*u),.4);tw=.5*sin(a*2+t*.4+i);
+  }else if(k===2){                             // 2.1 s  enormous arches
+    const th=PI*(1.04-1.08*u);
+    x=off*.25+m*.82*cos(th);y=gy+ay*(1.42-.02*i)*sin(th);z=2.2-i*1.9+.18*sin(th*3+t*.9+i);
+    w=m*.2*(1-.05*i);tw=.12+.16*sin(t*.8+u*6+i);
+  }else if(k===3){                             // 3.5 s  a canopy overhead, waves across the dunes
+    if(i<3){x=ax*(-1.35+2.7*u);y=ay*(.4+.13*i)+ay*.24*sin(PI*u)+m*.08*sin(TAU*u*1.5+t*.7+i);z=1.5-i*1.7+m*.3*sin(TAU*u+t*.5+i*2);
+      w=m*.52*(.55+.45*sin(PI*u));tw=1.15+.3*sin(u*6+t*.6+i);}
+    else{const j=i-3,kk=1+j*.25,ph=TAU*1.3*u*kk-t*1.2+j*1.4;x=ax*kk*(-1.35+2.7*u);y=gy+ay*(.2+.1*j)+m*.2*sin(ph);z=1.6-j*1.9+m*.25*cos(ph);w=m*.32;tw=1+.6*cos(ph);}
+  }else if(k===4){                             // 4.9 s  symmetrical sails
+    if(i<3){const sg=[1,-1,1][i];x=off*.2+min(ax*.62,m*.86)*[0,-1,1][i]+m*[0,-.18,.18][i]*u+m*.2*sin(PI*u)*sg;y=gy+ay*.02+ay*[1.62,1.25,1.25][i]*u;
+      z=[-.6,.9,.9][i]+m*.7*sin(PI*u)*(1+.12*sin(t*.9+i*2));w=m*[.8,.62,.62][i]*pow(sin(PI*pow(u,.75)),.9);tw=[0,.45,-.45][i]+.2*sin(t*.6+u*2.5+i);}
+    else{const j=i-3,ph=TAU*u*1.2+t*.8+j*2;x=ax*(-1.25+2.5*u);y=ay*(.5+.1*j)+m*.14*sin(ph);z=-1.5-j+m*.4*cos(ph);w=m*.075*sin(PI*u);tw=u*8+t;}
+  }else if(k===5){                             // 7.5 s  the panels bloom into a flower
+    const mf=min(ax*.92,ay*.68),phi=TAU*i/N+PI/6+t*.06,op=.85+.15*sin(t*.5),rho=mf*(.05+.95*u);
+    x=off*.3+rho*cos(phi);y=ay*-.04+rho*sin(phi);z=mf*1.4*(.9*u*u*(1-op*.6)+.25*sin(PI*u))-.2;
+    w=mf*.8*pow(sin(PI*pow(u,.8)),.75);tw=.18*sin(t*.7+i*1.3+u*4);
+  }else{                                       // 8.5 s  one circular arch, spirals all around
+    if(i<2){const R=min(ax*.95,ay*.66),a=TAU*u+i*PI+t*.2,rho=R*(1+.03*sin(a*4+t+i*2));
+      x=rho*cos(a);y=ay*-.02+rho*sin(a);z=-.4+R*.12*sin(a*2+i*3+t*.5);w=R*.2*pow(sin(PI*u),.35);tw=.35*sin(a*2+t*.4+i*2);}
+    else{const j=i-2,ph=TAU*1.2*u+t*.9+j*1.7;x=ax*(-1.4+2.8*u);y=gy+ay*(.15+.12*j)+m*.25*sin(ph);z=-1.5-j*1.3+m*.3*cos(ph);w=m*.22;tw=.9+.6*cos(ph);}
+  }
+  o.x=x;o.y=y;o.z=z;o.w=w;o.tw=tw;
+}
+const CX=new Float32Array(SU+1),CY=new Float32Array(SU+1),CZ=new Float32Array(SU+1),CW=new Float32Array(SU+1),CT=new Float32Array(SU+1);
+function build(sf,t){
+  const k=min(Math.floor(sf),K-1),f=sf-k,k2=min(k+1,K-1),stir=sin(PI*f);
+  for(let i=0;i<N;i++){
+    for(let a=0;a<=SU;a++){const u=a/SU;form(k,i,u,t,o);
+      if(f>0){form(k2,i,u,t,o2);o.x=lerp(o.x,o2.x,f);o.y=lerp(o.y,o2.y,f);o.z=lerp(o.z,o2.z,f)+stir*m*.3*sin(u*7+i*2+t);o.w=lerp(o.w,o2.w,f);o.tw=lerp(o.tw,o2.tw,f)+stir*sin(u*5+i)*.8}
+      CX[a]=o.x;CY[a]=o.y;CZ[a]=o.z;CW[a]=o.w;CT[a]=o.tw}
+    const base=i*(SU+1)*(SV+1);
+    for(let a=0;a<=SU;a++){
+      const a0=max(a-1,0),a1=min(a+1,SU);let tx=CX[a1]-CX[a0],ty=CY[a1]-CY[a0],tz=CZ[a1]-CZ[a0],l=Math.hypot(tx,ty,tz)||1;tx/=l;ty/=l;tz/=l;
+      let bx=ty,by=-tx,bz=0,bl=Math.hypot(bx,by);if(bl<1e-4){bx=1;by=0;bl=1}bx/=bl;by/=bl;
+      const nx=by*tz-bz*ty,ny=bz*tx-bx*tz,nz=bx*ty-by*tx,ct=cos(CT[a]),st=sin(CT[a]);
+      const sx=bx*ct+nx*st,sy=by*ct+ny*st,sz=bz*ct+nz*st,qx=sy*tz-sz*ty,qy=sz*tx-sx*tz,qz=sx*ty-sy*tx;
+      const u=a/SU,w=CW[a],pin=sin(PI*u),fl=m*.035*sin(u*9-t*2.3+i)*pin;
+      for(let v=0;v<=SV;v++){const s=v/SV-.5,r=(w*.075*sin(v/SV*PI*3+u*13-t*1.6+i*2))*pin+fl,j=(base+a*(SV+1)+v)*3;
+        P[j]=CX[a]+sx*s*w+qx*r;P[j+1]=CY[a]+sy*s*w+qy*r;P[j+2]=CZ[a]+sz*s*w+qz*r}
+    }
+    for(let a=0;a<=SU;a++)for(let v=0;v<=SV;v++){
+      const j=(base+a*(SV+1)+v)*3,ja=(base+max(a-1,0)*(SV+1)+v)*3,jb=(base+min(a+1,SU)*(SV+1)+v)*3,jc=(base+a*(SV+1)+max(v-1,0))*3,jd=(base+a*(SV+1)+min(v+1,SV))*3;
+      const ux=P[jb]-P[ja],uy=P[jb+1]-P[ja+1],uz=P[jb+2]-P[ja+2],vx=P[jd]-P[jc],vy=P[jd+1]-P[jc+1],vz=P[jd+2]-P[jc+2];
+      let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.hypot(nx,ny,nz);if(l<1e-9){nx=0;ny=0;nz=1;l=1}
+      NR[j]=nx/l;NR[j+1]=ny/l;NR[j+2]=nz/l;const tl=Math.hypot(ux,uy,uz)||1;TG[j]=ux/tl;TG[j+1]=uy/tl;TG[j+2]=uz/tl}
+  }
+}
+
+/* ---------- WebGL: silk, its shadow on the sand, and drifting grains ---------- */
+let gl=null,prog,prog2,buf={},uni={},uni2={},ext=null,loc={},sbuf,sloc;
+const VS=`attribute vec3 p,n,tg;attribute vec2 uv;uniform mat4 VP;uniform float sh,gy;uniform vec3 L;varying vec3 vP,vN,vT;varying vec2 vU;
+void main(){vec3 q=p;if(sh>.5){q-=L*((q.y-gy)/L.y);q.y=gy;}vP=q;vN=n;vT=tg;vU=uv;gl_Position=VP*vec4(q,1.);}`;
+const FS=`precision highp float;uniform vec3 cam,L;uniform float sh;varying vec3 vP,vN,vT;varying vec2 vU;
+void main(){
+ if(sh>.5){gl_FragColor=vec4(.05,.02,.01,.26);return;}
+ vec3 N=normalize(vN),V=normalize(cam-vP);if(dot(N,V)<0.)N=-N;
+ vec3 T=normalize(vT-N*dot(vT,N)),Hh=normalize(L+V);
+ float nl=dot(N,L),d=clamp(nl*.55+.45,0.,1.);d=d*d*(3.-2.*d);
+ float th=dot(T,Hh),a1=pow(max(1.-th*th,0.),52.)*smoothstep(-.15,.35,nl),a2=pow(max(1.-th*th,0.),7.)*smoothstep(-.3,.5,nl);
+ float fr=pow(1.-max(dot(N,V),0.),3.),back=max(-nl,0.);
+ vec3 c=mix(vec3(.18,.0,.035),vec3(.74,.03,.07),d);
+ c+=back*vec3(.55,.08,.03)*.8;                                   // sunlight glowing through the cloth
+ c+=a2*vec3(.34,.04,.05)*.6+a1*vec3(1.,.58,.48)*.62;             // satin sheen along the weave
+ c+=fr*mix(vec3(.9,.25,.22),vec3(.55,.72,1.),.4)*.3;             // a little sky on the edges
+ c+=max(-N.y,0.)*vec3(.38,.17,.06)*.22;                          // warm light off the sand
+ c*=.965+.035*sin(vU.x*1500.)*sin(vU.y*170.);
+ c*=mix(.8,1.,smoothstep(0.,.035,vU.y)*smoothstep(1.,.965,vU.y));
+ c=mix(c,vec3(.88,.66,.58),clamp((-vP.z-1.)/9.,0.,1.)*.42);
+ gl_FragColor=vec4(c,1.);}`;
+const VS2=`attribute vec4 s;uniform mat4 VP;uniform float t,gy,axx,pr;varying float vA;
+void main(){vec3 q=vec3(mix(-axx*1.7,axx*1.7,fract(s.x+t*(.03+.06*s.w))),gy+.03+s.y*s.y*1.5+.07*sin(t*1.3+s.z*40.),mix(-6.,3.,s.z));
+ vA=.5*(1.-s.y);gl_Position=VP*vec4(q,1.);gl_PointSize=(1.+2.2*s.w)*pr*9./(9.-q.z);}`;
+const FS2=`precision mediump float;varying float vA;void main(){vec2 d=gl_PointCoord-.5;float a=smoothstep(.5,.1,length(d))*vA;gl_FragColor=vec4(vec3(1.,.9,.7)*a,a);}`;
+function mkProg(vs,fs){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('link');return p}
+const NS=170;
+function initGL(){
+  try{gl=silk.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true})}catch(e){gl=null}
+  if(!gl)return false;
+  try{prog=mkProg(VS,FS);prog2=mkProg(VS2,FS2)}catch(e){console.warn(e);gl=null;return false}
+  ext=gl.getExtension('EXT_blend_minmax');
+  for(const[nm,arr,sz]of[['p',P,3],['n',NR,3],['tg',TG,3],['uv',UV,2]]){const b=gl.createBuffer();loc[nm]=[gl.getAttribLocation(prog,nm),sz];gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.DYNAMIC_DRAW);buf[nm]=b}
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,IDX,gl.STATIC_DRAW);
+  for(const nm of['VP','sh','gy','L','cam'])uni[nm]=gl.getUniformLocation(prog,nm);
+  for(const nm of['VP','t','gy','axx','pr'])uni2[nm]=gl.getUniformLocation(prog2,nm);
+  const sd=new Float32Array(NS*4);let r=7;for(let i=0;i<sd.length;i++){r=(r*16807)%2147483647;sd[i]=r/2147483647}
+  sbuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,sbuf);gl.bufferData(gl.ARRAY_BUFFER,sd,gl.STATIC_DRAW);sloc=gl.getAttribLocation(prog2,'s');
+  gl.useProgram(prog);const l=Math.hypot(-.5,.8,.45);gl.uniform3f(uni.L,-.5/l,.8/l,.45/l);gl.clearColor(0,0,0,0);return true;
+}
+const VP=new Float32Array(16);let camX=0,camY=0,tgX=0,tgY=0;
+function drawGL(t){
+  const cx=(camX+.5*sin(t*.13))*ax*.12,cy=SHIFT*ay+camY*.25+.06*sin(t*.17),cz=D,asp=W/H,fl=D/AY,nr=.5,fr=60;
+  VP.fill(0);VP[0]=fl/asp;VP[5]=fl;VP[9]=-SHIFT;VP[10]=(fr+nr)/(nr-fr);VP[11]=-1;VP[14]=2*fr*nr/(nr-fr);
+  VP[12]=-(VP[0]*cx);VP[13]=-(VP[5]*cy)-VP[9]*cz;VP[14]+=-VP[10]*cz;VP[15]=cz;
+  gl.viewport(0,0,silk.width,silk.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(prog);gl.uniformMatrix4fv(uni.VP,false,VP);gl.uniform3f(uni.cam,cx,cy,cz);gl.uniform1f(uni.gy,gy);
+  for(const nm of['p','n','tg','uv']){gl.bindBuffer(gl.ARRAY_BUFFER,buf[nm]);if(nm!=='uv')gl.bufferSubData(gl.ARRAY_BUFFER,0,nm==='p'?P:nm==='n'?NR:TG);gl.enableVertexAttribArray(loc[nm][0]);gl.vertexAttribPointer(loc[nm][0],loc[nm][1],gl.FLOAT,false,0,0)}
+  if(ext){gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendEquation(ext.MAX_EXT);gl.blendFunc(gl.ONE,gl.ONE);gl.uniform1f(uni.sh,1);gl.drawElements(gl.TRIANGLES,IDX.length,gl.UNSIGNED_SHORT,0);gl.blendEquation(gl.FUNC_ADD);gl.disable(gl.BLEND)}
+  gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.uniform1f(uni.sh,0);gl.drawElements(gl.TRIANGLES,IDX.length,gl.UNSIGNED_SHORT,0);
+  // grains of sand on the wind
+  gl.useProgram(prog2);gl.uniformMatrix4fv(uni2.VP,false,VP);gl.uniform1f(uni2.t,t);gl.uniform1f(uni2.gy,gy);gl.uniform1f(uni2.axx,max(ax,2.5));gl.uniform1f(uni2.pr,dpr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,sbuf);gl.enableVertexAttribArray(sloc);gl.vertexAttribPointer(sloc,4,gl.FLOAT,false,0,0);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.POINTS,0,NS);gl.depthMask(true);gl.disable(gl.BLEND);gl.disableVertexAttribArray(sloc);
+}
+
+/* ---------- scroll plays the film ---------- */
+let sf=0,lastPaint=-9,needs=true,ready=false,visible=true;
+function readScroll(){
+  const vh=stage.clientHeight||innerHeight,shh=scenes[0].offsetHeight||vh*1.5,y=max(0,scrollY-(scenes[0].offsetTop||0));
+  const k=min(Math.floor(y/shh),K-1),local=(y-k*shh)/vh,f=k>=K-1?0:smooth(clamp(local-.5,0,1));sf=k+f;
+  const p=clamp(sf/(K-1),0,1),s=p*10;tcEl.textContent='0:'+(s<9.95?'0':'')+s.toFixed(1)+' / 0:10.0';barEl.style.transform='scaleX('+p+')';
+  const lr=lastEl.getBoundingClientRect();callEl.classList.toggle('hide',lr.top<vh*.6);visible=lr.bottom>0;needs=true;
+}
+function resize(){
+  W=stage.clientWidth||innerWidth;H=stage.clientHeight||innerHeight;dpr=min(devicePixelRatio||1,2);
+  for(const c of[bg,silk]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+  ay=AY;ax=AY*W/H;m=min(ax,ay*.8);gy=-.8*ay;lastPaint=-9;needs=true;
+}
+function tick(ms){
+  requestAnimationFrame(tick);if(!ready||!visible||document.hidden)return;
+  if(reduce&&!needs)return;needs=false;
+  if(Math.abs(sf-lastPaint)>.02){paint(sf);lastPaint=sf}
+  camX+=(tgX-camX)*.05;camY+=(tgY-camY)*.05;const t=reduce?2.2:ms/1000;
+  if(gl){build(sf,t);drawGL(t)}
+}
+addEventListener('scroll',readScroll,{passive:true});
+const ro=new ResizeObserver(()=>{resize();readScroll()});ro.observe(stage);
+addEventListener('pointermove',e=>{tgX=(e.clientX/W-.5)*2;tgY=-(e.clientY/H-.5)*2},{passive:true});
+initGL();resize();readScroll();ready=true;requestAnimationFrame(tick);
+window.__alive={get sf(){return sf},gl:()=>!!gl};
+}
+</script>
