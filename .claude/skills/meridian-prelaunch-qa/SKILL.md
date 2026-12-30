@@ -46,16 +46,20 @@ From the website repo root (`meridian-interface-website`):
 ```bash
 SKILL=<path to this skill>            # e.g. /home/user/all-in-1-events-2/.claude/skills/meridian-prelaunch-qa
 git fetch origin && git status -sb    # behind? pull first
+npm ci --no-audit --no-fund           # the exact library versions the live site is locked to
 bash $SKILL/scripts/static.sh         # builds dist/ as part of the run
 
 # serve the build exactly as Vercel will, in the background
 npx vite preview --port 4799 --strictPort &
 until curl -s -o /dev/null http://localhost:4799/; do sleep 1; done
 
-# accessibility needs axe-core; install it without touching package.json
-npm i --no-save --no-package-lock axe-core
+# accessibility needs axe-core. Install it OUTSIDE the site folder: `npm i --no-save
+# --no-package-lock axe-core` inside it ignores the lockfile and quietly upgrades every
+# library (30 Dec 2026: the test copy ran posthog-js 1.467 while the live site ran 1.433).
+mkdir -p /tmp/axe && (cd /tmp/axe && npm init -y >/dev/null && npm i axe-core >/dev/null)
 
-node $SKILL/scripts/browser.mjs --site . --base http://localhost:4799 --out /tmp/meridian-qa
+AXE_PATH=/tmp/axe/node_modules/axe-core/axe.min.js \
+  node $SKILL/scripts/browser.mjs --site . --base http://localhost:4799 --out /tmp/meridian-qa
 ```
 
 `browser.mjs` finds Playwright and Chromium on its own (cloud sessions have
@@ -102,6 +106,19 @@ itself, so say that the live check was via Vercel, not a browser).
 - `not used anywhere` — an orphaned picture; remove it if nothing else needs it.
 - `long dash` — house style is no em dashes in visitor copy.
 - `AI model badge` — a demo naming a model while answering from canned data.
+
+## Checking the live site itself (a diagnostic, after a deploy or on request)
+
+The sandbox cannot load meridianinterface.com, but these can:
+- Vercel: the production deployment is READY and aliased to the domain; `get_runtime_errors`; `get_domain_config`.
+- An outside computer (Composio remote bash, curl with an iPhone user agent): every sitemap address, `/card/`
+  and its files, each `/video/ads/*.mp4` with a Range header (206 video/mp4) and its sha256 against the repo,
+  the 404 page, redirects, the certificate date, CORS preflight to the Supabase functions, DNS through dns.google.
+- Supabase: advisors, `query_logs` grouped by status, `cron.job_run_details`, open `system_alerts`,
+  recent `security_events` (a failed alert email shows there as `alert_*` with an error).
+- PostHog: `health-issues-list`, pageviews by host for the last week.
+`pip install fonttools brotli` first so static.sh can check the icon subset.
+A function that emails must be redeployed after `_shared/email.ts` changes; the bundle is frozen at deploy time.
 
 ## Known noise (not failures)
 
