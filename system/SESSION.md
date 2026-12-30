@@ -4725,3 +4725,18 @@ His words: "Okay, we're going to move in a new direction. Tomorrow I'll send out
   - Pre-launch check: static 0 FAIL (4 known WARN), browser 0 FAIL 0 WARN for the site at four sizes and all 12 demos. Cover picture kept 80 px clear of the sides, because the portfolio tile crops 1600x900 to 1.6:1.
   - Not changed, still showing the OLD Big Boy Subs: the phone film on the home page (`public/video/big-boy-subs-phone.mp4`) and the three-product studio reel. Offer to refilm; needs his yes.
   - The private preview page stays as it was. Not tested on a real iPhone.
+
+## Dec 30 (evening) — Big Boy Subs: sandwich cleaned, new phone film. DRAFT, waits for his yes
+
+His words: "Refilm phone video" and "take a look at the sandwich on the home page. It looks a little glitchy. Can we clean that up?"
+
+- What was wrong: gaps between the layers flipped from see-through to black in one frame, dark leftovers on
+  the edges, and the page opened on a roast beef sub that jumped to a smaller turkey one.
+- Now: new cut-out of the same Higgsfield film (no credits used), eight stills cut the same way, the page
+  opens on the film's first frame, and "Watch it again" fades. Worst flicker 16,381 edge pixels before, 2,982 now.
+- New home page phone film: `public/video/big-boy-subs-phone.mp4`, 720x1280, 16.4 s, silent, 2.3 MB, loops.
+- Draft: website branch `claude/big-boy-subs-smooth`, commit `84dc07a`. NOT merged; the live site is still
+  `99c066c`. On his yes: run static.sh and browser.mjs again, merge to main, confirm Vercel READY.
+- He looks at: film https://claude.ai/artifact/YXENfbMmLRqHxHGPcbFxBD, page https://claude.ai/artifact/KLm9fgxxWypMMrSR6FRSoo
+- Work files and scripts (clean.py, smooth.py, film.cjs): private Drive work folder, id `159tJWkV4HZm22odpeEWZlMKqfOGOMEZs`.
+- Not changed: the three-product studio reel still shows a few seconds of the old Big Boy Subs.
