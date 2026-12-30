@@ -4614,3 +4614,23 @@ Otis: "Let's save everything and pick up tomorrow."
 - 29 Dec 2026, about 5:50 p.m. Houston: built the "Alive" landing page concept from his two references (poster video + silk prompt): live WebGL silk over halftone dunes, six scroll scenes with one huge word each. Page https://claude.ai/artifact/Fjn6z5zobEJMGift9RVQei , source and notes `system/landing/alive`. Concept only; his website untouched. Hourly run 23:13 UTC: nothing new. Flyer still set for 30 Dec 8 a.m.
 - 29 Dec 2026, about 6:20 p.m. Houston: second landing page concept, the prompt on its own ("keep this one, make a whole new one. Just with the prompt by itself"): full-screen desert and live silk, scroll plays the ten seconds. Page https://claude.ai/artifact/66m1idcpwU5owm2vW678PS , source `system/landing/silk-film`. The "Alive" page is kept unchanged. No model in it (needs a paid AI tool and his yes); offered. His website untouched.
 - 29 Dec 2026, about 6:40 p.m. Houston: he sent the silk prompt again: "don't use anything that pertains to Meridian interface. Just go by exactly what the prompt says. Don't pull any artifacts from these sessions." He wants the prompt run as written (10 s, 9:16, photo-real, with the model, no text or logos), nothing Meridian. That is an AI video job. Priced free in vidIQ: balance 1 credit (150 back on 6 Jan); 10 s costs 170 Gemini Omni Flash, 130 Muse Video 2, 140 HappyWan, 300 Seedance 2, 60 MiniMax H3 at 768p. Higgsfield not touched (no price, no balance) pending his word. Nothing generated, nothing spent. The prompt names a 24-frame storyboard picture we do not have. Waiting for his choice of tool.
+
+## Saved for the night, 29 Dec 2026 (about 6:50 p.m. Houston)
+His words: "Okay, we're going to move in a new direction. Tomorrow I'll send out the flyers in the morning, add to list, work on website where it says see website and where it says see video ads is not going to its proper place. We'll have to add a new ads and see video ads on the website, and see websites need to go to where websites go when someone clicks on it. This will happen tomorrow. First thing. Save everything."
+
+**Tomorrow, 30 Dec, in this order**
+1. Flyer: the light 4:5 flyer is set to post at 8 a.m. Houston on Instagram @meridianinterface and the Meridian Interface Facebook page (one-time wake-up `trig_012iNinmyKStFXwmJcU9r9wX`; details `system/social/flyer/README.md`). Asked him whether he means to post it himself instead; if he says so, delete that wake-up before 8.
+2. Website, first thing: on the home page the buttons "See websites" and "See video ads" do not land where they should.
+   - Where they are: `src/components/HomeView.tsx` lines 206 and 213. Both call `onViewService(...)` (`web_design`, `video_ads`), handled by `handleViewService` in `src/App.tsx`. Not yet traced further; start there.
+   - What he wants: "See websites" goes to where the websites are shown; "See video ads" goes to the video ads, and the new ads have to be added there (the client ad list is `.claude/skills/meridian-client-email/assets/ads.json`, twenty-two ads).
+   - Claude's reading, not his words: which ads go on the site, and whether "where websites go" means the portfolio of site demos, are his to confirm before building.
+   - His rule stands: build on a branch, show him a preview, run the pre-launch QA, and go live only on his yes to that exact change. Website repo is clean at `cad2ab4` (main, live).
+
+**Parked today (the "new direction" ends these for now)**
+- Landing page concepts, both kept, private to him: "Alive" https://claude.ai/artifact/Fjn6z5zobEJMGift9RVQei (`system/landing/alive`) and "Silk film" https://claude.ai/artifact/66m1idcpwU5owm2vW678PS (`system/landing/silk-film`).
+- The silk prompt as a real AI video, exactly as written and with nothing from Meridian: not made, nothing spent. vidIQ has 1 credit (150 back on 6 Jan; a 10 s clip costs 60 to 170). Higgsfield not touched. He can also run it himself in Gemini; the prompt text was typed out for him in chat.
+
+**Also still open, unchanged**
+- His steps in the apps: Facebook cover, Instagram and TikTok profile pictures, the 3D card film on LinkedIn, the flyer on TikTok, LinkedIn and X.
+- Digital card ad (Hip Hop Funky): finished, not posted.
+- 1 Jan 2027: morning run starts sending a finished ad to every new lead. Hourly runs until then only check taps and replies.
