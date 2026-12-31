@@ -1017,7 +1017,7 @@ MERIDIAN INTERFACE watermark; no prices anywhere.
 - All of the above applies to Meridian's own site, ads and posts too (Otis, 12 Dec).
 - An ad that walks through several things uses the lit list and counter (section 14a), one fitting effect per item (14b).
 
-## 14. Seven details that make a site feel expensive (reel Otis sent, 31 Dec 2026)
+## 15. Seven details that make a site feel expensive (reel Otis sent, 31 Dec 2026)
 From a public reel by @mike.motivation.you ("$500 vs $20,000 website"). Ideas only, in our own words. Tie each
 one to the client's own product instead of dropping in a stock effect; the example is the jacket demo.
 | Detail | What it means | How the jacket demo does it |
