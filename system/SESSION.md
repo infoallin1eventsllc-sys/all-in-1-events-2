@@ -4788,3 +4788,7 @@ His words: "Refilm phone video" and "take a look at the sandwich on the home pag
   - Tested: every button on 1440 and 390 wide, layout at 320, 768 and 844x390, axe clean, reduced motion, and the real artifact viewer. Not on a real iPhone. The poster's Save opens a picture to press and hold inside the preview.
   - Still true before it can go on the website: own jacket design (the lettering in the film belongs to the prompt's maker), so a new video job with his yes and price; then swap in, and delete Modern Street on his word.
   - Work files: private Drive "Outburst puffer drop - clothing demo preview work files".
+- 31 Dec, 16:05 UTC: he sent a reel (instagram.com/reel/Dhb5JapNykG, "$500 vs $20,000 website", seven details) and asked to apply it to the clothing page and see a sample. Read through a public data provider, not his Instagram account (about 65 Firecrawl credits today; December about 677).
+  - BUILT version 2, private, free: "Outburst drop, moving", https://claude.ai/artifact/2M74FiQNP2UXPyKpZDvG66 (slug `0ae7bf0b-17d4-45bf-92cc-3773d78f180b`). Version 1 stays up to compare. All seven details are in; signature move: the screen unzips to "Your turn."
+  - Tested: every button at 1440 and 390, layout at 320, 768, 844x390, axe clean, reduced motion, real artifact viewer, whole-page scroll about 55 to 60 frames a second here. Not on a real iPhone.
+  - Playbook section 14 holds the seven details. Work files in the private Drive folder. Website unchanged; own jacket still needed before it can go public.

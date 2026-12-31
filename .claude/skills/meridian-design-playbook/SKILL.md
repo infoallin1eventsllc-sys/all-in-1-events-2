@@ -1016,3 +1016,18 @@ MERIDIAN INTERFACE watermark; no prices anywhere.
 - Ads: ad research (12c) written in `design`; a paid client's ad comes in two hook versions (12d).
 - All of the above applies to Meridian's own site, ads and posts too (Otis, 12 Dec).
 - An ad that walks through several things uses the lit list and counter (section 14a), one fitting effect per item (14b).
+
+## 14. Seven details that make a site feel expensive (reel Otis sent, 31 Dec 2026)
+From a public reel by @mike.motivation.you ("$500 vs $20,000 website"). Ideas only, in our own words. Tie each
+one to the client's own product instead of dropping in a stock effect; the example is the jacket demo.
+| Detail | What it means | How the jacket demo does it |
+|---|---|---|
+| Section transitions | Sections do not just sit one after the other | The screen unzips; a sheet slides over; a circle of color floods in |
+| Page transitions | Every click flows into the next place, like an app | Four mood-color bars wipe across on each menu tap |
+| Parallax | Layers move at slightly different speeds; keep it subtle | Big word, jacket and background drift apart |
+| Scroll animations | Things arrive as you scroll | Headline words rise, buttons come in one by one |
+| Cursor interactions | The page reacts to the pointer | Letters stretch toward it; a dot says "Drag", "Play", "Next color" |
+| Media showcase | Photos and video get a real entrance | A small tilted clip grows to fill the screen, then the next wipes over |
+| Micro interactions | Small reactions to a hover or tap | Buttons squash, the jacket flies into the bag, the count bumps |
+Always: honour reduced motion, keep every word readable without the motion, check on a phone (no cursor there),
+and test that nothing slides sideways (`overflow: clip`, not `hidden`, on sections with big moving pieces).
