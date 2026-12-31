@@ -21,7 +21,10 @@ const pm=new T.PMREMGenerator(R);sc.environment=pm.fromScene(e,.012).texture}
 const key=new T.DirectionalLight(0xffffff,1.2);key.position.set(-2,3,4);sc.add(key);
 const tl=new T.TextureLoader(),tex=async s=>{const t=await tl.loadAsync(s);t.colorSpace=T.SRGBColorSpace;t.anisotropy=ANI;return t};
 const [full,hole,rects]=await Promise.all([tex(`ui/${K}.png`),tex(`ui/${K}-hole.png`),fetch(`ui/${K}.json`).then(r=>r.json())]);
-const LUM=new T.Color(.80,.80,.80),sw=.665,sh=sw*844/390,px=sw/390,rr=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2,h/2);s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s};
+// FIT: the cut made for Instagram. His photo is bigger and rides just above the card, everything drifts less and smears less, and the screen is brighter, because the app squeezes the
+// file and small moving things go soft first (Otis, 31 Dec 2026: "my picture was all blurry")
+const FIT=!!Z.up,CALM=FIT?.32:1,SHUT=FIT?.15:.5,POP=1.32;
+const LUM=new T.Color(...Array(3).fill(FIT?.92:.8)),sw=.665,sh=sw*844/390,px=sw/390,rr=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2,h/2);s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s};
 const phone=new T.Group();sc.add(phone);const metal=new T.MeshPhysicalMaterial({color:K==='card'?0x8d7a5c:0x5b5f67,metalness:1,roughness:.24,clearcoat:.3,clearcoatRoughness:.2}),dark=new T.MeshPhysicalMaterial({color:0x050506,metalness:.2,roughness:.12,clearcoat:1,clearcoatRoughness:.04}),back=new T.MeshPhysicalMaterial({color:K==='card'?0x2a2118:0x14161b,metalness:.55,roughness:.32,clearcoat:1,clearcoatRoughness:.12});
 const D=.078,add=(g,m,x=0,y=0,z=0,p=phone)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o},ex=(w,h,r,d,b)=>{const g=new T.ExtrudeGeometry(rr(w-2*b,h-2*b,r-b),{depth:d-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:5,curveSegments:28});g.translate(0,0,-(d-2*b)/2);return g};
 add(ex(sw+.05,sh+.05,.122,D,.016),metal);add(ex(sw+.034,sh+.034,.114,.01,.003),dark,0,0,D/2-.0035);add(ex(sw+.034,sh+.034,.114,.01,.003),back,0,0,-D/2+.0035);
@@ -39,11 +42,14 @@ const edge=new T.MeshPhysicalMaterial({color:CF.side,metalness:.4,roughness:.2,c
 const parts=rects.map((r,i)=>{const w=r.w*px,h=r.h*px,cx=(r.x+r.w/2)*px-sw/2,cy=sh/2-(r.y+r.h/2)*px,g=new T.Group(),rad=Math.max(.0045,r.r*px),d=.014;
  const m=new T.MeshBasicMaterial({map:full,color:LUM}),f=new T.Mesh(uv(flat(w,h,rad),cx,cy),m);if(r.n==='video'){const u=f.geometry.attributes.uv,p=f.geometry.attributes.position;for(let j=0;j<p.count;j++)u.setXY(j,p.getX(j)/w+.5,p.getY(j)/h+.5);m.map=vid.t}
  f.position.z=.0006;f.renderOrder=-3;const s=new T.Mesh(ex(w,h,rad,d,.0022),edge);s.position.z=-d/2+.0002;const gl=new T.Mesh(flat(w,h,rad),glass.material.clone());gl.position.z=.0014;g.add(s,f,gl);phone.add(g);return{...r,g,s,gl,cx,cy,w,h,i}});
+// hides the card's own small photo while the bigger one rides above it
+const patch=new T.Mesh(new T.CircleGeometry(.0925,64),new T.MeshBasicMaterial({color:new T.Color('#fbf8f1').multiply(LUM)}));{const f=parts.find(p=>p.n==='face');patch.position.set(f.cx,f.cy,zs+.0012);patch.visible=false;phone.add(patch)}
 // where each part flies: thumbnails ride a ring around the phone, the rest come out towards the camera
 const th=parts.filter(p=>/^t\d/.test(p.n)),by=n=>parts.find(p=>p.n===n);
 const FLY={ig:{face:[-.33,.83,.34,1.3],stats:[.17,.93,.16,1.05],bio:[.03,.3,.24,1.06],b1:[-.36,.06,.42,1.2],b2:[.4,-.1,.34,1.15],b3:[.42,.52,.3,1.15],tabs:[0,-.3,.12,.95],top:[0,1.12,.05,.95]},
 fb:{cover:[0,.84,.2,1.04],face:[-.32,.42,.46,1.15],stats:[.18,.36,.3,1.02],b1:[-.3,.02,.42,1.15],b2:[.36,-.1,.34,1.12],b3:[.44,.62,.4,1.2],bio:[.05,-.3,.24,1.04],tabs:[0,.13,.1,.95],top:[0,1.14,.05,.95]},
 card:{video:[0,-.02,.36,1.08],face:[.33,.86,.4,1.3],stats:[-.2,.84,.26,1.04],b1:[.46,.38,.5,1.12],b2:[.5,.08,.26,1.12],b3:[.46,-.24,.46,1.12],b4:[-.48,.3,.3,1.12],call:[-.03,-.78,.36,1.08],get:[.06,-.98,.2,1.05],top:[0,1.12,.1,1.05]}}[K];
+if(FIT&&K==='card'){FLY.face=[.31,.84,.42,2.25];FLY.top=[-.2,1.13,.1,.72];FLY.stats=[-.23,.8,.26,1.06]}
 for(const k in FLY){const f=FLY[k];f[0]*=Z.sx;f[1]*=Z.sy;if(Math.abs(f[0])>.25)f[3]*=Z.ps||1}
 parts.forEach(p=>{p.f=FLY[p.n]||null;p.d=p.f?(p.n==='face'?0:.06+.05*(p.i%6)):.1+.055*p.i%.45});
 const T1=at(1.6),OUTT=at(6),HOME=at(13),SPIN=at(15.2),END=at(16.6);
@@ -54,21 +60,21 @@ card:[[0,-40,34,3,0,0,30,12,-9,0,0],[2,28,-8,.98,.1,.5,34,-8,2,0,-.08],[4,-24,10
 if(FM==='9x16fit'&&K==='card')SH.splice(0,6,[0,-40,26,4.9,0,0,30,12,-8,0,0],[2,36,-9,4.75,0,0,30,-11,3,-.04,0],[4,-34,11,4.75,0,0,30,11,-3,-.04,0],[5.8,-18,-4,6.0,0,.02,30,17,1,-.04,0],[9.4,26,7,5.9,0,.02,30,-15,-2,.02,0],[14,-5,2,4.85,0,0,30,5,0,.02,0]);
 const lift=t=>Z.up?mix(Z.up,-Z.dn,ramp((t-at(16)+.36)/.62)):0;
 SH.slice(3,6).forEach(s=>{s[3]*=Z.far});SH[6][3]=Z.end[0];SH[6][5]=Z.end[1];
-const pose=(s,t)=>{const d=t-at(s[0]);return[s[1]+s[7]*d,s[2]+s[8]*d,s[3]+s[9]*d,s[4],s[5]+s[10]*d,s[6]]};
+const pose=(s,t)=>{const d=t-at(s[0]);const c=d*CALM;return[s[1]+s[7]*c,s[2]+s[8]*c,s[3]+s[9]*c,s[4],s[5]+s[10]*c,s[6]]};
 const camAt=t=>{let p=pose(SH[0],t);for(let i=1;i<SH.length;i++){const w=ramp((t-at(SH[i][0])+.36)/.62);if(w>0){const n=pose(SH[i],t);p=p.map((v,j)=>mix(v,n[j],w))}}return p};
 const v=new T.Vector3(),qa=new T.Quaternion(),qb=new T.Quaternion(),eu=new T.Euler();
 const place=t=>{
  const c=camAt(t),a=c[0]*Math.PI/180,e=c[1]*Math.PI/180;cam.fov=c[5];cam.position.set(Math.sin(a)*Math.cos(e)*c[2]+c[3]*.3,Math.sin(e)*c[2]+c[4],Math.cos(a)*Math.cos(e)*c[2]);cam.lookAt(c[3],c[4],0);
  // entrance: out of the dark with a fast turn that settles on a spring; later one full turn before the name
- const en=spring(t-.05,3.4,5.2),sp=ramp((t-SPIN)/(END-SPIN+.25));phone.rotation.set(mix(-1.1,0,en),mix(-5.6,0,en)+sp*Math.PI*2,mix(.5,0,en));phone.position.set(Z.end[2]*ramp((t-SPIN-.1)/(END-SPIN+.2)),mix(-1.6,0,out(t/.9))+Math.sin(t*1.5)*.012,mix(-3.5,0,out(t/.8)));
+ const en=spring(t-.05,3.4,5.2),sp=ramp((t-SPIN)/(END-SPIN+.25));phone.rotation.set(mix(-1.1,0,en),mix(-5.6,0,en)+sp*Math.PI*2,mix(.5,0,en));phone.position.set(Z.end[2]*ramp((t-SPIN-.1)/(END-SPIN+.2)),mix(-1.6,0,out(t/.9))+Math.sin(t*1.5)*.012*CALM,mix(-3.5,0,out(t/.8)));
  sc.environmentRotation.set(0,t*.42+.6+en*.4,.15*Math.sin(t*.6));sc.environmentIntensity=mix(.55,1.25,cl(t/1.2));
- const any=t>OUTT-.05&&t<HOME+1.6;scr.map=any?hole:full;const ring=(t-OUTT)*.62+.5;
+ patch.visible=false;const any=t>OUTT-.05&&t<HOME+1.6;scr.map=any?hole:full;const ring=(t-OUTT)*.62+.5;
  cam.updateMatrixWorld();phone.updateMatrixWorld();qa.copy(phone.quaternion).invert().multiply(cam.quaternion);
- parts.forEach(p=>{const o=spring(t-OUTT-p.d,4.4,8.4),h=spring(t-HOME-p.d*.9,6.2,8),l=o*(1-h),L=Math.max(0,l);const vis=any;p.g.visible=vis||p.n==='video';if(!vis){p.g.position.set(p.cx,p.cy,zs+.0004);p.g.scale.set(1,1,1);p.g.quaternion.identity();p.s.visible=p.gl.visible=false;return}
-  let x,y,z,s,rz,tw;if(p.f){[x,y,z,s]=p.f;x+=Math.sin(t*1.1+p.i)*.025;y+=Math.cos(t*1.3+p.i*2)*.03;rz=Math.sin(t*.9+p.i)*.05;tw=Math.sin(t*1.2+p.i*1.7)*.3}
+ parts.forEach(p=>{const o=spring(t-OUTT-p.d,4.4,8.4),h=spring(t-HOME-p.d*.9,6.2,8),l=o*(1-h),L=Math.max(0,l);const vis=any;p.g.visible=vis||p.n==='video';if(!vis){p.g.position.set(p.cx,p.cy,zs+.0004);p.g.scale.set(1,1,1);p.g.quaternion.identity();p.s.visible=p.gl.visible=false;if(FIT&&p.n==='face'){p.g.visible=p.s.visible=true;const e=ramp((t-END+.1)/.6);patch.visible=true;p.g.position.set(p.cx+.07*e,p.cy+.014+.036*e,zs+.03);p.g.scale.setScalar(mix(POP,1.75,e))}return}
+  let x,y,z,s,rz,tw;if(p.f){[x,y,z,s]=p.f;x+=Math.sin(t*1.1+p.i)*.025*CALM;y+=Math.cos(t*1.3+p.i*2)*.03*CALM;rz=Math.sin(t*.9+p.i)*.05*CALM;tw=Math.sin(t*1.2+p.i*1.7)*.3*CALM;if(FIT&&p.n==='face')rz=tw=0}
   else{const n=th.indexOf(p),A=ring+n/th.length*Math.PI*2;x=Math.sin(A)*Z.ring;z=Math.cos(A)*.6;y=[-.84,-.4,.6,-.66,.08,-.88][n%6]*Z.sy+Math.sin(t+n)*.03;s=1.5*(Z.ps?1+(Z.ps-1)*.6:1);rz=.06*Math.sin(n*2+t);tw=.28*Math.sin(A)}
   // travel in an arc: first straight up from the glass, then out to its place
-  const lift=cl(L*3),go=io((L-.12)/.88)*(L>1?1:1)+(L>1?L-1:0);p.g.position.set(mix(p.cx,x,go),mix(p.cy,y,go),zs+.0004+lift*.05+(z-.05)*go);const k=mix(1,s,cl(go,0,1.1));p.g.scale.set(k,k,k);
+  const lift=cl(L*3),go=io((L-.12)/.88)*(L>1?1:1)+(L>1?L-1:0);p.g.position.set(mix(p.cx,x,go),mix(p.cy,y,go),zs+.0004+lift*.05+(z-.05)*go);const k=mix(FIT&&p.n==='face'?POP:1,s,cl(go,0,1.1));if(FIT&&p.n==='face'){p.g.position.z+=.03*(1-go);p.g.position.y+=.014*(1-go)}p.g.scale.set(k,k,k);
   eu.set(0,tw*go,rz*go);qb.setFromEuler(eu);p.g.quaternion.identity().slerp(qa,.72*cl(go)).multiply(qb);p.s.visible=L>.004;p.gl.material.opacity=.09;p.gl.visible=L>.02});
 };
 // motion blur: several moments inside one open shutter, added up in linear light, each nudged a little so edges come out smooth
@@ -82,7 +88,7 @@ const pj=(t,u)=>{place(Math.max(0,t));cam.aspect=W/H;cam.clearViewOffset();cam.u
 const need=t=>{const a=pj(t-.25/30),b=pj(t+.25/30);let d=0;a.forEach((p,i)=>{const e=Math.hypot((p.x-b[i].x)*W/2,(p.y-b[i].y)*H/2);if(e<4000)d=Math.max(d,e)});const f=t>OUTT&&t<OUTT+.7||t>HOME&&t<HOME+.8;return Math.round(cl(d/4.2,f?SUB*1.5:SUB*.8,SUB*4))};
 window.render=async t=>{
  if(vid){const n=String(Math.min(766,Math.floor((t+1)*30)+1)).padStart(4,'0');if(vid.n!==n){vid.n=n;vid.i.src=`ad/${n}.jpg`;await vid.i.decode().catch(()=>{});const g=vid.c.getContext('2d');g.drawImage(vid.i,0,0,678,1206);vid.t.needsUpdate=true}}
- R.setRenderTarget(rb);R.clear();const N=need(t);am.uniforms.k.value=1/N;for(let i=0;i<N;i++){place(Math.max(0,t+(i/N-.5)*(.5/30)));cam.aspect=W/H;cam.setViewOffset(W,H,((i*.618)%1)-.5,((i*.381+.3)%1)-.5+lift(t),W,H);cam.updateProjectionMatrix();R.setRenderTarget(ra);R.clear();R.render(sc,cam);quad.material=am;R.setRenderTarget(rb);R.render(qs,qc)}
+ R.setRenderTarget(rb);R.clear();const N=need(t);am.uniforms.k.value=1/N;for(let i=0;i<N;i++){place(Math.max(0,t+(i/N-.5)*(SHUT/30)));cam.aspect=W/H;cam.setViewOffset(W,H,((i*.618)%1)-.5,((i*.381+.3)%1)-.5+lift(t),W,H);cam.updateProjectionMatrix();R.setRenderTarget(ra);R.clear();R.render(sc,cam);quad.material=am;R.setRenderTarget(rb);R.render(qs,qc)}
  quad.material=om;R.setRenderTarget(null);R.clear();R.render(qs,qc);
  cx.globalCompositeOperation='source-over';cx.filter='none';cx.drawImage(R.domElement,0,0);cx.globalCompositeOperation='lighter';cx.globalAlpha=.07;cx.filter='blur(38px) brightness(.9)';cx.drawImage(R.domElement,0,0);cx.globalAlpha=1;
  cx.globalCompositeOperation='source-over';cx.filter='none';const f=1-cl(t/.25)+0;if(f>0){cx.fillStyle=`rgba(0,0,0,${f})`;cx.fillRect(0,0,W,H)}

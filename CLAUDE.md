@@ -152,6 +152,12 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Fit a prompt to the real business first: client's own facts, no real brands, no invented reviews or prices. Video and picture prompts need paid tools, so his yes to the job and cost comes first.
 - Never commit the prompts to this public repo, repost them or sell them. Page: https://claude.ai/artifact/YJHRoGUhCv7pW7amTjnbTn
 
+## Hand finished videos over in the chat, and make them survive Instagram (31 Dec 2026)
+"I'd rather download it from the chat." Said after "It does not fit in the frame. It's too big." and "my picture was all blurry. It didn't even show clear throughout the ad" about the 3D card reel.
+- A finished video or picture he will post is sent in the chat as a file he can save, as well as shown on a page. No Drive step unless he asks.
+- Every tall video keeps the phone, the words and his face inside x 60-1020, y 270-1470 of 1080 x 1920, the cover included. Check it before he gets it.
+- Faces and words are large and hold nearly still long enough to read. Save at 6 Mbps or more. Test by squeezing it to 720p at about 1.2 Mbps and looking at the face.
+
 ## Where the rest lives
 - Session history and current state: `system/SESSION.md`.
 - Skills in `.claude/skills/` carry the brand, pre-launch QA, video, digital card and client email rules.
