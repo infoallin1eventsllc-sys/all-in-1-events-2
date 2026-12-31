@@ -128,7 +128,7 @@ A function that emails must be redeployed after `_shared/email.ts` changes; the 
   Drone Command's fonts are allowlisted because the CSP permits them live.
 - Demo crawls cannot reach every control; the per-demo click count is printed.
   Demos whose menus are plain elements (CRM, planner, FinSight, Analytics Hub,
-  Modern Street, Drone Command) are also driven by label from the `MENUS`
+  Drone Command) are also driven by label from the `MENUS`
   list in `browser.mjs`. "menu item not found" means the demo changed: look,
   then update the list. A new demo with under ~10 clicks needs its own entry.
 - Drone Command renders 3D in software in a sandbox with no GPU, so each click
