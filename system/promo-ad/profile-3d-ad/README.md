@@ -24,3 +24,10 @@ Otis: "I have a 3D phone ad for my digital card. I want to post it onto Instagra
 - File: Drive `1MkTcBDhlq7I8KpN1b2SiHCMA06nYnDKD`, 7,056,189 bytes, sha256 `afc28e66...`; preview and caption: https://claude.ai/artifact/D2dTuYrMZFLqu7eqiyXJ5n ; caption `CAPTION-card-instagram.txt`.
 - NOT POSTED: waits for his choice (he posts from his phone, or Claude posts to @meridianinterface). The feed, square and wide card files, and the old tall one, still show the old logo: re-render before using them.
 - To re-render: card ad frames are `public/card/video/card-coast.mp4` of the website from its 16th frame on (it opens on a half-second cover), at 678x1206; three 0.180.0 from npm; about 4 minutes in four parts. The song need not be fetched: copy the sound from the old file.
+
+## The tall shape that fits Instagram: `F=9x16fit` (31 Dec 2026)
+Otis, after loading it on Instagram: "It does not fit in the frame. It's too big. It needs to be readjusted." The first tall cut had close-ups that ran off every side, buttons that were cut off at the edges, and a cover phone under the caption.
+- `9x16fit` keeps the whole phone and every part inside x 60-1020, y 270-1470 (right edge 940 below the middle). No close-ups. Use it for every tall post of these films; `9x16` is the old one. Only the card film has its shots set for it; give ig and fb their own before using it for them.
+- `node boxes.cjs <this folder> <work folder>` lists where each part goes on the picture and names anything outside.
+- Finished file: Drive `1Ra4_BwwtQCJcXUhP2_oQ7hqAVIPOYk3_`, 7,084,100 bytes, sha256 `5e4d1046...`. The one before is renamed "OLD too big".
+- The Facebook reel of 31 Dec (1682004142782492) is the old, too big cut: replacing it needs his word.
