@@ -1,0 +1,7 @@
+# New sub shop in the two older films (30 Dec 2026)
+
+Otis: "Update reels, update live reels." Both films showed the OLD Big Boy Subs app.
+
+- **Brand ad** (12 s, `meridian-brand-ad.mp4/.webm` in the website repo). Where visitors see it: home page "Video ads" card and services page, Custom Web Design. `track.py` follows the phone, `comp.py` puts the new demo on its screen for frames 69 to 148 with matching blur and light; every other frame is the original (46 dB or better). Sound copied untouched. Read the file as bt709: read as bt601 the untouched frames shift colour.
+- **Studio reel** (31 s, `meridian-reel.mp4/.webm`, still `images/meridian-reel-poster.jpg`). Its card (`StudioReelCard.tsx`) is on NO page now; only the files are public. `build.py` (title, phone scene, end card) and `join.py` (picture and sound). Seconds 11.2 to 27 are the September film, so it still shows FinSight, a demo he removed 13 Oct. "Houston, Texas" is off both cards. One line re-voiced (Brian, eleven_multilingual_v2, 108 credits for two takes): "Restaurant sites that take the order, start to finish." It replaces "Ordering apps that take the order and sell the merch." The song (Adobe 1196747893) lines up with the September mix at offset 0, gain 0.779.
+- Paths in the scripts point at a session scratchpad; the inputs are the website films, `../renders/meridian-reel.mp4` and the phone film frames (`film.cjs`, private Drive pack).

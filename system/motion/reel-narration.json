@@ -20,8 +20,8 @@
       "text": "Meridian Interface builds the tools that run a business."
     },
     {
-      "start": 6.678,
-      "text": "Ordering apps that take the order and sell the merch."
+      "start": 6.6,
+      "text": "Restaurant sites that take the order, start to finish."
     },
     {
       "start": 9.948,
@@ -56,5 +56,11 @@
     }
   },
   "timing_note": "Start times are the originals, measured off the finished film, except line 5. That one moved from 23.468 to 23.20 because the new wording is longer than the line it replaces; the extra 0.27s plus the gap before the address should carry it. VERIFY AT BUILD: rebuild-reel-audio.py trims each clip and prints every line against its slot. Trust that over this note. If line 5 still overruns, move the address line later - it ends 1.07s before the film does, so there is room.",
-  "sterling_experiment": "On 18 Sep all six lines were also read by Sterling (Higgsfield seed_audio, dc382508-c8bd-443c-8cb2-46e57b8d2e6f) as a way to do this without waiting. It works, but he reads about 25 percent slower than Brian, which forced every line to be re-timed, and it replaces the narrator across the whole film rather than changing one sentence. Otis heard it and chose to wait. Recorded so nobody repeats the experiment."
+  "sterling_experiment": "On 18 Sep all six lines were also read by Sterling (Higgsfield seed_audio, dc382508-c8bd-443c-8cb2-46e57b8d2e6f) as a way to do this without waiting. It works, but he reads about 25 percent slower than Brian, which forced every line to be re-timed, and it replaces the narrator across the whole film rather than changing one sentence. Otis heard it and chose to wait. Recorded so nobody repeats the experiment.",
+  "changed_30_dec_2026": {
+    "line_index": 1,
+    "was": "Ordering apps that take the order and sell the merch.",
+    "why": "The new Big Boy Subs demo has no merch.",
+    "note": "Web copies only; renders/meridian-reel.mp4 is still the September master, which new-sub-shop-dec-2026/join.py reads. 'Houston, Texas' is now off the title and end cards."
+  }
 }
