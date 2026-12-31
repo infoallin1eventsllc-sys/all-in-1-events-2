@@ -221,7 +221,7 @@ if (ONLY !== 'site') {
   const MENUS = {
     'meridian-crm': ['Leads Funnel', 'Operations Projects', 'Memos & Reports', 'Client Contacts', 'Kanban Board', 'Manage Invoices', 'SaaS Expenses', 'Gmail Inbox', 'Tutorial Logs', 'AI Voice & n8n', 'Google Search Fixer', 'Overview'],
     'stack-planner': ['Build your stack', 'Watch a workflow run', 'Department playbooks', 'What it frees up', 'Governance', 'AI advisor', 'The five layers'],
-    'outburst': ['Make a poster', 'Give me one', 'Switch the layout', 'Save my poster'],
+    'outburst': ['Make a poster', 'Give me one', 'Switch the layout', 'For your brand', "See the owner's side"],
     // Aircraft-panel controls first: choosing a mode replaces that panel.
     'drone-command': ['Straight down', 'Portrait', 'Landed', 'Light show', 'Site survey', 'Surveillance'],
   };
