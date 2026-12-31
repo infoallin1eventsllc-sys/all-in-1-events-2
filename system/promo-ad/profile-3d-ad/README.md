@@ -18,3 +18,9 @@ Read as three previews: 1 his Instagram profile, 2 his Facebook page, 3 his ad (
 - Files: his private Drive work folder, "Profile in 3D, ready to post (29 Dec 2026)" (`1U-WGm9Qqots3rKBct5z-u3F_qye8CUfL`), with the three tall covers. The old phone-number set is in the trash (his word, 29 Dec).
 - Run: `node ui.cjs <work>/ui`, link three's build folder to `<work>/three`, the card ad frames to `<work>/ad` and the songs to `<work>/song/<id>.wav`, then `build.sh <work> ig|fb|card 9x16|4x5|1x1|16x9`.
 - Nothing is posted without his word and the account named. LinkedIn's right page is still not named; TikTok @kingcali415 is still to be confirmed.
+
+## The card film with the approved logo (31 Dec 2026)
+Otis: "I have a 3D phone ad for my digital card. I want to post it onto Instagram." The finished files showed the old, squeezed logo on the card, so the tall one was re-rendered with `img/m-color.png` (his "B same as ads"); every other thing is the same (sound copied, 447 frames, QR read back).
+- File: Drive `1MkTcBDhlq7I8KpN1b2SiHCMA06nYnDKD`, 7,056,189 bytes, sha256 `afc28e66...`; preview and caption: https://claude.ai/artifact/D2dTuYrMZFLqu7eqiyXJ5n ; caption `CAPTION-card-instagram.txt`.
+- NOT POSTED: waits for his choice (he posts from his phone, or Claude posts to @meridianinterface). The feed, square and wide card files, and the old tall one, still show the old logo: re-render before using them.
+- To re-render: card ad frames are `public/card/video/card-coast.mp4` of the website from its 16th frame on (it opens on a half-second cover), at 678x1206; three 0.180.0 from npm; about 4 minutes in four parts. The song need not be fetched: copy the sound from the old file.
