@@ -31,7 +31,7 @@ turning logo near the end. Cut-outs: `logo-3d/logo3d.py paper-full` and `paper-b
 screens (`page/pack_x.py`, off on slow or data-saving lines); link picture, tab icon and Meridian bar (`python3 mkapp.py live` writes the website copy); portfolio pictures and words
 (`page/port.cjs`, `page/portfolio/`). Checks: `bash look.sh` runs both copies, `slow.cjs` times it on a slow phone.
 Otis, 1 Jan 2027: Fog City is a WEBSITE project, not a logo project: third on the Work page (Outburst, Big Boy Subs, Fog City, The Frame Shop), and the old Fog City site goes completely.
-To go live (his yes first): on the website repo's `main`, `git apply page/website.patch`; replace `public/demos/fog-city/` with `live/`; copy `portfolio/fog-city-*.jpg` to `public/images/portfolio/` and take out the five old `fog-city-roasters*.jpg`; `git rm -r fog-city` (old source); then the full pre-launch check.
+LIVE since 1 Jan 2027 ("Put Fog City live"), website commit 600c147. How it was done: on the website repo's `main`, `git apply page/website.patch`; replace `public/demos/fog-city/` with `live/`; copy `portfolio/fog-city-*.jpg` to `public/images/portfolio/` and take out the five old `fog-city-roasters*.jpg`; `git rm -r fog-city` (old source); then the full pre-launch check.
 `page/remat.py` cuts the bridge out again after a change in `pack.py`; `page/site_pics.cjs` takes the card and link pictures. Merch logo buttons use 150 px copies (`m/*-t.webp`, shrunk from `m/*.webp`).
 
 **Merch page (Otis, 1 Jan 2027: "We need to add a merchandise page", "Hats, hoodies, t-shirts, coffee mugs, cups, koozies", "Use all variations of Fog City Roasters logos").**
