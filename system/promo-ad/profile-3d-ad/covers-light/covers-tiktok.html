@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:CG;src:url(cormorant6.woff2)}@font-face{font-family:IN;src:url(inter-var-latin.woff2);font-weight:100 900}@font-face{font-family:HG;src:url(hanken-grotesk-var-latin.woff2);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;color:#0d2c38;display:none}body[data-k]{display:block}
+.lo{position:absolute;top:296px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px;font:650 27px/1 HG;letter-spacing:.2em}.lo img{width:58px}
+h1{position:absolute;left:60px;right:60px;top:384px;text-align:center;font:600 158px/.86 CG;letter-spacing:-.015em}.s{position:absolute;left:80px;right:80px;text-align:center;font:500 36px/1.3 IN;color:#36505a}
+.p{position:absolute;display:block}.x{display:none}
+[data-k=a]{background:radial-gradient(120% 70% at 50% 66%,#fffdf8 0,#f8f1e3 46%,#ecdfc6 100%)}[data-k=a] .A{display:block}
+[data-k=b]{background:#fff}[data-k=b] .B{display:block}
+[data-k=c]{background:linear-gradient(178deg,#e6f1f1 0,#cfe4e5 55%,#b6d5d8 100%)}[data-k=c] .C{display:block}
+[data-k=d]{background:linear-gradient(180deg,#f3e0b8,#e6c78a)}[data-k=d] .D{display:block}
+.cf .lo{top:452px}.cf h1{top:524px;font-size:142px}
+.C{transform:translateY(-130px)}.left .lo{justify-content:flex-start;left:80px}
+</style><body>
+<div class="x A"><div class="lo"><img src="m.png">MERIDIAN INTERFACE</div><h1>Meet my<br>live card</h1><div class="p" style="left:215px;top:1690px;width:700px;height:90px;border-radius:50%;background:#7a5c2a;opacity:.34;filter:blur(38px)"></div><img class="p" src="../cv/front-t.png" style="width:545px;left:268px;top:704px;filter:drop-shadow(0 40px 46px rgba(74,52,16,.28))"></div>
+<div class="x B left"><div class="p" style="width:1240px;height:1240px;border-radius:50%;left:-330px;top:830px;background:#f4e8d0"></div><div class="p" style="width:760px;height:760px;border-radius:50%;left:560px;top:1080px;background:#0e4c60;opacity:.1"></div><div class="lo"><img src="m.png">MERIDIAN INTERFACE</div><h1 style="text-align:left;left:78px;font:780 118px/.98 HG;letter-spacing:-.045em">Everything,<br>one tap away</h1><img class="p" src="../cv/burst-t.png" style="height:1130px;left:230px;top:690px;filter:drop-shadow(0 34px 34px rgba(13,44,56,.24))"></div>
+<div class="x C cf"><div class="lo"><img src="m.png">MERIDIAN INTERFACE</div><h1>Retire the<br>paper card</h1><div id="pc"></div><img class="p" src="../cv/tilt-t.png" style="width:560px;left:265px;top:776px;filter:drop-shadow(0 46px 40px rgba(12,54,64,.36))"></div>
+<div class="x D"><h1 style="top:312px;text-align:left;left:78px;font:820 176px/.9 HG;letter-spacing:-.055em">A card<br>that plays</h1><div class="p" style="left:80px;top:1580px"></div><img class="p" src="../cv/up-t.png" style="width:800px;left:140px;top:700px;filter:drop-shadow(0 30px 50px rgba(92,60,8,.4))"></div>
+<script>const k=new URLSearchParams(location.search).get('k');document.body.dataset.k=k;
+const card=(x,y,r)=>`<div class="p" style="left:${x}px;top:${y}px;width:640px;height:366px;zoom:.8;transform:rotate(${r}deg);background:linear-gradient(150deg,#fff,#f1f0ec);border-radius:7px;box-shadow:0 2px 0 #d9d7cf,0 20px 34px rgba(12,54,64,.2);padding:46px;font:500 25px/1.5 IN;color:#8b959a"><b style="display:block;font:600 46px/1.1 CG;color:#5d6a70">Your name</b>Your business<br><br>555-0142<br>yourbusiness.com</div>`;
+pc.innerHTML=card(70,1340,-20)+card(620,1330,13)+card(70,1030,-9)</script>

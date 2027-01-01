@@ -93,6 +93,7 @@ clip), the crop and blur steps alone still apply, but add captions per format.
   grid); use the **4:5** only for a regular feed post. Never post the 9:16 as a
   feed post.
 - TikTok, Shorts, Stories: **9:16**.
+  TikTok gets its own cut when words or a QR code matter: keep them inside x 60-930, y 240-1260 (its buttons sit on the right edge, its caption over the bottom third). Example: `system/promo-ad/profile-3d-ad`, `F=9x16tt`.
 - Facebook: Reels/Stories **9:16**, feed **4:5**.
 - LinkedIn and X: **4:5** or **1:1** in the feed, **16:9** for a normal video.
 - YouTube: **9:16** as a Short, **16:9** as a normal video.
