@@ -8,3 +8,5 @@ Free: Blender's Python package (`pip install bpy shapely opencv-python-headless 
 - `geom.py` reads the logo drawing; `mesh.py` turns shapes into balloons, card and tubes; `logo3d.py STYLE OUT W H SAMPLES FRAMES` renders 13 angles
   (`all.sh` runs all three, about 12 minutes at 960 px on 4 cores); `pack.py` adds the neon glow, fades the edges and writes the page's pictures.
 - `index.html`: the picking page (logo turns with the pointer, a finger or by itself). `shot.cjs` takes check pictures.
+
+Private page: https://claude.ai/artifact/6NWUNpKh3p2S4hjYcLKtjv (slug `2b7e79a9-1d2e-49f6-a8a9-9b5d847ff885`).
