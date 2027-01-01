@@ -7,7 +7,7 @@ const CF={ig:{B:60/130,name:'Meridian Interface',user:'meridianinterface.com',pi
 // end: camera distance, how far down it looks and how far left the phone goes, so the name has its own clear place (9x16: above the apps' own buttons)
 // 9x16fit: the tall shape for Instagram (Otis, 31 Dec 2026: "It does not fit in the frame. It's too big"). The whole phone and every part stay inside x 60-1020, y 270-1470,
 // clear of the app's own buttons and caption. up: how far the picture sits above the middle (px); dn: the same for the last scene, downwards
-const FM=q.get('f')||'9x16',Z={'9x16fit':{w:1080,h:1920,sx:.9,sy:.78,ring:.5,far:1,end:[7.63,-.852,-.543],up:92,dn:70},'9x16':{w:1080,h:1920,sx:1,sy:1,ring:.54,far:1,end:[7.63,-.852,-.543]},'4x5':{w:1080,h:1350,sx:1.25,sy:.86,ring:.7,far:.95,end:[5.85,-.6,-.57]},'1x1':{w:1080,h:1080,sx:1.5,sy:.8,ring:.86,ps:1.12,far:.9,end:[5.5,-.6,-.615]},'16x9':{w:1920,h:1080,sx:2.1,sy:.7,ring:1.2,ps:1.36,far:.82,end:[3.6,0,-.78]}}[FM];
+const FM=q.get('f')||'9x16',Z={'9x16fit':{w:1080,h:1920,sx:.83,sy:.66,ring:.5,far:1,end:[8.35,-.80,-.575],fit:1,up:0,dn:178},'9x16':{w:1080,h:1920,sx:1,sy:1,ring:.54,far:1,end:[7.63,-.852,-.543]},'4x5':{w:1080,h:1350,sx:1.25,sy:.86,ring:.7,far:.95,end:[5.85,-.6,-.57]},'1x1':{w:1080,h:1080,sx:1.5,sy:.8,ring:.86,ps:1.12,far:.9,end:[5.5,-.6,-.615]},'16x9':{w:1920,h:1080,sx:2.1,sy:.7,ring:1.2,ps:1.36,far:.82,end:[3.6,0,-.78]}}[FM];
 const W=Z.w,H=Z.h,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,x)=>a+(b-a)*x,io=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)},ramp=x=>{x=cl(x);return x<.5?.5*Math.pow(2*x,3.4):1-.5*Math.pow(2-2*x,3.4)},out=x=>1-Math.pow(1-cl(x),3.2);
 const spring=(t,k=5.2,w=9.5)=>t<=0?0:1-Math.exp(-k*t)*(Math.cos(w*t)+k/w*Math.sin(w*t));
 const B=CF.B,U=n=>n*B;                                             // everything lands on the song's beat
@@ -23,7 +23,7 @@ const tl=new T.TextureLoader(),tex=async s=>{const t=await tl.loadAsync(s);t.col
 const [full,hole,rects]=await Promise.all([tex(`ui/${K}.png`),tex(`ui/${K}-hole.png`),fetch(`ui/${K}.json`).then(r=>r.json())]);
 // FIT: the cut made for Instagram. His photo is bigger and rides just above the card, everything drifts less and smears less, and the screen is brighter, because the app squeezes the
 // file and small moving things go soft first (Otis, 31 Dec 2026: "my picture was all blurry")
-const FIT=!!Z.up,CALM=FIT?.32:1,SHUT=FIT?.15:.5,POP=1.32;
+const FIT=!!Z.fit,CALM=FIT?.32:1,SHUT=FIT?.15:.5,POP=1.32;
 const LUM=new T.Color(...Array(3).fill(FIT?.92:.8)),sw=.665,sh=sw*844/390,px=sw/390,rr=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2;r=Math.min(r,w/2,h/2);s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s};
 const phone=new T.Group();sc.add(phone);const metal=new T.MeshPhysicalMaterial({color:K==='card'?0x8d7a5c:0x5b5f67,metalness:1,roughness:.24,clearcoat:.3,clearcoatRoughness:.2}),dark=new T.MeshPhysicalMaterial({color:0x050506,metalness:.2,roughness:.12,clearcoat:1,clearcoatRoughness:.04}),back=new T.MeshPhysicalMaterial({color:K==='card'?0x2a2118:0x14161b,metalness:.55,roughness:.32,clearcoat:1,clearcoatRoughness:.12});
 const D=.078,add=(g,m,x=0,y=0,z=0,p=phone)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o},ex=(w,h,r,d,b)=>{const g=new T.ExtrudeGeometry(rr(w-2*b,h-2*b,r-b),{depth:d-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:5,curveSegments:28});g.translate(0,0,-(d-2*b)/2);return g};
@@ -57,8 +57,8 @@ const T1=at(1.6),OUTT=at(6),HOME=at(13),SPIN=at(15.2),END=at(16.6);
 const SH={ig:[[0,-62,8,3.1,0,0,30,16,-2,.0,0],[2,-26,14,1.02,-.12,.5,34,8,-2,-.04,-.1],[4,30,-10,1.02,.02,-.18,34,-9,2,.03,-.07],[5.8,-14,5,5.0,0,0,30,17,1.2,-.1,0],[9.4,34,-7,3.0,-.05,.12,36,-19,3,.05,-.04],[12.6,-5,3,4.1,0,0,30,5,0,.02,0],[16,0,0,5.3,0,-.42,30,0,0,-.02,0]],
 fb:[[0,70,-12,2.9,0,0,30,-18,4,0,0],[2,20,10,1.1,.02,.42,34,-8,-2,-.03,-.09],[4,-32,-8,1.02,0,-.3,34,9,2,0,.07],[5.8,16,-6,5.0,0,0,30,-17,1.5,-.1,0],[9.4,-36,8,3.0,.03,.1,36,20,-3,.05,0],[12.6,6,-2,4.1,0,0,30,-5,0,.02,0],[16,0,0,5.3,0,-.42,30,0,0,-.02,0]],
 card:[[0,-40,34,3,0,0,30,12,-9,0,0],[2,28,-8,.98,.1,.5,34,-8,2,0,-.08],[4,-24,10,1.1,-.08,0,34,8,-2,0,-.07],[5.8,-18,-5,5.0,0,0,30,17,1.5,-.1,0],[9.4,30,9,3.0,-.03,-.05,36,-18,-3,.05,.03],[12.6,-5,2,4.1,0,0,30,5,0,.02,0],[16,0,0,5.3,0,-.42,30,0,0,-.02,0]]}[K];
-if(FM==='9x16fit'&&K==='card')SH.splice(0,6,[0,-40,26,4.9,0,0,30,12,-8,0,0],[2,36,-9,4.75,0,0,30,-11,3,-.04,0],[4,-34,11,4.75,0,0,30,11,-3,-.04,0],[5.8,-18,-4,6.0,0,.02,30,17,1,-.04,0],[9.4,26,7,5.9,0,.02,30,-15,-2,.02,0],[14,-5,2,4.85,0,0,30,5,0,.02,0]);
-const lift=t=>Z.up?mix(Z.up,-Z.dn,ramp((t-at(16)+.36)/.62)):0;
+if(FM==='9x16fit'&&K==='card')SH.splice(0,6,[0,-40,26,5.75,0,0,30,12,-8,0,0],[2,36,-9,5.7,0,0,30,-11,3,-.04,0],[4,-34,11,5.7,0,0,30,11,-3,-.04,0],[5.8,-18,-4,6.0,0,.02,30,17,1,-.04,0],[9.4,26,7,5.9,0,.02,30,-15,-2,.02,0],[14,-5,2,5.62,0,0,30,5,0,.02,0]);
+const lift=t=>Z.fit?mix(Z.up,-Z.dn,ramp((t-at(16)+.36)/.62)):0;
 SH.slice(3,6).forEach(s=>{s[3]*=Z.far});SH[6][3]=Z.end[0];SH[6][5]=Z.end[1];
 const pose=(s,t)=>{const d=t-at(s[0]);const c=d*CALM;return[s[1]+s[7]*c,s[2]+s[8]*c,s[3]+s[9]*c,s[4],s[5]+s[10]*c,s[6]]};
 const camAt=t=>{let p=pose(SH[0],t);for(let i=1;i<SH.length;i++){const w=ramp((t-at(SH[i][0])+.36)/.62);if(w>0){const n=pose(SH[i],t);p=p.map((v,j)=>mix(v,n[j],w))}}return p};
@@ -66,7 +66,7 @@ const v=new T.Vector3(),qa=new T.Quaternion(),qb=new T.Quaternion(),eu=new T.Eul
 const place=t=>{
  const c=camAt(t),a=c[0]*Math.PI/180,e=c[1]*Math.PI/180;cam.fov=c[5];cam.position.set(Math.sin(a)*Math.cos(e)*c[2]+c[3]*.3,Math.sin(e)*c[2]+c[4],Math.cos(a)*Math.cos(e)*c[2]);cam.lookAt(c[3],c[4],0);
  // entrance: out of the dark with a fast turn that settles on a spring; later one full turn before the name
- const en=spring(t-.05,3.4,5.2),sp=ramp((t-SPIN)/(END-SPIN+.25));phone.rotation.set(mix(-1.1,0,en),mix(-5.6,0,en)+sp*Math.PI*2,mix(.5,0,en));phone.position.set(Z.end[2]*ramp((t-SPIN-.1)/(END-SPIN+.2)),mix(-1.6,0,out(t/.9))+Math.sin(t*1.5)*.012*CALM,mix(-3.5,0,out(t/.8)));
+ const en=spring(t-.05,3.4,5.2),sp=ramp((t-SPIN)/(END-SPIN+.25));phone.rotation.set(mix(-1.1,0,en),mix(-5.6,0,en)+sp*Math.PI*2,mix(.5,0,en));phone.position.set(Z.end[2]*ramp((t-SPIN-.1)/(END-SPIN+.2)),mix(FIT?-.1:-1.6,0,out(t/.9))+Math.sin(t*1.5)*.012*CALM,mix(FIT?-.35:-3.5,0,out(t/.8)));
  sc.environmentRotation.set(0,t*.42+.6+en*.4,.15*Math.sin(t*.6));sc.environmentIntensity=mix(.55,1.25,cl(t/1.2));
  patch.visible=false;const any=t>OUTT-.05&&t<HOME+1.6;scr.map=any?hole:full;const ring=(t-OUTT)*.62+.5;
  cam.updateMatrixWorld();phone.updateMatrixWorld();qa.copy(phone.quaternion).invert().multiply(cam.quaternion);

@@ -155,7 +155,7 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 ## Hand finished videos over in the chat, and make them survive Instagram (31 Dec 2026)
 "I'd rather download it from the chat." Said after "It does not fit in the frame. It's too big." and "my picture was all blurry. It didn't even show clear throughout the ad" about the 3D card reel.
 - A finished video or picture he will post is sent in the chat as a file he can save, as well as shown on a page. No Drive step unless he asks.
-- Every tall video keeps the phone, the words and his face inside x 60-1020, y 270-1470 of 1080 x 1920, the cover included. Check it before he gets it.
+- Every tall video keeps the phone, the words, the QR code and his face inside x 60-1020, y 450-1470 of 1080 x 1920, in every scene, the cover included. Check it before he gets it. (1 Jan 2027, with a screenshot of the reel on Instagram on his computer: "Too high up on the screen. You can't get a full picture of my ad or the barcode or the QR code. It needs to be focused and fit inside the frame when it's going through its progression." On a computer Instagram shows only the middle square of a reel, y 420-1500; the older limit of y 270 was not enough.)
 - Faces and words are large and hold nearly still long enough to read. Save at 6 Mbps or more. Test by squeezing it to 720p at about 1.2 Mbps and looking at the face.
 
 ## Where the rest lives

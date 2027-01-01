@@ -33,6 +33,12 @@ All: H.264 High, 30 fps, AAC 192k 48 kHz, `+faststart`, BT.709 tags, about
   ~270 px and the bottom ~670 px (Reels/TikTok/Shorts put the account name,
   caption and buttons there), and away from the right ~140 px below mid-height
   (like/comment buttons). Captions live around y 1030 to 1250.
+- **9:16, the whole picture:** on a computer Instagram shows only the middle
+  square of a reel (y 420 to 1500 of 1920). Keep the subject, faces, QR codes and
+  every word inside x 60-1020, y 450-1470 in every scene, the cover and the
+  ending included (Otis, 1 Jan 2027). Check: crop the finished file with
+  `crop=1080:1080:0:420`, make a contact sheet and look at all of it; outside that
+  square only plain background may show.
 - **4:5:** Instagram's profile grid shows the middle 3:4, so keep text 50 px in
   from the left and right edges.
 - **1:1 and 16:9:** nothing covers the frame; keep 60 px margins.
