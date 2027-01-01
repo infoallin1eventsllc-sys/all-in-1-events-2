@@ -4,9 +4,9 @@ m=json.load(open('meta.json'));h=open('index.src.html').read();a=open('app.src.j
 open('site/app.js','w').write(a);open('site/index.html','w').write(h.replace('<!--HEAD-->','').replace('<!--BAR-->',''))
 if 'live' in sys.argv:
     os.makedirs('live',exist_ok=True);shutil.copytree('site','live',dirs_exist_ok=True)
-    U='https://meridianinterface.com/demos/fog-city/';T='Fog City Roasters: coffee brand and website by Meridian Interface'
-    D='A logo that looks cut from paper, three coffee bags and a page where scrolling makes the cup. A demonstration by Meridian Interface.'
-    ld={"@context":"https://schema.org","@type":"WebSite","name":"Fog City Roasters: coffee brand and website","url":U,"description":"A working demonstration designed and built by Meridian Interface, a design and development studio. This page is a demonstration hosted on meridianinterface.com.","creator":{"@type":"ProfessionalService","@id":"https://meridianinterface.com/#studio","name":"Meridian Interface","url":"https://meridianinterface.com/"},"isPartOf":{"@type":"WebSite","name":"Meridian Interface","url":"https://meridianinterface.com/"}}
+    U='https://meridianinterface.com/demos/fog-city/';T='Fog City Roasters: coffee shop website demo by Meridian Interface'
+    D='Scroll and the coffee gets made. Fill a cup, pick a roast and design your own merch. A demonstration coffee shop website by Meridian Interface.'
+    ld={"@context":"https://schema.org","@type":"WebSite","name":"Fog City Roasters: coffee shop website","url":U,"description":"A working demonstration designed and built by Meridian Interface, a design and development studio. This page is a demonstration hosted on meridianinterface.com.","creator":{"@type":"ProfessionalService","@id":"https://meridianinterface.com/#studio","name":"Meridian Interface","url":"https://meridianinterface.com/"},"isPartOf":{"@type":"WebSite","name":"Meridian Interface","url":"https://meridianinterface.com/"}}
     head=f'''<meta name="description" content="{D}">
 <link rel="canonical" href="{U}">
 <meta property="og:type" content="website"><meta property="og:url" content="{U}"><meta property="og:title" content="Fog City Roasters: fog calls for coffee"><meta property="og:description" content="{D}"><meta property="og:image" content="{U}share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">

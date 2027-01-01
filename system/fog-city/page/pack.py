@@ -14,6 +14,9 @@ def matte(a):
     # left of the tower keep only true bridge orange (no hillside scraps)
     rows=m[int(H*.22):int(H*.42),max(0,c-half):c+1]>.5;L=c-half+int(np.median([np.where(r)[0][0] if r.any() else half for r in rows]))
     xx=np.arange(W)[None];st=ss(66,92,R-(G+B)/2);lim=np.clip((L-3-xx)/3,0,1)*(np.arange(H)[:,None]>H*.3);m=m*(1-lim)+np.minimum(m,st)*lim
+    # the scaffold on its left side: gone above the road, so the letter behind has a clean edge
+    u=ss(70,100,R-(G+B)/2);body=(u>.5);E=int(np.median([(lambda r:r[0] if len(r) else half)(np.where(np.convolve(body[y,max(0,c-half):c+1],np.ones(max(3,int(W*.008))),'valid')>=max(3,int(W*.008))-.5)[0]) for y in range(int(H*.30),int(H*.60))]))+c-half
+    g=W/1920*(2.2 if T else 1);yy=np.arange(H)[:,None]/H;cutL=np.clip((E-1.5*g-xx)/(1.5*g),0,1)*ss(.40,.42,yy)*(1-ss(.655,.67,yy));m=m*(1-cutL)
     m=cv2.GaussianBlur(m.astype(np.float32),(0,0),.6);m[int(H*.8):]*=np.linspace(1,0,H-int(H*.8))[:,None]**.5
     # despill the soft edge: take colour from the solid part
     k=cv2.erode((m>.85).astype(np.uint8),np.ones((2,2)));w=cv2.GaussianBlur(k.astype(np.float32),(0,0),3)+1e-4;col=cv2.GaussianBlur(f*k[...,None],(0,0),3)/w[...,None];e=(1-np.clip(m,0,1))[...,None];rgb=f*(1-e)+col*e*(w[...,None]>.02)+f*e*(w[...,None]<=.02)

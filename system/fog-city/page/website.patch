@@ -1,0 +1,167 @@
+diff --git a/docs/DEMOS-BUILD-NOTES.txt b/docs/DEMOS-BUILD-NOTES.txt
+index 47b3e8d..5eb89da 100644
+--- a/docs/DEMOS-BUILD-NOTES.txt
++++ b/docs/DEMOS-BUILD-NOTES.txt
+@@ -10,7 +10,7 @@ of its own:
+   /demos/orchestra/      -> ORCHESTRA cloud console
+   /demos/meridian-crm/   -> CRM-dashboard-operations-hub (built with VITE_DEMO_MODE=true)
+   /demos/outburst/       -> one hand-written page (index.html, style.css, app.js, film.mp4, f/ film frames, i/ pictures, fonts/), edited in place since 31 Dec 2026; no build step, and it carries its own Meridian bar (--bar in style.css), so brand-demos.mjs leaves it alone. It replaced MODERN_STREET (/demos/modern-street/, which now redirects here). storefront/ in this repo is that OLDER store, kept as source only.
+-  /demos/fog-city/       -> fog-city/            (this repo)
++  /demos/fog-city/       -> one hand-written page (index.html, style.css, app.js, f/ film and logo pictures, i/ pictures, fonts/), new on 1 Jan 2027. Its source is in all-in-1-events-2, system/fog-city/page (python3 mkapp.py live writes this folder). It carries its own Meridian bar (--bar in style.css), so brand-demos.mjs leaves it alone. The older Fog City site and its source were removed the same day (Otis); they are in the git history.
+   /demos/big-boy-subs/   -> one hand-written page (index.html, app.js, two films, img/), edited in place since 30 Dec 2026; no build step, and it carries its own Meridian bar, so brand-demos.mjs leaves it alone. big-boy-subs/ in this repo is the OLDER ordering app it replaced, kept as source only.
+   /demos/healthcare/     -> healthcare/          (this repo, CarePulse; see below)
+   /demos/secrets-of-cint/ -> Secrets of Cint, the client promotional site (static; source in all-in-1-events-2 branch claude/client-promo-website-5ct9i8); packaged by node tools/package-secrets-of-cint.mjs, see its header
+diff --git a/index.html b/index.html
+index c16df80..413a76c 100644
+--- a/index.html
++++ b/index.html
+@@ -267,6 +267,7 @@
+         <ul style="margin:0 0 2rem;padding-left:1.25rem">
+           <li><a href="/demos/outburst/">Outburst: Clothing Brand Website</a></li>
+           <li><a href="/demos/big-boy-subs/">Big Boy Subs: Restaurant Website</a></li>
++          <li><a href="/demos/fog-city/">Fog City Roasters: Coffee Shop Website</a></li>
+           <li><a href="/demos/frame-shop/">The Frame Shop: Motorcycle Frame &amp; Alignment</a></li>
+           <li><a href="/demos/stack-planner/">Tech Stack for Growing Businesses</a></li>
+           <li><a href="/demos/drone-command/">Meridian Interface Drone Command: Drone Operations Console</a></li>
+@@ -276,7 +277,6 @@
+           <li><a href="https://meridian-hiring-api.vercel.app/">Meridian Interface Hire: Hiring Pipeline API</a></li>
+           <li><a href="/demos/healthcare/">CarePulse: Doctor-Patient Healthcare Dashboard</a></li>
+           <li><a href="/demos/secrets-of-cint/">Secrets of Cint: Candle House Promotional Website</a></li>
+-          <li><a href="/demos/fog-city/">Fog City Roasters: Coffee Brand Identity</a></li>
+         </ul>
+ 
+         <h2 style="font-size:1.25rem;margin:0 0 .75rem">Before you start</h2>
+diff --git a/public/sitemap.xml b/public/sitemap.xml
+index 8ebac88..5ae047d 100644
+--- a/public/sitemap.xml
++++ b/public/sitemap.xml
+@@ -72,7 +72,7 @@
+   </url>
+   <url>
+     <loc>https://meridianinterface.com/demos/fog-city/</loc>
+-    <lastmod>2026-10-15</lastmod>
++    <lastmod>2027-01-01</lastmod>
+     <changefreq>monthly</changefreq>
+     <priority>0.7</priority>
+   </url>
+diff --git a/src/components/ImpactView.tsx b/src/components/ImpactView.tsx
+index e8b56a1..0c4ea95 100644
+--- a/src/components/ImpactView.tsx
++++ b/src/components/ImpactView.tsx
+@@ -102,7 +102,9 @@ export const ImpactView: React.FC<ImpactViewProps> = ({ filter, onFilterChange,
+           { id: 'systems', label: 'Business Systems', icon: 'account_tree' },
+           { id: 'dashboards', label: 'Dashboards', icon: 'dashboard' },
+           { id: 'logo_brand', label: 'Logo & Branding', icon: 'draw' }
+-        ].map(cat => (
++          // A button that would open an empty page is left out until there is work for it (Otis, 1 Jan 2027:
++          // Fog City moved to Web Design). It comes back by itself with the first logo project.
++        ].filter(cat => cat.id !== 'logo_brand' || PORTFOLIO.some(p => p.category === cat.id)).map(cat => (
+           <button
+             key={cat.id}
+             onClick={() => onFilterChange(cat.id as WorkFilter)}
+diff --git a/src/data/mockData.ts b/src/data/mockData.ts
+index 4c16f82..f9444ec 100644
+--- a/src/data/mockData.ts
++++ b/src/data/mockData.ts
+@@ -31,9 +31,8 @@ export const HOTLINK_IMAGES = {
+   // picture on the home page, and the card sat directly above it. A workflow
+   // running is also the truer picture of "tools wired together".
+   techStack: '/images/portfolio/agentic-tech-stack-workflow.jpg',
+-  // Fog City Roasters is the studio's brand-identity work: the wordmark and
+-  // the packaging line. It replaced a rendered stationery scene on 2 Oct.
+-  logoDesign: '/images/portfolio/fog-city-roasters.jpg',
++  // The logo the studio drew for its Fog City demo, in every version (1 Jan 2027).
++  logoDesign: '/images/portfolio/fog-city-logo-set.jpg',
+   // The studio's own work for the two products local businesses buy most:
+   // the Meridian commercial's poster frame, and Otis's own live card.
+   videoAds: '/card/video/card-d.jpg',
+@@ -208,7 +207,7 @@ export const SERVICES: ServiceDetail[] = [
+  * leads with the day it fixes and lets the term arrive afterwards, defined.
+  */
+ export const PORTFOLIO: PortfolioItem[] = [
+-  // Otis, 31 Dec 2026: the websites lead, in this order: Outburst, Big Boy Subs, The Frame Shop.
++  // Otis, 31 Dec 2026: the websites lead, in this order: Outburst, Big Boy Subs, The Frame Shop. Otis, 1 Jan 2027: Fog City Roasters (p5) is a website now and comes third; The Frame Shop is fourth.
+   {
+     id: 'p6',
+     title: 'Outburst',
+@@ -251,6 +250,27 @@ export const PORTFOLIO: PortfolioItem[] = [
+     summary: 'A one-page website for a seaside sandwich shop. Visitors build a sub and watch it stack up, add sides, choose pickup or delivery and see the total. It also has a catering planner and three shops with live hours. A button shows business owners what each part does for them. It is a demonstration, so nothing gets charged.',
+     highlights: ['Sub that builds as you choose', 'Full order with sides and total', 'Catering planner'],
+   },
++  {
++    id: 'p5',
++    title: 'Fog City Roasters',
++    explainerId: 'exp_web_business',
++    category: 'web_design',
++    categoryLabel: 'Coffee Shop Website',
++    client: 'Coffee Roaster',
++    year: '2027',
++    demo: '/demos/fog-city/',
++    image: '/images/portfolio/fog-city-site.jpg',
++    gallery: [
++      { src: '/images/portfolio/fog-city-film.jpg', caption: 'The first screen: the bridge above the fog, and one way to order' },
++      { src: '/images/portfolio/fog-city-pour.jpg', caption: 'Scrolling makes the cup: beans, espresso, milk' },
++      { src: '/images/portfolio/fog-city-cup.jpg', caption: 'Pick a drink and watch the cup fill' },
++      { src: '/images/portfolio/fog-city-bags.jpg', caption: 'Three roasts to take home, each with its own bag' },
++      { src: '/images/portfolio/fog-city-merch.jpg', caption: 'The merch page: pick a product, a color and a logo, and see it change' },
++      { src: '/images/portfolio/fog-city-mug.jpg', caption: 'The brand on a mug and on black bags' },
++    ],
++    summary: 'A website for a coffee roaster. Scrolling makes the coffee: beans, espresso, then milk. Visitors pick a drink and watch the cup fill, take home one of three roasts, and choose the color and logo on hats, hoodies and mugs. Everything goes into one pickup order. It is a demonstration, so nothing gets charged.',
++    highlights: ['Scrolling makes the coffee', 'Merch you design yourself', 'One order for drinks, beans and merch']
++  },
+   {
+     id: 'p2',
+     title: 'The Frame Shop',
+@@ -452,26 +472,6 @@ export const PORTFOLIO: PortfolioItem[] = [
+     summary: 'The engine behind a recruiting firm\'s hiring. Companies post jobs and candidates apply with a resume. Every step from Applied to Hired is saved and sent securely to the firm\'s software. Each company\'s data stays separate, and a candidate can be deleted on request. It grows into a full hiring system with only the parts a firm needs.',
+     highlights: ['A real working back end', 'Sends updates to the firm\'s tools', 'Candidates deleted on request']
+   },
+-  {
+-    id: 'p5',
+-    title: 'Fog City Roasters',
+-    explainerId: 'exp_brand_full',
+-    category: 'logo_brand',
+-    categoryLabel: 'Logo & Branding',
+-    client: 'Retail',
+-    year: '2026',
+-    demo: '/demos/fog-city/',
+-    image: '/images/portfolio/fog-city-roasters.jpg',
+-    gallery: [
+-      { src: '/images/portfolio/fog-city-roasters.jpg', caption: 'The promotional piece: wordmark, packaging line and the city it belongs to' },
+-      { src: '/images/portfolio/fog-city-roasters-cafe.jpg', caption: 'In the café, with the single-origin range' },
+-      { src: '/images/portfolio/fog-city-roasters-beans.jpg', caption: 'Fresh roast' },
+-      { src: '/images/portfolio/fog-city-roasters-latte.jpg', caption: 'The pour' },
+-      { src: '/images/portfolio/fog-city-roasters-iced.jpg', caption: 'Signature iced' },
+-    ],
+-    summary: 'Brand identity for a San Francisco coffee roaster. A gold wordmark on fog gray, a packaging line of three roasts including Morning Fog and Sutro Sunset, and photos that place the bags in the city they are named for.',
+-    highlights: ['Custom wordmark', 'Packaging line', 'Promotional photography']
+-  },
+ ];
+ 
+ export const INITIAL_APPOINTMENTS: Appointment[] = [
+diff --git a/tools/brand-demos.mjs b/tools/brand-demos.mjs
+index 4834412..6bb200b 100644
+--- a/tools/brand-demos.mjs
++++ b/tools/brand-demos.mjs
+@@ -23,7 +23,6 @@ const LABEL = {
+   'frame-shop': 'The Frame Shop — motorcycle frame & alignment',
+   orchestra: 'ORCHESTRA — cloud console',
+   'meridian-crm': 'Meridian CRM — operations hub',
+-  'fog-city': 'Fog City Roasters — coffee brand site',
+   healthcare: 'CarePulse — doctor-patient healthcare dashboard',
+   'secrets-of-cint': 'Secrets of Cint — candle house website',
+   'drone-command': 'Meridian Interface Drone Command — drone operations console',
+@@ -42,10 +41,10 @@ const ROOT = { 'agent-dashboard': 'id="main"' };
+  * Pages that carry their own Meridian bar, title and structured data, because
+  * the bar also holds a control of the page. Big Boy Subs is one hand-written
+  * page whose bar has the "Show business notes" button; stamping it would remove
+- * that button. Outburst is one hand-written page too: it sizes
+- * its scrolling film around the bar. They are left exactly as they are.
++ * that button. Outburst and Fog City are hand-written pages too: they size
++ * their scrolling film around the bar. They are left exactly as they are.
+  */
+-const OWN_BAR = new Set(['big-boy-subs', 'outburst']);
++const OWN_BAR = new Set(['big-boy-subs', 'outburst', 'fog-city']);
+ 
+ const styles = `
+ <style id="meridian-demo-bar-style">
