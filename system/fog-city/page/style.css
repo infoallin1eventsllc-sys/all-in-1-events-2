@@ -122,4 +122,17 @@ dialog[open]{animation:in .35s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{trans
 @media(max-width:860px) and (max-height:780px){.show{height:31svh}#rack .dw{padding-top:calc(var(--T) + 70px);gap:6px}#rack #mwhat{min-height:0}.pk{margin-top:7px}.lb{margin-bottom:3px;font-size:15px}#marks button{width:52px;height:52px}#dyes button{width:44px;height:44px}#fit{margin-top:8px}#rack .make .pill{margin-top:10px;min-height:54px}}
 @media(max-width:400px){.bd{height:46px}.logo span{font-size:20px}.logo{gap:6px}.menu{padding:0 8px}#bagOpen{padding-inline:13px;gap:7px}}
 @media(max-height:780px) and (min-width:861px){.dw{padding-top:calc(var(--T) + 76px);padding-bottom:22px;gap:8px 3vw}#menu{display:grid;grid-template-columns:repeat(2,auto);column-gap:34px;margin-top:10px}#menu button{min-height:44px;font-size:27px}#things{grid-template-columns:repeat(3,auto)!important}#things button{min-height:44px;font-size:24px}#rack h1{font-size:54px}#rack .dw{padding-top:calc(var(--T) + 126px);gap:4px 3vw}#rack #mwhat{display:none}.pk{margin-top:6px}.lb{margin-bottom:3px}#marks button{width:52px;height:52px}#fit{margin-top:8px}#rack .make .pill{margin-top:8px;min-height:52px;padding-block:12px}#what{min-height:1.5em}.segs{margin:8px 0 12px}#drinks h2{font-size:56px}}
+/* phones and small tablets: the ten fixes of 1 Jan 2027 */
+@media(max-width:860px){
+ #drinks{margin-top:-152vh;margin-top:-152lvh}
+ #drinks .dw{height:100svh;min-height:620px;grid-template-rows:auto auto minmax(150px,1fr) auto;gap:6px;padding-top:calc(var(--T) + 74px);padding-bottom:18px}
+ #drinks h2{font-size:clamp(38px,10.6vw,76px)}
+ #menu{flex-wrap:wrap;gap:0 clamp(15px,4.6vw,34px);overflow:visible;margin:0;padding:0}#menu button{font-size:clamp(20px,5.7vw,34px);min-height:44px}
+ #cup{height:100%;max-height:none}#drinks .cupw{height:100%;width:100%;align-self:stretch}#what{font-size:16px;min-height:1.5em;max-width:none}.segs{margin:8px 0 10px}#addD{min-height:54px;padding-block:12px}
+ .cap.mid{bottom:22vh}
+ #bags{display:block;overflow:visible}.b{display:grid;grid-template:"i t" 1fr "i g" auto/clamp(106px,30vw,230px) minmax(0,1fr);gap:16px clamp(16px,5.6vw,48px);padding:26px var(--R) 26px var(--L);justify-items:start;text-align:left}.b img{grid-area:i;width:100%}.b p{grid-area:t;align-self:end;font-size:18px}.b .pill{grid-area:g;align-self:start;margin-bottom:clamp(20px,8vw,70px);padding-inline:clamp(12px,3.4vw,22px);font-size:clamp(14.5px,4vw,17px);white-space:nowrap}
+ #keep{flex-direction:column}#keep>div{padding:40px var(--R) 56px var(--L)}
+ .mt h2{font-size:clamp(30px,8.9vw,70px)}.mt p{text-wrap:balance}
+ #rack .dw{height:100svh;min-height:656px;grid-template-rows:auto auto minmax(128px,1fr) auto;padding-top:calc(var(--T) + 70px);padding-bottom:16px}#rack .show{height:100%;align-self:stretch}#rack.sized #mwhat{display:none}#rack.sized #show{transform:scale(1.2)}
+ #marks{display:grid;grid-template-columns:repeat(7,minmax(44px,64px));gap:clamp(2px,calc((100vw - 2*max(5vw,18px) - 309px)/6),8px);margin:0;padding:3px 0;overflow:visible}#marks button{width:100%;height:auto;aspect-ratio:1;padding:3px}#marks img{max-height:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

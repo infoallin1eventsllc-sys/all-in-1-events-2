@@ -24,26 +24,32 @@ const PT=[[0,0],[.08,10],[.2,36],[.245,42],[.37,57],[.41,62],[.432,67],[.512,81]
 const pic=p=>{for(let i=1;i<PT.length;i++)if(p<=PT[i][0]){const[a,x]=PT[i-1],[b,y]=PT[i];return mix(x,y,(p-a)/(b-a))}return N-1};
 const stage=$('#stage'),cv=$('#film'),cx=cv.getContext('2d'),fc=$('#front'),fx=fc.getContext('2d'),word=$('#word'),lead=$('.lead'),caps=$$('.cap').map(e=>({e,a:+e.dataset.a,b:+e.dataset.b})),top_=$('header'),shade=$('.shade');
 const BAR=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar'))||0;
-let vw=1,vh=1,dpr=1,at=0,p=0,wordW=1,oX=0,fs=1,raf=0;
+let vw=1,vh=1,dpr=1,at=0,p=0,wordW=1,oX=0,fs=1,raf=0,low=0;
+/* on a tall screen the film starts lower, so the top of the bridge stands below most of the word; the sky above it is its own sky, mirrored */
+const TOWER=.245,tall=()=>vw<vh,wordY=()=>tall()?76+BAR-fs*.16:vh*.09+BAR*.6;
+const sky=(b,x,y,w,h)=>{cx.drawImage(b,x,y,w,h);if(y>0){cx.save();cx.scale(1,-1);cx.drawImage(b,0,0,b.width,b.height*Math.min(1,y/h),x,-y-1,w,y+1);cx.restore()}};
 const span=()=>stage.offsetHeight-1.72*vh;
 const prog=()=>cl((scrollY-stage.offsetTop)/span(),0,1);
 function size(){if(inMerch){foot();return}vw=cv.clientWidth;vh=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,1.75);for(const c of[cv,fc]){c.width=vw*dpr;c.height=vh*dpr}
- pick(vw/vh<.9?'t':!slow&&Math.max(vw,vh*16/9)*dpr>1500?'x':'w');word.style.transform='none';word.style.fontSize='100px';const k=word.offsetWidth;fs=Math.min(100*vw*(vw<vh?1.02:.93)/k,vh*.78);word.style.fontSize=fs+'px';wordW=word.offsetWidth;const o=$('#o');oX=o.offsetLeft+o.offsetWidth/2;
+ pick(vw/vh<.9?'t':!slow&&Math.max(vw,vh*16/9)*dpr>1500?'x':'w');word.style.transform='none';word.style.fontSize='100px';const k=word.offsetWidth;fs=Math.min(100*vw*(vw<vh?1.02:.93)/k,vh*.78);word.style.fontSize=fs+'px';wordW=word.offsetWidth;const o=$('#o');oX=o.offsetLeft+o.offsetWidth/2;{const s=Math.max(vw/W,vh/H);low=tall()?Math.max(0,wordY()+fs*0.72-(vh-H*s)/2-H*s*TOWER):0}
  foot();wake()}
 function foot(){const b=$('footer .name'),f=$('footer'),cs=getComputedStyle(f);b.style.fontSize='100px';b.style.fontSize=100*(f.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))/b.offsetWidth+'px'}
 function paint(){const i=Math.floor(at),u=at-i;for(let d=0;d<9;d++){need(i+d);need(i-d)}
- const s=Math.max(vw/W,vh/H),w=W*s,h=H*s,x=(vw-w)/2,y=(vh-h)/2,a=bmp.get(i)||near(i);if(a){cx.setTransform(dpr,0,0,dpr,0,0);cx.imageSmoothingQuality='high';cx.globalAlpha=1;cx.drawImage(a,x,y,w,h);const b=u>.03&&(i<35||i>150)&&bmp.get(i+1);if(b&&bmp.has(i)){cx.globalAlpha=u;cx.drawImage(b,x,y,w,h);cx.globalAlpha=1}}
+ const s=Math.max(vw/W,vh/H),w=W*s,h=H*s,x=(vw-w)/2,q=cl((at-4)/32,0,1),y=(vh-h)/2+low*(1-q*q*(3-2*q)),a=bmp.get(i)||near(i);if(a){cx.setTransform(dpr,0,0,dpr,0,0);cx.imageSmoothingQuality='high';cx.globalAlpha=1;sky(a,x,y,w,h);const b=u>.03&&(i<35||i>150)&&bmp.get(i+1);if(b&&bmp.has(i)){cx.globalAlpha=u;sky(b,x,y,w,h);cx.globalAlpha=1}}
+ if(low&&at<26){const e=y+h*.235,g=cx.createLinearGradient(0,0,0,e);g.addColorStop(0,'rgb(178,207,225)');g.addColorStop(.45,'rgba(180,207,224,.96)');g.addColorStop(1,'rgba(196,208,221,0)');cx.globalAlpha=1-cl((at-12)/14,0,1);cx.fillStyle=g;cx.fillRect(0,0,vw,e);cx.globalAlpha=1}
  const on=at<10&&front.length>10;word.style.visibility=at<10?'visible':'hidden';fc.style.visibility=on?'visible':'hidden';
- if(at<10){const c=META[set].c,j=Math.min(i,9),tx=x+mix(c[j],c[j+1],u)*w,out=at/10;word.style.transform=`translate(${cl(tx-oX,Math.min(0,vw-wordW)-fs*.05,Math.max(0,vw-wordW)+fs*.05)}px,${(vw<vh?Math.max(76+BAR-fs*.16,y+h*.235-fs*.66):vh*.09+BAR*.6)+out*vh*.34}px)`;word.style.opacity=1-out*out;
+ if(at<10){const c=META[set].c,j=Math.min(i,9),tx=x+mix(c[j],c[j+1],u)*w,out=at/10;word.style.transform=`translate(${cl(tx-oX,Math.min(0,vw-wordW)-fs*.05,Math.max(0,vw-wordW)+fs*.05)}px,${wordY()+out*vh*(tall()?-.04:.34)}px)`;word.style.opacity=tall()?1-cl(out*1.4,0,1):1-out*out;
   if(on){fx.setTransform(dpr,0,0,dpr,0,0);fx.clearRect(0,0,vw,vh);fx.globalAlpha=1;fx.drawImage(front[j],x,y,w,h);if(u>.03){fx.globalAlpha=u;fx.drawImage(front[j+1],x,y,w,h)}}}
  lead.style.opacity=1-cl(p/.07,0,1);lead.style.visibility=p<.07?'visible':'hidden';lead.style.transform=`translateY(${-p*vh*1.5}px)`;$('#hint').style.opacity=p<.02?1:0;
  shade.style.opacity=p>.87?cl(1-(p-.87)/.03,0,1):1;
  for(const c of caps){const o=Math.min(cl((p-c.a)/.022,0,1),cl((c.b-p)/.022,0,1)),e=c.e.style;e.opacity=o;e.visibility=o>0?'visible':'hidden';e.transform=`translateY(${(p<(c.a+c.b)/2?1-ease(o):ease(o)-1)*(calm?0:46)}px)`}}
-const TONE=[[41,'ink'],[58,'cream'],[91,'ink'],[113,'cream'],[123,'ink'],[145,'cream'],[999,'ink']];
+/* light letters on every dark picture: the places were measured on the pictures */
+const TONE=[[39.5,'ink'],[59,'cream'],[89,'ink'],[115,'cream'],[121,'ink'],[0,'cream'],[999,'ink']];
 let lastY=0;
-function bar(){const y=scrollY,past=inMerch?y>40:y>stage.offsetTop+span()+vh*.5;top_.dataset.tone=inMerch?'ink':TONE.find(t=>at<t[0])[1];top_.classList.toggle('solid',past);if(Math.abs(y-lastY)>6){top_.classList.toggle('away',past&&y>lastY);lastY=y}}
+function bar(){const y=scrollY,past=inMerch?y>40:y>stage.offsetTop+span()+vh*.5;top_.dataset.tone=inMerch?'ink':TONE.find(t=>at<(t[0]||(set==='t'?155:149)))[1];top_.classList.toggle('solid',past);if(Math.abs(y-lastY)>6){top_.classList.toggle('away',past&&y>lastY);lastY=y}}
 function loop(){raf=0;if(inMerch){bar();return}p=prog();const t=pic(p),d=t-at;at=calm||Math.abs(d)<.02||Math.abs(d)>45?t:at+d*.2;
  if(scrollY<stage.offsetTop+stage.offsetHeight)paint();bar();drift();
+ drinks.firstElementChild.style.opacity=tall()?cl((at-155)/6,0,1):'';
  drinks.classList.toggle('on',drinks.getBoundingClientRect().top<=1);
  if(at!==t)wake()}
 function wake(){if(!raf)raf=requestAnimationFrame(loop)}
@@ -152,7 +158,7 @@ const mst={i:0,col:'Night',lg:'puff',sz:'M'},rack=$('#rack'),show_=$('#show');le
 const nameOf=()=>{const t=TH[mst.i];return`${mst.col} ${t.one}`},lgName=()=>LG.find(l=>l[0]===mst.lg)[1];
 const tagT=()=>{const b=$('#addT');clearTimeout(b.tm);delete b.dataset.o;b.textContent=`Add to order, ${usd(TH[mst.i].p)}`};
 async function rig(pop){const t=TH[mst.i],j=++job;rack.style.setProperty('--bg',DYE[mst.col][2]);$$('#things button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===mst.i);if(pop&&i===mst.i){const m=$('#things');if(m.scrollWidth>m.clientWidth)m.scrollTo({left:b.offsetLeft-m.offsetLeft-40,behavior:calm?'auto':'smooth'})}});$$('#dyes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===mst.col));$$('#marks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===mst.lg));
- $('#mwhat').textContent=mst.lg==='neon'?t.t+' Neon glows on Night only.':t.t;$('#fit').hidden=!t.s;$('#dyeN').textContent=mst.col;$('#markN').textContent=lgName();if(!$('#addT').dataset.o||pop)tagT();show_.setAttribute('aria-label',`${nameOf()} with the ${lgName().toLowerCase()} logo`);
+ $('#mwhat').textContent=mst.lg==='neon'?t.t+' Neon glows on Night only.':t.t;$('#fit').hidden=!t.s;rack.classList.toggle('sized',!!t.s);$('#dyeN').textContent=mst.col;$('#markN').textContent=lgName();if(!$('#addT').dataset.o||pop)tagT();show_.setAttribute('aria-label',`${nameOf()} with the ${lgName().toLowerCase()} logo`);
  const[c]=mkc(1,1);await dress(c,t,mst.col,mst.lg,Math.min(1100,Math.round(show_.parentElement.clientWidth*Math.min(devicePixelRatio||1,2))||800));if(j!==job)return;show_.width=c.width;show_.height=c.height;show_.getContext('2d').drawImage(c,0,0);show_.dataset.ready=`${t.k} ${mst.col} ${mst.lg}`;if(pop&&!calm&&show_.animate)show_.animate([{transform:'scale(.82) rotate(-3deg)',opacity:.2},{transform:'none',opacity:1}],{duration:620,easing:'cubic-bezier(.2,1.5,.35,1)'})}
 function pickT(i,d){mst.i=i;if(d)[mst.col,mst.lg]=TH[i].d;return rig(true)}
 function build(){if(built)return;built=true;
@@ -196,7 +202,7 @@ else{const t0=performance.now(),EV=['pointerdown','wheel','keydown','touchmove']
 const mov=[...$$('.b img').map((e,i)=>[e,[26,-14,38][i]]),[$('.vp img'),-46]];
 function drift(){if(calm)return;for(const[e,k]of mov){const r=e.parentElement.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)continue;e.style.setProperty('--y',((r.top+r.height/2-vh/2)/vh*k).toFixed(1)+'px')}}
 
-show();menu.scrollLeft=9999;hours();setInterval(hours,60000);
+show();hours();setInterval(hours,60000);
 addEventListener('scroll',wake,{passive:true});let rw=0;addEventListener('resize',()=>{if(innerWidth===rw&&matchMedia('(pointer:coarse)').matches)return;rw=innerWidth;size()});rw=innerWidth;
-size();document.fonts&&document.fonts.ready.then(()=>{size();if(st.d===5)menu.scrollLeft=9999});
+size();document.fonts&&document.fonts.ready.then(()=>size());
 }
