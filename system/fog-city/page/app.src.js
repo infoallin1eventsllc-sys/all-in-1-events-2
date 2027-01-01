@@ -6,7 +6,9 @@ const usd=n=>'$'+(n%1?n.toFixed(2):n);
 
 /* ---------- the film: pictures fetched coarse to fine, decoded near the playhead ---------- */
 const META=/*META*/,N=META.o.length,PACK=29;
-const DIM={w:[1280,720],t:[576,1024]};
+const DIM={w:[1280,720],x:[1920,1080],t:[576,1024]};
+/* the sharp set only where it shows, and never on a slow or data-saving line */
+const net=navigator.connection,slow=!!net&&(net.saveData||/(^|-)[23]g$/.test(net.effectiveType||'')||net.downlink<3);
 let set='',blobs=[],bmp=new Map(),want=new Set(),front=[],W=1,H=1,gen=0;
 const decode=b=>self.createImageBitmap?createImageBitmap(b):new Promise((y,n)=>{const m=new Image;m.onload=()=>y(m);m.onerror=n;m.src=URL.createObjectURL(b)});
 async function pick(s){if(s===set)return;set=s;[W,H]=DIM[s];const g=++gen;bmp.forEach(b=>b.close&&b.close());blobs=[];bmp=new Map();want=new Set();front=[];
@@ -14,23 +16,24 @@ async function pick(s){if(s===set)return;set=s;[W,H]=DIM[s];const g=++gen;bmp.fo
  const cut=async()=>{try{const b=await(await fetch(`f/${s}m.webp`)).blob();let o=0;const l=await Promise.all(META[s].m.map(n=>decode(b.slice(o,o+=n,'image/webp'))));if(g===gen){front=l;wake()}}catch{}};
  await Promise.all([pack(0),cut()]);await Promise.all([1,2,3].map(pack));await Promise.all([4,5].map(pack))}
 function need(i){if(i<0||i>=N||bmp.has(i)||want.has(i)||!blobs[i])return;const g=gen;want.add(i);decode(blobs[i]).then(b=>{if(g!==gen)return;bmp.set(i,b);want.delete(i);trim();wake()},()=>want.delete(i))}
-function trim(){if(bmp.size>44)[...bmp.keys()].sort((a,b)=>Math.abs(b-at)-Math.abs(a-at)).slice(0,bmp.size-38).forEach(i=>{const b=bmp.get(i);b.close&&b.close();bmp.delete(i)})}
+function trim(){const top=set==='x'?30:44;if(bmp.size>top)[...bmp.keys()].sort((a,b)=>Math.abs(b-at)-Math.abs(a-at)).slice(0,bmp.size-top+6).forEach(i=>{const b=bmp.get(i);b.close&&b.close();bmp.delete(i)})}
 function near(i){for(let d=0;d<N;d++){if(bmp.has(i-d))return bmp.get(i-d);if(bmp.has(i+d))return bmp.get(i+d)}}
 
 /* scroll place -> picture number */
 const PT=[[0,0],[.08,10],[.2,36],[.245,42],[.37,57],[.41,62],[.432,67],[.512,81],[.545,86],[.573,91],[.69,113],[.725,118],[.752,123],[.85,140],[.882,146],[.902,152],[.94,164],[1,171]];
 const pic=p=>{for(let i=1;i<PT.length;i++)if(p<=PT[i][0]){const[a,x]=PT[i-1],[b,y]=PT[i];return mix(x,y,(p-a)/(b-a))}return N-1};
 const stage=$('#stage'),cv=$('#film'),cx=cv.getContext('2d'),fc=$('#front'),fx=fc.getContext('2d'),word=$('#word'),lead=$('.lead'),caps=$$('.cap').map(e=>({e,a:+e.dataset.a,b:+e.dataset.b})),top_=$('header'),shade=$('.shade');
+const BAR=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar'))||0;
 let vw=1,vh=1,dpr=1,at=0,p=0,wordW=1,oX=0,fs=1,raf=0;
 const span=()=>stage.offsetHeight-1.72*vh;
 const prog=()=>cl((scrollY-stage.offsetTop)/span(),0,1);
 function size(){vw=cv.clientWidth;vh=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,1.75);for(const c of[cv,fc]){c.width=vw*dpr;c.height=vh*dpr}
- pick(vw/vh<.9?'t':'w');word.style.transform='none';word.style.fontSize='100px';const k=word.offsetWidth;fs=Math.min(100*vw*(vw<vh?1.02:.93)/k,vh*.78);word.style.fontSize=fs+'px';wordW=word.offsetWidth;const o=$('#o');oX=o.offsetLeft+o.offsetWidth/2;
+ pick(vw/vh<.9?'t':!slow&&Math.max(vw,vh*16/9)*dpr>1500?'x':'w');word.style.transform='none';word.style.fontSize='100px';const k=word.offsetWidth;fs=Math.min(100*vw*(vw<vh?1.02:.93)/k,vh*.78);word.style.fontSize=fs+'px';wordW=word.offsetWidth;const o=$('#o');oX=o.offsetLeft+o.offsetWidth/2;
  const b=$('footer .name'),f=$('footer'),cs=getComputedStyle(f);b.style.fontSize='100px';b.style.fontSize=100*(f.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))/b.offsetWidth+'px';wake()}
 function paint(){const i=Math.floor(at),u=at-i;for(let d=0;d<9;d++){need(i+d);need(i-d)}
  const s=Math.max(vw/W,vh/H),w=W*s,h=H*s,x=(vw-w)/2,y=(vh-h)/2,a=bmp.get(i)||near(i);if(a){cx.setTransform(dpr,0,0,dpr,0,0);cx.imageSmoothingQuality='high';cx.globalAlpha=1;cx.drawImage(a,x,y,w,h);const b=u>.03&&(i<35||i>150)&&bmp.get(i+1);if(b&&bmp.has(i)){cx.globalAlpha=u;cx.drawImage(b,x,y,w,h);cx.globalAlpha=1}}
  const on=at<10&&front.length>10;word.style.visibility=at<10?'visible':'hidden';fc.style.visibility=on?'visible':'hidden';
- if(at<10){const c=META[set].c,j=Math.min(i,9),tx=x+mix(c[j],c[j+1],u)*w,out=at/10;word.style.transform=`translate(${cl(tx-oX,Math.min(0,vw-wordW)-fs*.05,Math.max(0,vw-wordW)+fs*.05)}px,${(vw<vh?Math.max(76-fs*.16,y+h*.235-fs*.66):vh*.09)+out*vh*.34}px)`;word.style.opacity=1-out*out;
+ if(at<10){const c=META[set].c,j=Math.min(i,9),tx=x+mix(c[j],c[j+1],u)*w,out=at/10;word.style.transform=`translate(${cl(tx-oX,Math.min(0,vw-wordW)-fs*.05,Math.max(0,vw-wordW)+fs*.05)}px,${(vw<vh?Math.max(76+BAR-fs*.16,y+h*.235-fs*.66):vh*.09+BAR*.6)+out*vh*.34}px)`;word.style.opacity=1-out*out;
   if(on){fx.setTransform(dpr,0,0,dpr,0,0);fx.clearRect(0,0,vw,vh);fx.globalAlpha=1;fx.drawImage(front[j],x,y,w,h);if(u>.03){fx.globalAlpha=u;fx.drawImage(front[j+1],x,y,w,h)}}}
  lead.style.opacity=1-cl(p/.07,0,1);lead.style.visibility=p<.07?'visible':'hidden';lead.style.transform=`translateY(${-p*vh*1.5}px)`;$('#hint').style.opacity=p<.02?1:0;
  shade.style.opacity=p>.87?cl(1-(p-.87)/.03,0,1):1;
@@ -108,7 +111,7 @@ function tally(){$('#bagN').textContent=count();$('#bagOpen').setAttribute('aria
 const sf=()=>{const q=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date).map(x=>[x.type,x.value]));return q.hour*60+ +q.minute};
 const OPEN=360,SHUT=1080,clock=m=>`${(m/60|0)%12||12}:${String(m%60).padStart(2,'0')} ${m<720?'am':'pm'}`;
 function slots(){let m=Math.ceil((sf()+10)/15)*15,tom=false;if(m>SHUT-15||sf()>=SHUT){m=OPEN+15;tom=true}if(m<OPEN+15)m=OPEN+15;const l=[];for(;l.length<6&&m<=SHUT-15;m+=15)l.push(clock(m));return{l,tom}}
-function hours(){const m=sf();$('#open').textContent=m>=OPEN&&m<SHUT?'Open now, until 6 pm':'Closed now. Open daily, 6 am to 6 pm'}
+function hours(){const m=sf();const t=m>=OPEN&&m<SHUT?'Open now, until 6 pm':'Closed now. Open daily, 6 am to 6 pm';$$('.hrs').forEach(e=>e.textContent=t)}
 function draw(){done.hidden=true;items.hidden=false;if(!bag.length){items.innerHTML='<p class="none">Nothing here yet.</p><button class="pill" type="button">Pick a drink</button>';items.querySelector('button').onclick=()=>{dlg.close();go('drinks')};return}
  const s=slots();if(!s.l.includes(slot))slot=s.l[0];
  items.innerHTML=bag.map((i,k)=>`<div class="it"><b>${i.n}</b><span class="p">${usd(i.c*i.q)}</span><small>${i.d}</small><div class="qty"><button type="button" data-k="${k}" data-v="-1" aria-label="One less ${i.n}">−</button><span>${i.q}</span><button type="button" data-k="${k}" data-v="1" aria-label="One more ${i.n}">+</button></div></div>`).join('')+`<p class="tot"><span>Total</span><span>${usd(bag.reduce((a,i)=>a+i.c*i.q,0))}</span></p><h3>Pick it up ${s.tom?'tomorrow':'today'} at</h3><div id="slots">${s.l.map(v=>`<button type="button" aria-pressed="${v===slot}">${v}</button>`).join('')}</div><button class="pill sun big" id="place" type="button">Place order</button><p class="note">Demo shop: no payment, nothing is sent.</p>`;
@@ -125,7 +128,8 @@ let rolling=false;
 function fogUp(mid){rolling=true;const w=$('#wipe');w.style.visibility='visible';const a=w.animate([{transform:'translateY(105%)'},{transform:'translateY(0)',offset:.45},{transform:'translateY(0)',offset:.58},{transform:'translateY(-105%)'}],{duration:1150,easing:'ease-in-out'});
  setTimeout(mid,570);const end=()=>{w.style.visibility='hidden';rolling=false};a.onfinish=end;a.oncancel=end}
 function go(id){const y=()=>id==='top'?0:$('#'+id).getBoundingClientRect().top+scrollY+(id==='drinks'?2:0);if(calm||rolling||!document.body.animate){scrollTo(0,y());return}fogUp(()=>{scrollTo(0,y());wake()})}
-$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));$('.logo').addEventListener('click',e=>{e.preventDefault();go('top')});
+const nav=$('#nav');$('#menuOpen').onclick=()=>{nav.showModal();document.documentElement.style.overflow='hidden'};nav.addEventListener('close',()=>document.documentElement.style.overflow='');nav.addEventListener('click',e=>{if(e.target.closest('[data-close]'))nav.close()});
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(nav.open)nav.close();document.documentElement.style.overflow='';go(b.dataset.go)}));$('.logo').addEventListener('click',e=>{e.preventDefault();go('top')});
 
 /* ---------- the opening: the logo pops out while the film loads, then the fog takes it away ---------- */
 const intro=$('#intro');

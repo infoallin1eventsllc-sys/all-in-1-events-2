@@ -6,10 +6,12 @@
 <meta name="claude:search" content="A preview landing page for a made-up San Francisco coffee roaster. It opens on a cut-paper logo of a bridge in a cup. Scrolling plays a film: the Golden Gate Bridge above the fog, falling beans, espresso, milk and coffee pouring together, latte art and a milk swirl, each joined by fog. Then the cup fills with the drink you pick, three roasts come in colored bags, and a pickup order ends the demo.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="i/icon.svg">
+<link rel="apple-touch-icon" href="i/icon-180.png">
+<!--HEAD--><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div><img src="i/logo-full.webp" alt="" width="760" height="830" fetchpriority="high"></div></div>
+<!--BAR--><div id="intro" aria-hidden="true"><div><img src="i/logo-full.webp" alt="" width="760" height="830" fetchpriority="high"></div></div>
 
 <header id="top" data-tone="ink">
   <a class="logo" href="#top" aria-label="Fog City Roasters, back to the top"><img class="lk" src="i/logo-full.webp" alt="" width="760" height="830"><img class="bd" src="i/logo-badge.webp" alt="" width="520" height="502"><span>Fog City</span></a>
@@ -17,6 +19,7 @@
     <button class="link" data-go="drinks">Drinks</button>
     <button class="link" data-go="beans">Beans</button>
     <button class="link" data-go="visit">Visit</button>
+    <button class="menu" id="menuOpen" aria-haspopup="dialog">Menu</button>
     <button class="pill" id="bagOpen">Order <b id="bagN">0</b></button>
   </nav>
 </header>
@@ -69,7 +72,7 @@
 
   <section id="visit" aria-labelledby="vh">
     <div class="vp"><img src="i/bridge.webp" alt="" width="1600" height="900" loading="lazy"></div>
-    <div class="vt"><h2 id="vh">Come in out of the fog</h2><p id="open"></p><p>12 Fog Lane, San Francisco</p><button class="pill" id="pickup">Order for pickup</button></div>
+    <div class="vt"><h2 id="vh">Come in out of the fog</h2><p class="hrs"></p><p>12 Fog Lane, San Francisco</p><button class="pill" id="pickup">Order for pickup</button></div>
   </section>
 </main>
 
@@ -77,6 +80,12 @@
 
 <section id="mi" aria-labelledby="mh">
   <div class="marks"><canvas id="turn" width="960" height="960" role="img" aria-label="The Fog City Roasters logo in layered cut paper: an orange bridge, a low sun and fog rising out of a coffee cup"></canvas></div>
+  <div class="set">
+    <figure><img src="i/fog-city-logo-color.svg" alt="The Fog City Roasters logo in full color" width="285" height="306" loading="lazy"><figcaption>Full color</figcaption></figure>
+    <figure><img src="i/fog-city-logo-one-color-dark.svg" alt="The logo in one dark color" width="285" height="306" loading="lazy"><figcaption>One color, for stamps and receipts</figcaption></figure>
+    <figure><img src="i/fog-city-logo-one-color-light.svg" alt="The logo in one light color on orange" width="285" height="306" loading="lazy"><figcaption>One color, for cups and shirts</figcaption></figure>
+    <figure><img src="i/icon.svg" alt="The small version: a cup with a bridge" width="220" height="220" loading="lazy"><figcaption>App and browser icon</figcaption></figure>
+  </div>
   <div class="mt"><img src="i/meridian.webp" alt="Meridian Interface" width="200">
   <h2 id="mh">We drew the logo, the bags and this page.</h2>
   <p>Tell us what you sell, and we will build yours.</p>
@@ -85,6 +94,8 @@
 </section>
 
 <dialog id="bag" aria-labelledby="oh"><div class="dh"><h2 id="oh">Your order</h2><button class="x" data-close>Close</button></div><div id="items"></div><div id="done" hidden></div></dialog>
+<dialog id="nav" aria-label="Menu"><div class="dh"><img src="i/logo-badge.webp" alt="" width="520" height="502"><button class="x" data-close>Close</button></div>
+<button data-go="drinks">Drinks</button><button data-go="beans">Beans</button><button data-go="keep">The mug</button><button data-go="visit">Visit</button><p class="hrs"></p></dialog>
 <div id="wipe" aria-hidden="true"></div>
 <script src="app.js"></script>
 </body>

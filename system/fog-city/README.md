@@ -26,3 +26,8 @@ free Adobe Stock collection, licensed on his account, $0. The website demo is un
 
 **The Paper logo is the Fog City logo (Otis, 1 Jan 2027: "Use 2 Paper").** In the page: the opening, the top bar, bags, mug, order screen and the
 turning logo near the end. Cut-outs: `logo-3d/logo3d.py paper-full` and `paper-badge`, then `page/art/sticker.py` (cream edge), `art/comp.py`, `pics.py`.
+
+**The five finishing items (Otis, 1 Jan 2027: "Finish the five").** Phone menu; flat logo set in `logo-set/` (`flat.py` draws the SVGs, `png.cjs` the PNG and PDF copies); sharper 1920 film for big
+screens (`page/pack_x.py`, off on slow or data-saving lines); link picture, tab icon and Meridian bar (`python3 mkapp.py live` writes the website copy); portfolio pictures and words
+(`page/port.cjs`, `page/web.py`, `page/portfolio/`). Checks: `bash look.sh` runs both copies, `slow.cjs` times it on a slow phone.
+To go live (his yes first): in the website repo replace `public/demos/fog-city/` with `live/`, copy `portfolio/fog-city-*.jpg` to `public/images/portfolio/`, run `web.py`, take out the five old `fog-city-roasters*.jpg`, then the full pre-launch check.
