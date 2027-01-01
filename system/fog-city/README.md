@@ -11,5 +11,15 @@ Otis said "Start the free step": four logo ideas and a sketched storyboard. Noth
 - `page.py`: the review page (private page, link in `system/SESSION.md`).
 - His coffee prompts are not stored here (public repo). They are ideas only: own cup, own logo, own shots.
 
-Next, each only on his yes and an exact price: the real cup with the chosen logo, one test clip, the full film, a private page,
-then the website.
+## The page preview (1 Jan 2027), `page/`
+
+Private page https://claude.ai/artifact/2krSpDhSgUEYVXhneD23GR (slug `0e3897a6-1035-4b35-8f8a-6307959bbc0e`). Free: real footage from the
+free Adobe Stock collection, licensed on his account, $0. The website demo is unchanged until he says so.
+
+- Scroll film: 669786781 bridge in fog, 277789323 beans, 1444090134 espresso, 120568037 coffee and milk, 553859477 latte art,
+  507291540 swirl; fog between scenes from 399138728. Photos: 386563446 (mug and bags), 555089090 (blank pouch).
+- `get.py` downloads the licensed files to `src/`; `film.py 1280 720 w` and `film.py 576 1024 t` cut the wide and tall film;
+  `art/lab.cjs`, `art/logo.cjs`, `art/comp.py` put logo 3 on the bags and mug; `pack.py` packs frames and cuts the tower out so
+  "Fog" stands behind it; `mkapp.py` writes `site/` from `index.src.html` and `app.src.js`. Fonts: Fraunces and Hanken Grotesk.
+- `test.cjs` clicks everything on five screen sizes (serve with `serve.cjs`). To swap the logo: change `art/3-*.svg` and the cup in `app.src.js`.
+- Footage, photos and packed frames are not in this public repo.

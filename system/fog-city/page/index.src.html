@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fog City Roasters</title>
+<meta name="claude:search" content="A preview landing page for a made-up San Francisco coffee roaster. Scrolling plays a film: the Golden Gate Bridge above the fog, falling beans, espresso, milk and coffee pouring together, latte art and a milk swirl, each joined by fog. Then the cup in the logo fills with the drink you pick, three roasts come in fog blue, sunset orange and night blue bags, and a pickup order finishes the demo. Chunky soft serif type.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top" data-tone="ink">
+  <a class="logo" href="#top" aria-label="Fog City Roasters, back to the top"><!--FULL--></a>
+  <nav>
+    <button class="link" data-go="drinks">Drinks</button>
+    <button class="link" data-go="beans">Beans</button>
+    <button class="link" data-go="visit">Visit</button>
+    <button class="pill" id="bagOpen">Order <b id="bagN">0</b></button>
+  </nav>
+</header>
+
+<main>
+  <section id="stage" aria-label="How a cup gets made">
+    <div class="pin">
+      <canvas id="film" role="img" aria-label="The Golden Gate Bridge above the fog, falling coffee beans, espresso, milk meeting coffee, and latte art, as you scroll"></canvas>
+      <div id="word" aria-hidden="true"><span>F</span><span id="o">o</span><span>g</span></div>
+      <canvas id="front" aria-hidden="true"></canvas>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="lead"><h1><span class="vh">Fog </span>calls for coffee.</h1><button class="pill sun" data-go="drinks">Order a cup</button></div>
+      <p class="cap" data-a=".252" data-b=".372">Roasted before the sun is up.</p>
+      <p class="cap" data-a=".43" data-b=".512">Pulled slow.</p>
+      <p class="cap" data-a=".57" data-b=".692">Then the milk rolls&nbsp;in.</p>
+      <p class="cap" data-a=".752" data-b=".85">Finished by hand.</p>
+      <p class="cap mid" data-a=".905" data-b=".962">Now make it&nbsp;yours.</p>
+      <p id="hint" aria-hidden="true">Scroll to make a cup</p>
+    </div>
+  </section>
+
+  <section id="drinks" aria-labelledby="dh">
+    <div class="dw">
+      <div class="pick">
+        <h2 id="dh">Fill the cup</h2>
+        <div id="menu" role="group" aria-label="Pick a drink"></div>
+      </div>
+      <div class="cupw"><svg id="cup" viewBox="8 14 190 178" role="img" aria-labelledby="cupt"><title id="cupt">A latte</title></svg></div>
+      <div class="make">
+        <p id="what" aria-live="polite"></p>
+        <div class="segs">
+          <div class="seg" id="temp" role="group" aria-label="Hot or iced"></div>
+          <div class="seg" id="size" role="group" aria-label="Size"></div>
+          <div class="seg" id="milk" role="group" aria-label="Milk"></div>
+        </div>
+        <button class="pill big" id="addD"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="beans" aria-labelledby="bh">
+    <div class="bh"><h2 id="bh">Take the fog home</h2><div class="seg" id="grind" role="group" aria-label="How to grind it"></div></div>
+    <div id="bags"></div>
+  </section>
+
+  <section id="keep" aria-labelledby="kh">
+    <img src="i/set.webp" alt="A black mug and two black coffee bags with the Fog City logo, next to spilled beans" width="2000" height="1333" loading="lazy">
+    <div><h2 id="kh">Keep the cup</h2><p>Stoneware, 10 oz. Dishwasher safe.</p><button class="pill sun" id="addM">Add the mug, $24</button></div>
+  </section>
+
+  <section id="visit" aria-labelledby="vh">
+    <div class="vp"><img src="i/bridge.webp" alt="" width="1600" height="900" loading="lazy"></div>
+    <div class="vt"><h2 id="vh">Come in out of the fog</h2><p id="open"></p><p>12 Fog Lane, San Francisco</p><button class="pill" id="pickup">Order for pickup</button></div>
+  </section>
+</main>
+
+<footer><div class="name" aria-hidden="true">Fog City</div><p>This is a demo shop. The brand, address and prices are made up, and nothing here is for sale.</p></footer>
+
+<section id="mi" aria-labelledby="mh">
+  <div class="marks" aria-hidden="true"><div><!--FULL--></div><div><!--ICON--></div><div><!--ICON--></div></div>
+  <div class="mt"><img src="i/meridian.webp" alt="Meridian Interface" width="200">
+  <h2 id="mh">We drew the logo, the bags and this page.</h2>
+  <p>Tell us what you sell, and we will build yours.</p>
+  <a class="pill sun big" href="tel:+12818829198">Call now and get a quote<b>281-882-9198</b></a>
+  <a class="site" href="https://meridianinterface.com" target="_blank" rel="noopener">meridianinterface.com</a></div>
+</section>
+
+<dialog id="bag" aria-labelledby="oh"><div class="dh"><h2 id="oh">Your order</h2><button class="x" data-close>Close</button></div><div id="items"></div><div id="done" hidden></div></dialog>
+<div id="wipe" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>
