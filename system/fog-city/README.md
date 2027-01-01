@@ -31,3 +31,9 @@ turning logo near the end. Cut-outs: `logo-3d/logo3d.py paper-full` and `paper-b
 screens (`page/pack_x.py`, off on slow or data-saving lines); link picture, tab icon and Meridian bar (`python3 mkapp.py live` writes the website copy); portfolio pictures and words
 (`page/port.cjs`, `page/web.py`, `page/portfolio/`). Checks: `bash look.sh` runs both copies, `slow.cjs` times it on a slow phone.
 To go live (his yes first): in the website repo replace `public/demos/fog-city/` with `live/`, copy `portfolio/fog-city-*.jpg` to `public/images/portfolio/`, run `web.py`, take out the five old `fog-city-roasters*.jpg`, then the full pre-launch check.
+
+**Merch page (Otis, 1 Jan 2027: "We need to add a merchandise page", "Hats, hoodies, t-shirts, coffee mugs, cups, koozies", "Use all variations of Fog City Roasters logos").**
+Opens from the top bar or `#merch`. Six products, five colors, seven logo versions (full color, badge, one color, one-color badge, Puffy, Neon, patch), drawn live in the browser:
+blank product pictures (`m/<product>-s` is the part that takes the dye, `-r` is what keeps its own color and the shadow) plus logo cut-outs. Neon is only offered on Night; Puffy changes its colors on orange.
+Blanks: free Adobe Stock photos licensed on his account ($0): 314893737 shirt, 1840894277 hoodie, 236439088 hat, 285695059 mug, 1471341962 cup, 182428715 can (the koozie sleeve is drawn in `merch/cut2.py`).
+Build: `merch/get.py`, `cut2.py`, `logos.py`, `out.py`; Puffy and Neon cut-outs come from `logo-3d/logo3d.py puff-full|neon-full` (LIGHT=1 for dark cloth, LIGHT=2 for orange). The code is `merch.src.js`, already inside `page/app.src.js`.

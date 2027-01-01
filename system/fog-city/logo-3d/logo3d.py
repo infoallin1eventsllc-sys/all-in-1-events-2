@@ -11,11 +11,13 @@ def wall(z,m=None,catch=True,col='#ffffff'):
 A=16;EL=5;dist=30;lens=60;aim=(.15,0,-1.15)
 if which=='puff':
     sc.render.film_transparent=True;bg.inputs[0].default_value=lin('#8ea6b2');bg.inputs[1].default_value=.62
-    o=mat('o','#f23a0c',.3,.7,.3);cr=mat('c','#fff0da',.3,.7,.3,sss=.1);n=mat('n','#0d2236',.3,.6,.25);y=mat('y','#ffa928',.3,.7,.3)
+    o=mat('o','#f23a0c',.3,.7,.3);cr=mat('c','#fff0da',.3,.7,.3,sss=.1);n=mat('n','#0d2236',.3,.6,.25) if not os.environ.get('LIGHT') else cr;y=mat('y','#ffa928',.3,.7,.3)
+    if os.environ.get('LIGHT')=='2':o=y;y=mat('n2','#0d2236',.3,.6,.25)   # for orange cloth: gold bridge, dark wave
     puff('cable',cable.buffer(1.5),o,9,1.15,z=3);puff('h',hangs.buffer(.8),o,5,1.1,z=1,step=.8,res=6);puff('t',tow.buffer(1.8),o,13,1.2,z=4)
     puff('cup',cup.difference(wave.buffer(.5)).buffer(-.6).buffer(.6),cr,21,1.05,z=3);puff('wave',wave.intersection(cup).buffer(-.35),y,7,1.1,z=1);puff('hand',handle.buffer(1.1).difference(cup.buffer(.2)),cr,10,1.1,z=0)
-    puff('fog',F.buffer(1),n,9,1.35,z=5,step=.7,res=7);puff('ro',R.buffer(.35),o,5,1.4,z=4,step=.45,res=12)
-    wall(-13,col='#9db3bd');light((-7,-12,11),4.5,3100,'#fff6ea');light((10,-9,2),1.6,380,sy=9);light((0,-9,-9),7,220,'#ffd9b0')
+    puff('fog',F.buffer(1),n,9,1.35,z=5,step=.7,res=7);puff('ro',R.buffer(.35),(o if os.environ.get('LIGHT')=='2' else y) if os.environ.get('LIGHT') else o,5,1.4,z=4,step=.45,res=12)
+    if not cut:wall(-13,col='#9db3bd')
+    light((-7,-12,11),4.5,3100,'#fff6ea');light((10,-9,2),1.6,380,sy=9);light((0,-9,-9),7,220,'#ffd9b0')
 if which=='paper':
     sc.render.film_transparent=True;bg.inputs[0].default_value=lin('#fff1df');bg.inputs[1].default_value=.75
     P=lambda h:mat('p',h,.85,0,.2);C=(100,116);disc=lambda r:Point(C).buffer(r,quad_segs=64)
@@ -41,7 +43,8 @@ if which=='neon':
     for k,h in(('Color1','#ffffff'),('Color2','#e8e8e8'),('Mortar','#000000')):bk.inputs[k].default_value=lin(h)
     ns=nd('ShaderNodeTexNoise');ns.inputs['Scale'].default_value=5;ns.inputs['Detail'].default_value=6;ad=nd('ShaderNodeMath');ad.operation='MULTIPLY_ADD';ad.inputs[1].default_value=.22;bp=nd('ShaderNodeBump');bp.inputs['Strength'].default_value=.75;bp.inputs['Distance'].default_value=.09
     L=nt.links.new;L(tc.outputs['Object'],mp.inputs[0]);L(mp.outputs[0],bk.inputs[0]);L(tc.outputs['Object'],ns.inputs['Vector']);L(ns.outputs[0],ad.inputs[0]);L(bk.outputs['Color'],ad.inputs[2]);L(ad.outputs[0],bp.inputs['Height']);L(bp.outputs[0],nt.nodes['Principled BSDF'].inputs['Normal'])
-    wall(-11,br,False)
+    sc.render.film_transparent=bool(cut)
+    if not cut:wall(-11,br,False)
     o=mat('o','#ff4a14',.2,0,emit=7);cr=mat('c','#ffe2b0',.2,0,emit=5.5);bl=mat('bl','#8fdcff',.2,0,emit=6);mt=mat('mt','#0b1219',.4)
     for m,h,core,cam,glow in((o,'#ff2e00','#ff7434',1.3,17),(cr,'#ffcf8a','#fff6e0',1.15,7),(bl,'#4fc3ff','#d8f4ff',1.2,13)):
         t=m.node_tree;q=t.nodes.new;em=q('ShaderNodeEmission');lw=q('ShaderNodeLayerWeight');lw.inputs[0].default_value=.5;mx=q('ShaderNodeMix');mx.data_type='RGBA';mx.inputs[6].default_value=lin(core);mx.inputs[7].default_value=lin(h);lp=q('ShaderNodeLightPath');ms=q('ShaderNodeMix');ms.inputs[2].default_value=glow;ms.inputs[3].default_value=cam;K=t.links.new;K(lw.outputs['Facing'],mx.inputs[0]);K(mx.outputs[2],em.inputs[0]);K(lp.outputs['Is Camera Ray'],ms.inputs[0]);K(ms.outputs[0],em.inputs[1]);K(em.outputs[0],t.nodes['Material Output'].inputs[0])
@@ -61,7 +64,7 @@ if which=='neon':
     for a in'ROASTERS':
         for s in G[a][1]:tube('ro',[(x+u*k,y0+v*k) for u,v in s],o,.62,6)
         x+=(G[a][0]+gap)*k
-    for a,b in((66,60),(134,60),(40,160),(160,160),(100,183),(190,140)):tube('pin',[(a,b,0),(a,b,-15)],mt,.8,6)
+    for a,b in() if cut else ((66,60),(134,60),(40,160),(160,160),(100,183),(190,140)):tube('pin',[(a,b,0),(a,b,-15)],mt,.8,6)
     l=light((-9,-14,12),9,420,'#8fc0e0');l.visible_glossy=False
 cam=bpy.data.cameras.new('c');cam.lens=lens;co=bpy.data.objects.new('c',cam);bpy.context.collection.objects.link(co);sc.camera=co
 if cut:cam.type='ORTHO';cam.ortho_scale=14.5 if cut=='full' else 10.6;EL=4;aim=(.15,0,-1.15) if cut=='full' else (.25,0,.45)

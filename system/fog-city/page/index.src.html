@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Fog City Roasters</title>
-<meta name="claude:search" content="A preview landing page for a made-up San Francisco coffee roaster. It opens on a cut-paper logo of a bridge in a cup. Scrolling plays a film: the Golden Gate Bridge above the fog, falling beans, espresso, milk and coffee pouring together, latte art and a milk swirl, each joined by fog. Then the cup fills with the drink you pick, three roasts come in colored bags, and a pickup order ends the demo.">
+<meta name="claude:search" content="A preview landing page for a made-up San Francisco coffee roaster. It opens on a cut-paper logo of a bridge in a cup. Scrolling plays a film: the Golden Gate Bridge above the fog, falling beans, espresso, milk and coffee pouring together, latte art and a milk swirl, each joined by fog. Then the cup fills with the drink you pick, three roasts come in colored bags, a merch page lets you put any version of the logo on hats, hoodies, T-shirts, mugs, cups and koozies, and a pickup order ends the demo.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="i/icon.svg">
@@ -18,13 +18,14 @@
   <nav>
     <button class="link" data-go="drinks">Drinks</button>
     <button class="link" data-go="beans">Beans</button>
+    <button class="link" data-go="merch">Merch</button>
     <button class="link" data-go="visit">Visit</button>
     <button class="menu" id="menuOpen" aria-haspopup="dialog">Menu</button>
     <button class="pill" id="bagOpen">Order <b id="bagN">0</b></button>
   </nav>
 </header>
 
-<main>
+<main id="shop">
   <section id="stage" aria-label="How a cup gets made">
     <div class="pin">
       <canvas id="film" role="img" aria-label="The Golden Gate Bridge above the fog, falling coffee beans, espresso, milk meeting coffee, and latte art, as you scroll"></canvas>
@@ -67,13 +68,30 @@
 
   <section id="keep" aria-labelledby="kh">
     <img src="i/set.webp" alt="A black mug and two black coffee bags with the Fog City logo, next to spilled beans" width="2000" height="1333" loading="lazy">
-    <div><h2 id="kh">Keep the cup</h2><p>Stoneware, 10 oz. Dishwasher safe.</p><button class="pill sun" id="addM">Add the mug, $24</button></div>
+    <div><h2 id="kh">Keep the cup</h2><p>Stoneware, 10 oz. Dishwasher safe.</p><button class="pill sun" id="addM">Add the mug, $24</button><button class="more" data-go="merch">See all the merch</button></div>
   </section>
 
   <section id="visit" aria-labelledby="vh">
     <div class="vp"><img src="i/bridge.webp" alt="" width="1600" height="900" loading="lazy"></div>
     <div class="vt"><h2 id="vh">Come in out of the fog</h2><p class="hrs"></p><p>12 Fog Lane, San Francisco</p><button class="pill" id="pickup">Order for pickup</button></div>
   </section>
+</main>
+
+<main id="merch" hidden>
+  <section id="rack" aria-labelledby="rh">
+    <div class="dw">
+      <div class="pick"><h1 id="rh">Wear the fog</h1><div id="things" role="group" aria-label="Pick a product"></div></div>
+      <div class="cupw show"><canvas id="show" width="1100" height="1100" role="img" aria-label="Merch"></canvas></div>
+      <div class="make">
+        <p id="mwhat" aria-live="polite"></p>
+        <div class="pk"><span class="lb">Color: <b id="dyeN"></b></span><div id="dyes" role="group" aria-label="Color"></div></div>
+        <div class="pk"><span class="lb">Logo: <b id="markN"></b></span><div id="marks" role="group" aria-label="Logo"></div></div>
+        <div class="seg" id="fit" role="group" aria-label="Size"></div>
+        <button class="pill big" id="addT"></button>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="eh"><h2 id="eh">Pick a favorite</h2><div id="every"></div></section>
 </main>
 
 <footer><div class="name" aria-hidden="true">Fog City</div><p>This is a demo shop. The brand, address and prices are made up, and nothing here is for sale.</p></footer>
@@ -95,7 +113,7 @@
 
 <dialog id="bag" aria-labelledby="oh"><div class="dh"><h2 id="oh">Your order</h2><button class="x" data-close>Close</button></div><div id="items"></div><div id="done" hidden></div></dialog>
 <dialog id="nav" aria-label="Menu"><div class="dh"><img src="i/logo-badge.webp" alt="" width="520" height="502"><button class="x" data-close>Close</button></div>
-<button data-go="drinks">Drinks</button><button data-go="beans">Beans</button><button data-go="keep">The mug</button><button data-go="visit">Visit</button><p class="hrs"></p></dialog>
+<button data-go="drinks">Drinks</button><button data-go="beans">Beans</button><button data-go="merch">Merch</button><button data-go="visit">Visit</button><p class="hrs"></p></dialog>
 <div id="wipe" aria-hidden="true"></div>
 <script src="app.js"></script>
 </body>

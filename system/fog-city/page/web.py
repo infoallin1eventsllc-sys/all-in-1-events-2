@@ -11,12 +11,13 @@ s=s[:a]+"""    image: '/images/portfolio/fog-city-card.jpg',
       { src: '/images/portfolio/fog-city-logo-set.jpg', caption: 'One logo for every job: full color, one color, light, dark and a small icon' },
       { src: '/images/portfolio/fog-city-bags.jpg', caption: 'Three roasts, three colors, one family of bags' },
       { src: '/images/portfolio/fog-city-mug.jpg', caption: 'The brand on a mug and on black bags' },
+      { src: '/images/portfolio/fog-city-merch.jpg', caption: 'The merch page: hats, hoodies, T-shirts, mugs, cups and koozies, in any color with any version of the logo' },
       { src: '/images/portfolio/fog-city-film.jpg', caption: 'The website opens above the fog' },
       { src: '/images/portfolio/fog-city-pour.jpg', caption: 'Scrolling makes the cup: beans, espresso, milk' },
       { src: '/images/portfolio/fog-city-cup.jpg', caption: 'Pick a drink and watch the cup fill' },
     ],
-    summary: 'A full brand for a coffee roaster, from the logo to the website. The logo puts a bridge inside a coffee cup, and it works on a sign, a receipt or a phone icon. It carries onto three coffee bags, a mug and a page where scrolling makes the coffee and customers order a cup. It is a demonstration, so nothing is for sale.',
-    highlights: ['Logo that works at any size', 'Three coffee bags and a mug', 'Website you can order from']"""+s[z:]
+    summary: 'A full brand for a coffee roaster, from the logo to the website. The logo puts a bridge inside a coffee cup, and it works on a sign, a receipt or a phone icon. It carries onto coffee bags, a full line of merchandise and a website where scrolling makes the coffee. Customers can order a cup, or pick a hat or hoodie and choose the color and logo. It is a demonstration, so nothing is for sale.',
+    highlights: ['Logo that works at any size', 'Coffee bags and merchandise', 'Website you can order from']"""+s[z:]
 s=s.replace("""  // Fog City Roasters is the studio's brand-identity work: the wordmark and
   // the packaging line. It replaced a rendered stationery scene on 2 Oct.
   logoDesign: '/images/portfolio/fog-city-roasters.jpg',""","""  // Fog City Roasters is the studio's brand-identity work: the cut-paper logo
