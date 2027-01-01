@@ -49,7 +49,8 @@ async function prod(ctx) {
     const headers = { ...res.headers() };
     for (const r of rules) if (r.re.test(p)) for (const h of r.headers) headers[h.key.toLowerCase()] = h.value;
     if (headers['content-security-policy']) headers['content-security-policy'] = headers['content-security-policy'].replace(/;\s*upgrade-insecure-requests/, '');
-    await route.fulfill({ response: res, headers });
+    // A page that closes mid-request drops its response; that is not a fault of the site, so it must not end the run.
+    await route.fulfill({ response: res, headers }).catch(() => {});
   });
   // Backend stand-ins, in the shapes the real functions return.
   const json = (body) => (r) => r.request().method() === 'OPTIONS'
