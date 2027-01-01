@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fog City logo styles</title>
+<meta name="claude:search" content="Three 3D versions of one coffee logo, a bridge rising out of a cup, each shown as the first screen of a coffee shop landing page. One is puffy and glossy on fog blue, one is layered cut paper on sunset gold, one is a neon sign on a dark brick wall. Move the pointer, drag or scroll and the logo turns. Buttons at the bottom jump between the three.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--night:#14202b;--cream:#fff1df;--orange:#e4532a;--L:max(5vw,18px,env(safe-area-inset-left,0px));--R:max(5vw,18px,env(safe-area-inset-right,0px));--B:calc(78px + env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-snap-type:y proximity}
+body{background:#0d161f;font:600 17px/1.4 Hanken,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+section{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;scroll-snap-align:start;background:var(--bg);color:var(--ink);padding:0 var(--R) var(--B) var(--L);touch-action:pan-y}
+canvas{position:absolute;display:block;transform:scale(0);will-change:transform;pointer-events:none}
+section.in canvas{animation:pop .95s cubic-bezier(.2,1.5,.35,1) both}
+@keyframes pop{from{transform:scale(.55)}to{transform:scale(1)}}
+nav{position:absolute;z-index:2;right:var(--R);top:calc(env(safe-area-inset-top,0px) + 14px);display:flex;gap:26px;align-items:center}
+nav b{background:var(--ink);color:var(--bg);border-radius:99px;padding:13px 22px}
+h2 i{font-style:normal}h2{position:absolute;z-index:2;font:800 clamp(44px,6.4vw,104px)/.92 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;letter-spacing:-.03em;text-wrap:balance}
+.go{position:absolute;z-index:2;background:var(--btn);color:var(--bi);border-radius:99px;padding:18px 32px;font-size:20px;font-weight:700}
+#puff{--bg:#c4d3d8;--ink:#14202b;--btn:#e4532a;--bi:#120a05}
+#paper{--bg:#fbae45;--ink:#14202b;--btn:#14202b;--bi:#fff1df}
+#neon{--bg:#0d161f;--ink:#fff1df;--btn:#e4532a;--bi:#120a05}#neon nav b{color:#0d161f}
+/* three layouts */
+section{--s:min(calc(118svh - 110px),84vw)}canvas{width:var(--s);height:var(--s);top:calc((100svh - 70px - var(--s))/2);margin-left:calc(var(--s)/-2)}.go{text-align:center}
+#puff canvas{left:61%}#puff h2{left:var(--L);bottom:var(--B);max-width:4.2em}#puff .go{right:var(--R);bottom:var(--B)}
+#paper canvas{left:33%}#paper h2{left:62vw;right:var(--R);top:31svh;font-size:min(6.2vw,104px)}#paper .go{left:62vw;top:calc(31svh + 2.5*min(6.2vw,104px))}
+#neon canvas{left:50%}#neon h2{left:var(--L);right:var(--R);top:calc(50svh - 60px);display:flex;justify-content:space-between;font-size:min(4.5vw,80px)}#neon .go{right:var(--R);top:calc(50svh + 50px)}
+#neon.in canvas{animation:lit 1.3s both}@keyframes lit{0%{transform:none;opacity:0}8%{opacity:1}12%{opacity:.1}30%{opacity:.1}34%{opacity:.9}40%{opacity:.25}55%{opacity:1}60%{opacity:.5}66%,100%{transform:none;opacity:1}}
+#pick{position:fixed;z-index:5;left:50%;translate:-50% 0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:5px;border-radius:99px;background:#fff;color:#14202b;box-shadow:0 10px 30px rgba(8,14,20,.35)}
+#pick button{background:none;border-radius:99px;min-height:46px;padding:0 20px;font-weight:700;white-space:nowrap}#pick button[aria-pressed=true]{background:#14202b;color:#fff}
+@media(max-width:860px),(max-aspect-ratio:1/1){
+ nav span{display:none}
+ section{--s:min(142vw,calc((86svh - 198px)*1.13))}section canvas,#puff canvas,#paper canvas,#neon canvas{left:50%;top:calc(env(safe-area-inset-top,0px) + 18px)}#paper{--s:min(130vw,calc((86svh - 198px)*1.13))}
+ section h2,#puff h2,#paper h2,#neon h2{display:block;left:var(--L);right:var(--R);top:auto;bottom:calc(var(--B) + 82px);max-width:none;text-align:center;font-size:min(11.5vw,7svh,84px)}section h2 i{display:block}
+ section .go,#puff .go,#paper .go,#neon .go{left:var(--L);right:var(--R);top:auto;bottom:var(--B)}
+ #pick button{padding:0 15px}}
+@media(prefers-reduced-motion:reduce){section canvas,section.in canvas,#neon.in canvas{animation:none;transform:none}html{scroll-snap-type:none}}
+</style>
+</head>
+<body>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Three styles for the Fog City bridge logo</h1>
+<section id="puff" aria-label="Style 1, Puffy"><canvas width="960" height="960" role="img" aria-label="The bridge and cup logo as a glossy, blown-up 3D object in orange, cream and night blue"></canvas><nav aria-hidden="true"><span>Drinks</span><span>Beans</span><span>Visit</span><b>Order</b></nav><h2><i>Fog calls</i> <i>for coffee.</i></h2><div class="go" aria-hidden="true">Order a cup</div></section>
+<section id="paper" aria-label="Style 2, Paper"><canvas width="960" height="960" role="img" aria-label="The logo as a round badge of layered cut paper, the bridge towers standing out past its edge in front of a low sun"></canvas><nav aria-hidden="true"><span>Drinks</span><span>Beans</span><span>Visit</span><b>Order</b></nav><h2><i>Fog calls</i> <i>for coffee.</i></h2><div class="go" aria-hidden="true">Order a cup</div></section>
+<section id="neon" aria-label="Style 3, Neon"><canvas width="960" height="960" role="img" aria-label="The logo as a glowing neon sign in orange, warm white and ice blue on a dark brick wall"></canvas><nav aria-hidden="true"><span>Drinks</span><span>Beans</span><span>Visit</span><b>Order</b></nav><h2><i>Fog calls</i> <i>for coffee.</i></h2><div class="go" aria-hidden="true">Order a cup</div></section>
+<div id="pick" role="group" aria-label="Logo style"><button aria-pressed="true" data-k="puff">1 Puffy</button><button aria-pressed="false" data-k="paper">2 Paper</button><button aria-pressed="false" data-k="neon">3 Neon</button></div>
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,N=13,cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const P=[...document.querySelectorAll('section')].map(s=>({s,k:s.id,c:s.querySelector('canvas'),f:[],at:6,to:6,hold:0,on:false,was:-1}));
+const btn=[...document.querySelectorAll('#pick button')];
+/* the front view first, then the turns */
+async function load(p){const get=async i=>{const m=new Image;m.src=`f/${p.k}-${String(i).padStart(2,'0')}.webp`;try{await m.decode();p.f[i]=m;p.was=-1;go()}catch{}};await get(6);if(!calm)for(const l of[[0,12,3,9],[1,2,4,5],[7,8,10,11]])await Promise.all(l.map(get))}
+function draw(p){const i=Math.floor(p.at),u=p.at-i,near=j=>{for(let d=0;d<N;d++){if(p.f[j-d])return p.f[j-d];if(p.f[j+d])return p.f[j+d]}},a=near(i);if(!a||p.was===p.at)return;p.was=p.at;const x=p.c.getContext('2d');x.clearRect(0,0,960,960);
+ /* mix two neighbouring views so the turn is smooth */
+ const b=u>.02&&p.f[i]&&p.f[i+1];if(b){x.globalCompositeOperation='lighter';x.globalAlpha=1-u;x.drawImage(a,0,0);x.globalAlpha=u;x.drawImage(b,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over'}else x.drawImage(a,0,0)}
+let r=0;const go=()=>{if(!r)r=requestAnimationFrame(tick)};
+function tick(now){r=0;let more=false;for(const p of P){if(!p.on)continue;if(!calm){if(now>p.hold)p.to=6+Math.sin(now/1500)*5.2;p.at+=(p.to-p.at)*.085;more=true}draw(p)}if(more)go()}
+for(const p of P){const turn=e=>{const b=p.s.getBoundingClientRect();p.to=cl((1-(e.clientX-b.left)/b.width)*12,0,12);p.hold=performance.now()+1400;go()};p.s.addEventListener('pointermove',turn);p.s.addEventListener('pointerdown',turn)}
+const seen=new IntersectionObserver(l=>{for(const e of l){const p=P.find(p=>p.s===e.target);p.on=e.isIntersecting;p.s.classList.toggle('in',p.on);if(p.on)go()}},{threshold:.15});P.forEach(p=>seen.observe(p.s));
+const mark=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)btn.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===e.target.id))}),{threshold:.55});P.forEach(p=>mark.observe(p.s));
+btn.forEach(b=>b.onclick=()=>document.getElementById(b.dataset.k).scrollIntoView({behavior:calm?'auto':'smooth'}));
+P.forEach(load);
+}
+</script>
+</body>
+</html>
