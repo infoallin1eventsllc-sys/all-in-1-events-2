@@ -23,3 +23,6 @@ free Adobe Stock collection, licensed on his account, $0. The website demo is un
   "Fog" stands behind it; `mkapp.py` writes `site/` from `index.src.html` and `app.src.js`. Fonts: Fraunces and Hanken Grotesk.
 - `test.cjs` clicks everything on five screen sizes (serve with `serve.cjs`). To swap the logo: change `art/3-*.svg` and the cup in `app.src.js`.
 - Footage, photos and packed frames are not in this public repo.
+
+**The Paper logo is the Fog City logo (Otis, 1 Jan 2027: "Use 2 Paper").** In the page: the opening, the top bar, bags, mug, order screen and the
+turning logo near the end. Cut-outs: `logo-3d/logo3d.py paper-full` and `paper-badge`, then `page/art/sticker.py` (cream edge), `art/comp.py`, `pics.py`.

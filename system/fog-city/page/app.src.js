@@ -58,7 +58,7 @@ const st={d:5,temp:'Hot',size:'12 oz',milk:'Whole'};
 const svg=$('#cup'),NS='http://www.w3.org/2000/svg';
 svg.insertAdjacentHTML('beforeend',`<defs><clipPath id="bowl"><path d="M22 112H178C178 152 150 184 118 184H82C50 184 22 152 22 112Z"/></clipPath></defs>
 <g id="mist" fill="none" stroke="#fff" stroke-linecap="round"></g>
-<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 96C40 92 58 66 66 34C78 84 122 84 134 34C142 66 160 92 178 96" stroke-width="5"/><g stroke-width="2.6"><path d="M82 63V104"/><path d="M94 71V104"/><path d="M106 71V104"/><path d="M118 63V104"/><path d="M50 78V104"/><path d="M150 78V104"/></g><path d="M66 26V106M134 26V106" stroke-width="9"/></g>
+<g stroke="none"><path fill="#ffe2a6" d="M73.4 112A37 37 0 1 1 126.6 112Z"/><path fill="#ffc14f" d="M73 112V90A27 27 0 0 1 127 90V112Z"/></g><g fill="none" stroke="#e4532a" stroke-linecap="round" stroke-linejoin="round"><path d="M22 96C40 92 58 66 66 34C78 84 122 84 134 34C142 66 160 92 178 96" stroke-width="5"/><g stroke-width="2.6"><path d="M82 63V104"/><path d="M94 71V104"/><path d="M106 71V104"/><path d="M118 63V104"/><path d="M50 78V104"/><path d="M150 78V104"/></g><path d="M66 26V106M134 26V106" stroke-width="9"/></g>
 <path d="M177 121C205 116 206 158 160 161" fill="none" stroke="currentColor" stroke-width="9"/>
 <g clip-path="url(#bowl)"><rect x="20" y="110" width="160" height="76" fill="#fffdf8" opacity=".55"/><g id="lay"></g><g id="ice" fill="#eaf6fa" fill-opacity=".62" stroke="#fff" stroke-width="1.4"></g></g>
 <path d="M22 112H178C178 152 150 184 118 184H82C50 184 22 152 22 112Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><g id="roll" fill="#fff8ec"></g><g id="lab"></g>`);
@@ -114,7 +114,7 @@ function draw(){done.hidden=true;items.hidden=false;if(!bag.length){items.innerH
  items.innerHTML=bag.map((i,k)=>`<div class="it"><b>${i.n}</b><span class="p">${usd(i.c*i.q)}</span><small>${i.d}</small><div class="qty"><button type="button" data-k="${k}" data-v="-1" aria-label="One less ${i.n}">−</button><span>${i.q}</span><button type="button" data-k="${k}" data-v="1" aria-label="One more ${i.n}">+</button></div></div>`).join('')+`<p class="tot"><span>Total</span><span>${usd(bag.reduce((a,i)=>a+i.c*i.q,0))}</span></p><h3>Pick it up ${s.tom?'tomorrow':'today'} at</h3><div id="slots">${s.l.map(v=>`<button type="button" aria-pressed="${v===slot}">${v}</button>`).join('')}</div><button class="pill sun big" id="place" type="button">Place order</button><p class="note">Demo shop: no payment, nothing is sent.</p>`;
  items.querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,v=b.dataset.v,i=bag[k];i.q+=+v;if(!i.q)bag.splice(k,1);tally();draw();(items.querySelector(`[data-k="${k}"][data-v="${v}"]`)||items.querySelector('button')).focus()});
  $$('#slots button').forEach(b=>b.onclick=()=>{slot=b.textContent;$$('#slots button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('#place').onclick=()=>{items.hidden=true;done.hidden=false;done.innerHTML=/*ICON*/+`<h3 tabindex="-1">See you at ${slot}</h3><p>That is how a finished order looks. This is a demo, so nothing was sent or charged.</p><button class="pill" type="button">Back to the shop</button>`;done.querySelector('button').onclick=()=>dlg.close();done.querySelector('h3').focus();bag.length=0;tally();dlg.scrollTop=0}}
+ $('#place').onclick=()=>{items.hidden=true;done.hidden=false;done.innerHTML=`<img src="i/logo-badge.webp" alt="" width="520" height="502"><h3 tabindex="-1">See you at ${slot}</h3><p>That is how a finished order looks. This is a demo, so nothing was sent or charged.</p><button class="pill" type="button">Back to the shop</button>`;done.querySelector('button').onclick=()=>dlg.close();done.querySelector('h3').focus();bag.length=0;tally();dlg.scrollTop=0}}
 const openBag=()=>{draw();dlg.showModal();document.documentElement.style.overflow='hidden'};
 $('#bagOpen').onclick=openBag;$('#pickup').onclick=()=>count()?openBag():go('drinks');
 dlg.addEventListener('close',()=>document.documentElement.style.overflow='');
@@ -122,10 +122,26 @@ dlg.addEventListener('click',e=>{if(e.target===dlg&&e.clientX<dlg.getBoundingCli
 
 /* ---------- jumps: the fog rolls up, and you are somewhere else ---------- */
 let rolling=false;
-function go(id){const y=()=>id==='top'?0:$('#'+id).getBoundingClientRect().top+scrollY+(id==='drinks'?2:0);if(calm||rolling||!document.body.animate){scrollTo(0,y());return}
- rolling=true;const w=$('#wipe');w.style.visibility='visible';const a=w.animate([{transform:'translateY(105%)'},{transform:'translateY(0)',offset:.45},{transform:'translateY(0)',offset:.58},{transform:'translateY(-105%)'}],{duration:1150,easing:'ease-in-out'});
- setTimeout(()=>{scrollTo(0,y());wake()},570);const end=()=>{w.style.visibility='hidden';rolling=false};a.onfinish=end;a.oncancel=end}
+function fogUp(mid){rolling=true;const w=$('#wipe');w.style.visibility='visible';const a=w.animate([{transform:'translateY(105%)'},{transform:'translateY(0)',offset:.45},{transform:'translateY(0)',offset:.58},{transform:'translateY(-105%)'}],{duration:1150,easing:'ease-in-out'});
+ setTimeout(mid,570);const end=()=>{w.style.visibility='hidden';rolling=false};a.onfinish=end;a.oncancel=end}
+function go(id){const y=()=>id==='top'?0:$('#'+id).getBoundingClientRect().top+scrollY+(id==='drinks'?2:0);if(calm||rolling||!document.body.animate){scrollTo(0,y());return}fogUp(()=>{scrollTo(0,y());wake()})}
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));$('.logo').addEventListener('click',e=>{e.preventDefault();go('top')});
+
+/* ---------- the opening: the logo pops out while the film loads, then the fog takes it away ---------- */
+const intro=$('#intro');
+if(calm||scrollY>40||!document.body.animate)intro.hidden=true;
+else{const t0=performance.now(),EV=['pointerdown','wheel','keydown','touchmove'];let left=false;const leave=()=>{if(left)return;left=true;clearInterval(t);EV.forEach(e=>removeEventListener(e,leave));fogUp(()=>{intro.hidden=true})};
+ const t=setInterval(()=>{const s=performance.now()-t0;if((s>2100&&bmp.size&&front.length)||s>4200)leave()},80);EV.forEach(e=>addEventListener(e,leave,{passive:true}))}
+
+/* ---------- the logo turns with the pointer, a finger, or by itself ---------- */
+{const c=$('#turn'),x=c.getContext('2d'),box=c.parentElement,f=[];let at=6,to=6,hold=0,on=false,r=0,asked=false;
+ const get=async i=>{const m=new Image;m.src=`f/p${String(i).padStart(2,'0')}.webp`;try{await m.decode();f[i]=m;kick()}catch{}};
+ const load=async()=>{asked=true;await get(6);if(!calm)for(const l of[[0,12,3,9],[1,2,4,5],[7,8,10,11]])await Promise.all(l.map(get))};
+ const draw=()=>{const i=Math.floor(at),u=at-i;let a=f[i];for(let d=1;!a&&d<13;d++)a=f[i-d]||f[i+d];if(!a)return;x.clearRect(0,0,960,960);const b=u>.02&&f[i]&&f[i+1];if(b){x.globalCompositeOperation='lighter';x.globalAlpha=1-u;x.drawImage(a,0,0);x.globalAlpha=u;x.drawImage(b,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over'}else x.drawImage(a,0,0)};
+ const tick=n=>{r=0;if(!calm){if(n>hold)to=6+Math.sin(n/1500)*5.2;at+=(to-at)*.085}draw();if(on&&!calm)kick()},kick=()=>{if(!r)r=requestAnimationFrame(tick)};
+ const turn=e=>{const b=box.getBoundingClientRect();to=cl((1-(e.clientX-b.left)/b.width)*12,0,12);hold=performance.now()+1400};box.addEventListener('pointermove',turn);box.addEventListener('pointerdown',turn);
+ new IntersectionObserver(l=>{if(l[0].isIntersecting&&!asked)load()},{rootMargin:'120% 0px'}).observe(box);
+ new IntersectionObserver(l=>{on=l[0].isIntersecting;box.classList.toggle('in',on);if(on)kick()},{threshold:.2}).observe(box)}
 
 /* ---------- small drift on pictures ---------- */
 const mov=[...$$('.b img').map((e,i)=>[e,[26,-14,38][i]]),[$('.vp img'),-46]];
@@ -133,5 +149,5 @@ function drift(){if(calm)return;for(const[e,k]of mov){const r=e.parentElement.ge
 
 show();menu.scrollLeft=9999;hours();setInterval(hours,60000);
 addEventListener('scroll',wake,{passive:true});let rw=0;addEventListener('resize',()=>{if(innerWidth===rw&&matchMedia('(pointer:coarse)').matches)return;rw=innerWidth;size()});rw=innerWidth;
-size();document.fonts&&document.fonts.ready.then(size);
+size();document.fonts&&document.fonts.ready.then(()=>{size();if(st.d===5)menu.scrollLeft=9999});
 }

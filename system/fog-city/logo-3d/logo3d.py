@@ -1,7 +1,8 @@
 import sys,math,os,bpy,numpy as np
 from mathutils import Vector
 from geom import *;from mesh import *
-which,out,W,H,spp=sys.argv[1],sys.argv[2],*map(int,sys.argv[3:6]);N=13;FR=list(range(N)) if len(sys.argv)<7 else [int(a) for a in sys.argv[6].split(',')]
+cut=sys.argv[1].split('-')[1] if '-' in sys.argv[1] else ''  # paper-full / paper-badge: no wall, for cut-outs
+which,out,W,H,spp=sys.argv[1].split('-')[0],sys.argv[2],*map(int,sys.argv[3:6]);N=13;FR=list(range(N)) if len(sys.argv)<7 else [int(a) for a in sys.argv[6].split(',')]
 bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;sc.render.engine='CYCLES';c=sc.cycles;c.device='CPU';c.samples=spp;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.max_bounces=6;c.sample_clamp_indirect=4;c.use_adaptive_sampling=True;c.adaptive_threshold=.08
 sc.render.resolution_x=W;sc.render.resolution_y=H;sc.view_settings.view_transform='Standard';sc.render.use_persistent_data=True;sc.render.image_settings.file_format='PNG'
 wd=bpy.data.worlds.new('w');sc.world=wd;wd.use_nodes=True;bg=wd.node_tree.nodes['Background'];F,R=word(.66,104,199)
@@ -29,8 +30,10 @@ if which=='paper':
     o=P('#e8431a');sheet('cab',unary_union([cable,hangs]),o,13,1.6);sheet('tow',tow,P('#f0532a'),16,2.2)
     sheet('fogf',hill(103,3.2,.09,.4).intersection(box(18,80,182,118)).buffer(-1).buffer(1),P('#ffffff'),19,1)
     sheet('han',handle.difference(cup.buffer(-3)),P('#14202b'),20,2.2);sheet('cup',cup,P('#14202b'),23,2.6);sheet('wav',wave.intersection(cup.buffer(-.4)),P('#ffc14f'),25.4,1)
-    pl=unary_union([F.buffer(5),R.buffer(4.2)]).buffer(2).buffer(-2);sheet('plw',pl.buffer(2.6),P('#fff6e8'),24,2);sheet('pl',pl,P('#14202b'),27,2.4);sheet('F',F.buffer(.3),P('#fff6e8'),32,3);sheet('R',R.buffer(.2),P('#ffc14f'),30.5,1.6)
-    wall(-9,col='#ffb44e');light((-8,-13,13),2.2,3100,'#fff6ea');light((10,-12,2),8,120,'#d9ecff')
+    if cut!='badge':
+        pl=unary_union([F.buffer(5),R.buffer(4.2)]).buffer(2).buffer(-2);sheet('plw',pl.buffer(2.6),P('#fff6e8'),24,2);sheet('pl',pl,P('#14202b'),27,2.4);sheet('F',F.buffer(.3),P('#fff6e8'),32,3);sheet('R',R.buffer(.2),P('#ffc14f'),30.5,1.6)
+    if not cut:wall(-9,col='#ffb44e')
+    light((-8,-13,13),2.2,3100,'#fff6ea');light((10,-12,2),8,120,'#d9ecff')
 if which=='neon':
     lens=56;    bg.inputs[1].default_value=.07;bg.inputs[0].default_value=lin('#5a86a0');br=mat('b','#2b4b62',.6,.0,.3)
     # painted brick
@@ -60,6 +63,8 @@ if which=='neon':
         x+=(G[a][0]+gap)*k
     for a,b in((66,60),(134,60),(40,160),(160,160),(100,183),(190,140)):tube('pin',[(a,b,0),(a,b,-15)],mt,.8,6)
     l=light((-9,-14,12),9,420,'#8fc0e0');l.visible_glossy=False
-cam=bpy.data.cameras.new('c');cam.lens=lens;co=bpy.data.objects.new('c',cam);bpy.context.collection.objects.link(co);sc.camera=co;os.makedirs(out,exist_ok=True)
+cam=bpy.data.cameras.new('c');cam.lens=lens;co=bpy.data.objects.new('c',cam);bpy.context.collection.objects.link(co);sc.camera=co
+if cut:cam.type='ORTHO';cam.ortho_scale=14.5 if cut=='full' else 10.6;EL=4;aim=(.15,0,-1.15) if cut=='full' else (.25,0,.45)
+os.makedirs(out,exist_ok=True)
 for i in FR:
     u=i/(N-1)*2-1;a=math.radians(A*u);e=math.radians(EL*(1-u*u*.5));t=Vector(aim);co.location=t+Vector((math.sin(a)*math.cos(e),-math.cos(a)*math.cos(e),math.sin(e)))*dist;co.rotation_euler=(t-co.location).to_track_quat('-Z','Y').to_euler();sc.render.filepath=f'{os.path.abspath(out)}/{i:02d}.png';bpy.ops.render.render(write_still=True)

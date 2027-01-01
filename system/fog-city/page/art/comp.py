@@ -21,16 +21,21 @@ for c,base in zip('abc',([0xd8,0xd3,0xc4],[0x2a,0x53,0xe4],[0x2d,0x21,0x15])):
 p=cv2.imread('../src/386563446.jpg').astype(np.float32);s=p.shape[1]/1000;h,w=p.shape[:2];lum=cv2.GaussianBlur(cv2.cvtColor(p.astype(np.uint8),6),(0,0),3).astype(np.float32)
 def put(mask,col,shade):
     global p;mask=mask[...,None];p=p*(1-mask)+np.float32(col)*shade[...,None]*mask
-ic=cv2.cvtColor(cv2.imread('m-icon.png'),6).astype(np.float32)/255;fu=cv2.cvtColor(cv2.imread('m-full.png'),6).astype(np.float32)/255
+bd=cv2.imread('badge.png',-1).astype(np.float32);fl=cv2.imread('full.png',-1).astype(np.float32)
 Y,X=np.mgrid[0:h,0:w].astype(np.float32);X/=s;Y/=s
 # on the mug: wrapped round it
 cx,R=648,131;th=np.arcsin(np.clip((X-cx)/R,-.999,.999));th0=-.12;u=(th-th0)*R/100+.5;v=(Y-(530-20*(1-np.cos(th))))/100+.5
-mk=cv2.remap(ic,(u*1200).astype(np.float32),(v*1200).astype(np.float32),cv2.INTER_AREA,borderValue=0);mk[(np.abs(X-cx)>R-2)]=0
-put(mk*.95,[0xb8,0xdc,0xf4],np.clip(.42+lum/120,.3,1.05))
+r=bd.shape[0]/bd.shape[1];bw=bd.shape[1]
+small=cv2.GaussianBlur(bd,(0,0),bw/(108*s)/2.2);im_=cv2.remap(small,(((th-th0)*R/108+.5)*bw).astype(np.float32),(((Y-(534-20*(1-np.cos(th))))/108+r/2)*bw).astype(np.float32),cv2.INTER_LINEAR,borderValue=0);im_[np.abs(X-cx)>R-2]=0
+def stick(img,lo,gain):
+    global p;a=img[...,3:]/255;p=p*(1-a)+img[...,:3]*np.clip(lo+cv2.GaussianBlur(lum,(0,0),4)/gain,lo,1.06)[...,None]*a
+stick(im_,.52,118)
 # printed on the tall pouch behind
 def quad(src,pts,blur=1.2):
     hh,ww=src.shape[:2];M=cv2.getPerspectiveTransform(np.float32([[0,0],[ww,0],[ww,hh],[0,hh]]),np.float32(pts)*s);sm=cv2.GaussianBlur(src,(0,0),max(.1,ww/((pts[1][0]-pts[0][0])*s)/2.2));return cv2.warpPerspective(sm,M,(w,h),flags=cv2.INTER_LINEAR)
-mk=quad(ic,[[560,205],[686,211],[681,339],[558,333]]);put(mk*.93,[0xb8,0xdc,0xf4],np.clip(.28+lum/170,.2,1))
+def quad4(src,pts):
+    a=quad(src[...,3],pts);return np.dstack([quad(src[...,k],pts) for k in range(3)]+[a])
+stick(quad4(fl,[[551,196],[692,203],[686,356],[549,349]]),.34,150)
 # paper label on the front bag, and its round seal
 lb=cv2.imread('wrap.png').astype(np.float32);pts=[[386,226],[510,231],[509,392],[387,379]];tex=quad(lb,pts);mk=quad(np.ones(lb.shape[:2],np.float32),pts);sh=np.clip(.36+cv2.GaussianBlur(lum,(0,0),4)/150,.3,1.06)
 p=p*(1-mk[...,None])+tex*sh[...,None]*1.0

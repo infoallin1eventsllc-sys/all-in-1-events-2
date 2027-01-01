@@ -1,6 +1,6 @@
 const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const ok=(w,n,v,x='')=>console.log(v?'ok  ':'FAIL',w,n,x);
 await Promise.all([[360,740,1],[700,900,0],[1440,900,0],[390,844,1,1],[1180,620,0]].map(async([w,h,t,calm])=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:!!t,isMobile:!!t,reducedMotion:calm?'reduce':'no-preference'}),p=await c.newPage(),er=[];p.on('console',m=>m.type()==='error'&&er.push(m.text()));p.on('pageerror',e=>er.push(e.message));
-await p.goto('http://127.0.0.1:4831/');await p.waitForTimeout(1500);await p.screenshot({path:`v/t${w}-top.png`});
+await p.goto('http://127.0.0.1:4831/');await p.waitForTimeout(1000);await p.screenshot({path:`v/t${w}-intro.png`});await p.waitForTimeout(calm?300:4600);ok(w,'opening gone',await p.evaluate(()=>document.querySelector('#intro').hidden));await p.screenshot({path:`v/t${w}-top.png`});
 await p.click('.lead .pill');await p.waitForTimeout(1600);ok(w,'Order a cup lands on drinks',await p.evaluate(()=>Math.abs(document.querySelector('#drinks').getBoundingClientRect().top)<6));
 const m=p.locator('#menu button');for(let i=0;i<6;i++){await m.nth(i).click();await p.waitForTimeout(i==0||i==4?1300:250);if(i==0||i==4)await p.screenshot({path:`v/t${w}-d${i}.png`})}
 await m.nth(3).click();await p.click('#temp button:nth-child(2)');await p.click('#size button:nth-child(3)');await p.click('#milk button:nth-child(2)');await p.waitForTimeout(1500);await p.screenshot({path:`v/t${w}-iced.png`});
@@ -11,6 +11,6 @@ await p.click('[aria-label="One less Latte"]');ok(w,'minus',(await p.textContent
 await p.evaluate(()=>document.querySelector('#visit').scrollIntoView());await p.click('#pickup');await p.waitForTimeout(1500);ok(w,'pickup to drinks',await p.evaluate(()=>Math.abs(document.querySelector('#drinks').getBoundingClientRect().top)<6));
 ok(w,'no sideways',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 const sm=await p.evaluate(()=>[...document.querySelectorAll('button,a')].map(e=>[e.textContent.trim().slice(0,20),e.getBoundingClientRect()]).filter(([n,r])=>r.width&&r.height<43.5).map(([n,r])=>n+' '+r.height).join());ok(w,'small targets',!sm,sm);
-await p.click('.logo');await p.waitForTimeout(1500);ok(w,'logo to top',await p.evaluate(()=>scrollY===0));
+await p.evaluate(()=>document.querySelector('.marks').scrollIntoView());await p.waitForTimeout(1800);await p.screenshot({path:`v/t${w}-mark.png`});await p.evaluate(()=>scrollBy(0,-400));await p.waitForTimeout(500);await p.click('.logo');await p.waitForTimeout(1500);ok(w,'logo to top',await p.evaluate(()=>scrollY===0));
 await p.evaluate(()=>{const s=document.querySelector('#stage');scrollTo(0,s.offsetHeight-1.35*innerHeight)});await p.waitForTimeout(900);await p.screenshot({path:`v/t${w}-in.png`});
 ok(w,'no errors',!er.length,er.join())}));await b.close()})()
