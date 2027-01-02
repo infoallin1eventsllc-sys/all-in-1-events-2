@@ -182,7 +182,7 @@ caption right before posting; a fix after posting is his edit in the app.
 
 ## Two hook versions per client ad (12 Dec 2026)
 A paid client's ad, and every Meridian ad, is made in two versions with different hooks (playbook 12d),
-each in all four shapes: eight files. Before writing the hooks, pick two formats from playbook 7b, run the ad research in playbook 12c (with its scene breakdown) and
+each in all four shapes: eight files. Before writing the hooks, pick two formats from playbook 7b, write the script in the story order of 7c, run the ad research in playbook 12c (with its scene breakdown) and
 note which long-running hook idea each version borrows. Headlines in the video break by hand so no
 single word sits alone on a line (playbook 12a).
 

@@ -224,6 +224,28 @@ fact, tier list, problem / solution, old vs new, notes app, podcast clip and spl
 **Not used:** "don't be an idiot" (insults the customer), fake "emergency" or "warning" alarms (a real storm or freeze
 notice for a trade is fine), "we're sorry" when nothing happened, "zero stars", and looks that hide that it is an ad.
 
+### 7c. The story inside the ad (Chris Hewitt, @chrishewitt559, read 2 Jan 2027)
+Otis: "I want to use this guy's stories for my ads and how to format the ads." 226 titles and 51 full captions read. 7b picks
+the format; this is how the words are written. Ideas only: never his words, examples, clips or the name of his formula.
+
+Script order, for Meridian and for clients:
+1. **A person, at a moment.** A time, a place, one thing going wrong ("Tuesday night, 8:47. Her water heater just quit.").
+   The owner's customer is the hero. Test: could a camera film this line? If not, rewrite it.
+2. **The problem, by name.** Small and exact (a menu that won't open), not a category ("poor online presence").
+3. **What it costs if nothing changes.** People act to avoid a loss sooner than to win a gain.
+4. **The business steps in**, as the helper, in one or two lines. Then only the tools that fix THIS problem, not all five.
+5. **After.** What their day looks like now, shown. Then one step: "Call now and get a quote".
+
+- Say "you", not "we". Delete any line a competitor could say too ("quality you can trust", "we go the extra mile").
+- Say what the business is against; that is often its tagline. Or ask its best customer what changed, and use that answer.
+- Good openers: the opposite of what people expect; the moment the owner knew they had to start (their true story, asked for);
+  a small weakness turned into the reason to choose them.
+- Paid ads are not brand films: keep the name on the cover, and the number on screen before the ending.
+- A scene is fine. An invented client, result, review or statistic is not. A tale ("Once upon a time") must look like a tale.
+- His views and saves show people like the advice, not that it sells. Ad Library days running (12c) stays the evidence.
+- Gap found in Meridian's own ads 3, 4, 6, 7, 8, 16, 17 and 20: they open on the owner and close well, but the middle lists five
+  tools with no problem and no cost. Changing any finished ad needs his word for that ad.
+
 ## 8. Unslop: the AI-default looks to avoid unless the brand asks for them
 From "how to unslop your designs": tags and pills everywhere, lots of italic words, Instrument Serif by default,
 tight negative letter-spacing, over-detailed UI, too many dividers, many shades and opacities of one colour, boxes
@@ -1056,7 +1078,7 @@ MERIDIAN INTERFACE watermark; no prices anywhere.
 - Nothing from the unslop list used by default.
 - Impeccable's anti-slop check passed; text readable on a phone.
 - The seven polish rules (12a) and a specific headline: checked one by one.
-- Ads: one format chosen (7b) and ad research (12c) written in `design`; a paid client's ad comes in two hook versions (12d).
+- Ads: one format chosen (7b), the script in story order (7c), and ad research (12c) written in `design`; a paid client's ad comes in two hook versions (12d).
 - All of the above applies to Meridian's own site, ads and posts too (Otis, 12 Dec).
 - An ad that walks through several things uses the lit list and counter (section 14a), one fitting effect per item (14b).
 
