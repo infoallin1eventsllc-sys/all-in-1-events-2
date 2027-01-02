@@ -4921,3 +4921,4 @@ His words: "Refilm phone video" and "take a look at the sandwich on the home pag
   - Database (DONE, live): `settings` rows pricing_catalogue, client_explainers, services: same renames, Growth is "up to seven pages" (was six to twelve), US spelling, no long dashes. Every number and price compared before and after: unchanged. Backups: the same keys with `_before_2027_01_02`. Until the branch is live, a "Logo and Website Package" line in the Studio may not pick up its ready-made answer by itself.
   - Checks: 67/67 unit, types clean, static 0 FAIL / 3 known WARN, whole site 0/0, invoice test all pass, no cut content at 4 sizes.
   - Left alone: ORCHESTRA demo (unlinked, kept on purpose since October); two-step sign-in (needs his phone).
+  - LIVE the same evening after Otis allowed the push: website main `361c5f1` -> `c5bfb69`. Still to do with him: two-step sign-in; attach the "How to pay" box when an invoice goes out.
