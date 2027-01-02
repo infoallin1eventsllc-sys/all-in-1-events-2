@@ -6,6 +6,7 @@
 # The exit (Otis, 21 Dec 2026: "the song ends abruptly. It needs to fade out smoothly"):
 #   - as the last spoken word lands the song comes up 4 dB, so it is still heard once the voice stops;
 #   - then one raised-cosine fade from just before the voice ends to 0.15 s before the last frame.
+# FADE_AT=<second>: hold the lifted song until then and fade from there (an ad whose voice ends well before its logo; three-signs-ad, 2 Jan 2027).
 # The whole mix is set to -16 LUFS with a fixed gain, no limiter. The picture is copied untouched.
 # The script ends by measuring the last seconds and stops with an error if the song is cut instead of faded.
 # It also stops if the finished sound peaks above -1 dB (clipping, heard as popping and clicking). The gain to -16 LUFS is held back where peaks would pass that.
@@ -41,6 +42,7 @@ print('song master ok')
 EOF2
 L=$(ffmpeg -nostdin -stream_loop 3 -t $T -i "$SONG" -af loudnorm=print_format=summary -f null - 2>&1 | grep 'Input Integrated' | grep -o '\-[0-9.]*')
 G=$(python3 -c "print(round(-24-($L),2))")
+[ -n "$FADE_AT" ] && { FS=$FADE_AT; FD=$(python3 -c "print(round($T-0.15-$FADE_AT,3))"); }
 OWN="apad=whole_dur=$T"; [ -n "$MUSIC_ONLY" ] && { OWN="volume=0,apad=whole_dur=$T"; A=0; K=0; FS=$(python3 -c "print($T-2.75)"); FD=2.6; }
 ffmpeg -nostdin -v error -y -stream_loop 3 -i "$SONG" -i "$V" -filter_complex "[0:a]atrim=0:$T,asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume=${G}dB,volume=eval=frame:volume='1+$K*pow(clip((t-$A)/0.8,0,1),2)*(3-2*clip((t-$A)/0.8,0,1))',afade=t=in:d=0.25,afade=t=out:st=$FS:d=$FD:curve=hsin[m];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,$OWN[v];[m][v]amix=inputs=2:normalize=0:duration=first[a]" -map "[a]" -t $T -ar 48000 -c:a pcm_s16le $TMP/pre.wav
 M2=$(ffmpeg -nostdin -i $TMP/pre.wav -af loudnorm=print_format=summary -f null - 2>&1 | grep -E 'Input Integrated|Input True Peak' | grep -o '[-+][0-9.]*' | tr '\n' ' ')
