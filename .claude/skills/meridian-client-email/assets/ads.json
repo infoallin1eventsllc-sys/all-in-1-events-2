@@ -1,5 +1,5 @@
 {
- "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners). 28 Dec 2026: the salon ad (lineup-salon, ribbon, Get into the groove) was replaced by lineup-niche (six trades, Lounge Soul) on his word. 28 Dec 2026, on his word (\"Use new versions\"): price-fashion and event-package replaced by the versions with the Liquid Blob ending, and lineup-street by lineup-coast (California coast homes; real estate and builders only). 28 Dec 2026, on his word (\"Add Ad 19 next to Ad 18\"): event-citrus added beside event-package. The two share a title because they say the same words, so a business that had one never gets the other. 28 Dec 2026, on his word (\"Swap in new Ad 11\"): lineup-stage replaced by lineup-arena. 30 Dec 2026, on his word (\"Update January emails\", after he found older versions in use): the list now matches his numbered ad list (system/promo-ad/ad-list.json), ads 1 to 19 in that order; Ad 20 (real estate) waits for its voice. In: day-flow (1, in place of day), price-yard (6), price-fit (7, new trade fitness), lineup-rooms (10, in place of lineup-ribbon), price-trades (12, in place of price-home), price-wash (14) and price-detail (15, in place of the red, blue and carbon auto ads), price-bbq (17, new trade bbq). Out, because his ad list no longer has them: the five ink colors. 30 Dec 2026, on his word (\"Use new Ads 8 and 16\"): price-paper replaced by price-clean (his new Ad 8, cleaning services) and price-auto-yellow by price-garage (his new Ad 16, auto repair and tires). Claude's reading, not his words: two trades were added so each ad goes only to its own kind of business: cleaning (price-clean, and price-trades, which names cleaning as one of its six trades) and carwash (price-wash and price-detail); auto is now repair and tire shops only, so a car wash never gets the repair ad and a repair shop never gets a car wash ad. 30 Dec 2026, his words on the pick: \"close to their product. If it does not match their product, it's okay. We'll just pick the ad that's closest to them or that can relate to their business.\" The pick is closest first (ad_email.py): an ad whose trades hold the business's trade; then one that shows a neighbouring trade; then one marked any. 'any' is now the last resort, not a one-in-three pick.",
+ "note": "Otis's finished Meridian ads for client emails from 1 January 2027 (21 Dec 2026). Videos are in his Drive folder 'Meridian Ads for clients (2027)'. shows = whose business is on the screens; any = may go to a business of any trade. 28 Dec 2026: three more, each for its own kind of business only (clothing brands, staffing agencies, new business owners). 28 Dec 2026: the salon ad (lineup-salon, ribbon, Get into the groove) was replaced by lineup-niche (six trades, Lounge Soul) on his word. 28 Dec 2026, on his word (\"Use new versions\"): price-fashion and event-package replaced by the versions with the Liquid Blob ending, and lineup-street by lineup-coast (California coast homes; real estate and builders only). 28 Dec 2026, on his word (\"Add Ad 19 next to Ad 18\"): event-citrus added beside event-package. The two share a title because they say the same words, so a business that had one never gets the other. 28 Dec 2026, on his word (\"Swap in new Ad 11\"): lineup-stage replaced by lineup-arena. 30 Dec 2026, on his word (\"Update January emails\", after he found older versions in use): the list now matches his numbered ad list (system/promo-ad/ad-list.json), ads 1 to 19 in that order; Ad 20 (real estate) waits for its voice. In: day-flow (1, in place of day), price-yard (6), price-fit (7, new trade fitness), lineup-rooms (10, in place of lineup-ribbon), price-trades (12, in place of price-home), price-wash (14) and price-detail (15, in place of the red, blue and carbon auto ads), price-bbq (17, new trade bbq). Out, because his ad list no longer has them: the five ink colors. 30 Dec 2026, on his word (\"Use new Ads 8 and 16\"): price-paper replaced by price-clean (his new Ad 8, cleaning services) and price-auto-yellow by price-garage (his new Ad 16, auto repair and tires). Claude's reading, not his words: two trades were added so each ad goes only to its own kind of business: cleaning (price-clean, and price-trades, which names cleaning as one of its six trades) and carwash (price-wash and price-detail); auto is now repair and tire shops only, so a car wash never gets the repair ad and a repair shop never gets a car wash ad. 30 Dec 2026, his words on the pick: \"close to their product. If it does not match their product, it's okay. We'll just pick the ad that's closest to them or that can relate to their business.\" The pick is closest first (ad_email.py): an ad whose trades hold the business's trade; then one that shows a neighbouring trade; then one marked any. 'any' is now the last resort, not a one-in-three pick. 2 Jan 2027, on his word (\"Add this ad to my ad list for my clients\"): missed-call added (his Ad 21, The call you never got). Claude's reading, not his words: it tells a plumber's story, so it goes only to home services (plumbing, heating and cooling, electrical, roofing, pest control), beside price-trades.",
  "trades": {
   "home": "plumbing, heating and cooling, electrical, roofing, pest control (a cleaning service is cleaning)",
   "remodel": "kitchens, baths, remodeling, flooring, painting, builders",
@@ -329,6 +329,31 @@
      "Flyers with a code that opens it all."
     ],
     "order": "You do not need all four. Tell me the one or two that would help you most, and I will build those around your next event."
+   }
+  },
+  {
+   "id": "missed-call",
+   "title": "The call you never got",
+   "look": "A short film: a leaking sink at night, three plumbers, one page she can't read; then the phone rings. Bill's voice, Liquid Blob ending (his Ad 21)",
+   "shows": "home",
+   "trades": [
+    "home"
+   ],
+   "any": false,
+   "seconds": 37,
+   "song": "Cinematic Hopeful (loop)",
+   "drive_id": "1zLyjwQun1mNv34AZRo-a_oQZw5gq3oPn",
+   "url": "https://drive.google.com/file/d/1zLyjwQun1mNv34AZRo-a_oQZw5gq3oPn/view",
+   "sha256": "f94d88f52f96fca447f783928108002d0a6053af956aa49671e5cac2902d74aa",
+   "email": {
+    "headline": "Be the one they call.",
+    "why": "I picked this short ad for you because it follows one customer who needs help at home late at night, and shows why the business with a clear page and a Call button gets the call.",
+    "bullets": [
+     "A website that is easy to read on a phone, with a Call button right under their thumb.",
+     "Video ads sized for every app.",
+     "A live digital card: one tap to call or book.",
+     "An Agent CRM that drafts your follow-ups for you to approve, and a hiring portal that keeps every applicant on one board."
+    ]
    }
   }
  ]

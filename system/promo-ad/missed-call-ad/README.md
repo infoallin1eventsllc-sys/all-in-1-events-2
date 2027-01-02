@@ -28,5 +28,6 @@ helps, after, one step). 37.4 s, 9:16. Not on his numbered ad list, not posted, 
   picture right, the clips cut again from the wide 4K originals; the logo ending on its own cream ground, no blurred sides).
 - **Build:** `clips.sh <clips> <work>/sky`; `sfx.py <work>/sfx`; `songs.sh`; for each of 9x16, 1x1, 16x9 four `F=<shape> PART=i/4
   SKY=<work>/sky node render.cjs <work>/fr/fr-missed-<shape> all`; `build.sh <work>` (finished files in `<work>/fin`).
-- **Not done without his word:** an ad number and `ad-list.json`, the website, the email list, posting.
+- **His Ad 21 since 2 Jan 2027** ("Add this ad to my ad list for my clients"): on his ads page, in `ad-list.json` and the client email list
+  (`missed-call`, home services only, Drive `1zLyjwQun1mNv34AZRo-a_oQZw5gq3oPn`). Not done without his word: the website, posting.
 - Other trades: change the first two clips and the words in `ad.html`; the owner, ring and ending stay.

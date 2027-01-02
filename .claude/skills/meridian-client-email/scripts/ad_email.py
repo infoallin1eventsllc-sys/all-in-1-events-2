@@ -62,6 +62,7 @@ def main():
     X={**FIVE,**ad.get('email',{})}
     shows=TRADE.get(ad['shows'],'a small business')
     why=f"I picked this short ad for you because it shows what these tools look like for {shows}." if trade==ad['shows'] else "Here is a short ad that shows what these tools look like on the screen."
+    if X.get('why') and trade==ad['shows']: why=X['why']   # an ad that tells a story instead of showing the tools says so
     biz=L['business']; subject=f"{biz}: a {ad['seconds']} second look at what we can build for you"
     if len(subject)>88: subject=f"What we can build for {biz}"[:88]
     c={'business':biz,'location':L.get('location',''),'to':L['to'],'ad_id':ad['id'],
@@ -81,7 +82,7 @@ def main():
     if L.get('followup'):
         c.update(subject=f'Following up: {biz}'[:88],headline='A quick follow-up, and a short ad for you.',
          intro=[f"This is Otis Williams from Meridian Interface. I wrote to you a little while ago about {L['followup'].strip().rstrip('.')}.",
-                f"Here is a short ad that shows what my {X['short']} look like{' for '+shows if trade==ad['shows'] else ' on the screen'}."])
+                X['why'] if X.get('why') and trade==ad['shows'] else f"Here is a short ad that shows what my {X['short']} look like{' for '+shows if trade==ad['shows'] else ' on the screen'}."])
     json.dump(c,open(os.path.join(base,'email.json'),'w'),indent=1)
     print(f"{biz}: ad {ad['id']} ({'fits the trade' if trade==ad['shows'] else 'suits anyone'})")
 if __name__=='__main__': main()
