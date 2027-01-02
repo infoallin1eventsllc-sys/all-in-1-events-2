@@ -40,3 +40,8 @@ Otis: "3D business card. Formatted. For TikTok." The Instagram cut put the QR co
 - Same film, everything inside x 60-930, y 240-1260 (TikTok's own ad template, the strictest of the published figures: 240 top, 660 bottom). Use it on TikTok only; `9x16fit` stays the one for Instagram and Facebook.
 - `node boxes.cjs <this folder> <work folder> 9x16tt` checks that zone. Render in four parts (`PART=0/4`), then `covers-light/enchq.sh` with cover `covers-light/covers-tiktok.html` (cover 3 moved up 130 px) and `-crf 11.5`.
 - File `meridian-3d-card-tiktok.mp4`, 12,969,323 bytes, 14.9 s, 6.96 Mbps, sha256 `b17d4d72...`, sent to him in the chat with the cover. Words: `CAPTION-card-tiktok.txt`. QR code and face checked after squeezing to 720p at 1.2 Mbps. Not posted.
+
+## The card film's QR code opens the card (1 Jan 2027)
+Otis, after posting the TikTok cut: "That QR code is supposed to go to the digital card, not the make an appointment." `img/qr-card.png` now holds `https://meridianinterface.com/card/` and the line under it reads "Scan to open my card" (card film only; the ig and fb films still open the appointment form).
+- Both tall cuts re-made from frame 262 on (`FROM=240`; earlier frames identical), code read back at four moments after squeezing to 720p, clear areas checked on every frame. Both sent to him in the chat.
+- TikTok: `meridian-3d-card-tiktok-v2.mp4`, 12,751,085 bytes, sha256 `898ece8f...`. Instagram and Facebook: `meridian-3d-card-instagram-v3.mp4`, 12,881,619 bytes, sha256 `a137b529...`. Every earlier card file, and the feed, square and wide shapes, have the wrong code: do not use them.

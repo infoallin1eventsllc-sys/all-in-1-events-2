@@ -207,6 +207,11 @@ These are Otis's standing instructions, in his words where quoted. They apply to
 - Files (his private Drive work folder): the one in use `13sR588uiAGn2DB6NkzJt6f0oekYcLzFd`; phone and button, saved `1ep3EIwrnEflIEJGO9W0zPfnEjdfWNqCi`; untouched original `1Fcb1Dy3l7aqz2vft7upz_6p-aOowOV_P`.
 - Claude's reading, not his words: the version in use has Higgsfield's typo corrected ("Webtites" to "Websites"); the no-phone rule is for this logo ad only, so his other ads keep "Call now and get a quote" with 281-882-9198 (21 Dec) until he says otherwise. Swapping it into ads already built needs his word for each.
 
+## A QR code on a digital card ad opens the card (1 Jan 2027)
+"That QR code is supposed to go to the digital card, not the make an appointment." Said after the 3D card film was already posted on TikTok and he had to delete it.
+- Any ad, film or flyer that shows his digital card: its QR code opens https://meridianinterface.com/card/ and the line beside it says so ("Scan to open my card").
+- Before a file with a QR code goes to him, scan it, check the page it opens is the thing the ad is about, and tell him where it goes.
+
 ## No volume button on a digital card (28 Dec 2026)
 "On my digital business card, I don't want the volume button on it. Just press play or let it start by itself when they open the ad. The volume button is an eyesore."
 - The ad on his card starts by itself when the card opens. No speaker or volume button is drawn on it.

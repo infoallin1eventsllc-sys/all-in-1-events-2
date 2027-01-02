@@ -1,4 +1,4 @@
-// WORK=<dir with ui/, ad/ and three/> K=ig|fb|card F=9x16|9x16fit|4x5|1x1|16x9 [PART=0/4] [SUB=10] node render.cjs <out dir> <all|t,t,t>
+// WORK=<dir with ui/, ad/ and three/> K=ig|fb|card F=9x16|9x16fit|4x5|1x1|16x9 [PART=0/4] [FROM=<first frame>] [SUB=10] node render.cjs <out dir> <all|t,t,t>
 const http=require('http'),fs=require('fs'),path=require('path'),pw=(()=>{try{return require('playwright')}catch(e){return require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}})();
 const [o,which]=process.argv.slice(2),W=process.env.WORK,M={html:'text/html',js:'text/javascript',json:'application/json',png:'image/png',jpg:'image/jpeg',woff2:'font/woff2'};
 const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=/^\/(ui|ad|three)\//.test(u)?path.join(W,u):path.join(__dirname,u);fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':M[f.split('.').pop()]||''});r.end(b)})});
@@ -8,5 +8,5 @@ await p.goto(`http://127.0.0.1:${srv.address().port}/scene.html?k=${process.env.
 fs.writeFileSync(o+'/cues.json',JSON.stringify(await p.evaluate('window.CUES')));fs.writeFileSync(o+'/tl.json',JSON.stringify(await p.evaluate('window.TL')));
 if(which==='prof'){for(const t of[1.12,1.9,4.4,6.8])console.log(t,JSON.stringify(await p.evaluate(t=>window.prof(t),t)));await b.close();srv.close();return}
 const all=which==='all',dur=await p.evaluate('window.DUR'),ts=all?Array.from({length:Math.round(dur*30)},(_,i)=>i/30):which.split(',').map(Number),[a,n]=(process.env.PART||'0/1').split('/').map(Number),t0=Date.now();
-for(let i=a;i<ts.length;i+=n){const f=path.join(o,all?`f${String(i).padStart(4,'0')}.jpg`:`t${ts[i].toFixed(2).padStart(5,'0')}.jpg`);await p.evaluate(t=>window.render(t),ts[i]);await p.screenshot({path:f,type:'jpeg',quality:all?94:82})}
+for(let i=a;i<ts.length;i+=n){if(i<(+process.env.FROM||0))continue;const f=path.join(o,all?`f${String(i).padStart(4,'0')}.jpg`:`t${ts[i].toFixed(2).padStart(5,'0')}.jpg`);await p.evaluate(t=>window.render(t),ts[i]);await p.screenshot({path:f,type:'jpeg',quality:all?94:82})}
 console.log('done',ts.length,'dur',dur,'ms/frame',Math.round((Date.now()-t0)/Math.ceil((ts.length-a)/n)));await b.close();srv.close()})();
