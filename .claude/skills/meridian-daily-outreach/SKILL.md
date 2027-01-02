@@ -159,7 +159,8 @@ Instagram list after 7 quiet days, with a message that points to an ad, not a sa
    "trap beat", "funk groove", "fashion pop" work, long ones return nothing), license with
    `asset_license_and_download_stock`, and name the song and why it fits in `design`. Do not fall back
    on the general song set in `meta/songs` unless a track there truly suits the trade.
-   Before the ad: ad research for the trade (playbook 12c; `scripts/ad_library.py`), once per trade per
+   Before the ad: ad research for the trade (playbook 12c; `scripts/ad_library.py`, then
+   `scripts/ad_breakdown.py` on the longest-running video when its file can be had), once per trade per
    batch, credits counted. Apply the seven polish rules (playbook 12a) to every sample and check them in
    the System check; one of the two effects in playbook 12b may be used where it fits the niche (Otis, 12 Dec).
    Start each design from two or three references for the trade (Mobbin, 21st.dev, Raylight; the playbook's

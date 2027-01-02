@@ -753,7 +753,19 @@ Note the two or three ads running longest (30+ days, best 60+): their hook, form
 carousel), call to action and angle. Write in `design`: "Ad research: <hook idea> (<days> days, <format>)".
 Borrow the idea only, never footage, photos, music or words (rights rule). For Meridian's own ads use
 specific keywords ("web design Houston", "website for small business Texas"); broad ones pull in
-unrelated shops. First findings, 12 Dec: roofing near Katy ran "Your neighbor went cheap on their roof.
+unrelated shops.
+
+**Then break the best one down** (Otis, 2 Jan 2027: "Add breakdown tool", about a TikTok on PySceneDetect). When the
+video of a long-running ad can be had as a file (the ad library result's own video link, or a file Otis sends), run
+`python3 .claude/skills/meridian-daily-outreach/scripts/ad_breakdown.py <ad.mp4> <scratch folder>` and look at the
+`scenes.jpg` it makes: every cut, how long each scene lasts, what it opens on, where the offer comes, how it ends.
+Add to `design`: "Pacing: <scenes> scenes in <seconds> s, first cut at <s>, offer at <s>, ends on <what>". Free, no
+credits. It reads cuts, not words, so watch the ad for its message; it does not show what converts (days running
+does). No file to be had: say so and use the library notes alone; never get round a site's block to fetch one. Take
+pacing and structure only, and keep their video in the scratch folder, never in git. It is also a check on our own
+ads: run it on a finished one and compare the pacing with the ad it learned from.
+
+First findings, 12 Dec: roofing near Katy ran "Your neighbor went cheap on their roof.
 Now they're paying for it twice" (59 days, video) and "Katy homeowners with a 2000 to 2020 roof..."
 (56 days, video, with a Spanish twin); web studios ran a free strategy session offer (709 days, image)
 and a customer transformation story (736 days, video).
