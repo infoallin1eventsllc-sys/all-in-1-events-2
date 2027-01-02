@@ -194,6 +194,36 @@ don'ts, myth vs fact, visual listicle, book pages, podcast clip, four-square gri
 (a myth vs fact for a pest company, before/after split screen for a cleaner or roofer, tier list for a menu,
 breaking news for a new service). Social posts still follow the social-video skill's shapes and safe zones.
 
+### 7b. Ad formats: how the message is set up (reel Otis sent, 2 Jan 2027; his "Add good formats")
+From a reel listing 42 "best-converting" formats. It shows no proof, so these are ideas to choose from; days running in
+the Ad Library (12c) is still the evidence. Pick ONE format per ad, before the script, and write it in `design`:
+"Format: <name>, because <reason>". Two hook versions of one ad (12d) use two different formats. Breaking news, myth vs
+fact, tier list, problem / solution, old vs new, notes app, podcast clip and split screen are already listed above.
+
+| Format | First line, as an example | Good for | How to build it |
+|---|---|---|---|
+| Reasons why | "5 reasons your phone isn't ringing" | Any service business, Meridian | Counter on screen ("2 of 5"), same layout each time (section 14) |
+| X signs | "3 signs your website is costing you customers" | Meridian, AC, roofing, plumbing, auto repair | One sign per scene, shown, not only said |
+| Us vs them | "A paper card vs a live digital card" | Meridian, cleaners, caterers | Two columns. Compare with the old way, never a named competitor |
+| Google search | A search being typed: "plumber near me" | Trades, clinics, restaurants | A plain search box of our own; no Google logo, no invented ranking or stars |
+| Don't buy this | "Don't buy a website until you ask these 3 questions" | Meridian, contractors, builders | Useful questions first, the offer last |
+| Transformation | The old one turning into the new one | Websites, detailing, lawns, cleaning, salons | The client's own real before and after, same angle |
+| Whiteboard or doodle | A line drawing itself | Agent CRM, anything hard to explain | Line draw (section 3), one idea per drawing |
+| Green screen | The owner talking in front of the page or photo | Owners happy on camera, Otis | Their own footage, cut out; never an invented person as the owner |
+| Stat headline | One large number | Anyone with a real number | The number's source is known and can be shown if asked |
+| Bundle | "Website, video ad and digital card. One studio." | Meridian, packages | Items land one by one; no price |
+| Venn diagram | Two circles and what sits in the middle | Shops with a clear niche | Simple shapes, three short labels |
+| Claymation | Clay characters | Food, kids, pets | Needs paid generation: his yes to the job and the cost first |
+
+**Only when it is true**
+- Reviews and testimonials: a real customer's own words, with permission. Never written or reworded by us.
+- Low stock, offer or deadline: only if the client confirms it, with the real end date.
+- Text message, email screenshot, notes app or Reddit style: real ones with permission, or plainly marked "example".
+  Never made to look like a real person's message or another site's post.
+
+**Not used:** "don't be an idiot" (insults the customer), fake "emergency" or "warning" alarms (a real storm or freeze
+notice for a trade is fine), "we're sorry" when nothing happened, "zero stars", and looks that hide that it is an ad.
+
 ## 8. Unslop: the AI-default looks to avoid unless the brand asks for them
 From "how to unslop your designs": tags and pills everywhere, lots of italic words, Instrument Serif by default,
 tight negative letter-spacing, over-detailed UI, too many dividers, many shades and opacities of one colour, boxes
@@ -772,7 +802,8 @@ and a customer transformation story (736 days, video).
 
 ### 12d. Two versions of every client ad
 A paid client's ad (Ad of the month, or any package ad) is delivered as two versions with different hooks
-(for example the problem they solve, and proof from their own reviews or a long-running hook from 12c),
+(for example the problem they solve, and proof from their own reviews or a long-running hook from 12c; two
+different formats from 7b),
 same brand and music family, so the client can see which brings more calls. Both go out in all four social
 shapes (meridian-social-video). Prospect samples keep the existing rule (one ad, or two different ads when
 their website is already good). Meridian's own ads follow it too: two hooks per ad.
@@ -1025,7 +1056,7 @@ MERIDIAN INTERFACE watermark; no prices anywhere.
 - Nothing from the unslop list used by default.
 - Impeccable's anti-slop check passed; text readable on a phone.
 - The seven polish rules (12a) and a specific headline: checked one by one.
-- Ads: ad research (12c) written in `design`; a paid client's ad comes in two hook versions (12d).
+- Ads: one format chosen (7b) and ad research (12c) written in `design`; a paid client's ad comes in two hook versions (12d).
 - All of the above applies to Meridian's own site, ads and posts too (Otis, 12 Dec).
 - An ad that walks through several things uses the lit list and counter (section 14a), one fitting effect per item (14b).
 
